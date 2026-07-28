@@ -18,8 +18,9 @@
 from __future__ import annotations
 
 import logging
+from collections.abc import Mapping
 from types import MappingProxyType
-from typing import TYPE_CHECKING, Any, Mapping
+from typing import TYPE_CHECKING, Any
 
 from zarr.errors import GroupNotFoundError
 
@@ -129,7 +130,8 @@ class WorkflowInputManager:
             except Exception as err:
                 if adf_id in self._plan.requested_io_adfs:
                     raise TriggerInvalidWorkflow(
-                        f"{adf_id} adf is requested for {self._plan.requested_io_adfs[adf_id]} but is not able to open it",
+                        f"{adf_id} adf is requested for {self._plan.requested_io_adfs[adf_id]} "
+                        "but is not able to open it",
                     ) from err
 
         return io_interpreted_adf
@@ -205,7 +207,7 @@ class WorkflowInputManager:
             return [p.get_url_and_params()[0] for p in product_path_list]
         if input_type == PathType.Folder:
             return [p.get_url_and_params()[0] for p in input_product_anypath.ls()]
-        raise ValueError("Unsupported input type {}".format(input_type))
+        raise ValueError(f"Unsupported input type {input_type}")
 
     @staticmethod
     def open_product(

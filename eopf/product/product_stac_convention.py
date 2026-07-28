@@ -15,9 +15,10 @@
 """STAC-backed product metadata convention implementation."""
 
 import logging
+from collections.abc import Callable, Mapping
 from logging import Logger
 from types import MappingProxyType
-from typing import Any, Callable, Literal, Mapping, Optional, cast, overload
+from typing import Any, Literal, cast, overload
 
 from xarray import DataTree
 
@@ -52,7 +53,7 @@ class StacProductConvention(StacProductStructureConventionMixin):
     """
 
     @staticmethod
-    def id(dtree: DataTree) -> Optional[str]:
+    def id(dtree: DataTree) -> str | None:
         """Return the STAC item id, if present."""
         try:
             return dtree.attrs["stac_discovery"]["id"]
@@ -65,7 +66,7 @@ class StacProductConvention(StacProductStructureConventionMixin):
         dtree.attrs.setdefault("stac_discovery", {})["id"] = value
 
     @staticmethod
-    def product_type(dtree: DataTree) -> Optional[str]:
+    def product_type(dtree: DataTree) -> str | None:
         """Return the STAC ``product:type`` property, if present."""
         try:
             return dtree.attrs["stac_discovery"]["properties"]["product:type"]
@@ -160,7 +161,7 @@ class StacProductConvention(StacProductStructureConventionMixin):
         StacProductConvention.add_processing_software_entry(dtree, "EOPF_CPM", __version__)
 
     @staticmethod
-    def processing_version(dtree: DataTree) -> Optional[str]:
+    def processing_version(dtree: DataTree) -> str | None:
         """Return the STAC ``processing:version`` property, if present."""
         try:
             return dtree.attrs["stac_discovery"]["properties"]["processing:version"]
@@ -197,7 +198,7 @@ class StacProductConvention(StacProductStructureConventionMixin):
             raise ValueError(f"{field_name} cannot be empty")
 
     @staticmethod
-    def processing_software(dtree: DataTree) -> Optional[dict[str, str]]:
+    def processing_software(dtree: DataTree) -> dict[str, str] | None:
         """Return a copy of STAC processing software metadata, if present."""
         try:
             value = dtree.attrs["stac_discovery"]["properties"]["processing:software"]
@@ -244,7 +245,7 @@ class StacProductConvention(StacProductStructureConventionMixin):
         return MappingProxyType({k: dict(v) for k, v in assets.items()})
 
     @staticmethod
-    def get_asset(dtree: DataTree, key: str) -> Optional[dict[str, Any]]:
+    def get_asset(dtree: DataTree, key: str) -> dict[str, Any] | None:
         """Return a copy of one STAC asset definition, if present."""
         assets = dtree.attrs.get("stac_discovery", {}).get("assets", {})
         asset = assets.get(key)
@@ -340,7 +341,7 @@ class StacProductConvention(StacProductStructureConventionMixin):
         dtree: DataTree,
         *,
         create: Literal[False],
-    ) -> Optional[dict[str, str]]: ...
+    ) -> dict[str, str] | None: ...
 
     @staticmethod
     def _get_processing_software_dict(
@@ -367,7 +368,7 @@ class StacProductConvention(StacProductStructureConventionMixin):
     @staticmethod
     def is_valid_product(
         product: DataTree,
-        validation_mode: Optional[ValidationMode] = None,
+        validation_mode: ValidationMode | None = None,
     ) -> tuple[bool, list[AnomalyDescriptor]]:
         """
         Returns a boolean indicating the validity of the product
@@ -407,7 +408,7 @@ class StacProductConvention(StacProductStructureConventionMixin):
     @staticmethod
     def is_valid_container(
         container: DataTree,
-        validation_mode: Optional[ValidationMode] = None,
+        validation_mode: ValidationMode | None = None,
     ) -> tuple[bool, list[AnomalyDescriptor]]:
         """
         Returns a boolean indicating the validity of the product

@@ -35,6 +35,14 @@ def configure_product_convention(convention: type[ProductConvention]) -> None:
     _product_convention = convention
 
 
+def reset_product_convention() -> None:
+    """Reset the process-wide product convention for a new isolated execution."""
+    global _product_convention, _product_convention_locked
+
+    _product_convention = None
+    _product_convention_locked = False
+
+
 def get_product_convention() -> type[ProductConvention]:
     """Return and lock the active product convention.
 

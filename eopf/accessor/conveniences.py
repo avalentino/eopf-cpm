@@ -21,9 +21,10 @@ Convenience utility function
 
 """
 
-import logging
 import contextlib
-from typing import Any, Iterator
+import logging
+from collections.abc import Iterator
+from typing import Any
 
 from eopf.accessor import EOAccessor
 from eopf.common.opening import OpeningMode

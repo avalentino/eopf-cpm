@@ -32,7 +32,7 @@ for rapid configuration.
 """
 
 # PEP 328 explicit relative imports are intentional here for package re-exports.
-from .progress import EOProgress, distributed_progress, local_progress
 from ..dask_utils.profiler import single_thread_profiler
+from .progress import EOProgress, distributed_progress, local_progress
 
-__all__ = ["single_thread_profiler", "local_progress", "distributed_progress", "EOProgress"]
+__all__ = ["EOProgress", "distributed_progress", "local_progress", "single_thread_profiler"]

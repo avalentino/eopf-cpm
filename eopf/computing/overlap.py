@@ -20,8 +20,8 @@ Xarray map overlap implementation as it s not yet provided in xarray
 """
 
 import functools
-from collections.abc import Callable, Mapping, Sequence
-from typing import Any, Hashable, TypeVar
+from collections.abc import Callable, Hashable, Mapping, Sequence
+from typing import Any, TypeVar
 
 import dask.array
 import dask.array.overlap
@@ -32,7 +32,7 @@ from xarray import DataArray, Dataset
 T_Xarray = TypeVar("T_Xarray", "DataArray", "Dataset")
 
 
-def _get_dask_depth_or_boundary(
+def _get_dask_depth_or_boundary[T_Xarray: ("DataArray", "Dataset")](
     depth_or_boundary: Any | Mapping[Hashable, Any],
     obj: T_Xarray,
 ) -> Any | Mapping[Hashable, Any]:
@@ -55,7 +55,7 @@ def _get_dask_depth_or_boundary(
     return {obj.get_axis_num(dim): depth_or_boundary[dim] for dim in obj.dims}
 
 
-def _apply_dask_array_overlap_func(
+def _apply_dask_array_overlap_func[T_Xarray: ("DataArray", "Dataset")](
     func: Callable[..., DaskArray],
     obj: T_Xarray,
     depth: int | tuple[int, int] | Mapping[Hashable, int | tuple[int, int]],
@@ -110,7 +110,7 @@ def _apply_dask_array_overlap_func(
     return Dataset(data_vars, coords=coords, attrs=obj.attrs)
 
 
-def map_overlap(
+def map_overlap[T_Xarray: ("DataArray", "Dataset")](
     func: Callable[..., T_Xarray],
     obj: T_Xarray,
     args: Sequence[T_Xarray] = (),

@@ -19,7 +19,7 @@ Utilities for triggering parsing
 
 """
 
-from typing import Any, Optional
+from typing import Any
 
 from eopf.common.env_utils import resolve_env_vars
 from eopf.common.file_utils import format_s3_cloud_config
@@ -29,7 +29,7 @@ from eopf.config.secrets_manager import SecretsManager
 def resolve_storage_options(store_params: dict[str, Any], target_path: str | None = None) -> dict[str, Any]:
     """Retrieve store parameters depending on the used secrets_type"""
     secret_alias = store_params.pop("secret_alias", None)
-    storage_options: Optional[dict[str, Any]] = store_params.pop("storage_options", None)
+    storage_options: dict[str, Any] | None = store_params.pop("storage_options", None)
     is_s3_target = isinstance(target_path, str) and target_path.startswith("s3://")
     if secret_alias is not None:
         resolved_storage_options = SecretsManager().secrets(secret_alias)

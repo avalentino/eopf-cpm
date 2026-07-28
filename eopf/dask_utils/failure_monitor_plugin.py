@@ -20,7 +20,7 @@ Dask worker plugin to detect failures in task
 
 """
 
-from typing import TYPE_CHECKING, Any, Tuple
+from typing import TYPE_CHECKING, Any
 
 from dask.typing import Key
 from distributed import SchedulerPlugin
@@ -38,7 +38,7 @@ class FailureMonitorPlugin(SchedulerPlugin):
     """
 
     def __init__(self) -> None:
-        self.failed_tasks: list[Tuple[Key, Any]] = []
+        self.failed_tasks: list[tuple[Key, Any]] = []
 
     def transition(
         self,
@@ -70,6 +70,6 @@ class FailureMonitorPlugin(SchedulerPlugin):
             exception = kwargs.get("exception", None)
             self.failed_tasks.append((key, exception))
 
-    def get_failed_tasks(self) -> list[Tuple[Key, Any]]:
+    def get_failed_tasks(self) -> list[tuple[Key, Any]]:
         """Return the list of failed tasks."""
         return self.failed_tasks

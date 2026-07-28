@@ -29,7 +29,7 @@ from eopf.store.zarr_writer import EODataTreeSubDataTreeZarrWriter, EODataTreeZa
 def test_zarr_write(OUTPUT_DIR, fake_quality_datatree):
     output_file = Path(OUTPUT_DIR) / "olci_zarr_test_output.zarr"
 
-    EODataTreeZarrWriter().write(dtree=fake_quality_datatree, filename_or_obj=output_file)
+    EODataTreeZarrWriter().write(dtree=fake_quality_datatree, filename_or_obj=output_file, consolidated = False)
 
 
 @pytest.mark.unit
@@ -90,8 +90,8 @@ def test_zarr_write_by_subdatatree_matches_normal_write(tmp_path):
     subdatatree_writer.write(product, subdatatree_path, zarr_format=2)
 
     xr.testing.assert_identical(
-        reader.open_datatree(normal_path),
-        reader.open_datatree(subdatatree_path),
+        reader.open_datatree(normal_path, consolidated=True),
+        reader.open_datatree(subdatatree_path, consolidated=True),
     )
 
 
@@ -131,6 +131,7 @@ def test_zarr_write_s3(OUTPUT_DIR, fake_quality_datatree, s3_output_test_data, s
         dtree=fake_quality_datatree,
         filename_or_obj=output_file,
         storage_options=s3_output_config_real,
+        consolidated = False,
     )
 
     AnyPath(output_file, **s3_output_config_real).rm(recursive=True)
@@ -170,6 +171,7 @@ def test_zarr_write_s3_obstore(
             dtree=fake_quality_datatree,
             filename_or_obj=ObjectStore(store),
             mode="w",
+            consolidated = False,
         )
     except Exception as e:
         pytest.xfail(f"Conditional PUT not supported by backend: {e}")
@@ -253,10 +255,12 @@ def test_write_real_s3(
     try:
         in_path = f"{in_protocol}://{in_base_path}/olci_zarr_test.zarr"
         assert AnyPath(in_path, **s3_config_real).exists()
-
+        zarr_format = 2
         eop = EODataTreeZarrReader().open_datatree(
             in_path,
             storage_options=s3_config_real,
+            zarr_format=zarr_format,
+            consolidated=(zarr_format == 2),
         )
 
         out_path.mkdir(exist_ok=True)
@@ -267,6 +271,7 @@ def test_write_real_s3(
             out_filename,
             storage_options=s3_output_config_real,
             encoding={},
+            consolidated = False,
         )
 
         assert (out_path / "olci_zarr_test_cpy.zarr").exists() is True

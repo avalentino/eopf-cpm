@@ -107,7 +107,10 @@ def _log_staging_options(logger: logging.Logger, stage_source: bool, stage_outpu
 @click.option(
     "--stage-output",
     is_flag=True,
-    help="Write the converted product to a local temporary folder first, then upload to the target path. Useful for S3 targets.",
+    help=(
+        "Write the converted product to a local temporary folder first, then upload to the target path. "
+        "Useful for S3 targets."
+    ),
 )
 @click.option(
     "--source-s3-alias",

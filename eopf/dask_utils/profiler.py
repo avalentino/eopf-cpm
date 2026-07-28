@@ -24,7 +24,7 @@ from cProfile import Profile
 from functools import wraps
 from pathlib import Path
 from pstats import Stats
-from typing import Any, Optional, Self, Union
+from typing import Any, Self
 
 import dask
 
@@ -80,12 +80,12 @@ class single_thread_profiler(ContextDecorator):
     pstats.Stats
     """
 
-    def __init__(self, report_name: Optional[Union[Path, str]] = None, limit: int = 20, sort_by: str = "cumtime"):
+    def __init__(self, report_name: Path | str | None = None, limit: int = 20, sort_by: str = "cumtime"):
         self.report_name = report_name
         self.limit = limit
         self.sort_by = sort_by
         self.profiler = Profile()
-        self.dask_context: Optional[dask.config.set] = None
+        self.dask_context: dask.config.set | None = None
 
     def __enter__(self) -> Self:
         # Check for distributed client

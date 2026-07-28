@@ -16,9 +16,9 @@
 
 # PEP 328 explicit relative imports are intentional here for package re-exports.
 from .log import (
-    PasswordFilter,
     PROGRESS_LOG_LEVEL,
     PROGRESS_LOG_LEVEL_NAME,
+    PasswordFilter,
     configure_logging_from_default,
     configure_logging_from_dict,
     configure_logging_from_directory,
@@ -40,9 +40,9 @@ from .progress import (
 )
 
 __all__ = [
-    "PasswordFilter",
     "PROGRESS_LOG_LEVEL",
     "PROGRESS_LOG_LEVEL_NAME",
+    "PasswordFilter",
     "ProgressLogFormat",
     "configure_logging_from_default",
     "configure_logging_from_dict",

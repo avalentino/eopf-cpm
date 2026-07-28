@@ -28,8 +28,8 @@ __version__ = "3.0.0"
 
 # More features to be imported and listed here
 __all__ = [
+    "EOConfiguration",
     "__version__",
     "open_datatree",
     "write_datatree",
-    "EOConfiguration",
 ]

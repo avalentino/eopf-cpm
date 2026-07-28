@@ -134,6 +134,7 @@ model
 
     Commands:
         create    Generate the json model of a product
+        generate  Generate a dummy Zarr product from a model
         validate  Validate a product against its model
 
 .. code-block::
@@ -152,8 +153,49 @@ model
         product_type.json along the product
 
     Options:
-        --target_path PATH
+        --target-path PATH
         --help              Show this message and exit.
+
+.. code-block::
+
+    Usage: eopf model generate [OPTIONS] [PRODUCT_TYPE]
+
+    Generate a dummy Zarr product from a model
+
+    CPM Version 2.6.2
+
+    Args:
+
+        [product_type] = Product type used to select an installed model.
+
+    Options:
+        --target-path PATH
+        --model-path PATH
+        --processing-version TEXT
+        --model-version TEXT
+        --overwrite                 Overwrite the target Zarr if it already exists.
+        --help                      Show this message and exit.
+
+    Examples:
+
+        eopf model generate S02MSIL1C --target-path dummy.zarr
+
+        eopf model generate S02MSIL1C --processing-version 1.0.0 \
+            --model-version 1.2.0 --target-path dummy.zarr
+
+        eopf model generate --model-path S02MSIL1C_pv1.0.0_mv1.0.0.json \
+            --target-path dummy.zarr
+
+    Notes:
+
+        Without --model-path, PRODUCT_TYPE is mandatory and the installed
+        model repository is searched using the same product_type,
+        processing_version and model_version selection rules as model
+        validation.
+
+        The output is written with engine cpm_zarr. The default write mode is
+        w-, so an existing Zarr store is not replaced unless --overwrite is
+        provided.
 
 .. code-block::
 
@@ -171,7 +213,7 @@ model
         official ones
 
     Options:
-        --model_path PATH
+        --model-path PATH
         --help             Show this message and exit.
 
 

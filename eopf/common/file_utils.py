@@ -25,7 +25,7 @@ import os
 import posixpath
 import re
 import shutil
-from collections.abc import Hashable
+from collections.abc import Hashable, Mapping, MutableMapping
 from concurrent.futures import ThreadPoolExecutor
 from dataclasses import dataclass
 from hashlib import md5
@@ -33,12 +33,8 @@ from pathlib import Path, PurePath, PurePosixPath
 from typing import (
     TYPE_CHECKING,
     Any,
-    Mapping,
-    MutableMapping,
     Optional,
     Self,
-    Tuple,
-    Union,
     cast,
 )
 from urllib.parse import unquote, urlparse, urlunparse
@@ -348,7 +344,7 @@ class AnyPath:
         self._detect_sub_filesystems()
 
     @staticmethod
-    def _resolve_protocols(path: str) -> Tuple[int, str, int, list[str]]:
+    def _resolve_protocols(path: str) -> tuple[int, str, int, list[str]]:
         # start by detecting protocol (default is 'local')
         protocol = "local"
         prefix_size = 0
@@ -567,7 +563,7 @@ class AnyPath:
 
     def __repr__(self) -> str:
         if self._fs is not None:
-            fs_repr = f"{type(self._fs)}: {str(self._fs)}"
+            fs_repr = f"{type(self._fs)}: {self._fs!s}"
         else:
             fs_repr = "None: NotInitialized"
         return f"AnyPath({self.url}):(fs={fs_repr}, protocols={self.protocol_list()},fs_path={self.fs_path})"
@@ -1203,7 +1199,7 @@ class AnyPath:
             tuple(self.protocol_list()),
         )
 
-    def __eq__(self, other: Any) -> bool:
+    def __eq__(self, other: object) -> bool:
         """
         Return whether another object represents the same logical path.
         """
@@ -1309,7 +1305,7 @@ def make_absolute_path(path: Path | str, reference: Path | None = None) -> Path:
     return (base / path).absolute()
 
 
-def load_json_file(json_path: Union[str, AnyPath, Path]) -> Any:
+def load_json_file(json_path: str | AnyPath | Path) -> Any:
     """
     Load a json file and raise exception if not correctly read
     """
@@ -1394,7 +1390,7 @@ def pattern_missing_in_matching_files(
     )
 
 
-def replace_text_in_json(json_obj: Union[list[Any], dict[Any, Any]], text: str, replacement: str) -> Any:
+def replace_text_in_json(json_obj: list[Any] | dict[Any, Any], text: str, replacement: str) -> Any:
     """Replace text in a JSON-compatible object and return the decoded result."""
     obj_str = json.dumps(json_obj).replace(text, replacement)
     return json.loads(obj_str)
@@ -1423,7 +1419,7 @@ def compute_json_size(adict: MutableMapping[Hashable, Any]) -> int:
     return size_in_octets
 
 
-def load_yaml_file(yaml_path: Union[str, AnyPath, Path]) -> Any:
+def load_yaml_file(yaml_path: str | AnyPath | Path) -> Any:
     """
     Load a YAML file.
     """
@@ -1489,7 +1485,6 @@ def format_s3_cloud_config(s3_cloud: dict[str, Any], source: str | None = None) 
     required_client_kwargs = ["endpoint_url", "region_name"]
 
     missing = []
-
     for key in required_top_level:
         if key not in s3_cloud:
             missing.append(f"s3_cloud.{key}")

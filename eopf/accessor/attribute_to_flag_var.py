@@ -22,15 +22,15 @@ Accessor to transform attributes to eovariables
 
 import importlib
 import numbers
-from typing import Any, Optional
+from typing import Any
 
 from xarray import DataArray
 
 from eopf.accessor import EOAccessor, EOAccessorRegistry
 from eopf.accessor.abstract import AccessorStatus, EOReadOnlyAccessor
-from eopf.common.opening import OpeningMode
 from eopf.common.file_utils import AnyPath
 from eopf.common.functions_utils import not_none
+from eopf.common.opening import OpeningMode
 from eopf.common.types import ChunkType
 from eopf.exceptions import AccessorNotOpenError
 from eopf.store.abstract import EOReader
@@ -62,9 +62,9 @@ class FromAttributesToVariableAccessor(EOReadOnlyAccessor):
     # docstr-coverage: inherited
     def __init__(self, url: str | AnyPath, *args: Any, **kwargs: Any):
         super().__init__(url, *args, **kwargs)
-        self.index: Optional[Any] = None
-        self.reader: Optional[EOReader] = None
-        self.attr_name: Optional[str] = None
+        self.index: Any | None = None
+        self.reader: EOReader | None = None
+        self.attr_name: str | None = None
 
     @property
     def status(self) -> AccessorStatus:
@@ -73,11 +73,11 @@ class FromAttributesToVariableAccessor(EOReadOnlyAccessor):
     def open(
         self,
         mode: OpeningMode = "r",
-        chunk_sizes: Optional[ChunkType] = None,
+        chunk_sizes: ChunkType | None = None,
         *,
         reader_cls: str = "",
         attr_name: str = "",
-        index: Optional[Any] = None,
+        index: Any | None = None,
         **kwargs: Any,
     ) -> "EOAccessor":
         """
@@ -178,19 +178,19 @@ class FromAttributesToFlagValueAccessor(FromAttributesToVariableAccessor):
 
     def __init__(self, url: str | AnyPath, *args: Any, **kwargs: Any):
         super().__init__(url, args, kwargs)
-        self.flag_values: Optional[list[int]] = None
-        self.flag_meanings: Optional[list[str]] = None
+        self.flag_values: list[int] | None = None
+        self.flag_meanings: list[str] | None = None
 
     def open(
         self,
         mode: OpeningMode = "r",
-        chunk_sizes: Optional[ChunkType] = None,
+        chunk_sizes: ChunkType | None = None,
         *,
         reader_cls: str = "",
         attr_name: str = "",
-        index: Optional[Any] = None,
-        flag_meanings: Optional[list[Any]] = None,
-        flag_values: Optional[list[int]] = None,
+        index: Any | None = None,
+        flag_meanings: list[Any] | None = None,
+        flag_values: list[int] | None = None,
         **kwargs: Any,
     ) -> "EOAccessor":
         """Open the store in the given mode

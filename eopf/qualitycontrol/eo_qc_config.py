@@ -28,10 +28,11 @@ runtime `EOQCConfig` instances containing typed inspection objects.
 import logging
 import os
 import re
-from importlib import import_module
+from collections.abc import Mapping, Sequence
 from dataclasses import dataclass
+from importlib import import_module
 from pathlib import Path
-from typing import Any, List, Mapping, Optional, Sequence, Union
+from typing import Any
 
 import dacite
 
@@ -47,7 +48,6 @@ from eopf.exceptions.errors import (
 )
 from eopf.qualitycontrol.eo_qc import EOQC
 from eopf.qualitycontrol.eo_qc_factory import EOQCFactory
-
 
 logger = logging.getLogger(__name__)
 
@@ -109,7 +109,7 @@ class EOQCConfigRepository:
 
     PATTERN_PLACEHOLDER = r"@@@(\w+)@@@"
 
-    def __init__(self, config_folders: Optional[Sequence[Union[Path, str]]] = None) -> None:
+    def __init__(self, config_folders: Sequence[Path | str] | None = None) -> None:
         """
         Initialize the configuration repository.
 
@@ -124,15 +124,15 @@ class EOQCConfigRepository:
         self._configs: dict[tuple[str, str], EOQCConfig] = {}
         self._inspections: dict[tuple[str, str], EOQC] = {}
         # Config
-        self._qc_inspection_files: List[Path] = []
-        self._qc_config_files: List[Path] = []
+        self._qc_inspection_files: list[Path] = []
+        self._qc_config_files: list[Path] = []
         # If set to None then no folder registered
         if config_folders is None:
             config_folders = [Path(EOConfiguration().qualitycontrol__folder)]
         for folder in config_folders:
             self.register_config_folder(folder)
 
-    def register_config_folder(self, config_folder: Union[Path, str]) -> None:
+    def register_config_folder(self, config_folder: Path | str) -> None:
         """
          Register a folder containing EOQC JSON configuration files.
 
@@ -150,7 +150,7 @@ class EOQCConfigRepository:
         ValueError
             If the provided path does not exist or is not a directory.
         """
-        logger.debug(f"Added EOQC config folder : {str(config_folder)}")
+        logger.debug(f"Added EOQC config folder : {config_folder!s}")
         config_path = Path(config_folder)
         if not config_path.exists() or not config_path.is_dir():
             raise ValueError(f"No folder found under {config_path}")
@@ -165,7 +165,7 @@ class EOQCConfigRepository:
         self,
         product_type: str,
         processing_version: str,
-        parameters: Optional[dict[str, Any]] = None,
+        parameters: dict[str, Any] | None = None,
     ) -> EOQCConfig:
         """
          Return the resolved EOQC configuration for a product type/version.
@@ -207,8 +207,8 @@ class EOQCConfigRepository:
 
     def load_config_file(
         self,
-        config_file: Union[AnyPath, str],
-        parameters: Optional[dict[str, Any]] = None,
+        config_file: AnyPath | str,
+        parameters: dict[str, Any] | None = None,
     ) -> EOQCConfig:
         """
          Load and resolve a checklist configuration directly from a JSON file.
@@ -314,7 +314,7 @@ class EOQCConfigRepository:
             f"No config was found for product_type : {product_type}/{processing_version} in {self._qc_config_files}",
         )
 
-    def _build_config(self, config_dict: dict[str, Any], parameters: Optional[dict[str, Any]] = None) -> EOQCConfig:
+    def _build_config(self, config_dict: dict[str, Any], parameters: dict[str, Any] | None = None) -> EOQCConfig:
         """
         Build an `EOQCConfig` from a checklist configuration dictionary.
 

@@ -21,10 +21,9 @@ geometry xml data formatter : coordinates/footprint etc
 """
 
 import ast
-from typing import Any, Dict, List, Union
+from typing import Any
 
 from eopf.exceptions import FormattingError
-
 from eopf.formatting.abstract import EOAbstractSingleValueFormatter
 from eopf.formatting.utils import detect_pole_or_antemeridian, poly_coords_parsing, split_poly
 
@@ -36,7 +35,7 @@ class ToBbox(EOAbstractSingleValueFormatter):
     name = "to_bbox"
 
     # docstr-coverage: inherited
-    def _format(self, xpath_input: str) -> List[float]:
+    def _format(self, xpath_input: str) -> list[float]:
         """Computes coordinates of a polygon bounding box
 
         Parameters
@@ -86,7 +85,7 @@ class ToGeoJson(EOAbstractSingleValueFormatter):
     name = "to_geoJson"
 
     # docstr-coverage: inherited
-    def _format(self, xpath_input: str) -> Dict[str, Union[List[Any], str]]:
+    def _format(self, xpath_input: str) -> dict[str, list[Any] | str]:
         """Computes polygon coordinates in geoJson format,
         from xml acquired coordinates
 

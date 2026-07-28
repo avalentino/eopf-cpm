@@ -31,7 +31,7 @@ import numpy as np
 from xarray import DataTree
 
 from eopf.common.file_utils import AnyPath
-from eopf.common.json_utils import encode_all_attrs
+from eopf.common.json_utils import RESTRICTED_ATTRS
 from eopf.common.type_utils import installed_zarr_format, module_available
 from eopf.common.types import ZarrFormat, ensure_zarr_format
 from eopf.common.xarray_utils import (
@@ -482,7 +482,9 @@ class _DirectDataTreeZarrWriter:
         for node in dtree.subtree:
             group_path = self._node_group_path(node)
             group = self._require_group(group_path)
-            group.attrs.update(self._encoded_attrs(node.attrs))
+            group.attrs.update(
+                {str(key): value for key, value in node.attrs.items() if str(key) not in RESTRICTED_ATTRS},
+            )
             for variable_name, data_array in node.ds.variables.items():
                 self._write_data_array(
                     group=group,
@@ -567,14 +569,10 @@ class _DirectDataTreeZarrWriter:
         return dict(value) if isinstance(value, Mapping) else {}
 
     def _array_attrs(self, data_array: Any) -> dict[str, Any]:
-        attrs = self._encoded_attrs(data_array.attrs)
+        attrs = {str(key): value for key, value in data_array.attrs.items() if str(key) not in RESTRICTED_ATTRS}
         if self.zarr_format == 2:
             attrs["_ARRAY_DIMENSIONS"] = [str(dim) for dim in data_array.dims]
         return attrs
-
-    @staticmethod
-    def _encoded_attrs(attrs: Mapping[Hashable, Any]) -> dict[str, Any]:
-        return encode_all_attrs({str(key): value for key, value in attrs.items()})
 
     @staticmethod
     def _chunks(*, array_data: Any, shape: tuple[int, ...], encoding: Mapping[str, Any]) -> Any:

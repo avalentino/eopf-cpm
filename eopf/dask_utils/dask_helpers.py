@@ -26,8 +26,9 @@ import logging
 import math
 import time
 from asyncio import CancelledError
+from collections.abc import Callable
 from dataclasses import dataclass
-from typing import TYPE_CHECKING, Any, Callable, Optional
+from typing import TYPE_CHECKING, Any
 
 from eopf.common.file_utils import AnyPath
 from eopf.common.functions_utils import memory_to_mb
@@ -100,7 +101,7 @@ def compute(
     priority: int = 0,
     retries: int | None = None,
     **kwargs: Any,
-) -> list[ImmediateFuture | "Future[Any]"]:
+) -> list[ImmediateFuture | Future[Any]]:
     """
     Custom compute function that checks if a Dask client is available.
     If a client is available, it uses client.compute.
@@ -132,8 +133,8 @@ def compute(
 
 
 def wait_and_get_results(
-    futures: list[ImmediateFuture | "Future[Any]"],
-    cancel_at_first_error: Optional[bool] = True,
+    futures: list[ImmediateFuture | Future[Any]],
+    cancel_at_first_error: bool | None = True,
     **kwargs: Any,
 ) -> list[Any]:
     """
@@ -147,7 +148,7 @@ def wait_and_get_results(
         enumerate(futures),
     )  # Store index-future mapping to return the results in the same order as input
     results = [None] * len(futures)  # Pre-allocate results list
-    real_futures: dict[int, "Future[Any]"] = {i: f for i, f in indexed_futures.items() if _is_distributed_future(f)}
+    real_futures: dict[int, Future[Any]] = {i: f for i, f in indexed_futures.items() if _is_distributed_future(f)}
     fake_futures = {i: f for i, f in indexed_futures.items() if isinstance(f, ImmediateFuture)}
     # No real found
     if len(real_futures) != 0:
@@ -165,10 +166,10 @@ def wait_and_get_results(
 
 
 def _wait_and_get_results_dask(
-    client: "Client",
-    real_futures: dict[int, "Future[Any]"],
+    client: Client,
+    real_futures: dict[int, Future[Any]],
     results: list[Any],
-    cancel_at_first_error: Optional[bool] = True,
+    cancel_at_first_error: bool | None = True,
     **kwargs: Any,
 ) -> None:
     """
@@ -217,7 +218,7 @@ def _wait_and_get_results_dask(
 
 
 def cancel_futures(
-    futures: list[ImmediateFuture | "Future[Any]"],
+    futures: list[ImmediateFuture | Future[Any]],
     **kwargs: Any,
 ) -> None:
     """
@@ -267,7 +268,7 @@ def scatter(data: Any, **kwargs: Any) -> Any:
     return data
 
 
-def get_distributed_client() -> "Client | None":
+def get_distributed_client() -> Client | None:
     """
     Get the client, None if not available or no longer connected.
     """

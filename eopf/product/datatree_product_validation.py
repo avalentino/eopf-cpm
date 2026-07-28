@@ -20,13 +20,18 @@ EOProduct validation implementation
 """
 
 import re
+from collections.abc import Hashable
 from logging import Logger
-from typing import Any, Hashable, List, Optional
+from typing import Any
 
 from xarray import DataArray, DataTree
 
 from eopf import EOConfiguration
 from eopf.common.file_utils import load_json_file
+from eopf.product.datatree_product_model import (
+    EOProductModel,
+    EOVariableModel,
+)
 from eopf.product.datatree_validation import (
     AnomalyDescriptor,
     ModelValidationMode,
@@ -34,13 +39,6 @@ from eopf.product.datatree_validation import (
     check_attributes_top_category,
     validate_attrs_against_jsonschema,
     validate_attrs_against_model,
-)
-from eopf.product.datatree_product_model import (
-    EOProductModel as EOProductModel,
-    EOVariableModel as EOVariableModel,
-    model_to_product as model_to_product,
-    product_to_model as product_to_model,
-    product_to_model_json_file as product_to_model_json_file,
 )
 from eopf.product.model_factory import EOPFModelFactory
 from eopf.product.product_convention_provider import get_product_convention
@@ -73,7 +71,7 @@ EOConfiguration().register_requested_parameter(
 
 # ---------- Validation rules for DataArrays:
 
-#   - No scalar variables (= no scalar with empty dimensions + no scalar with dimensions “one”)
+#   - No scalar variables (0D arrays)
 #   - Variable attributes cannot be empty (mandatory variables required)
 #   - Mandatory variable attributes: long_name, short_name
 #   - Possible variable attributes: units, standard_name, flag_masks, flag_values, flag_meanings, scale_factor,
@@ -101,8 +99,8 @@ EOConfiguration().register_requested_parameter(
 
 def check_eoproduct_validity(
     product: DataTree,
-    out_anomalies: List[AnomalyDescriptor],
-    logger: Optional[Logger],
+    out_anomalies: list[AnomalyDescriptor],
+    logger: Logger | None,
 ) -> None:
     """
     Check if the input product has a valid format.
@@ -124,7 +122,7 @@ def check_eoproduct_validity(
     check_attributes_top_category(product, out_anomalies, logger)
     # Check that top-level groups are not empty
     for group in product.children.values():
-        if len(group.children) == 0:
+        if (group.ds is None or len(group.ds.data_vars) == 0) and len(group.children) == 0:
             append_to_anomalies(
                 out_anomalies,
                 "STRUCTURE",
@@ -132,14 +130,14 @@ def check_eoproduct_validity(
                 logger,
             )
     # Generic check of the product structure
-    for _, child in product.children.items():
+    for child in product.children.values():
         check_group_validity(child, out_anomalies, logger)
 
 
 def check_eoproduct_groups(
     product: DataTree,
-    out_anomalies: List[AnomalyDescriptor],
-    logger: Optional[Logger],
+    out_anomalies: list[AnomalyDescriptor],
+    logger: Logger | None,
 ) -> None:
     """
     Check if the product groups contains the mandatory and allowed optional and nothing else
@@ -178,7 +176,8 @@ def check_eoproduct_groups(
             append_to_anomalies(
                 out_anomalies,
                 "STRUCTURE",
-                f"Found invalid optional groups in {product.name}:{product.path}: {invalid_optionals}. Allowed optionals are: {optional_groups}",
+                f"Found invalid optional groups in {product.name}:{product.path}: {invalid_optionals}. "
+                f"Allowed optionals are: {optional_groups}",
                 logger,
             )
 
@@ -186,7 +185,7 @@ def check_eoproduct_groups(
 def check_group_validity(
     tree: DataTree,
     out_anomalies: list[AnomalyDescriptor],
-    logger: Optional[Logger],
+    logger: Logger | None,
 ) -> None:
     """
     Validate all nodes (groups) and variables in a DataTree.
@@ -226,15 +225,15 @@ def check_variable_validity(
     variable: DataArray,
     rel_path: str,
     var_name: str,
-    out_anomalies: List[AnomalyDescriptor],
-    logger: Optional[Logger],
+    out_anomalies: list[AnomalyDescriptor],
+    logger: Logger | None,
 ) -> None:
     """
     Check if the input variable has a format matching the template
 
     Parameters
     ----------
-        variable (EOVariable): input EOVariable
+        variable (DataArray): input DataArray
     """
 
     # ---- Reject true scalars (0D)
@@ -257,25 +256,14 @@ def check_variable_validity(
         )
         return
 
-    # ---- Reject single-value arrays (size == 1)
-    if variable.size == 1:
-        append_to_anomalies(
-            out_anomalies,
-            "STRUCTURE",
-            (
-                f"Variable '{var_name}' in '{rel_path}' contains only one value "
-                f"(size == 1), invalid for EO measurements."
-            ),
-            logger,
-        )
     # Check the variable attributes
     check_variable_attributes(variable, out_anomalies, logger)
 
 
 def check_variable_attributes(
     variable: DataArray,
-    out_anomalies: List[AnomalyDescriptor],
-    logger: Optional[Logger],
+    out_anomalies: list[AnomalyDescriptor],
+    logger: Logger | None,
 ) -> None:
     """
 
@@ -320,8 +308,8 @@ def _check_mandatory_variable_attributes(
     variable: DataArray,
     attr_list: list[str],
     mandatory_variable_attrs: tuple[str, ...] | None,
-    out_anomalies: List[AnomalyDescriptor],
-    logger: Optional[Logger],
+    out_anomalies: list[AnomalyDescriptor],
+    logger: Logger | None,
 ) -> None:
     if mandatory_variable_attrs is None:
         return
@@ -342,8 +330,8 @@ def _check_optional_variable_attributes(
     attr_list: list[str],
     mandatory_variable_attrs: tuple[str, ...] | None,
     optional_variable_attrs: tuple[str, ...] | None,
-    out_anomalies: List[AnomalyDescriptor],
-    logger: Optional[Logger],
+    out_anomalies: list[AnomalyDescriptor],
+    logger: Logger | None,
 ) -> None:
     if optional_variable_attrs is None:
         return
@@ -365,8 +353,8 @@ def _check_optional_variable_attributes(
 def _check_standard_name_attribute(
     variable: DataArray,
     attr_list: list[str],
-    out_anomalies: List[AnomalyDescriptor],
-    logger: Optional[Logger],
+    out_anomalies: list[AnomalyDescriptor],
+    logger: Logger | None,
 ) -> None:
     if "standard_name" not in attr_list:
         return
@@ -382,8 +370,8 @@ def _check_standard_name_attribute(
 
 def check_coherent_dimension_product(
     product: DataTree,
-    out_anomalies: List[AnomalyDescriptor],
-    logger: Optional[Logger],
+    out_anomalies: list[AnomalyDescriptor],
+    logger: Logger | None,
 ) -> None:
     """
     Perform a full traversal of a DataTree and validate global dimension coherence.
@@ -440,8 +428,8 @@ def _check_duplicate_dims(
     dar: DataArray,
     rel_path: str,
     var_name: str,
-    out_anomalies: List[AnomalyDescriptor],
-    logger: Optional[Logger],
+    out_anomalies: list[AnomalyDescriptor],
+    logger: Logger | None,
 ) -> None:
     """
     Check that a single DataArray does not reuse a dimension name.
@@ -473,8 +461,8 @@ def _process_variable_dims(
     rel_path: str,
     var_name: str,
     dim_info: dict[Hashable, dict[str, Any]],
-    out_anomalies: List[AnomalyDescriptor],
-    logger: Optional[Logger],
+    out_anomalies: list[AnomalyDescriptor],
+    logger: Logger | None,
 ) -> None:
     """
     Process all dimensions of a variable and compare them against the global dimension registry.
@@ -569,8 +557,8 @@ def _process_variable_dims(
 
 def validate_product_against_installed_model(
     product: DataTree,
-    out_anomalies: List[AnomalyDescriptor],
-    logger: Optional[Logger],
+    out_anomalies: list[AnomalyDescriptor],
+    logger: Logger | None,
 ) -> None:
     """
     Validate a product against its resolved installed model.
@@ -640,7 +628,7 @@ def validate_product_against_model(
     model: EOProductModel,
     mode: ModelValidationMode,
     out_anomalies: list[AnomalyDescriptor],
-    logger: Optional[Logger],
+    logger: Logger | None,
 ) -> None:
     """
     Validate a product against an :class:`EOProductModel`.
@@ -694,7 +682,7 @@ def _validate_product_type(
     product: DataTree,
     model: EOProductModel,
     out_anomalies: list["AnomalyDescriptor"],
-    logger: Optional[Logger],
+    logger: Logger | None,
 ) -> None:
     if model.product_type is None:
         return
@@ -722,7 +710,7 @@ def _validate_product_version(
     product: DataTree,
     model: EOProductModel,
     out_anomalies: list["AnomalyDescriptor"],
-    logger: Optional[Logger],
+    logger: Logger | None,
 ) -> None:
     if model.processing_version is not None:
         if product.cpm.processing_version is None:
@@ -747,7 +735,7 @@ def validate_product_variables_against_model(
     model: EOProductModel,
     mode: ModelValidationMode,
     out_anomalies: list[AnomalyDescriptor],
-    logger: Optional[Logger],
+    logger: Logger | None,
 ) -> list[str]:
     """
 
@@ -784,7 +772,7 @@ def validate_product_variables_against_model(
             var_name,
             dar,
         ) in ds.data_vars.items():  # dar = DataArray, avoid clashing with dask.array "da"
-            # Build a full path similar to old EOVariable.path (e.g. "/measurements/image/b01")
+            # Build a full variable path (e.g. "/measurements/image/b01")
             full_path = f"{base_path}/{var_name}" if base_path else f"/{var_name}"
 
             var_paths.append(full_path)
@@ -817,7 +805,7 @@ def validate_required_variables_against_model(
     model: EOProductModel,
     mode: ModelValidationMode,
     out_anomalies: list[AnomalyDescriptor],
-    logger: Optional[Logger],
+    logger: Logger | None,
 ) -> None:
     """
 
@@ -850,7 +838,7 @@ def validate_variable(
     model: EOVariableModel,
     mode: ModelValidationMode,
     out_anomalies: list[AnomalyDescriptor],
-    logger: Optional[Logger],
+    logger: Logger | None,
 ) -> None:
     """
     Validate a variable against its model

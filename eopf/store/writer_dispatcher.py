@@ -24,7 +24,7 @@ from __future__ import annotations
 import importlib
 import logging
 from pathlib import Path
-from typing import TYPE_CHECKING, Any, Optional
+from typing import TYPE_CHECKING, Any
 
 from eopf.exceptions.errors import EONoRegisteredWriterError
 from eopf.store.writer_registry import EOWriterRegistry
@@ -96,8 +96,8 @@ def _writer_name(writer_cls: type[EOWriter]) -> str:
 
 
 def assert_writer_available(
-    path: Optional[str] = None,
-    engine: Optional[str] = None,
+    path: str | None = None,
+    engine: str | None = None,
 ) -> None:
     """
     Test if a writer is available to handle this file

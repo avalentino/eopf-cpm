@@ -384,6 +384,7 @@ def fake_kafka_consumer(TRIGGER_YAML_FILE_FILLED):
 
 @pytest.mark.unit
 @pytest.mark.dask_only
+@pytest.mark.filterwarnings("ignore:Kafka call is deprecated.*:DeprecationWarning")
 def test_kafka_send(TRIGGER_YAML_FILE_FILLED):
     """This test mocks Kafka to test the Kafka triggers sending a message.
 
@@ -411,6 +412,7 @@ def test_kafka_send(TRIGGER_YAML_FILE_FILLED):
 
 @pytest.mark.unit
 @pytest.mark.dask_only
+@pytest.mark.filterwarnings("ignore:Kafka call is deprecated.*:DeprecationWarning")
 def test_kafka_consume(fake_kafka_consumer):
     """This test mocks Kafka to test the Kafka triggers consuming a message.
 

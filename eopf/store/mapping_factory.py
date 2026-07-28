@@ -22,10 +22,11 @@ mapping factory pattern for EOSafeStore conversion
 import logging
 import os
 import re
+from collections.abc import Callable, Iterable
 from copy import deepcopy
 from dataclasses import dataclass
 from pathlib import Path
-from typing import Any, Callable, ClassVar, Iterable, Optional, TypeAlias, TypeVar, Union
+from typing import Any, ClassVar, TypeVar
 
 from eopf.common.constants import EOPF_CPM_PATH
 from eopf.common.file_utils import (
@@ -44,7 +45,6 @@ from eopf.exceptions.errors import (
 )
 from eopf.store.product_recognition import EOPFProductRecognitionFactory
 
-
 logger = logging.getLogger(__name__)
 
 FILENAME_RECO = "filename_pattern"
@@ -56,9 +56,9 @@ MAPPING_VERSION_FLAG = "mapping_version"
 NORMALIZATION_RULES_KEY = "normalization_rules"
 MAPPING_RECOGNITION_SECTION = "recognition"
 MAPPING_FILE_PATTERN = "*.json"
-MappingContentType: TypeAlias = dict[str, Any]
-MappingFileSignature: TypeAlias = tuple[Path, int, int]
-MappingRegistrySignature: TypeAlias = tuple[MappingFileSignature, ...]
+type MappingContentType = dict[str, Any]
+type MappingFileSignature = tuple[Path, int, int]
+type MappingRegistrySignature = tuple[MappingFileSignature, ...]
 
 EOConfiguration().register_requested_parameter(
     name="mapping__default_folder",
@@ -86,7 +86,7 @@ class MapDescription:
 T = TypeVar("T")
 
 
-def _select_latest_by_version(
+def _select_latest_by_version[T](
     candidates: Iterable[T],
     version_getter: Callable[[T], str],
 ) -> T:
@@ -111,7 +111,7 @@ class EOPFMappingFactory:
         cls._registry_cache.clear()
         cls._mapping_content_cache.clear()
 
-    def __init__(self, mapping_path: Optional[Union[Path, str]] = "default") -> None:
+    def __init__(self, mapping_path: Path | str | None = "default") -> None:
         """
         Initialization of mapping set from a folder
 
@@ -140,7 +140,7 @@ class EOPFMappingFactory:
             path = Path(mapping_path)
 
         if not path.exists():
-            raise FileNotFoundError(f"The mapping folder/file {str(path)} does not exist")
+            raise FileNotFoundError(f"The mapping folder/file {path!s} does not exist")
         self.register_mapping(path)
 
     def register_mapping(self, path: str | Path, *args: Any, **kwargs: Any) -> None:
@@ -165,10 +165,10 @@ class EOPFMappingFactory:
 
     def get_mapping(
         self,
-        product_path: Optional[str | Path | AnyPath] = None,
-        product_type: Optional[str] = None,
-        processing_version: Optional[str] = None,
-        mapping_version: Optional[str] = None,
+        product_path: str | Path | AnyPath | None = None,
+        product_type: str | None = None,
+        processing_version: str | None = None,
+        mapping_version: str | None = None,
         **kwargs: Any,
     ) -> MappingContentType:
         """
@@ -253,12 +253,12 @@ class EOPFMappingFactory:
         MappingRegistrationError
         """
         if not mapping_dir.is_dir():
-            raise FileNotFoundError(f"Given mapping_dir is not a directory: {str(mapping_dir)}")
+            raise FileNotFoundError(f"Given mapping_dir is not a directory: {mapping_dir!s}")
         try:
             map_paths = list(mapping_dir.glob(MAPPING_FILE_PATTERN))
             if len(map_paths) == 0:
                 raise MappingRegistrationError(
-                    f"No file inside the mapping_dir {str(mapping_dir)} "
+                    f"No file inside the mapping_dir {mapping_dir!s} "
                     f"match the required mapping pattern: {MAPPING_FILE_PATTERN}",
                 )
 
@@ -294,13 +294,13 @@ class EOPFMappingFactory:
         MappingDefinitionError
         """
         if not map_path.is_file():
-            raise FileNotFoundError(f"Given map_path is not a file: {str(map_path)}")
+            raise FileNotFoundError(f"Given map_path is not a file: {map_path!s}")
         try:
             map_description = self._build_map_description(map_path)
             logger.debug(f"Registered mapping: {map_description}")
             self._mapping_set.add(map_description)
         except Exception as err:
-            raise MappingRegistrationError(f"Can not register map at {str(map_path)} due to: {err}") from err
+            raise MappingRegistrationError(f"Can not register map at {map_path!s} due to: {err}") from err
 
     @classmethod
     def _build_registry_signature(cls, map_paths: list[Path]) -> MappingRegistrySignature:
@@ -317,18 +317,18 @@ class EOPFMappingFactory:
         json_data = cls._load_mapping_content(map_path)
         if MAPPING_RECOGNITION_SECTION not in json_data:
             raise MappingDefinitionError(
-                f"Map at: {str(map_path)}; does not have the mandatory recognition section",
+                f"Map at: {map_path!s}; does not have the mandatory recognition section",
             )
         file_name_pattern_present = FILENAME_RECO in json_data[MAPPING_RECOGNITION_SECTION]
         recognition_function_present = FUNCTION_RECO in json_data[MAPPING_RECOGNITION_SECTION]
         if not file_name_pattern_present and not recognition_function_present:
             raise MappingDefinitionError(
-                f"Map at: {str(map_path)}; doest not have any product recognition method specified",
+                f"Map at: {map_path!s}; doest not have any product recognition method specified",
             )
 
         if PRODUCT_TYPE_FLAG not in json_data:
             raise MappingDefinitionError(
-                f"Map at: {str(map_path)}; doest not have any product_type defined",
+                f"Map at: {map_path!s}; doest not have any product_type defined",
             )
 
         return MapDescription(

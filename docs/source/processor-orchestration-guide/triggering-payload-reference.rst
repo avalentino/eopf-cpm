@@ -79,6 +79,12 @@ following template can be found in the installation folder
       # Or an external accessor
     - name: empty_test_store
       folder: ./tests/store # Optional, add this folder in sys.path to import modules that are not in the current PYTHON_PATH
+    # Product convention: configure metadata semantics before products are opened or validated.
+    # This is preferred over configuring it as an external module import side effect.
+    product_convention: # Optional
+      module: my_project.product_conventions
+      convention: MyProductConvention
+      folder: ./src # Optional, add this folder in sys.path before importing module
     # Breakpoints: activate intermediate data dump
     # see eopf.computing.breakpoint
     breakpoints: # Optional
@@ -439,6 +445,28 @@ external_modules:
     * **"alias"** : (optional) alias to import module, for example import numpy as "np"
     * **"nested"** : (optional) boolean flag to import all sub attributes/functions equivalent to from module import "*"
     * **"folder"** : (optional) folder to add in sys.path to import the requested module
+
+
+product_convention:
+    (``optional``) Configure the process-wide
+    :class:`eopf.product.product_convention.ProductConvention` used by the
+    ``DataTree.cpm`` accessor, product readers, model selection and validation.
+
+    This section is applied before the default product convention is requested.
+    Use it when a triggering run must use non-default product metadata semantics.
+    It is more explicit than importing an ``external_modules`` entry whose import
+    side effect calls ``configure_product_convention()``.
+
+    * **"module"** : Python module containing the convention class.
+    * **"convention"** : class name to configure.
+    * **"folder"** : (optional) folder to add in ``sys.path`` before importing the module.
+
+    Example::
+
+      product_convention:
+        module: my_project.product_conventions
+        convention: MyProductConvention
+        folder: ./src
 
 
 breakpoints:

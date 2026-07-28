@@ -21,7 +21,8 @@ convenience functions for product module
 
 import warnings
 from collections import namedtuple
-from typing import Any, Hashable, Optional
+from collections.abc import Hashable
+from typing import Any
 
 from xarray import DataTree
 
@@ -105,7 +106,7 @@ FilenameProperties = namedtuple(
 def get_product_id_stac_based(
     product_type: str,
     attributes_dict: dict[Hashable, Any],
-    mission_specific: Optional[str] = None,
+    mission_specific: str | None = None,
 ) -> str:
     """
     get the product id using the convention :

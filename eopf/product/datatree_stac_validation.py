@@ -22,7 +22,7 @@ import os
 from collections.abc import Hashable
 from logging import Logger
 from pathlib import Path
-from typing import Any, Dict, List, Optional, Tuple
+from typing import Any
 from urllib.parse import urlparse
 
 from jsonschema import ValidationError
@@ -72,8 +72,8 @@ PROJJSON_SCHEMA_BASE_URI = "https://proj.org/schemas/"
 
 def check_stac_validity(
     product: DataTree,
-    out_anomalies: List[AnomalyDescriptor],
-    logger: Optional[Logger],
+    out_anomalies: list[AnomalyDescriptor],
+    logger: Logger | None,
 ) -> None:
     """
     Check if the input product has valid STAC metadata.
@@ -109,14 +109,14 @@ def check_stac_validity(
 
 
 def extract_stac_extensions(
-    product_stac_dict: Dict[str, Any],
-    logger: Optional[Logger],
-) -> Dict[str, Tuple[str, str, str]]:
+    product_stac_dict: dict[str, Any],
+    logger: Logger | None,
+) -> dict[str, tuple[str, str, str]]:
     """
     Extract STAC extension identifiers from stac_extensions URLs.
     """
     del logger
-    res: Dict[str, Tuple[str, str, str]] = {}
+    res: dict[str, tuple[str, str, str]] = {}
     if "stac_extensions" in product_stac_dict:
         for url in product_stac_dict["stac_extensions"]:
             parsed = urlparse(url)
@@ -130,8 +130,8 @@ def extract_stac_extensions(
 
 def check_stac_mandatory_list(
     product_stac_dict: dict[Hashable, Any],
-    out_anomalies: List[AnomalyDescriptor],
-    logger: Optional[Logger],
+    out_anomalies: list[AnomalyDescriptor],
+    logger: Logger | None,
 ) -> None:
     """
     Check that the list of mandatory STAC attributes is present.
@@ -150,9 +150,9 @@ def check_stac_mandatory_list(
 
 def check_stac_extensions_list(
     product_stac_dict: dict[str, Any],
-    extensions: Dict[str, Tuple[str, str, str]],
-    out_anomalies: List[AnomalyDescriptor],
-    logger: Optional[Logger],
+    extensions: dict[str, tuple[str, str, str]],
+    out_anomalies: list[AnomalyDescriptor],
+    logger: Logger | None,
 ) -> None:
     """
     Validate that mandatory and used STAC extensions are correctly declared.
@@ -170,22 +170,22 @@ def check_stac_extensions_list(
 
 def check_stac_extension_usage(
     product_stac_dict: dict[str, Any],
-    extensions: Dict[str, Tuple[str, str, str]],
-    out_anomalies: List[AnomalyDescriptor],
-    logger: Optional[Logger],
+    extensions: dict[str, tuple[str, str, str]],
+    out_anomalies: list[AnomalyDescriptor],
+    logger: Logger | None,
 ) -> None:
     """
     Validate consistency between properties and declared STAC extensions.
     """
     used_extension_list = []
-    for key, _ in product_stac_dict.items():
+    for key in product_stac_dict:
         if key == "properties":
-            for prop_key, _ in product_stac_dict[key].items():
+            for prop_key in product_stac_dict[key]:
                 if ":" in prop_key:
                     extension = prop_key.split(":")[0]
                     extension = KEYWORD_TO_EXTENSION.get(extension, extension)
                     used_extension_list.append(extension)
-    ext_to_search = list(sorted(set(used_extension_list)))
+    ext_to_search = sorted(set(used_extension_list))
     for ext in ext_to_search:
         if ext not in extensions:
             append_to_anomalies(
@@ -206,31 +206,30 @@ def check_stac_extension_usage(
 
 def check_stac_geometry(
     product_stac_dict: dict[str, Any],
-    out_anomalies: List[AnomalyDescriptor],
-    logger: Optional[Logger],
+    out_anomalies: list[AnomalyDescriptor],
+    logger: Logger | None,
 ) -> None:
     """
     Validate STAC geometry-specific rules.
     """
-    if "geometry" in product_stac_dict:
-        if "type" in product_stac_dict["geometry"]:
-            if product_stac_dict["geometry"]["type"] == "Polygon":
-                for idx, linear_ring in enumerate(product_stac_dict["geometry"]["coordinates"]):
-                    if linear_ring[0] != linear_ring[-1]:
-                        append_to_anomalies(
-                            out_anomalies,
-                            "METADATA",
-                            f"Linear ring {idx} in polygon is not closed",
-                            logger,
-                        )
+    if "geometry" in product_stac_dict and "type" in product_stac_dict["geometry"]:
+        if product_stac_dict["geometry"]["type"] == "Polygon":
+            for idx, linear_ring in enumerate(product_stac_dict["geometry"]["coordinates"]):
+                if linear_ring[0] != linear_ring[-1]:
+                    append_to_anomalies(
+                        out_anomalies,
+                        "METADATA",
+                        f"Linear ring {idx} in polygon is not closed",
+                        logger,
+                    )
 
 
 def check_stac_schemas_validity(
     product_stac_dict: dict[str, Any],
-    extensions: Dict[str, Tuple[str, str, str]],
+    extensions: dict[str, tuple[str, str, str]],
     path_to_stac_data: str,
-    out_anomalies: List[AnomalyDescriptor],
-    logger: Optional[Logger],
+    out_anomalies: list[AnomalyDescriptor],
+    logger: Logger | None,
 ) -> None:
     """
     Check that STAC metadata follow the STAC core and extension schemas.
@@ -248,7 +247,7 @@ def validate_against_jsonschema_file(
     extension_file_to_validate: Path,
     attrs_dict: dict[str, Any],
     out_anomalies: list[AnomalyDescriptor],
-    logger: Optional[Logger],
+    logger: Logger | None,
 ) -> None:
     """
     Validate a STAC dictionary against a JSON schema file.

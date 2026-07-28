@@ -20,6 +20,7 @@ All accessor are based on the main abstract EOAccessor class.
 """
 
 # PEP 328 explicit relative imports are intentional here for package re-exports.
+from ..common.type_utils import module_available
 from .abstract import EOAccessor
 from .accessor_factory import EOAccessorRegistry
 from .attribute_to_flag_var import FromAttributesToFlagValueAccessor, FromAttributesToVariableAccessor
@@ -27,28 +28,29 @@ from .filename_to_variable import FilenameToVariableAccessor, PathToAttrAccessor
 from .grib import EOGribAccessor
 from .netcdf_accessors import EONetCDFDAttrAccessor, EONetCDFDimensionAccessor
 from .xml_accessors import XMLAnglesAccessor, XMLManifestAccessor, XMLMultipleFilesAccessor, XMLTPAccessor
-from ..common.type_utils import module_available
 
 __all__ = [
     "EOAccessor",
     "EOAccessorRegistry",
-    "EONetCDFDimensionAccessor",
-    "XMLManifestAccessor",
-    "XMLAnglesAccessor",
-    "XMLTPAccessor",
     "EOGribAccessor",
-    "FromAttributesToVariableAccessor",
-    "FromAttributesToFlagValueAccessor",
-    "FilenameToVariableAccessor",
-    "PathToAttrAccessor",
-    "XMLMultipleFilesAccessor",
     "EONetCDFDAttrAccessor",
+    "EONetCDFDimensionAccessor",
+    "FilenameToVariableAccessor",
+    "FromAttributesToFlagValueAccessor",
+    "FromAttributesToVariableAccessor",
+    "PathToAttrAccessor",
+    "XMLAnglesAccessor",
+    "XMLManifestAccessor",
+    "XMLMultipleFilesAccessor",
+    "XMLTPAccessor",
 ]
 
 if module_available("dask"):
     from .memmap_accessors import FixedMemMapAccessor as FixedMemMapAccessor  # pylint: disable=useless-import-alias
     from .memmap_accessors import MemMapAccessor as MemMapAccessor  # pylint: disable=useless-import-alias
-    from .memmap_accessors import MultipleFilesMemMapAccessor as MultipleFilesMemMapAccessor  # pylint: disable=useless-import-alias
+    from .memmap_accessors import (
+        MultipleFilesMemMapAccessor as MultipleFilesMemMapAccessor,  # pylint: disable=useless-import-alias
+    )
     from .rasterio import (
         EOFoldedMultiSourceRasterIOAccessor as EOFoldedMultiSourceRasterIOAccessor,  # pylint: disable=useless-import-alias
     )
@@ -62,11 +64,11 @@ if module_available("dask"):
 
     __all__.extend(
         [
-            "EORasterIOAccessor",
-            "MemMapAccessor",
-            "FixedMemMapAccessor",
-            "EOMultiSourceRasterIOAccessor",
             "EOFoldedMultiSourceRasterIOAccessor",
+            "EOMultiSourceRasterIOAccessor",
+            "EORasterIOAccessor",
+            "FixedMemMapAccessor",
+            "MemMapAccessor",
             "MultipleFilesMemMapAccessor",
             "XMLSingleFileAccessor",
         ],

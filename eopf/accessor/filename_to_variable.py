@@ -22,7 +22,7 @@ Accessor to transform the filename to an attribute
 
 import datetime
 import re
-from typing import Any, NamedTuple, Optional
+from typing import Any, NamedTuple
 
 from xarray import DataArray
 
@@ -98,7 +98,7 @@ class PathToAttrAccessor(EOReadOnlyAccessor):
     def open(
         self,
         mode: OpeningMode = "r",
-        chunk_sizes: Optional[ChunkType] = None,
+        chunk_sizes: ChunkType | None = None,
         **kwargs: Any,
     ) -> "EOAccessor":
         super().open(mode, **kwargs)

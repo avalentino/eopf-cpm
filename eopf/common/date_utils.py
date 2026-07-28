@@ -1,4 +1,3 @@
-# -*- coding: utf-8 -*-
 #
 # Copyright 2026 CS - SOPRA STERIA
 #
@@ -24,7 +23,6 @@ utilities to handle date format and conversion
 
 import datetime
 import math
-from typing import Union
 
 import pandas as pd
 import pytz
@@ -193,7 +191,7 @@ def get_date_yyyymmdd_from_tm(datet: datetime.datetime) -> str:
     str formatted yyyymmdd
     """
     # Write the date in the formated "UTC=%04d-%02d-%02dT%02d:%02d:%02d"
-    return "{:04d}{:02d}{:02d}".format(datet.year, datet.month, datet.day)
+    return f"{datet.year:04d}{datet.month:02d}{datet.day:02d}"
 
 
 def get_date_yyyymmddthhmmss_from_tm(datet: datetime.datetime) -> str:
@@ -208,14 +206,7 @@ def get_date_yyyymmddthhmmss_from_tm(datet: datetime.datetime) -> str:
     str formatted yyyymmddthhmmss
     """
     # Write the date in the formated "UTC=%04d-%02d-%02dT%02d:%02d:%02d"
-    return str("{:04d}{:02d}{:02d}T{:02d}{:02d}{:02d}").format(
-        datet.year,
-        datet.month,
-        datet.day,
-        datet.hour,
-        datet.minute,
-        datet.second,
-    )
+    return f"{datet.year:04d}{datet.month:02d}{datet.day:02d}T{datet.hour:02d}{datet.minute:02d}{datet.second:02d}"
 
 
 def get_date_hhmmss_from_tm(datet: datetime.datetime) -> str:
@@ -230,7 +221,7 @@ def get_date_hhmmss_from_tm(datet: datetime.datetime) -> str:
     str formatted hhmmss
     """
     # Write the date in the formated "UTC=%04d-%02d-%02dT%02d:%02d:%02d"
-    return str("{:02d}{:02d}{:02d}").format(datet.hour, datet.minute, datet.second)
+    return f"{datet.hour:02d}{datet.minute:02d}{datet.second:02d}"
 
 
 def get_date_millisecs_from_tm(datet: datetime.datetime) -> str:
@@ -244,7 +235,7 @@ def get_date_millisecs_from_tm(datet: datetime.datetime) -> str:
     -------
     milliseconds of the datetime on 3 digits
     """
-    return str("{:03d}").format(int(datet.microsecond / 1000.0))
+    return f"{int(datet.microsecond / 1000.0):03d}"
 
 
 def get_min_datetime_for_timestamp() -> datetime.datetime:
@@ -257,7 +248,7 @@ def get_min_datetime_for_timestamp() -> datetime.datetime:
     return datetime.datetime.fromtimestamp(0, tz=pytz.UTC)
 
 
-def convert_to_unix_time(date: Union[str, datetime.datetime]) -> int:
+def convert_to_unix_time(date: str | datetime.datetime) -> int:
     """Return whether the string can be interpreted as a date.
 
     Parameters
@@ -307,7 +298,7 @@ def stac_iso8601(_datetime: datetime.datetime) -> str:
     then replace '+00:00' by 'Z' according to STAC specification.
     """
     # ref. https://gitlab.eopf.copernicus.eu/cpm/eopf-cpm/-/issues/725#note_36524
-    text = _datetime.replace(tzinfo=datetime.timezone.utc).isoformat()
+    text = _datetime.replace(tzinfo=datetime.UTC).isoformat()
     if text.endswith("+00:00"):
         return f"{text[:-6]}Z"
     raise ValueError("Python datetime.isoformat did not append '+00:00' to UTC date")
@@ -322,4 +313,4 @@ def middle_date(start: datetime.datetime, end: datetime.datetime) -> datetime.da
 def force_utc_iso8601(date_iso8601: str) -> datetime.datetime:
     """Force UTC time zone, from a string in ISO 8601 format."""
     # copy behavior from commit 55b555d0 -> !732 (merged) ToCorrectedDateISO8601
-    return datetime.datetime.fromisoformat(date_iso8601).replace(tzinfo=datetime.timezone.utc)
+    return datetime.datetime.fromisoformat(date_iso8601).replace(tzinfo=datetime.UTC)

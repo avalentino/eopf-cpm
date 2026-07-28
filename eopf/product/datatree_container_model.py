@@ -17,14 +17,19 @@
 from __future__ import annotations
 
 from pathlib import Path
-from typing import Any, Dict, Optional
+from typing import Any
 
 from pydantic import BaseModel, field_validator
 from xarray import DataTree
 
 from eopf.common.constants import EOCONTAINER_CATEGORY, EOPRODUCT_CATEGORY
 from eopf.common.functions_utils import get_all_paths_in_dict, nested_dict_from_paths, validate_semver
-from eopf.product.datatree_product_model import EOProductModel, model_to_product, product_to_model
+from eopf.product.datatree_product_model import (
+    DEFAULT_GENERATED_MODEL_VERSION,
+    EOProductModel,
+    model_to_product,
+    product_to_model,
+)
 from eopf.product.datatree_validation import AttributeModel
 from eopf.product.product_convention_provider import get_product_convention
 
@@ -38,11 +43,11 @@ class EOContainerModel(BaseModel):
     processing_version: str | None = None
     model_version: str | None = None
 
-    sub_products: Optional[Dict[str, EOProductModel]] = None
-    sub_containers: Optional[Dict[str, "EOContainerModel"]] = None
+    sub_products: dict[str, EOProductModel] | None = None
+    sub_containers: dict[str, EOContainerModel] | None = None
 
-    attrs: Optional[Dict[str, "AttributeModel"]] = None
-    attrs_schema: Optional[Dict[str, Any]] = None
+    attrs: dict[str, AttributeModel] | None = None
+    attrs_schema: dict[str, Any] | None = None
 
     required: bool = True
 
@@ -95,6 +100,7 @@ def container_to_model(container: DataTree) -> EOContainerModel:
     """
     model = EOContainerModel(
         product_type=(container.cpm.product_type if container.cpm.product_type is not None else ".*"),
+        model_version=DEFAULT_GENERATED_MODEL_VERSION,
         attrs={p: AttributeModel() for p in get_all_paths_in_dict(container.attrs)},
         sub_products={
             n: product_to_model(product=p)
@@ -143,6 +149,8 @@ def model_to_container(model: EOContainerModel) -> DataTree:
     result = DataTree(name="TOBEDEFINED")
     result.attrs = nested_dict_from_paths(list(attrs_to_use.keys()))
     result.cpm.product_type = model.product_type
+    if model.processing_version is not None:
+        result.cpm.processing_version = model.processing_version
     if model.sub_products is not None:
         for product_name, constraint in model.sub_products.items():
             result[product_name] = model_to_product(constraint)

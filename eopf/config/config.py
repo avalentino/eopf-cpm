@@ -25,9 +25,9 @@ import enum
 import json
 import logging
 import os
-from collections.abc import MutableMapping
+from collections.abc import Callable, MutableMapping, Sequence
 from pathlib import Path
-from typing import Any, Callable, Dict, Literal, Optional, Sequence, Set, Tuple
+from typing import Any, Literal
 
 import toml
 import yaml
@@ -98,10 +98,10 @@ class EOConfiguration(metaclass=Singleton):
         }
         self._config_internal: dict[str, Any] = {}
 
-        self._param_file_list: Set[str] = set()
-        self._registered_params: Dict[str, Tuple[str, Any, bool, Optional[str]]] = {}
-        self._param_list_requested_mandatory: Set[str] = set()
-        self._param_list_requested_optional: Set[str] = set()
+        self._param_file_list: set[str] = set()
+        self._registered_params: dict[str, tuple[str, Any, bool, str | None]] = {}
+        self._param_list_requested_mandatory: set[str] = set()
+        self._param_list_requested_optional: set[str] = set()
         self._loaded_environ_items: dict[str, str] | None = None
 
     def load_default_file(self, policy: Literal["new", "old"] = "old") -> None:
@@ -177,7 +177,7 @@ class EOConfiguration(metaclass=Singleton):
             EOConfiguration.__assign(keys[1:], value, d[key], policy)
 
     @property
-    def param_list_available(self) -> Set[str]:
+    def param_list_available(self) -> set[str]:
         """
         Get the list of all available parameters loaded in conf either from a file or from the user
         Convention is with ``__`` for sub dicts
@@ -187,11 +187,11 @@ class EOConfiguration(metaclass=Singleton):
         The list of available params
 
         """
-        ret: Set[str] = set()
+        ret: set[str] = set()
         self.__get_sub_keys(self._config_internal, ret, "")
         return ret
 
-    def __get_sub_keys(self, d: MutableMapping[str, Any], s: Set[str], p: str) -> None:
+    def __get_sub_keys(self, d: MutableMapping[str, Any], s: set[str], p: str) -> None:
         prefix = p + "__" if p != "" else ""
         if isinstance(d, MutableMapping):
             if p != "":
@@ -201,7 +201,7 @@ class EOConfiguration(metaclass=Singleton):
         else:
             s.add(p)
 
-    def mandatory_list(self, prefix: str = "") -> Set[str]:
+    def mandatory_list(self, prefix: str = "") -> set[str]:
         """
         Get the list of mandatory parameters registered
 
@@ -222,7 +222,7 @@ class EOConfiguration(metaclass=Singleton):
         """
         return {k for k in self._param_list_requested_mandatory if k.startswith(prefix)}
 
-    def optional_list(self, prefix: str = "") -> Set[str]:
+    def optional_list(self, prefix: str = "") -> set[str]:
         """
         Get the list of optional parameters registered
         Parameters
@@ -239,7 +239,7 @@ class EOConfiguration(metaclass=Singleton):
     def load_file(
         self,
         config_file: str | Path,
-        file_config_type: Optional[ConfigFileType] = None,
+        file_config_type: ConfigFileType | None = None,
         prefix: str = "",
         policy: Literal["new", "old"] = "new",
     ) -> None:
@@ -346,9 +346,9 @@ class EOConfiguration(metaclass=Singleton):
     def register_requested_parameter(
         self,
         name: str,
-        default_value: Optional[Any] = None,
+        default_value: Any | None = None,
         param_is_optional: bool = False,
-        description: Optional[str] = None,
+        description: str | None = None,
     ) -> None:
         """
 
@@ -408,7 +408,7 @@ class EOConfiguration(metaclass=Singleton):
             result = result[key]
         return True
 
-    def get(self, param_name: str, default: Any = None, throws: bool = False) -> Optional[Any]:
+    def get(self, param_name: str, default: Any = None, throws: bool = False) -> Any | None:
         """
         Get the value of a param.
         If throws==True and no value is available then will throw a MissingConfigurationParameter error
@@ -518,7 +518,7 @@ class EOConfiguration(metaclass=Singleton):
         ) in self._registered_params.values():
             self.register_requested_parameter(param_name, param_default_value, param_is_optional, description)
 
-    def requested_params_description(self) -> Dict[str, Any]:
+    def requested_params_description(self) -> dict[str, Any]:
         """
         Export the list of requested params information to dict
         Parameters
@@ -528,7 +528,7 @@ class EOConfiguration(metaclass=Singleton):
         -------
         A dict with mandatory and optional sub element
         """
-        out_dict: Dict[str, Any] = {"mandatory": {}, "optional": {}}
+        out_dict: dict[str, Any] = {"mandatory": {}, "optional": {}}
         for var in self._param_list_requested_optional:
             tuple_value = self._registered_params[var]
             out_dict["optional"][var] = {

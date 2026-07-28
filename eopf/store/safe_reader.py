@@ -22,16 +22,11 @@ EOSafeStore implementation
 import copy
 import logging
 import os
-from collections.abc import Hashable, MutableMapping
+from collections.abc import Callable, Hashable, MutableMapping
 from pathlib import Path
 from re import match
 from typing import (
     Any,
-    Callable,
-    Dict,
-    Optional,
-    Tuple,
-    Union,
 )
 
 from xarray import DataArray, Dataset, DataTree
@@ -86,10 +81,10 @@ from eopf.store.reader_registry import EOReaderRegistry
 from eopf.store.safe_reader_helpers import (
     EODataTreeSafeFinalize,
     EODataTreeSafeInit,
+    clean_dtree,
     get_finalize_function,
     get_init_function,
     load_external_accessors,
-    clean_dtree,
 )
 
 logger = logging.getLogger(__name__)
@@ -115,9 +110,7 @@ class EODataTreeSafeReader(EOReader):
     """
 
     EXTENSION = ".SAFE"
-    DEFAULT_TRANSFORMERS_LIST: list[
-        tuple[str, Callable[[Union[DataArray | Dataset], Any], Union[DataArray | Dataset]]]
-    ] = [
+    DEFAULT_TRANSFORMERS_LIST: list[tuple[str, Callable[[DataArray | Dataset, Any], DataArray | Dataset]]] = [
         ("doppler_time", transformation_dopplerTime),
         ("attributes", transformation_attributes),
         ("mask_and_scale", transformation_mask_and_scale_attributes),
@@ -136,9 +129,7 @@ class EODataTreeSafeReader(EOReader):
             transformation_rechunk,
         ),  # rechunk should be after dimensions since it matches on the new dimensions
     ]
-    DEFAULT_REVERSE_TRANSFORMERS_LIST: list[
-        tuple[str, Callable[[Union[DataArray | Dataset], Any], Union[DataArray | Dataset]]]
-    ] = [
+    DEFAULT_REVERSE_TRANSFORMERS_LIST: list[tuple[str, Callable[[DataArray | Dataset, Any], DataArray | Dataset]]] = [
         ("transpose", transformation_transpose),
         ("expand_dims", transformation_expand_dims),
         (
@@ -161,17 +152,17 @@ class EODataTreeSafeReader(EOReader):
         -------
         """
 
-        self._original_url: Optional[AnyPath] = None
+        self._original_url: AnyPath | None = None
         self._accessor_registry = EOAccessorRegistry()
-        self._mapping: Optional[dict[str, Any]] = None
+        self._mapping: dict[str, Any] | None = None
         self._attrs_map: dict[str, dict[str, Any]] = {}
         self._data_map: dict[str, Any] = {}
         self._coords_dict: dict[str, list[Any]] = {DEFAULT_COORDS_NAMESPACE: []}
         self._accessors_cache: dict[int, EOAccessor] = {}
-        self._accessors_data_cache: dict[int, Union[DataArray | Dataset]] = {}
-        self._eo_init_function: Optional[EODataTreeSafeInit] = None
-        self._eo_finalize_function: Optional[EODataTreeSafeFinalize] = None
-        self._url: Optional[AnyPath] = None
+        self._accessors_data_cache: dict[int, DataArray | Dataset] = {}
+        self._eo_init_function: EODataTreeSafeInit | None = None
+        self._eo_finalize_function: EODataTreeSafeFinalize | None = None
+        self._url: AnyPath | None = None
 
     def __reset(self) -> None:
         """
@@ -423,8 +414,8 @@ class EODataTreeSafeReader(EOReader):
     def _initialize_mapping(
         self,
         mapping_manager: EOPFMappingManager,
-        processing_version: Optional[str] = None,
-        mapping_version: Optional[str] = None,
+        processing_version: str | None = None,
+        mapping_version: str | None = None,
     ) -> None:
         # in order read the product we need the mapping
         self._mapping, _, new_url = mapping_manager.parse_mapping(
@@ -480,9 +471,7 @@ class EODataTreeSafeReader(EOReader):
 
         # special case for Sentinel 2 L0
         s2_l0_pattern = r"S2[A-Z]_OPER_MSI_L0__DS_[0-9A-Z]{4}_[0-9]{8}T[0-9]{6}_S[0-9]{8}T[0-9]{6}_N[0-9]{2}\.[0-9]{2}"
-        if match(s2_l0_pattern, str(Path(filename_or_obj).name)):
-            return True
-        return False
+        return bool(match(s2_l0_pattern, str(Path(filename_or_obj).name)))
 
     def _handle_special_cases(self) -> None:
         """
@@ -578,7 +567,7 @@ class EODataTreeSafeReader(EOReader):
 
             data_with_coord = eov.assign_coords(coords_dict)
             # update coordinates attributes when empty - temporary fix for issue #543
-            for coord_name, _ in data_with_coord.coords.items():
+            for coord_name in data_with_coord.coords:
                 if not data_with_coord[coord_name].attrs:
                     for key in coords_attrs[coord_name]:
                         if key == "dimensions":
@@ -614,7 +603,7 @@ class EODataTreeSafeReader(EOReader):
         )
         return has_missing_coords
 
-    def __eov_extract_coords(self, eov: DataArray, namespace: str) -> Tuple[dict[Any, Any], dict[Any, Any]]:
+    def __eov_extract_coords(self, eov: DataArray, namespace: str) -> tuple[dict[Any, Any], dict[Any, Any]]:
         coords_dict = {}
         coords_attrs: dict[Any, Any] = {}
         for coord_description in self._coords_dict[namespace]:
@@ -650,7 +639,7 @@ class EODataTreeSafeReader(EOReader):
             raise MappingDefinitionError(
                 f"coordinates' target_path: {target_path};"
                 f" need to match: {COORDS_WITH_NAMESPACE_PATTERN} "
-                f"or {COORDS_WITHOUT_NAMESPACE_PATTERN}",  # noqa: E501
+                f"or {COORDS_WITHOUT_NAMESPACE_PATTERN}",
             )
         return coord_name
 
@@ -682,9 +671,9 @@ class EODataTreeSafeReader(EOReader):
 
     def _apply_transformers(
         self,
-        eo_obj_description: Dict[str, Any],
-        eo_obj: Union[DataArray | Dataset],
-    ) -> Union[DataArray | Dataset]:
+        eo_obj_description: dict[str, Any],
+        eo_obj: DataArray | Dataset,
+    ) -> DataArray | Dataset:
         """
         Apply transformers to the EOVariables read by the accessors
 
@@ -782,7 +771,7 @@ class EODataTreeSafeReader(EOReader):
 
         return eo_obj_description
 
-    def _get_eo_obj(self, eo_obj_description: Dict[str, Any]) -> Union[DataArray | Dataset]:
+    def _get_eo_obj(self, eo_obj_description: dict[str, Any]) -> DataArray | Dataset:
         """
         Retrieve an DataArray | Dataset based on mapping description of the EObject
 
@@ -848,7 +837,7 @@ class EODataTreeSafeReader(EOReader):
         # apply transformers in necessary or return the object as read by the accessor
         return self._apply_transformers(eo_obj_description, eo_obj)
 
-    def __resolve_product_file_path(self, eo_obj_description: Dict[str, Any]) -> Tuple[str, AnyPath, str]:
+    def __resolve_product_file_path(self, eo_obj_description: dict[str, Any]) -> tuple[str, AnyPath, str]:
         PATH_DELIMITER = ":"
         if "local_path" in eo_obj_description:
             file_path = eo_obj_description["source_path"]
@@ -863,10 +852,10 @@ class EODataTreeSafeReader(EOReader):
 
     def __get_accessor(
         self,
-        accessor_config: Dict[str, Any],
+        accessor_config: dict[str, Any],
         accessor_id: str,
         product_file_path: AnyPath,
-    ) -> Tuple[EOAccessor, Dict[str, Any], bool]:
+    ) -> tuple[EOAccessor, dict[str, Any], bool]:
         """
         Get the accessor and the corresponding dynamic config
         Parameters
@@ -906,7 +895,7 @@ class EODataTreeSafeReader(EOReader):
         eo_obj_description: dict[str, Any],
         file_path: str,
         var_path: Any,
-    ) -> Union[DataArray, Dataset]:
+    ) -> DataArray | Dataset:
         """
         Extract the data from the accessor and apply post modification
         Parameters
@@ -932,18 +921,17 @@ class EODataTreeSafeReader(EOReader):
         if data_key in self._accessors_data_cache:
             return self._accessors_data_cache[data_key]
 
-        eo_obj: Union[DataArray | Dataset] = accessor.get_data(var_path, **dynamic_params)
+        eo_obj: DataArray | Dataset = accessor.get_data(var_path, **dynamic_params)
 
         # remove legacy coords from data
-        if isinstance(eo_obj, DataArray):
-            if len(eo_obj.coords) > 0:
-                # we should drop all coordinates, however as reported
-                # in issue 555 drop does not really drop legacy coords
-                eo_obj = DataArray(
-                    data=eo_obj.data,
-                    attrs=eo_obj.attrs,
-                    dims=eo_obj.dims,
-                )
+        if isinstance(eo_obj, DataArray) and len(eo_obj.coords) > 0:
+            # we should drop all coordinates, however as reported
+            # in issue 555 drop does not really drop legacy coords
+            eo_obj = DataArray(
+                data=eo_obj.data,
+                attrs=eo_obj.attrs,
+                dims=eo_obj.dims,
+            )
         self._accessors_data_cache[data_key] = eo_obj
 
         # remove attrs from accessor not retrieving attrs data
@@ -958,7 +946,7 @@ class EODataTreeSafeReader(EOReader):
 
         return eo_obj
 
-    def _get_data(self, key: str) -> Union[DataArray, Dataset]:
+    def _get_data(self, key: str) -> DataArray | Dataset:
         """
         Retrieve an Data based on mapping description of the EObject
 
@@ -1001,7 +989,7 @@ class EODataTreeSafeReader(EOReader):
             attributes["short_name"] = eo_obj_description.get("short_name")
 
         # retrieve eo_obj based on its description
-        eo_obj: Union[DataArray, Dataset] = self._get_eo_obj(eo_obj_description)
+        eo_obj: DataArray | Dataset = self._get_eo_obj(eo_obj_description)
 
         # retrieve coords namespace
         if EO_OBJ_DESCRIPTION_COORDS_NAMESPACE in eo_obj_description:
@@ -1065,7 +1053,7 @@ class EODataTreeSafeReader(EOReader):
             _ = deep_merge_dicts(attrs, cur_attrs)
         return attrs
 
-    def __resolve_attrs_paths(self, key: str) -> Tuple[str, str]:
+    def __resolve_attrs_paths(self, key: str) -> tuple[str, str]:
         """
         Resolve the path of the attrs in the eov
 
@@ -1080,18 +1068,18 @@ class EODataTreeSafeReader(EOReader):
         attrs_pattern_match = match(ATTRS_TARGET_PATH_PATTERN, key)
         if attrs_pattern_match is None:
             raise MappingDefinitionError(
-                f"attributes' target_path: {key}; need to match: {ATTRS_TARGET_PATH_PATTERN}",  # noqa: E501
+                f"attributes' target_path: {key}; need to match: {ATTRS_TARGET_PATH_PATTERN}",
             )
         eo_path = attrs_pattern_match[1]
         dict_path = attrs_pattern_match[2]
         # check existence of the eo_path and dictionary path in the mapping
         if eo_path not in self._attrs_map:
             raise KeyError(
-                f"attributes' eo_path: {eo_path}; is not defined in the mapping",  # noqa: E501
+                f"attributes' eo_path: {eo_path}; is not defined in the mapping",
             )
         if dict_path not in self._attrs_map[eo_path] and dict_path != DEFAULT_ATTRS_TARGET:
             raise KeyError(
-                f"attributes' dict_path: {dict_path}; is not defined in the mapping",  # noqa: E501
+                f"attributes' dict_path: {dict_path}; is not defined in the mapping",
             )
         return dict_path, eo_path
 
@@ -1118,7 +1106,6 @@ class EODataTreeSafeReader(EOReader):
             else:
                 raise MappingDefinitionError(
                     f"attributes' target_path: {target_path}; need to match: {ATTRS_TARGET_PATH_PATTERN}",
-                    # noqa: E501
                 )
             if eo_path not in self._attrs_map:
                 self._attrs_map[eo_path] = {}
@@ -1138,7 +1125,6 @@ class EODataTreeSafeReader(EOReader):
                 raise MappingDefinitionError(
                     f"coordinates' target_path: {target_path}; "
                     f"need to match: {COORDS_WITH_NAMESPACE_PATTERN} or {COORDS_WITHOUT_NAMESPACE_PATTERN}",
-                    # noqa: E501
                 )
 
             # create namespace operations
@@ -1203,7 +1189,7 @@ class EODataTreeSafeReader(EOReader):
                 if isinstance(eov, DataArray) and not is_None_Array(eov):
                     root[var_path] = eov
 
-    def _resolve_type_version(self) -> Tuple[str, str, str]:
+    def _resolve_type_version(self) -> tuple[str, str, str]:
         processing_version = ""
         product_type = ""
         mapping_version = ""

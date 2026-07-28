@@ -23,18 +23,10 @@ XML accessors implementations
 import logging
 import re
 from abc import ABC
+from collections.abc import Callable, Hashable, Iterator, MutableMapping, Sequence
 from datetime import datetime
 from typing import (
     Any,
-    Callable,
-    Dict,
-    Hashable,
-    Iterator,
-    List,
-    MutableMapping,
-    Optional,
-    Sequence,
-    Tuple,
     Union,
 )
 from weakref import WeakValueDictionary
@@ -50,9 +42,9 @@ from eopf.accessor import EOAccessor, EOAccessorRegistry
 from eopf.accessor.abstract import EOReadOnlyAccessor
 from eopf.accessor.netcdf_accessors import EONetCDFAccessor
 from eopf.common import xml_utils
-from eopf.common.opening import OpeningMode
 from eopf.common.file_utils import AnyPath
 from eopf.common.functions_utils import not_none
+from eopf.common.opening import OpeningMode
 from eopf.common.type_utils import dask_array_module
 from eopf.common.types import ChunkType
 from eopf.exceptions import (
@@ -77,7 +69,7 @@ class AbstractXMLAccessor(EOReadOnlyAccessor, ABC):
 
     def __init__(self, url: str | AnyPath, *args: Any, **kwargs: Any) -> None:
         super().__init__(url, *args, **kwargs)
-        self._root: Optional[lxml.etree._ElementTree] = None
+        self._root: lxml.etree._ElementTree | None = None
 
 
 class AbstractXMLWithNamespacesAccessor(AbstractXMLAccessor, ABC):
@@ -112,7 +104,7 @@ class AbstractXMLCommonOpenAccessor(AbstractXMLWithNamespacesAccessor, ABC):
     def open(
         self,
         mode: OpeningMode = "r",
-        chunk_sizes: Optional[ChunkType] = None,
+        chunk_sizes: ChunkType | None = None,
         **kwargs: Any,
     ) -> "EOAccessor":
         """
@@ -167,18 +159,18 @@ class XMLMultipleFilesAccessor(EOReadOnlyAccessor):
 
     def __init__(self, url: str | AnyPath, **kwargs: Any) -> None:
         super().__init__(url, **kwargs)
-        self._root: List[lxml.etree._ElementTree] = []
-        self.urls: List[AnyPath] = [p for p in self.url.glob("") if p.isfile()]
+        self._root: list[lxml.etree._ElementTree] = []
+        self.urls: list[AnyPath] = [p for p in self.url.glob("") if p.isfile()]
         if len(self.urls) == 0:
             raise FileNotFoundError(f"No files found in {url}")
-        self._source_order: List[str] = []
-        self._target_type: Dict[str, Any] = {}
+        self._source_order: list[str] = []
+        self._target_type: dict[str, Any] = {}
         self._is_array = False
 
     def open(
         self,
         mode: OpeningMode = "r",
-        chunk_sizes: Optional[ChunkType] = None,
+        chunk_sizes: ChunkType | None = None,
         **kwargs: Any,
     ) -> "EOAccessor":
         """Open the store in the given mode
@@ -303,11 +295,11 @@ class XMLSingleFileAccessor(EOReadOnlyAccessor):
 
     def __init__(self, url: str | AnyPath, **kwargs: Any) -> None:
         super().__init__(url, **kwargs)
-        self._root: List[lxml.etree._ElementTree] = []
-        self.urls: List[AnyPath] = [p for p in self.url.glob("") if p.isfile()]
+        self._root: list[lxml.etree._ElementTree] = []
+        self.urls: list[AnyPath] = [p for p in self.url.glob("") if p.isfile()]
         if len(self.urls) == 0:
             raise FileNotFoundError(f"No files found in {url}")
-        self._target_type: Dict[str, Any] = {}
+        self._target_type: dict[str, Any] = {}
         self._is_array = False
 
         self._dimension_index = None
@@ -316,7 +308,7 @@ class XMLSingleFileAccessor(EOReadOnlyAccessor):
     def open(
         self,
         mode: OpeningMode = "r",
-        chunk_sizes: Optional[ChunkType] = None,
+        chunk_sizes: ChunkType | None = None,
         **kwargs: Any,
     ) -> "EOAccessor":
         super().open(chunk_sizes=chunk_sizes, mode=mode)
@@ -374,7 +366,7 @@ class XMLSingleFileAccessor(EOReadOnlyAccessor):
 
             # overwrite outside filter selection with default value
             array_idx = [slice(None)] * len(ndarray.shape)
-            array_idx[dim_idx] = list(range(0, dim_loc)) + list(range(dim_loc + 1, ndarray.shape[dim_idx]))
+            array_idx[dim_idx] = list(range(dim_loc)) + list(range(dim_loc + 1, ndarray.shape[dim_idx]))
             if self._target_type["default_value"] == "NaN":
                 ndarray[*array_idx] = np.nan
             else:
@@ -604,9 +596,9 @@ class XMLIncidenceAnglesAccessorS02(AbstractXMLCommonOpenAccessor):
             raise KeyError(f"invalid xml xpath : {xpath} on file {self.url} {self._namespaces}")
 
         first_iteration = True
-        data: List[Any] = []
+        data: list[Any] = []
         prev_band_id = -1
-        cur_band_data: List[Any] = []
+        cur_band_data: list[Any] = []
         for band_detector in xpath_result:
             detector_data = []
             for angle in band_detector.getchildren():
@@ -678,7 +670,7 @@ class XMLAnglesAccessor(AbstractXMLCommonOpenAccessor):
 
     def create_eo_variable(
         self,
-        xpath_result: List[lxml.etree._Element],
+        xpath_result: list[lxml.etree._Element],
     ) -> xr.DataArray:
         """
         This method is used to recover and create datasets with list values stored under
@@ -721,7 +713,7 @@ class XMLAnglesAccessor(AbstractXMLCommonOpenAccessor):
         # Create empty arrays for data
         zs = np.zeros(shape=data_shape)
         # Map data to 4d array
-        detectors = sorted(list(detectors_set))
+        detectors = sorted(detectors_set)
         for array_parser in array_order:
             # Fill empty data array
             row, column, data = array_parser[:3]
@@ -744,7 +736,7 @@ class XMLTPAccessor(AbstractXMLWithNamespacesAccessor):
     def open(
         self,
         mode: OpeningMode = "r",
-        chunk_sizes: Optional[ChunkType] = None,
+        chunk_sizes: ChunkType | None = None,
         **kwargs: Any,
     ) -> "EOAccessor":
         """
@@ -821,7 +813,7 @@ class XMLTPAccessor(AbstractXMLWithNamespacesAccessor):
         AttributeError, it the given key doesn't match
         """
 
-        xpath_results: List[lxml.etree._Element] = self.xpath(key)
+        xpath_results: list[lxml.etree._Element] = self.xpath(key)
         if xpath_results is None or not xpath_results:
             raise KeyError(f"Incorrect xpath {key}")
 
@@ -867,17 +859,17 @@ class XMLManifestAccessor(EOAccessor):
     def __init__(self, url: str | AnyPath, *args: Any, **kwargs: Any) -> None:
         super().__init__(url, *args, **kwargs)
         self._namespaces: dict[str, str] = {}
-        self._metadata_mapping: Optional[MutableMapping[str, Any]] = None
+        self._metadata_mapping: MutableMapping[str, Any] | None = None
         self.url = self.url.glob("")[0] if self.url.glob("") else self.url
         self._attrs: MutableMapping[str, Any] = {}
-        self._parsed_xml: Optional[lxml.etree._ElementTree] = None
-        self._product_name = str()
-        self._pattern_writer: Optional[PatternWriter] = None
+        self._parsed_xml: lxml.etree._ElementTree | None = None
+        self._product_name = ""
+        self._pattern_writer: PatternWriter | None = None
 
     def open(
         self,
         mode: OpeningMode = "r",
-        chunk_sizes: Optional[ChunkType] = None,
+        chunk_sizes: ChunkType | None = None,
         **kwargs: Any,
     ) -> "EOAccessor":
         """Open the xml file and apply the mapping to get the attribute dict
@@ -953,7 +945,7 @@ class XMLManifestAccessor(EOAccessor):
         eog: DataArray = DataArray(name="product_metadata", attrs=self._attrs)
         return eog
 
-    def _parse_dict_value(self, key: str, value: Any, internal_dict: Dict[str, Any]) -> Any:
+    def _parse_dict_value(self, key: str, value: Any, internal_dict: dict[str, Any]) -> Any:
         rex = r".*\((.*)\)"
         match = re.match(rex, value)
         if match:
@@ -992,7 +984,7 @@ class XMLManifestAccessor(EOAccessor):
     def _parse_id_keys(self, key: str, value: Any) -> None:
         try:
             if self._parsed_xml is None:
-                xpath_result: Optional[List[lxml.etree._Element]] = None
+                xpath_result: list[lxml.etree._Element] | None = None
             else:
                 xpath_result = xml_utils.get_xpath_results(
                     self._parsed_xml,
@@ -1018,7 +1010,7 @@ class XMLManifestAccessor(EOAccessor):
             pass
             # logger.debug(f"Invalid xpath/command : {key} {value} on file {self.url}")
 
-    def _translate_dict_attributes(self, attributes_dict: Dict[str, Any]) -> Any:
+    def _translate_dict_attributes(self, attributes_dict: dict[str, Any]) -> Any:
         internal_dict = {}
         for key, value in attributes_dict.items():
             if key == "id":
@@ -1075,8 +1067,8 @@ class XMLManifestAccessor(EOAccessor):
 
     def _translate_list_attributes(
         self,
-        attributes_list: Union[List[Any], Dict[Any, Any]],
-        global_key: Optional[str] = None,
+        attributes_list: list[Any] | dict[Any, Any],
+        global_key: str | None = None,
     ) -> Any:
         """Used to convert values from metadata mapping
 
@@ -1180,7 +1172,7 @@ class XMLManifestAccessor(EOAccessor):
             raise XmlManifestNetCDFError("No dimensions are required")
 
         # create a dict with the requested dims
-        ret_dict: Dict[Hashable, Union[None, int]] = {w: None for w in wanted_dims.split(",")}
+        ret_dict: dict[Hashable, None | int] = {w: None for w in wanted_dims.split(",")}
 
         # open netcdf file and read the dims and shape of fist var
         try:
@@ -1198,11 +1190,11 @@ class XMLManifestAccessor(EOAccessor):
 
         # iter over the the val dims and populate the requested dims
         for idx, val in enumerate(var_dims):
-            if val in ret_dict.keys():
+            if val in ret_dict:
                 ret_dict[val] = var_shp[idx]
 
         # check if all requested dims were populated
-        for k in ret_dict.keys():
+        for k in ret_dict:
             if ret_dict[k] is None:
                 raise XmlManifestNetCDFError(f"Dim {k} not found")
 
@@ -1273,7 +1265,7 @@ class XMLManifestAccessor(EOAccessor):
     def write_data(self, key: str, value: Union["DataArray", "Dataset"]) -> None:
         self.write_attrs(key, value.attrs)
 
-    def write_attrs(self, group_path: str, attrs: Optional[MutableMapping[str, Any]] = None) -> None:
+    def write_attrs(self, group_path: str, attrs: MutableMapping[str, Any] | None = None) -> None:
         self.check_is_opened()
         not_none(self._pattern_writer)[group_path] = attrs
 
@@ -1367,16 +1359,16 @@ class NDimensionalXPath:
         list of xpath strings to be applied on each XML tree root
     """
 
-    def __init__(self, xml_etree_roots: List[lxml.etree._ElementTree], xpath_list: List[str]):
+    def __init__(self, xml_etree_roots: list[lxml.etree._ElementTree], xpath_list: list[str]):
         self._list = self._recursive_xpath(xml_etree_roots, xpath_list)
         self._expand_array_nodes()
-        self._gen: Iterator[Tuple[Any, lxml.etree._ElementTree]] = iter(())
+        self._gen: Iterator[tuple[Any, lxml.etree._ElementTree]] = iter(())
 
     def _recursive_xpath(
         self,
-        elem_list: List[lxml.etree._ElementTree],
-        xpath_list: List[str],
-    ) -> List[lxml.etree._ElementTree]:
+        elem_list: list[lxml.etree._ElementTree],
+        xpath_list: list[str],
+    ) -> list[lxml.etree._ElementTree]:
         """Recursively apply a list of xpaths on a list of XML elements.
 
         Parameters
@@ -1398,7 +1390,7 @@ class NDimensionalXPath:
             ]
         return [self._recursive_xpath(elem.xpath(xpath_list[0]), xpath_list[1:]) for elem in elem_list]
 
-    def _expand_array_nodes(self, sep: Optional[str] = None) -> None:
+    def _expand_array_nodes(self, sep: str | None = None) -> None:
         """Expand each XML element having a 'count' attribute to a list of values.
 
         Parameters
@@ -1428,7 +1420,7 @@ class NDimensionalXPath:
             key = key[1:]
         last_list[key[0]] = value
 
-    def __iter__(self) -> Iterator[Tuple[Any, lxml.etree._ElementTree]]:
+    def __iter__(self) -> Iterator[tuple[Any, lxml.etree._ElementTree]]:
         self._gen = self.enumerate()
         return self  # type: ignore
 
@@ -1442,7 +1434,7 @@ class NDimensionalXPath:
             num_elems += 1
         return num_elems
 
-    def enumerate(self) -> Iterator[Tuple[Any, lxml.etree._ElementTree]]:
+    def enumerate(self) -> Iterator[tuple[Any, lxml.etree._ElementTree]]:
         """Generator yielding tuples in the form (index, value), where index is a tuple that can be used as an index,
         and value is an XML Element.
 
@@ -1453,7 +1445,7 @@ class NDimensionalXPath:
         yield from self._enumerate(self._list, None)
 
     @staticmethod
-    def _enumerate(lst: Any, index: Any) -> Iterator[Tuple[Any, lxml.etree._ElementTree]]:
+    def _enumerate(lst: Any, index: Any) -> Iterator[tuple[Any, lxml.etree._ElementTree]]:
         if isinstance(lst, lxml.etree._Element):  # pylint: disable=protected-access
             yield (index,), lst
         else:
@@ -1464,7 +1456,7 @@ class NDimensionalXPath:
                     else:
                         yield (index, *sub_index), sub_value
 
-    def get_ndarray_shape(self) -> List[int]:
+    def get_ndarray_shape(self) -> list[int]:
         """Compute the shape of the N-dimensional array obtained from a list-of-list of depth N containing XML elements.
         Also computes the amount of padding necessary in each dimension so that the N-dimensional array
         is not ragged.
@@ -1478,7 +1470,7 @@ class NDimensionalXPath:
         return self._get_ndarray_shape(self._list)
 
     @staticmethod
-    def _get_ndarray_shape(lst: Any) -> List[int]:
+    def _get_ndarray_shape(lst: Any) -> list[int]:
         """Compute the shape of the N-dimensional array obtained from a list-of-list of depth N containing XML elements.
         The function computes also the amount of padding necessary in each dimension so that the N-dimensional array
         is not ragged.

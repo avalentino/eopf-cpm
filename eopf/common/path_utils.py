@@ -21,8 +21,6 @@ Utilities to hand Path
 
 """
 
-from typing import List, Optional
-
 
 def join_path(*subpath: str, sep: str = "/") -> str:
     """Join elements from specific separator
@@ -40,7 +38,7 @@ def join_path(*subpath: str, sep: str = "/") -> str:
     return sep.join(subpath)
 
 
-def regex_path_append(path1: Optional[str], path2: Optional[str]) -> Optional[str]:
+def regex_path_append(path1: str | None, path2: str | None) -> str | None:
     """Append two (valid) regex path.
     Can use os/eo path append as regex path syntax is different.
     """
@@ -54,7 +52,7 @@ def regex_path_append(path1: Optional[str], path2: Optional[str]) -> Optional[st
     return f"{path1}/{path2}"
 
 
-def remove_specific_extensions(path: str, exts: List[str]) -> str:
+def remove_specific_extensions(path: str, exts: list[str]) -> str:
     for suffix in exts:
         path = path.removesuffix(suffix)
     return path

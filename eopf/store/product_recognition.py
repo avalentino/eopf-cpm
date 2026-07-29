@@ -97,7 +97,7 @@ class EOS01IPFProductRecognition(EOProductRecognition):
 
             return mode, ipf_version
 
-        raise KeyError(f"Can not recognise product {product_path}")
+        return None, None
 
     def check_mode(self, mode: str) -> bool:
         return mode == self.mode
@@ -107,9 +107,12 @@ class EOS01IPFProductRecognition(EOProductRecognition):
 
     def guess_compatible(self, product_path: AnyPath, **kwargs: Any) -> bool:
         # the recognition is done based on the IPF processing version in manifest.safe
-        mode, ipf_version = self.get_mode_and_ipf_version(product_path)
 
-        return self.check_mode(mode) and self.check_ipf_version(ipf_version)
+        mode, ipf_version = self.get_mode_and_ipf_version(product_path)
+        if mode is None or ipf_version is None:
+            return False
+        else:
+            return self.check_mode(mode) and self.check_ipf_version(ipf_version)
 
 
 class EOS01IPF3ProductRecognition(EOS01IPFProductRecognition):
@@ -205,6 +208,7 @@ class EORegexpProductRecognition(EOProductRecognition):
         """
         Example function that checks if the product name matches a filename pattern
         """
+
         filename_pattern = "S3._OL_1_ERR.*SEN3|S03OLCERR.*"
         product_name = product_path.fs_path.split("/")[-1]
         return re.match(filename_pattern, product_name) is not None
@@ -223,6 +227,7 @@ class EOS02MSIL1CPSD15Recognition(EOProductRecognition):
         """
         Recognize L2A as defined by PSD 15
         """
+
         # the recognition is done based on the namespaces in MTD_MSIL2A.xml
         mtd_msil1c_path = product_path / "MTD_MSIL1C.xml"
         if mtd_msil1c_path.exists():
@@ -231,6 +236,7 @@ class EOS02MSIL1CPSD15Recognition(EOProductRecognition):
 
             tree = etree.fromstring(xml_str)
             return "psd-15" in xml_tag_text(tree.tag)
+
         return False
 
 

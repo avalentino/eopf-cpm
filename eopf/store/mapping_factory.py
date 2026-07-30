@@ -552,6 +552,7 @@ class EOPFMappingFactory:
             function_uid = mapping_content[MAPPING_RECOGNITION_SECTION][FUNCTION_RECO]
             recognition_cls = self._product_recognition_factory.get_recognition_function(function_uid)
             return recognition_cls().guess_compatible(used_path, **mapping_content.get(PARAM_RECO, {}))
+
         return False
 
     def _get_mapping_explicit_product_type(
@@ -668,12 +669,11 @@ class EOPFMappingFactory:
         """Filter candidates by product compatibility when a product path is provided."""
         if normalized_product_path is None:
             return candidates
-
-        return [
-            (mapping_description, mapping_content)
-            for mapping_description, mapping_content in candidates
-            if self._guess_compatible(mapping_content, normalized_product_path)
-        ]
+        filtered_candidates = []
+        for mapping_description, mapping_content in candidates:
+            if self._guess_compatible(mapping_content, normalized_product_path):
+                filtered_candidates.append((mapping_description, mapping_content))
+        return filtered_candidates
 
     @staticmethod
     def _resolve_selected_processing_version(

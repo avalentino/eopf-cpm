@@ -48,13 +48,16 @@ class EOS01IPFProductRecognition(EOProductRecognition):
         self.min_valid_version = min_valid_version
         self.max_valid_version = max_valid_version
 
-    def get_level_namespace(self, tree: Any) -> str:
+    def get_level_namespace(self, tree: Any) -> Optional[str]:
         root = tree.getroot()
         ns = root.nsmap
-        info = tree.xpath(
-            "informationPackageMap/xfdu:contentUnit[@unitType='SAFE Archive Information Package']",
-            namespaces=ns,
-        )[0]
+        try:
+            info = tree.xpath(
+                "informationPackageMap/xfdu:contentUnit[@unitType='SAFE Archive Information Package']",
+                namespaces=ns,
+            )[0]
+        except IndexError:
+            return None
         sar_ns = "s1sarl1"
         if "Level-2" in info.attrib["textInfo"]:
             sar_ns = "s1sarl2"
@@ -73,6 +76,8 @@ class EOS01IPFProductRecognition(EOProductRecognition):
             with manifest_path.open() as xml_fobj:
                 tree = etree.parse(xml_fobj)
             sar_ns = self.get_level_namespace(tree)
+            if sar_ns is None:
+                return None, None
             ns = self.get_namespaces(tree)
             mode_tag = tree.xpath(
                 "metadataSection/metadataObject[@ID='platform']/metadataWrap/"
@@ -107,7 +112,9 @@ class EOS01IPFProductRecognition(EOProductRecognition):
 
     def guess_compatible(self, product_path: AnyPath, **kwargs: Any) -> bool:
         # the recognition is done based on the IPF processing version in manifest.safe
-
+        if not product_path.basename.startswith("S1"):
+            # no point in checking products that are not Sentinel-1
+            return False
         mode, ipf_version = self.get_mode_and_ipf_version(product_path)
         if mode is None or ipf_version is None:
             return False

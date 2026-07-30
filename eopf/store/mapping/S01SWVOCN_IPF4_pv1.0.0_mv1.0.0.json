@@ -703,7 +703,7 @@
                     },
                     "attributes": {
                         "units": "pixels",
-                        "long_name": "Size of SLC swath over Azimuth dimension",
+                        "long_name": "size of slc swath over azimuth dimension",
                         "short_name": "osw_azimuth_size_slc",
                         "dtype": "<f4",
                         "coordinates": "latitude longitude",
@@ -820,7 +820,7 @@
                     },
                     "attributes": {
                         "units": "",
-                        "long_name": "Estimated clutter noise levels of the cross-covariance spectra",
+                        "long_name": "estimated clutter noise levels of the cross-covariance spectra",
                         "short_name": "osw_clutter_noise_cross_covariance_spectra",
                         "dtype": "<f4",
                         "coordinates": "latitude longitude",
@@ -848,7 +848,7 @@
                     },
                     "attributes": {
                         "units": "",
-                        "long_name": "Estimated clutter noise levels on cross spectra from which low frequency signal is removed",
+                        "long_name": "estimated clutter noise levels on cross spectra from which low frequency signal is removed",
                         "short_name": "osw_clutter_noise_cross_spectra",
                         "dtype": "<f4",
                         "coordinates": "latitude longitude",

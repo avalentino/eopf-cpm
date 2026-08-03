@@ -470,7 +470,7 @@ class EODataTreeSafeReader(EOReader):
             return True
 
         # special case for Sentinel 2 L0
-        s2_l0_pattern = r"S2[A-Z]_OPER_MSI_L0__DS_[0-9A-Z]{4}_[0-9]{8}T[0-9]{6}_S[0-9]{8}T[0-9]{6}_N[0-9]{2}\.[0-9]{2}"
+        s2_l0_pattern = r"S2[A-Z]_OPER_.*"
         return bool(match(s2_l0_pattern, str(Path(filename_or_obj).name)))
 
     def _handle_special_cases(self) -> None:

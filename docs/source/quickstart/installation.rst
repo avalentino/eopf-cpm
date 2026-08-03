@@ -28,7 +28,7 @@ Starting with version 2.2 we also support (not-guaranteed) Windows based install
 .. note::
 
    For now, eopf-cpm is not compatible out of the box (meaning that a "pip install" will not work without some other manipulations)
-   with Windows Operating Systems because some Pypi Windows repositories do not contain sufficient dependencies
+   with Windows Operating Systems because some PyPI Windows repositories do not contain sufficient dependencies
    (e.g. `ecmwflibs <https://pypi.org/project/ecmwflibs/>`_).
 
 Necessary OS packages
@@ -175,7 +175,7 @@ Install eopf-cpm
 
 There are two ways to install eopf-cpm:
 
-- Install the eopf-cpm package using Pypi
+- Install the eopf-cpm package using PyPI
 - Clone the eopf-cpm gitlab repository.
 
 You can proceed with one of the following installations.
@@ -188,7 +188,7 @@ dependencies using you package manager. We recommend using uv (starting from ver
 
 .. note::
 
-   eopf-cpm if publicly available on pypi as eopf : https://pypi.org/project/eopf/
+   The project is named eopf-cpm, but the package is distributed on PyPI under the name eopf: https://pypi.org/project/eopf/
 
 
 .. tab:: uv
@@ -223,7 +223,7 @@ You select the version that you want to use (for example with version 1.5.2):
 
 .. warning::
 
-    Not all version have been pushed to the pypi repository as the code was made public in January 2025. If you need a particular version let us know
+    Not all version have been pushed to the PyPI repository as the code was made public in January 2025. If you need a particular version let us know
 
 Installation by cloning the eopf-cpm GitLab repository
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
@@ -356,7 +356,7 @@ To check that your installation was successful, let's try an eopf-cpm import:
 
        $ python
 
-  - Try to import eopf APIs :
+  - Try to import eopf-cpm APIs :
 
     .. jupyter-execute::
 

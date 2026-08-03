@@ -409,7 +409,7 @@ install-asgard:
     # Make sure to install the up-to-date dependencies
     - pip install --upgrade pip
     - uv pip install --link-mode=copy .
-    - uv pip install --link-mode=copy "asgard-eopf >= 2.0.0rc7"
+    - uv pip install --link-mode=copy "asgard-eopf >= 2.0.0rc10"
     - uv pip check
 
 install-asgard-legacy:
@@ -423,9 +423,9 @@ install-asgard-legacy:
     # Make sure to install the up-to-date dependencies
     - pip install --upgrade pip
     - uv pip install --link-mode=copy .
-    - uv pip install --link-mode=copy "asgard-eopf >= 2.0.0rc7"
+    - uv pip install --link-mode=copy "asgard-eopf >= 2.0.0rc10"
     - uv pip install --link-mode=copy sxgeo --index-url https://gitlab.eopf.copernicus.eu/api/v4/projects/67/packages/pypi/simple
-    - uv pip install --link-mode=copy "asgard-legacy >= 2.0.0rc4" --index-url https://eopf:${ASGARD_TOKEN}@gitlab.eopf.copernicus.eu/api/v4/projects/92/packages/pypi/simple
+    - uv pip install --link-mode=copy "asgard-legacy >= 2.0.0rc7" --index-url https://eopf:${ASGARD_TOKEN}@gitlab.eopf.copernicus.eu/api/v4/projects/92/packages/pypi/simple
     - uv pip check
 
 

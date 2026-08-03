@@ -1,0 +1,3632 @@
+{
+    "product_type": "S02SADRAW",
+    "processing_version": "1.0.0",
+    "model_version": "1.0.0",
+    "variables": {
+        "/measurements/s09123/isp": {
+            "dtype": "uint8",
+            "dims": [
+                "packet_number",
+                "packet_data_length"
+            ],
+            "attrs": {
+                "long_name": {
+                    "required": false,
+                    "dont_look_under": false
+                },
+                "short_name": {
+                    "required": false,
+                    "dont_look_under": false
+                }
+            }
+        },
+        "/measurements/s11105/isp": {
+            "dtype": "uint8",
+            "dims": [
+                "packet_number",
+                "packet_data_length"
+            ],
+            "attrs": {
+                "long_name": {
+                    "required": false,
+                    "dont_look_under": false
+                },
+                "short_name": {
+                    "required": false,
+                    "dont_look_under": false
+                }
+            }
+        },
+        "/measurements/s11106/isp": {
+            "dtype": "uint8",
+            "dims": [
+                "packet_number",
+                "packet_data_length"
+            ],
+            "attrs": {
+                "long_name": {
+                    "required": false,
+                    "dont_look_under": false
+                },
+                "short_name": {
+                    "required": false,
+                    "dont_look_under": false
+                }
+            }
+        },
+        "/measurements/s11108/isp": {
+            "dtype": "uint8",
+            "dims": [
+                "packet_number",
+                "packet_data_length"
+            ],
+            "attrs": {
+                "long_name": {
+                    "required": false,
+                    "dont_look_under": false
+                },
+                "short_name": {
+                    "required": false,
+                    "dont_look_under": false
+                }
+            }
+        },
+        "/measurements/s11109/isp": {
+            "dtype": "uint8",
+            "dims": [
+                "packet_number",
+                "packet_data_length"
+            ],
+            "attrs": {
+                "long_name": {
+                    "required": false,
+                    "dont_look_under": false
+                },
+                "short_name": {
+                    "required": false,
+                    "dont_look_under": false
+                }
+            }
+        },
+        "/measurements/s11110/isp": {
+            "dtype": "uint8",
+            "dims": [
+                "packet_number",
+                "packet_data_length"
+            ],
+            "attrs": {
+                "long_name": {
+                    "required": false,
+                    "dont_look_under": false
+                },
+                "short_name": {
+                    "required": false,
+                    "dont_look_under": false
+                }
+            }
+        },
+        "/measurements/s11111/isp": {
+            "dtype": "uint8",
+            "dims": [
+                "packet_number",
+                "packet_data_length"
+            ],
+            "attrs": {
+                "long_name": {
+                    "required": false,
+                    "dont_look_under": false
+                },
+                "short_name": {
+                    "required": false,
+                    "dont_look_under": false
+                }
+            }
+        },
+        "/measurements/s11112/isp": {
+            "dtype": "uint8",
+            "dims": [
+                "packet_number",
+                "packet_data_length"
+            ],
+            "attrs": {
+                "long_name": {
+                    "required": false,
+                    "dont_look_under": false
+                },
+                "short_name": {
+                    "required": false,
+                    "dont_look_under": false
+                }
+            }
+        },
+        "/measurements/s11113/isp": {
+            "dtype": "uint8",
+            "dims": [
+                "packet_number",
+                "packet_data_length"
+            ],
+            "attrs": {
+                "long_name": {
+                    "required": false,
+                    "dont_look_under": false
+                },
+                "short_name": {
+                    "required": false,
+                    "dont_look_under": false
+                }
+            }
+        },
+        "/measurements/s11114/isp": {
+            "dtype": "uint8",
+            "dims": [
+                "packet_number",
+                "packet_data_length"
+            ],
+            "attrs": {
+                "long_name": {
+                    "required": false,
+                    "dont_look_under": false
+                },
+                "short_name": {
+                    "required": false,
+                    "dont_look_under": false
+                }
+            }
+        },
+        "/measurements/s11115/isp": {
+            "dtype": "uint8",
+            "dims": [
+                "packet_number",
+                "packet_data_length"
+            ],
+            "attrs": {
+                "long_name": {
+                    "required": false,
+                    "dont_look_under": false
+                },
+                "short_name": {
+                    "required": false,
+                    "dont_look_under": false
+                }
+            }
+        },
+        "/measurements/s11116/isp": {
+            "dtype": "uint8",
+            "dims": [
+                "packet_number",
+                "packet_data_length"
+            ],
+            "attrs": {
+                "long_name": {
+                    "required": false,
+                    "dont_look_under": false
+                },
+                "short_name": {
+                    "required": false,
+                    "dont_look_under": false
+                }
+            }
+        },
+        "/measurements/s11117/isp": {
+            "dtype": "uint8",
+            "dims": [
+                "packet_number",
+                "packet_data_length"
+            ],
+            "attrs": {
+                "long_name": {
+                    "required": false,
+                    "dont_look_under": false
+                },
+                "short_name": {
+                    "required": false,
+                    "dont_look_under": false
+                }
+            }
+        },
+        "/measurements/s11118/isp": {
+            "dtype": "uint8",
+            "dims": [
+                "packet_number",
+                "packet_data_length"
+            ],
+            "attrs": {
+                "long_name": {
+                    "required": false,
+                    "dont_look_under": false
+                },
+                "short_name": {
+                    "required": false,
+                    "dont_look_under": false
+                }
+            }
+        },
+        "/measurements/s11119/isp": {
+            "dtype": "uint8",
+            "dims": [
+                "packet_number",
+                "packet_data_length"
+            ],
+            "attrs": {
+                "long_name": {
+                    "required": false,
+                    "dont_look_under": false
+                },
+                "short_name": {
+                    "required": false,
+                    "dont_look_under": false
+                }
+            }
+        },
+        "/measurements/s11120/isp": {
+            "dtype": "uint8",
+            "dims": [
+                "packet_number",
+                "packet_data_length"
+            ],
+            "attrs": {
+                "long_name": {
+                    "required": false,
+                    "dont_look_under": false
+                },
+                "short_name": {
+                    "required": false,
+                    "dont_look_under": false
+                }
+            }
+        },
+        "/measurements/s11121/isp": {
+            "dtype": "uint8",
+            "dims": [
+                "packet_number",
+                "packet_data_length"
+            ],
+            "attrs": {
+                "long_name": {
+                    "required": false,
+                    "dont_look_under": false
+                },
+                "short_name": {
+                    "required": false,
+                    "dont_look_under": false
+                }
+            }
+        },
+        "/measurements/s11122/isp": {
+            "dtype": "uint8",
+            "dims": [
+                "packet_number",
+                "packet_data_length"
+            ],
+            "attrs": {
+                "long_name": {
+                    "required": false,
+                    "dont_look_under": false
+                },
+                "short_name": {
+                    "required": false,
+                    "dont_look_under": false
+                }
+            }
+        },
+        "/measurements/s11124/isp": {
+            "dtype": "uint8",
+            "dims": [
+                "packet_number",
+                "packet_data_length"
+            ],
+            "attrs": {
+                "long_name": {
+                    "required": false,
+                    "dont_look_under": false
+                },
+                "short_name": {
+                    "required": false,
+                    "dont_look_under": false
+                }
+            }
+        },
+        "/measurements/s11125/isp": {
+            "dtype": "uint8",
+            "dims": [
+                "packet_number",
+                "packet_data_length"
+            ],
+            "attrs": {
+                "long_name": {
+                    "required": false,
+                    "dont_look_under": false
+                },
+                "short_name": {
+                    "required": false,
+                    "dont_look_under": false
+                }
+            }
+        },
+        "/measurements/s11126/isp": {
+            "dtype": "uint8",
+            "dims": [
+                "packet_number",
+                "packet_data_length"
+            ],
+            "attrs": {
+                "long_name": {
+                    "required": false,
+                    "dont_look_under": false
+                },
+                "short_name": {
+                    "required": false,
+                    "dont_look_under": false
+                }
+            }
+        },
+        "/measurements/s37105/isp": {
+            "dtype": "uint8",
+            "dims": [
+                "packet_number",
+                "packet_data_length"
+            ],
+            "attrs": {
+                "long_name": {
+                    "required": false,
+                    "dont_look_under": false
+                },
+                "short_name": {
+                    "required": false,
+                    "dont_look_under": false
+                }
+            }
+        },
+        "/measurements/s38105/isp": {
+            "dtype": "uint8",
+            "dims": [
+                "packet_number",
+                "packet_data_length"
+            ],
+            "attrs": {
+                "long_name": {
+                    "required": false,
+                    "dont_look_under": false
+                },
+                "short_name": {
+                    "required": false,
+                    "dont_look_under": false
+                }
+            }
+        },
+        "/measurements/s48218/isp": {
+            "dtype": "uint8",
+            "dims": [
+                "packet_number",
+                "packet_data_length"
+            ],
+            "attrs": {
+                "long_name": {
+                    "required": false,
+                    "dont_look_under": false
+                },
+                "short_name": {
+                    "required": false,
+                    "dont_look_under": false
+                }
+            }
+        },
+        "/measurements/s48223/isp": {
+            "dtype": "uint8",
+            "dims": [
+                "packet_number",
+                "packet_data_length"
+            ],
+            "attrs": {
+                "long_name": {
+                    "required": false,
+                    "dont_look_under": false
+                },
+                "short_name": {
+                    "required": false,
+                    "dont_look_under": false
+                }
+            }
+        },
+        "/measurements/s48224/isp": {
+            "dtype": "uint8",
+            "dims": [
+                "packet_number",
+                "packet_data_length"
+            ],
+            "attrs": {
+                "long_name": {
+                    "required": false,
+                    "dont_look_under": false
+                },
+                "short_name": {
+                    "required": false,
+                    "dont_look_under": false
+                }
+            }
+        },
+        "/measurements/s48225/isp": {
+            "dtype": "uint8",
+            "dims": [
+                "packet_number",
+                "packet_data_length"
+            ],
+            "attrs": {
+                "long_name": {
+                    "required": false,
+                    "dont_look_under": false
+                },
+                "short_name": {
+                    "required": false,
+                    "dont_look_under": false
+                }
+            }
+        },
+        "/measurements/s48226/isp": {
+            "dtype": "uint8",
+            "dims": [
+                "packet_number",
+                "packet_data_length"
+            ],
+            "attrs": {
+                "long_name": {
+                    "required": false,
+                    "dont_look_under": false
+                },
+                "short_name": {
+                    "required": false,
+                    "dont_look_under": false
+                }
+            }
+        },
+        "/measurements/s48227/isp": {
+            "dtype": "uint8",
+            "dims": [
+                "packet_number",
+                "packet_data_length"
+            ],
+            "attrs": {
+                "long_name": {
+                    "required": false,
+                    "dont_look_under": false
+                },
+                "short_name": {
+                    "required": false,
+                    "dont_look_under": false
+                }
+            }
+        },
+        "/conditions/s09123/packet_data_length": {
+            "dtype": "uint16",
+            "dims": [
+                "packet_number"
+            ],
+            "attrs": {
+                "long_name": {
+                    "required": false,
+                    "dont_look_under": false
+                },
+                "short_name": {
+                    "required": false,
+                    "dont_look_under": false
+                }
+            }
+        },
+        "/conditions/s11105/packet_data_length": {
+            "dtype": "uint16",
+            "dims": [
+                "packet_number"
+            ],
+            "attrs": {
+                "long_name": {
+                    "required": false,
+                    "dont_look_under": false
+                },
+                "short_name": {
+                    "required": false,
+                    "dont_look_under": false
+                }
+            }
+        },
+        "/conditions/s11106/packet_data_length": {
+            "dtype": "uint16",
+            "dims": [
+                "packet_number"
+            ],
+            "attrs": {
+                "long_name": {
+                    "required": false,
+                    "dont_look_under": false
+                },
+                "short_name": {
+                    "required": false,
+                    "dont_look_under": false
+                }
+            }
+        },
+        "/conditions/s11108/packet_data_length": {
+            "dtype": "uint16",
+            "dims": [
+                "packet_number"
+            ],
+            "attrs": {
+                "long_name": {
+                    "required": false,
+                    "dont_look_under": false
+                },
+                "short_name": {
+                    "required": false,
+                    "dont_look_under": false
+                }
+            }
+        },
+        "/conditions/s11109/packet_data_length": {
+            "dtype": "uint16",
+            "dims": [
+                "packet_number"
+            ],
+            "attrs": {
+                "long_name": {
+                    "required": false,
+                    "dont_look_under": false
+                },
+                "short_name": {
+                    "required": false,
+                    "dont_look_under": false
+                }
+            }
+        },
+        "/conditions/s11110/packet_data_length": {
+            "dtype": "uint16",
+            "dims": [
+                "packet_number"
+            ],
+            "attrs": {
+                "long_name": {
+                    "required": false,
+                    "dont_look_under": false
+                },
+                "short_name": {
+                    "required": false,
+                    "dont_look_under": false
+                }
+            }
+        },
+        "/conditions/s11111/packet_data_length": {
+            "dtype": "uint16",
+            "dims": [
+                "packet_number"
+            ],
+            "attrs": {
+                "long_name": {
+                    "required": false,
+                    "dont_look_under": false
+                },
+                "short_name": {
+                    "required": false,
+                    "dont_look_under": false
+                }
+            }
+        },
+        "/conditions/s11112/packet_data_length": {
+            "dtype": "uint16",
+            "dims": [
+                "packet_number"
+            ],
+            "attrs": {
+                "long_name": {
+                    "required": false,
+                    "dont_look_under": false
+                },
+                "short_name": {
+                    "required": false,
+                    "dont_look_under": false
+                }
+            }
+        },
+        "/conditions/s11113/packet_data_length": {
+            "dtype": "uint16",
+            "dims": [
+                "packet_number"
+            ],
+            "attrs": {
+                "long_name": {
+                    "required": false,
+                    "dont_look_under": false
+                },
+                "short_name": {
+                    "required": false,
+                    "dont_look_under": false
+                }
+            }
+        },
+        "/conditions/s11114/packet_data_length": {
+            "dtype": "uint16",
+            "dims": [
+                "packet_number"
+            ],
+            "attrs": {
+                "long_name": {
+                    "required": false,
+                    "dont_look_under": false
+                },
+                "short_name": {
+                    "required": false,
+                    "dont_look_under": false
+                }
+            }
+        },
+        "/conditions/s11115/packet_data_length": {
+            "dtype": "uint16",
+            "dims": [
+                "packet_number"
+            ],
+            "attrs": {
+                "long_name": {
+                    "required": false,
+                    "dont_look_under": false
+                },
+                "short_name": {
+                    "required": false,
+                    "dont_look_under": false
+                }
+            }
+        },
+        "/conditions/s11116/packet_data_length": {
+            "dtype": "uint16",
+            "dims": [
+                "packet_number"
+            ],
+            "attrs": {
+                "long_name": {
+                    "required": false,
+                    "dont_look_under": false
+                },
+                "short_name": {
+                    "required": false,
+                    "dont_look_under": false
+                }
+            }
+        },
+        "/conditions/s11117/packet_data_length": {
+            "dtype": "uint16",
+            "dims": [
+                "packet_number"
+            ],
+            "attrs": {
+                "long_name": {
+                    "required": false,
+                    "dont_look_under": false
+                },
+                "short_name": {
+                    "required": false,
+                    "dont_look_under": false
+                }
+            }
+        },
+        "/conditions/s11118/packet_data_length": {
+            "dtype": "uint16",
+            "dims": [
+                "packet_number"
+            ],
+            "attrs": {
+                "long_name": {
+                    "required": false,
+                    "dont_look_under": false
+                },
+                "short_name": {
+                    "required": false,
+                    "dont_look_under": false
+                }
+            }
+        },
+        "/conditions/s11119/packet_data_length": {
+            "dtype": "uint16",
+            "dims": [
+                "packet_number"
+            ],
+            "attrs": {
+                "long_name": {
+                    "required": false,
+                    "dont_look_under": false
+                },
+                "short_name": {
+                    "required": false,
+                    "dont_look_under": false
+                }
+            }
+        },
+        "/conditions/s11120/packet_data_length": {
+            "dtype": "uint16",
+            "dims": [
+                "packet_number"
+            ],
+            "attrs": {
+                "long_name": {
+                    "required": false,
+                    "dont_look_under": false
+                },
+                "short_name": {
+                    "required": false,
+                    "dont_look_under": false
+                }
+            }
+        },
+        "/conditions/s11121/packet_data_length": {
+            "dtype": "uint16",
+            "dims": [
+                "packet_number"
+            ],
+            "attrs": {
+                "long_name": {
+                    "required": false,
+                    "dont_look_under": false
+                },
+                "short_name": {
+                    "required": false,
+                    "dont_look_under": false
+                }
+            }
+        },
+        "/conditions/s11122/packet_data_length": {
+            "dtype": "uint16",
+            "dims": [
+                "packet_number"
+            ],
+            "attrs": {
+                "long_name": {
+                    "required": false,
+                    "dont_look_under": false
+                },
+                "short_name": {
+                    "required": false,
+                    "dont_look_under": false
+                }
+            }
+        },
+        "/conditions/s11124/packet_data_length": {
+            "dtype": "uint16",
+            "dims": [
+                "packet_number"
+            ],
+            "attrs": {
+                "long_name": {
+                    "required": false,
+                    "dont_look_under": false
+                },
+                "short_name": {
+                    "required": false,
+                    "dont_look_under": false
+                }
+            }
+        },
+        "/conditions/s11125/packet_data_length": {
+            "dtype": "uint16",
+            "dims": [
+                "packet_number"
+            ],
+            "attrs": {
+                "long_name": {
+                    "required": false,
+                    "dont_look_under": false
+                },
+                "short_name": {
+                    "required": false,
+                    "dont_look_under": false
+                }
+            }
+        },
+        "/conditions/s11126/packet_data_length": {
+            "dtype": "uint16",
+            "dims": [
+                "packet_number"
+            ],
+            "attrs": {
+                "long_name": {
+                    "required": false,
+                    "dont_look_under": false
+                },
+                "short_name": {
+                    "required": false,
+                    "dont_look_under": false
+                }
+            }
+        },
+        "/conditions/s37105/packet_data_length": {
+            "dtype": "uint16",
+            "dims": [
+                "packet_number"
+            ],
+            "attrs": {
+                "long_name": {
+                    "required": false,
+                    "dont_look_under": false
+                },
+                "short_name": {
+                    "required": false,
+                    "dont_look_under": false
+                }
+            }
+        },
+        "/conditions/s38105/packet_data_length": {
+            "dtype": "uint16",
+            "dims": [
+                "packet_number"
+            ],
+            "attrs": {
+                "long_name": {
+                    "required": false,
+                    "dont_look_under": false
+                },
+                "short_name": {
+                    "required": false,
+                    "dont_look_under": false
+                }
+            }
+        },
+        "/conditions/s48218/packet_data_length": {
+            "dtype": "uint16",
+            "dims": [
+                "packet_number"
+            ],
+            "attrs": {
+                "long_name": {
+                    "required": false,
+                    "dont_look_under": false
+                },
+                "short_name": {
+                    "required": false,
+                    "dont_look_under": false
+                }
+            }
+        },
+        "/conditions/s48223/packet_data_length": {
+            "dtype": "uint16",
+            "dims": [
+                "packet_number"
+            ],
+            "attrs": {
+                "long_name": {
+                    "required": false,
+                    "dont_look_under": false
+                },
+                "short_name": {
+                    "required": false,
+                    "dont_look_under": false
+                }
+            }
+        },
+        "/conditions/s48224/packet_data_length": {
+            "dtype": "uint16",
+            "dims": [
+                "packet_number"
+            ],
+            "attrs": {
+                "long_name": {
+                    "required": false,
+                    "dont_look_under": false
+                },
+                "short_name": {
+                    "required": false,
+                    "dont_look_under": false
+                }
+            }
+        },
+        "/conditions/s48225/packet_data_length": {
+            "dtype": "uint16",
+            "dims": [
+                "packet_number"
+            ],
+            "attrs": {
+                "long_name": {
+                    "required": false,
+                    "dont_look_under": false
+                },
+                "short_name": {
+                    "required": false,
+                    "dont_look_under": false
+                }
+            }
+        },
+        "/conditions/s48226/packet_data_length": {
+            "dtype": "uint16",
+            "dims": [
+                "packet_number"
+            ],
+            "attrs": {
+                "long_name": {
+                    "required": false,
+                    "dont_look_under": false
+                },
+                "short_name": {
+                    "required": false,
+                    "dont_look_under": false
+                }
+            }
+        },
+        "/conditions/s48227/packet_data_length": {
+            "dtype": "uint16",
+            "dims": [
+                "packet_number"
+            ],
+            "attrs": {
+                "long_name": {
+                    "required": false,
+                    "dont_look_under": false
+                },
+                "short_name": {
+                    "required": false,
+                    "dont_look_under": false
+                }
+            }
+        },
+        "/conditions/ancillary_data/thermal_data/sensor_temperature_1": {
+            "dtype": "float64",
+            "dims": [
+                "sad_packet_number"
+            ],
+            "attrs": {
+                "units": {
+                    "required": false,
+                    "dont_look_under": false
+                },
+                "id": {}
+            }
+        },
+        "/conditions/ancillary_data/thermal_data/sensor_temperature_2": {
+            "dtype": "float64",
+            "dims": [
+                "sad_packet_number"
+            ],
+            "attrs": {
+                "units": {
+                    "required": false,
+                    "dont_look_under": false
+                },
+                "id": {}
+            }
+        },
+        "/conditions/ancillary_data/thermal_data/sensor_temperature_3": {
+            "dtype": "float64",
+            "dims": [
+                "sad_packet_number"
+            ],
+            "attrs": {
+                "units": {
+                    "required": false,
+                    "dont_look_under": false
+                },
+                "id": {}
+            }
+        },
+        "/conditions/ancillary_data/thermal_data/sensor_temperature_4": {
+            "dtype": "float64",
+            "dims": [
+                "sad_packet_number"
+            ],
+            "attrs": {
+                "units": {
+                    "required": false,
+                    "dont_look_under": false
+                },
+                "id": {}
+            }
+        },
+        "/conditions/ancillary_data/thermal_data/sensor_temperature_5": {
+            "dtype": "float64",
+            "dims": [
+                "sad_packet_number"
+            ],
+            "attrs": {
+                "units": {
+                    "required": false,
+                    "dont_look_under": false
+                },
+                "id": {}
+            }
+        },
+        "/conditions/ancillary_data/thermal_data/mirror_1": {
+            "dtype": "float64",
+            "dims": [
+                "sad_packet_number"
+            ],
+            "attrs": {
+                "units": {
+                    "required": false,
+                    "dont_look_under": false
+                }
+            }
+        },
+        "/conditions/ancillary_data/thermal_data/mirror_2": {
+            "dtype": "float64",
+            "dims": [
+                "sad_packet_number"
+            ],
+            "attrs": {
+                "units": {
+                    "required": false,
+                    "dont_look_under": false
+                }
+            }
+        },
+        "/conditions/ancillary_data/thermal_data/mirror_3": {
+            "dtype": "float64",
+            "dims": [
+                "sad_packet_number"
+            ],
+            "attrs": {
+                "units": {
+                    "required": false,
+                    "dont_look_under": false
+                }
+            }
+        },
+        "/conditions/ancillary_data/thermal_data/splitter_bot": {
+            "dtype": "float64",
+            "dims": [
+                "sad_packet_number"
+            ],
+            "attrs": {
+                "units": {
+                    "required": false,
+                    "dont_look_under": false
+                },
+                "id": {}
+            }
+        },
+        "/conditions/ancillary_data/thermal_data/splitter_top": {
+            "dtype": "float64",
+            "dims": [
+                "sad_packet_number"
+            ],
+            "attrs": {
+                "units": {
+                    "required": false,
+                    "dont_look_under": false
+                },
+                "id": {}
+            }
+        },
+        "/conditions/ancillary_data/thermal_data/imu_sensorplate": {
+            "dtype": "int64",
+            "dims": [
+                "sad_packet_number"
+            ],
+            "attrs": {
+                "units": {
+                    "required": false,
+                    "dont_look_under": false
+                }
+            }
+        },
+        "/conditions/ancillary_data/thermal_data/str_baseplate": {
+            "dtype": "int64",
+            "dims": [
+                "sad_packet_number"
+            ],
+            "attrs": {
+                "units": {
+                    "required": false,
+                    "dont_look_under": false
+                }
+            }
+        },
+        "/conditions/ancillary_data/thermal_data/str_backplate": {
+            "dtype": "int64",
+            "dims": [
+                "sad_packet_number"
+            ],
+            "attrs": {
+                "units": {
+                    "required": false,
+                    "dont_look_under": false
+                }
+            }
+        },
+        "/conditions/ancillary_data/thermal_data/fee_vnir": {
+            "dtype": "float32",
+            "dims": [
+                "sad_packet_number"
+            ],
+            "attrs": {
+                "units": {
+                    "required": false,
+                    "dont_look_under": false
+                }
+            }
+        },
+        "/conditions/ancillary_data/thermal_data/fee_swir": {
+            "dtype": "float32",
+            "dims": [
+                "sad_packet_number"
+            ],
+            "attrs": {
+                "units": {
+                    "required": false,
+                    "dont_look_under": false
+                }
+            }
+        },
+        "/conditions/ancillary_data/thermal_data/fpa_vnir": {
+            "dtype": "float64",
+            "dims": [
+                "sad_packet_number"
+            ],
+            "attrs": {
+                "units": {
+                    "required": false,
+                    "dont_look_under": false
+                }
+            }
+        },
+        "/conditions/ancillary_data/thermal_data/fpa_swir": {
+            "dtype": "float64",
+            "dims": [
+                "sad_packet_number"
+            ],
+            "attrs": {
+                "units": {
+                    "required": false,
+                    "dont_look_under": false
+                }
+            }
+        },
+        "/conditions/ancillary_data/thermal_data/csm_diffuser_0": {
+            "dtype": "int64",
+            "dims": [
+                "sad_packet_number"
+            ],
+            "attrs": {
+                "units": {
+                    "required": false,
+                    "dont_look_under": false
+                }
+            }
+        },
+        "/conditions/ancillary_data/thermal_data/csm_diffuser_1": {
+            "dtype": "int64",
+            "dims": [
+                "sad_packet_number"
+            ],
+            "attrs": {
+                "units": {
+                    "required": false,
+                    "dont_look_under": false
+                }
+            }
+        },
+        "/conditions/ancillary_data/thermal_data/csm_diffuser_2": {
+            "dtype": "int64",
+            "dims": [
+                "sad_packet_number"
+            ],
+            "attrs": {
+                "units": {
+                    "required": false,
+                    "dont_look_under": false
+                }
+            }
+        },
+        "/conditions/ancillary_data/thermal_data/str_sensorplate_0": {
+            "dtype": "int64",
+            "dims": [
+                "sad_packet_number"
+            ],
+            "attrs": {
+                "units": {
+                    "required": false,
+                    "dont_look_under": false
+                }
+            }
+        },
+        "/conditions/ancillary_data/thermal_data/str_sensorplate_1": {
+            "dtype": "int64",
+            "dims": [
+                "sad_packet_number"
+            ],
+            "attrs": {
+                "units": {
+                    "required": false,
+                    "dont_look_under": false
+                }
+            }
+        },
+        "/conditions/ancillary_data/thermal_data/str_sensorplate_2": {
+            "dtype": "int64",
+            "dims": [
+                "sad_packet_number"
+            ],
+            "attrs": {
+                "units": {
+                    "required": false,
+                    "dont_look_under": false
+                }
+            }
+        },
+        "/conditions/ancillary_data/time_correlation_data/nsm": {
+            "dtype": "<U38",
+            "dims": [
+                "sad_packet_number"
+            ],
+            "attrs": {}
+        },
+        "/conditions/ancillary_data/time_correlation_data/quality_index": {
+            "dtype": "uint16",
+            "dims": [
+                "sad_packet_number"
+            ],
+            "attrs": {
+                "units": {
+                    "required": false,
+                    "dont_look_under": false
+                }
+            }
+        },
+        "/conditions/ancillary_data/time_correlation_data/tdop": {
+            "dtype": "uint16",
+            "dims": [
+                "sad_packet_number"
+            ],
+            "attrs": {}
+        },
+        "/conditions/ancillary_data/time_correlation_data/imt": {
+            "dtype": "uint64",
+            "dims": [
+                "sad_packet_number"
+            ],
+            "attrs": {}
+        },
+        "/conditions/ancillary_data/time_correlation_data/gps_time": {
+            "dtype": "datetime64[us]",
+            "dims": [
+                "sad_packet_number"
+            ],
+            "attrs": {}
+        },
+        "/conditions/ancillary_data/time_correlation_data/utc_time": {
+            "dtype": "datetime64[us]",
+            "dims": [
+                "sad_packet_number"
+            ],
+            "attrs": {}
+        },
+        "/conditions/ancillary_data/ephemeris/gps_points/nsm": {
+            "dtype": "<U38",
+            "dims": [
+                "sad_packet_number"
+            ],
+            "attrs": {}
+        },
+        "/conditions/ancillary_data/ephemeris/gps_points/quality_index": {
+            "dtype": "uint16",
+            "dims": [
+                "sad_packet_number"
+            ],
+            "attrs": {
+                "units": {
+                    "required": false,
+                    "dont_look_under": false
+                }
+            }
+        },
+        "/conditions/ancillary_data/ephemeris/gps_points/gdop": {
+            "dtype": "int64",
+            "dims": [
+                "sad_packet_number"
+            ],
+            "attrs": {}
+        },
+        "/conditions/ancillary_data/ephemeris/gps_points/nof_sv": {
+            "dtype": "uint8",
+            "dims": [
+                "sad_packet_number"
+            ],
+            "attrs": {}
+        },
+        "/conditions/ancillary_data/ephemeris/gps_points/pdop": {
+            "dtype": "int64",
+            "dims": [
+                "sad_packet_number"
+            ],
+            "attrs": {}
+        },
+        "/conditions/ancillary_data/ephemeris/gps_points/tdop": {
+            "dtype": "int64",
+            "dims": [
+                "sad_packet_number"
+            ],
+            "attrs": {}
+        },
+        "/conditions/ancillary_data/ephemeris/gps_points/time_error": {
+            "dtype": "int32",
+            "dims": [
+                "sad_packet_number"
+            ],
+            "attrs": {
+                "units": {
+                    "required": false,
+                    "dont_look_under": false
+                }
+            }
+        },
+        "/conditions/ancillary_data/ephemeris/gps_points/position_x": {
+            "dtype": "int64",
+            "dims": [
+                "sad_packet_number"
+            ],
+            "attrs": {
+                "units": {
+                    "required": false,
+                    "dont_look_under": false
+                }
+            }
+        },
+        "/conditions/ancillary_data/ephemeris/gps_points/position_y": {
+            "dtype": "int64",
+            "dims": [
+                "sad_packet_number"
+            ],
+            "attrs": {
+                "units": {
+                    "required": false,
+                    "dont_look_under": false
+                }
+            }
+        },
+        "/conditions/ancillary_data/ephemeris/gps_points/position_z": {
+            "dtype": "int64",
+            "dims": [
+                "sad_packet_number"
+            ],
+            "attrs": {
+                "units": {
+                    "required": false,
+                    "dont_look_under": false
+                }
+            }
+        },
+        "/conditions/ancillary_data/ephemeris/gps_points/velocity_x": {
+            "dtype": "int32",
+            "dims": [
+                "sad_packet_number"
+            ],
+            "attrs": {
+                "units": {
+                    "required": false,
+                    "dont_look_under": false
+                }
+            }
+        },
+        "/conditions/ancillary_data/ephemeris/gps_points/velocity_y": {
+            "dtype": "int32",
+            "dims": [
+                "sad_packet_number"
+            ],
+            "attrs": {
+                "units": {
+                    "required": false,
+                    "dont_look_under": false
+                }
+            }
+        },
+        "/conditions/ancillary_data/ephemeris/gps_points/velocity_z": {
+            "dtype": "int32",
+            "dims": [
+                "sad_packet_number"
+            ],
+            "attrs": {
+                "units": {
+                    "required": false,
+                    "dont_look_under": false
+                }
+            }
+        },
+        "/conditions/ancillary_data/ephemeris/gps_points/position_errors_x": {
+            "dtype": "int32",
+            "dims": [
+                "sad_packet_number"
+            ],
+            "attrs": {
+                "units": {
+                    "required": false,
+                    "dont_look_under": false
+                }
+            }
+        },
+        "/conditions/ancillary_data/ephemeris/gps_points/position_errors_y": {
+            "dtype": "int32",
+            "dims": [
+                "sad_packet_number"
+            ],
+            "attrs": {
+                "units": {
+                    "required": false,
+                    "dont_look_under": false
+                }
+            }
+        },
+        "/conditions/ancillary_data/ephemeris/gps_points/position_errors_z": {
+            "dtype": "int32",
+            "dims": [
+                "sad_packet_number"
+            ],
+            "attrs": {
+                "units": {
+                    "required": false,
+                    "dont_look_under": false
+                }
+            }
+        },
+        "/conditions/ancillary_data/ephemeris/gps_points/velocity_errors_x": {
+            "dtype": "int32",
+            "dims": [
+                "sad_packet_number"
+            ],
+            "attrs": {
+                "units": {
+                    "required": false,
+                    "dont_look_under": false
+                }
+            }
+        },
+        "/conditions/ancillary_data/ephemeris/gps_points/velocity_errors_y": {
+            "dtype": "int32",
+            "dims": [
+                "sad_packet_number"
+            ],
+            "attrs": {
+                "units": {
+                    "required": false,
+                    "dont_look_under": false
+                }
+            }
+        },
+        "/conditions/ancillary_data/ephemeris/gps_points/velocity_errors_z": {
+            "dtype": "int32",
+            "dims": [
+                "sad_packet_number"
+            ],
+            "attrs": {
+                "units": {
+                    "required": false,
+                    "dont_look_under": false
+                }
+            }
+        },
+        "/conditions/ancillary_data/ephemeris/gps_points/gps_time": {
+            "dtype": "datetime64[us]",
+            "dims": [
+                "sad_packet_number"
+            ],
+            "attrs": {}
+        },
+        "/conditions/ancillary_data/ephemeris/aocs_ephemeris/valid_flag": {
+            "dtype": "uint8",
+            "dims": [
+                "sad_packet_number"
+            ],
+            "attrs": {}
+        },
+        "/conditions/ancillary_data/ephemeris/aocs_ephemeris/opsol_quality": {
+            "dtype": "uint8",
+            "dims": [
+                "sad_packet_number"
+            ],
+            "attrs": {}
+        },
+        "/conditions/ancillary_data/ephemeris/aocs_ephemeris/position_x": {
+            "dtype": "float64",
+            "dims": [
+                "sad_packet_number"
+            ],
+            "attrs": {
+                "units": {
+                    "required": false,
+                    "dont_look_under": false
+                }
+            }
+        },
+        "/conditions/ancillary_data/ephemeris/aocs_ephemeris/position_y": {
+            "dtype": "float64",
+            "dims": [
+                "sad_packet_number"
+            ],
+            "attrs": {
+                "units": {
+                    "required": false,
+                    "dont_look_under": false
+                }
+            }
+        },
+        "/conditions/ancillary_data/ephemeris/aocs_ephemeris/position_z": {
+            "dtype": "float64",
+            "dims": [
+                "sad_packet_number"
+            ],
+            "attrs": {
+                "units": {
+                    "required": false,
+                    "dont_look_under": false
+                }
+            }
+        },
+        "/conditions/ancillary_data/ephemeris/aocs_ephemeris/velocity_x": {
+            "dtype": "float64",
+            "dims": [
+                "sad_packet_number"
+            ],
+            "attrs": {
+                "units": {
+                    "required": false,
+                    "dont_look_under": false
+                }
+            }
+        },
+        "/conditions/ancillary_data/ephemeris/aocs_ephemeris/velocity_y": {
+            "dtype": "float64",
+            "dims": [
+                "sad_packet_number"
+            ],
+            "attrs": {
+                "units": {
+                    "required": false,
+                    "dont_look_under": false
+                }
+            }
+        },
+        "/conditions/ancillary_data/ephemeris/aocs_ephemeris/velocity_z": {
+            "dtype": "float64",
+            "dims": [
+                "sad_packet_number"
+            ],
+            "attrs": {
+                "units": {
+                    "required": false,
+                    "dont_look_under": false
+                }
+            }
+        },
+        "/conditions/ancillary_data/ephemeris/aocs_ephemeris/orbit_angle": {
+            "dtype": "float64",
+            "dims": [
+                "sad_packet_number"
+            ],
+            "attrs": {
+                "units": {
+                    "required": false,
+                    "dont_look_under": false
+                }
+            }
+        },
+        "/conditions/ancillary_data/attitudes/raw_attitudes/imu1/filtered_angle": {
+            "dtype": "int32",
+            "dims": [
+                "sad_packet_number"
+            ],
+            "attrs": {}
+        },
+        "/conditions/ancillary_data/attitudes/raw_attitudes/imu1/raw_angle": {
+            "dtype": "int32",
+            "dims": [
+                "sad_packet_number"
+            ],
+            "attrs": {}
+        },
+        "/conditions/ancillary_data/attitudes/raw_attitudes/imu1/gps_time": {
+            "dtype": "datetime64[us]",
+            "dims": [
+                "sad_packet_number"
+            ],
+            "attrs": {}
+        },
+        "/conditions/ancillary_data/attitudes/raw_attitudes/imu1/time": {
+            "dtype": "datetime64[us]",
+            "dims": [
+                "sad_packet_number"
+            ],
+            "attrs": {}
+        },
+        "/conditions/ancillary_data/attitudes/raw_attitudes/imu1/acquisition": {
+            "dtype": "uint8",
+            "dims": [
+                "sad_packet_number"
+            ],
+            "attrs": {}
+        },
+        "/conditions/ancillary_data/attitudes/raw_attitudes/imu1/validity": {
+            "dtype": "uint8",
+            "dims": [
+                "sad_packet_number"
+            ],
+            "attrs": {}
+        },
+        "/conditions/ancillary_data/attitudes/raw_attitudes/imu2/filtered_angle": {
+            "dtype": "int32",
+            "dims": [
+                "sad_packet_number"
+            ],
+            "attrs": {}
+        },
+        "/conditions/ancillary_data/attitudes/raw_attitudes/imu2/raw_angle": {
+            "dtype": "int32",
+            "dims": [
+                "sad_packet_number"
+            ],
+            "attrs": {}
+        },
+        "/conditions/ancillary_data/attitudes/raw_attitudes/imu2/gps_time": {
+            "dtype": "datetime64[us]",
+            "dims": [
+                "sad_packet_number"
+            ],
+            "attrs": {}
+        },
+        "/conditions/ancillary_data/attitudes/raw_attitudes/imu2/time": {
+            "dtype": "datetime64[us]",
+            "dims": [
+                "sad_packet_number"
+            ],
+            "attrs": {}
+        },
+        "/conditions/ancillary_data/attitudes/raw_attitudes/imu2/acquisition": {
+            "dtype": "uint8",
+            "dims": [
+                "sad_packet_number"
+            ],
+            "attrs": {}
+        },
+        "/conditions/ancillary_data/attitudes/raw_attitudes/imu2/validity": {
+            "dtype": "uint8",
+            "dims": [
+                "sad_packet_number"
+            ],
+            "attrs": {}
+        },
+        "/conditions/ancillary_data/attitudes/raw_attitudes/imu3/filtered_angle": {
+            "dtype": "int32",
+            "dims": [
+                "sad_packet_number"
+            ],
+            "attrs": {}
+        },
+        "/conditions/ancillary_data/attitudes/raw_attitudes/imu3/raw_angle": {
+            "dtype": "int32",
+            "dims": [
+                "sad_packet_number"
+            ],
+            "attrs": {}
+        },
+        "/conditions/ancillary_data/attitudes/raw_attitudes/imu3/gps_time": {
+            "dtype": "datetime64[us]",
+            "dims": [
+                "sad_packet_number"
+            ],
+            "attrs": {}
+        },
+        "/conditions/ancillary_data/attitudes/raw_attitudes/imu3/time": {
+            "dtype": "datetime64[us]",
+            "dims": [
+                "sad_packet_number"
+            ],
+            "attrs": {}
+        },
+        "/conditions/ancillary_data/attitudes/raw_attitudes/imu3/acquisition": {
+            "dtype": "uint8",
+            "dims": [
+                "sad_packet_number"
+            ],
+            "attrs": {}
+        },
+        "/conditions/ancillary_data/attitudes/raw_attitudes/imu3/validity": {
+            "dtype": "uint8",
+            "dims": [
+                "sad_packet_number"
+            ],
+            "attrs": {}
+        },
+        "/conditions/ancillary_data/attitudes/raw_attitudes/imu4/filtered_angle": {
+            "dtype": "int32",
+            "dims": [
+                "sad_packet_number"
+            ],
+            "attrs": {}
+        },
+        "/conditions/ancillary_data/attitudes/raw_attitudes/imu4/raw_angle": {
+            "dtype": "int32",
+            "dims": [
+                "sad_packet_number"
+            ],
+            "attrs": {}
+        },
+        "/conditions/ancillary_data/attitudes/raw_attitudes/imu4/gps_time": {
+            "dtype": "datetime64[us]",
+            "dims": [
+                "sad_packet_number"
+            ],
+            "attrs": {}
+        },
+        "/conditions/ancillary_data/attitudes/raw_attitudes/imu4/time": {
+            "dtype": "datetime64[us]",
+            "dims": [
+                "sad_packet_number"
+            ],
+            "attrs": {}
+        },
+        "/conditions/ancillary_data/attitudes/raw_attitudes/imu4/acquisition": {
+            "dtype": "uint8",
+            "dims": [
+                "sad_packet_number"
+            ],
+            "attrs": {}
+        },
+        "/conditions/ancillary_data/attitudes/raw_attitudes/imu4/validity": {
+            "dtype": "uint8",
+            "dims": [
+                "sad_packet_number"
+            ],
+            "attrs": {}
+        },
+        "/conditions/ancillary_data/attitudes/corrected_attitudes/estimate_id_1/gps_time": {
+            "dtype": "datetime64[us]",
+            "dims": [
+                "sad_packet_number"
+            ],
+            "attrs": {}
+        },
+        "/conditions/ancillary_data/attitudes/corrected_attitudes/estimate_id_1/quaternion_x": {
+            "dtype": "float64",
+            "dims": [
+                "sad_packet_number"
+            ],
+            "attrs": {}
+        },
+        "/conditions/ancillary_data/attitudes/corrected_attitudes/estimate_id_1/quaternion_y": {
+            "dtype": "float64",
+            "dims": [
+                "sad_packet_number"
+            ],
+            "attrs": {}
+        },
+        "/conditions/ancillary_data/attitudes/corrected_attitudes/estimate_id_1/quaternion_z": {
+            "dtype": "float64",
+            "dims": [
+                "sad_packet_number"
+            ],
+            "attrs": {}
+        },
+        "/conditions/ancillary_data/attitudes/corrected_attitudes/estimate_id_1/quaternion_s": {
+            "dtype": "float64",
+            "dims": [
+                "sad_packet_number"
+            ],
+            "attrs": {}
+        },
+        "/conditions/ancillary_data/attitudes/corrected_attitudes/estimate_id_1/quaternion_validity": {
+            "dtype": "uint8",
+            "dims": [
+                "sad_packet_number"
+            ],
+            "attrs": {}
+        },
+        "/conditions/ancillary_data/attitudes/corrected_attitudes/estimate_id_1/inuse_flag_1": {
+            "dtype": "uint8",
+            "dims": [
+                "sad_packet_number"
+            ],
+            "attrs": {}
+        },
+        "/conditions/ancillary_data/attitudes/corrected_attitudes/estimate_id_1/inuse_flag_2": {
+            "dtype": "uint8",
+            "dims": [
+                "sad_packet_number"
+            ],
+            "attrs": {}
+        },
+        "/conditions/ancillary_data/attitudes/corrected_attitudes/estimate_id_1/inuse_flag_3": {
+            "dtype": "uint8",
+            "dims": [
+                "sad_packet_number"
+            ],
+            "attrs": {}
+        },
+        "/conditions/ancillary_data/attitudes/corrected_attitudes/estimate_id_1/inuse_flag_4": {
+            "dtype": "uint8",
+            "dims": [
+                "sad_packet_number"
+            ],
+            "attrs": {}
+        },
+        "/conditions/ancillary_data/attitudes/corrected_attitudes/estimate_id_1/inuse_flag_5": {
+            "dtype": "uint8",
+            "dims": [
+                "sad_packet_number"
+            ],
+            "attrs": {}
+        },
+        "/conditions/ancillary_data/attitudes/corrected_attitudes/estimate_id_1/inuse_flag_8": {
+            "dtype": "uint8",
+            "dims": [
+                "sad_packet_number"
+            ],
+            "attrs": {}
+        },
+        "/conditions/ancillary_data/attitudes/corrected_attitudes/estimate_id_1/inuse_flag_9": {
+            "dtype": "uint8",
+            "dims": [
+                "sad_packet_number"
+            ],
+            "attrs": {}
+        },
+        "/conditions/ancillary_data/attitudes/corrected_attitudes/estimate_id_1/inuse_flag_10": {
+            "dtype": "uint8",
+            "dims": [
+                "sad_packet_number"
+            ],
+            "attrs": {}
+        },
+        "/conditions/ancillary_data/attitudes/corrected_attitudes/estimate_id_1/inuse_flag_11": {
+            "dtype": "uint8",
+            "dims": [
+                "sad_packet_number"
+            ],
+            "attrs": {}
+        },
+        "/conditions/ancillary_data/attitudes/corrected_attitudes/estimate_id_1/aocs_mode": {
+            "dtype": "uint8",
+            "dims": [
+                "sad_packet_number"
+            ],
+            "attrs": {}
+        },
+        "/conditions/ancillary_data/attitudes/corrected_attitudes/estimate_id_1/aocs_submode": {
+            "dtype": "uint8",
+            "dims": [
+                "sad_packet_number"
+            ],
+            "attrs": {}
+        },
+        "/conditions/ancillary_data/attitudes/corrected_attitudes/estimate_id_1/attitude_quality_indicator": {
+            "dtype": "<U13",
+            "dims": [
+                "sad_packet_number"
+            ],
+            "attrs": {}
+        },
+        "/conditions/ancillary_data/attitudes/corrected_attitudes/estimate_id_1/innovation_str1_x": {
+            "dtype": "float64",
+            "dims": [
+                "sad_packet_number"
+            ],
+            "attrs": {}
+        },
+        "/conditions/ancillary_data/attitudes/corrected_attitudes/estimate_id_1/innovation_str1_y": {
+            "dtype": "float64",
+            "dims": [
+                "sad_packet_number"
+            ],
+            "attrs": {}
+        },
+        "/conditions/ancillary_data/attitudes/corrected_attitudes/estimate_id_1/innovation_str1_z": {
+            "dtype": "float64",
+            "dims": [
+                "sad_packet_number"
+            ],
+            "attrs": {}
+        },
+        "/conditions/ancillary_data/attitudes/corrected_attitudes/estimate_id_1/innovation_str2_x": {
+            "dtype": "float64",
+            "dims": [
+                "sad_packet_number"
+            ],
+            "attrs": {}
+        },
+        "/conditions/ancillary_data/attitudes/corrected_attitudes/estimate_id_1/innovation_str2_y": {
+            "dtype": "float64",
+            "dims": [
+                "sad_packet_number"
+            ],
+            "attrs": {}
+        },
+        "/conditions/ancillary_data/attitudes/corrected_attitudes/estimate_id_1/innovation_str2_z": {
+            "dtype": "float64",
+            "dims": [
+                "sad_packet_number"
+            ],
+            "attrs": {}
+        },
+        "/conditions/ancillary_data/attitudes/corrected_attitudes/estimate_id_1/inuse_flag_6": {
+            "dtype": "bool",
+            "dims": [
+                "sad_packet_number"
+            ],
+            "attrs": {}
+        },
+        "/conditions/ancillary_data/attitudes/corrected_attitudes/estimate_id_1/inuse_flag_7": {
+            "dtype": "bool",
+            "dims": [
+                "sad_packet_number"
+            ],
+            "attrs": {}
+        },
+        "/conditions/ancillary_data/attitudes/corrected_attitudes/estimate_id_2/gps_time": {
+            "dtype": "datetime64[us]",
+            "dims": [
+                "sad_packet_number"
+            ],
+            "attrs": {}
+        },
+        "/conditions/ancillary_data/attitudes/corrected_attitudes/estimate_id_2/quaternion_x": {
+            "dtype": "float64",
+            "dims": [
+                "sad_packet_number"
+            ],
+            "attrs": {}
+        },
+        "/conditions/ancillary_data/attitudes/corrected_attitudes/estimate_id_2/quaternion_y": {
+            "dtype": "float64",
+            "dims": [
+                "sad_packet_number"
+            ],
+            "attrs": {}
+        },
+        "/conditions/ancillary_data/attitudes/corrected_attitudes/estimate_id_2/quaternion_z": {
+            "dtype": "float64",
+            "dims": [
+                "sad_packet_number"
+            ],
+            "attrs": {}
+        },
+        "/conditions/ancillary_data/attitudes/corrected_attitudes/estimate_id_2/quaternion_s": {
+            "dtype": "float64",
+            "dims": [
+                "sad_packet_number"
+            ],
+            "attrs": {}
+        },
+        "/conditions/ancillary_data/attitudes/corrected_attitudes/estimate_id_2/quaternion_validity": {
+            "dtype": "uint8",
+            "dims": [
+                "sad_packet_number"
+            ],
+            "attrs": {}
+        },
+        "/conditions/ancillary_data/attitudes/corrected_attitudes/estimate_id_2/inuse_flag_1": {
+            "dtype": "uint8",
+            "dims": [
+                "sad_packet_number"
+            ],
+            "attrs": {}
+        },
+        "/conditions/ancillary_data/attitudes/corrected_attitudes/estimate_id_2/inuse_flag_2": {
+            "dtype": "uint8",
+            "dims": [
+                "sad_packet_number"
+            ],
+            "attrs": {}
+        },
+        "/conditions/ancillary_data/attitudes/corrected_attitudes/estimate_id_2/inuse_flag_3": {
+            "dtype": "uint8",
+            "dims": [
+                "sad_packet_number"
+            ],
+            "attrs": {}
+        },
+        "/conditions/ancillary_data/attitudes/corrected_attitudes/estimate_id_2/inuse_flag_4": {
+            "dtype": "uint8",
+            "dims": [
+                "sad_packet_number"
+            ],
+            "attrs": {}
+        },
+        "/conditions/ancillary_data/attitudes/corrected_attitudes/estimate_id_2/inuse_flag_5": {
+            "dtype": "uint8",
+            "dims": [
+                "sad_packet_number"
+            ],
+            "attrs": {}
+        },
+        "/conditions/ancillary_data/attitudes/corrected_attitudes/estimate_id_2/inuse_flag_8": {
+            "dtype": "uint8",
+            "dims": [
+                "sad_packet_number"
+            ],
+            "attrs": {}
+        },
+        "/conditions/ancillary_data/attitudes/corrected_attitudes/estimate_id_2/inuse_flag_9": {
+            "dtype": "uint8",
+            "dims": [
+                "sad_packet_number"
+            ],
+            "attrs": {}
+        },
+        "/conditions/ancillary_data/attitudes/corrected_attitudes/estimate_id_2/inuse_flag_10": {
+            "dtype": "uint8",
+            "dims": [
+                "sad_packet_number"
+            ],
+            "attrs": {}
+        },
+        "/conditions/ancillary_data/attitudes/corrected_attitudes/estimate_id_2/inuse_flag_11": {
+            "dtype": "uint8",
+            "dims": [
+                "sad_packet_number"
+            ],
+            "attrs": {}
+        },
+        "/conditions/ancillary_data/attitudes/corrected_attitudes/estimate_id_2/aocs_mode": {
+            "dtype": "uint8",
+            "dims": [
+                "sad_packet_number"
+            ],
+            "attrs": {}
+        },
+        "/conditions/ancillary_data/attitudes/corrected_attitudes/estimate_id_2/aocs_submode": {
+            "dtype": "uint8",
+            "dims": [
+                "sad_packet_number"
+            ],
+            "attrs": {}
+        },
+        "/conditions/ancillary_data/attitudes/corrected_attitudes/estimate_id_2/attitude_quality_indicator": {
+            "dtype": "<U13",
+            "dims": [
+                "sad_packet_number"
+            ],
+            "attrs": {}
+        },
+        "/conditions/ancillary_data/attitudes/corrected_attitudes/estimate_id_2/innovation_str1_x": {
+            "dtype": "float64",
+            "dims": [
+                "sad_packet_number"
+            ],
+            "attrs": {}
+        },
+        "/conditions/ancillary_data/attitudes/corrected_attitudes/estimate_id_2/innovation_str1_y": {
+            "dtype": "float64",
+            "dims": [
+                "sad_packet_number"
+            ],
+            "attrs": {}
+        },
+        "/conditions/ancillary_data/attitudes/corrected_attitudes/estimate_id_2/innovation_str1_z": {
+            "dtype": "float64",
+            "dims": [
+                "sad_packet_number"
+            ],
+            "attrs": {}
+        },
+        "/conditions/ancillary_data/attitudes/corrected_attitudes/estimate_id_2/innovation_str2_x": {
+            "dtype": "float64",
+            "dims": [
+                "sad_packet_number"
+            ],
+            "attrs": {}
+        },
+        "/conditions/ancillary_data/attitudes/corrected_attitudes/estimate_id_2/innovation_str2_y": {
+            "dtype": "float64",
+            "dims": [
+                "sad_packet_number"
+            ],
+            "attrs": {}
+        },
+        "/conditions/ancillary_data/attitudes/corrected_attitudes/estimate_id_2/innovation_str2_z": {
+            "dtype": "float64",
+            "dims": [
+                "sad_packet_number"
+            ],
+            "attrs": {}
+        },
+        "/conditions/ancillary_data/attitudes/corrected_attitudes/estimate_id_2/inuse_flag_6": {
+            "dtype": "bool",
+            "dims": [
+                "sad_packet_number"
+            ],
+            "attrs": {}
+        },
+        "/conditions/ancillary_data/attitudes/corrected_attitudes/estimate_id_2/inuse_flag_7": {
+            "dtype": "bool",
+            "dims": [
+                "sad_packet_number"
+            ],
+            "attrs": {}
+        },
+        "/conditions/ancillary_data/attitudes/corrected_attitudes/estimate_id_3/gps_time": {
+            "dtype": "datetime64[us]",
+            "dims": [
+                "sad_packet_number"
+            ],
+            "attrs": {}
+        },
+        "/conditions/ancillary_data/attitudes/corrected_attitudes/estimate_id_3/quaternion_x": {
+            "dtype": "float64",
+            "dims": [
+                "sad_packet_number"
+            ],
+            "attrs": {}
+        },
+        "/conditions/ancillary_data/attitudes/corrected_attitudes/estimate_id_3/quaternion_y": {
+            "dtype": "float64",
+            "dims": [
+                "sad_packet_number"
+            ],
+            "attrs": {}
+        },
+        "/conditions/ancillary_data/attitudes/corrected_attitudes/estimate_id_3/quaternion_z": {
+            "dtype": "float64",
+            "dims": [
+                "sad_packet_number"
+            ],
+            "attrs": {}
+        },
+        "/conditions/ancillary_data/attitudes/corrected_attitudes/estimate_id_3/quaternion_s": {
+            "dtype": "float64",
+            "dims": [
+                "sad_packet_number"
+            ],
+            "attrs": {}
+        },
+        "/conditions/ancillary_data/attitudes/corrected_attitudes/estimate_id_3/quaternion_validity": {
+            "dtype": "uint8",
+            "dims": [
+                "sad_packet_number"
+            ],
+            "attrs": {}
+        },
+        "/conditions/ancillary_data/attitudes/corrected_attitudes/estimate_id_3/inuse_flag_1": {
+            "dtype": "uint8",
+            "dims": [
+                "sad_packet_number"
+            ],
+            "attrs": {}
+        },
+        "/conditions/ancillary_data/attitudes/corrected_attitudes/estimate_id_3/inuse_flag_2": {
+            "dtype": "uint8",
+            "dims": [
+                "sad_packet_number"
+            ],
+            "attrs": {}
+        },
+        "/conditions/ancillary_data/attitudes/corrected_attitudes/estimate_id_3/inuse_flag_3": {
+            "dtype": "uint8",
+            "dims": [
+                "sad_packet_number"
+            ],
+            "attrs": {}
+        },
+        "/conditions/ancillary_data/attitudes/corrected_attitudes/estimate_id_3/inuse_flag_4": {
+            "dtype": "uint8",
+            "dims": [
+                "sad_packet_number"
+            ],
+            "attrs": {}
+        },
+        "/conditions/ancillary_data/attitudes/corrected_attitudes/estimate_id_3/inuse_flag_5": {
+            "dtype": "uint8",
+            "dims": [
+                "sad_packet_number"
+            ],
+            "attrs": {}
+        },
+        "/conditions/ancillary_data/attitudes/corrected_attitudes/estimate_id_3/inuse_flag_8": {
+            "dtype": "uint8",
+            "dims": [
+                "sad_packet_number"
+            ],
+            "attrs": {}
+        },
+        "/conditions/ancillary_data/attitudes/corrected_attitudes/estimate_id_3/inuse_flag_9": {
+            "dtype": "uint8",
+            "dims": [
+                "sad_packet_number"
+            ],
+            "attrs": {}
+        },
+        "/conditions/ancillary_data/attitudes/corrected_attitudes/estimate_id_3/inuse_flag_10": {
+            "dtype": "uint8",
+            "dims": [
+                "sad_packet_number"
+            ],
+            "attrs": {}
+        },
+        "/conditions/ancillary_data/attitudes/corrected_attitudes/estimate_id_3/inuse_flag_11": {
+            "dtype": "uint8",
+            "dims": [
+                "sad_packet_number"
+            ],
+            "attrs": {}
+        },
+        "/conditions/ancillary_data/attitudes/corrected_attitudes/estimate_id_3/aocs_mode": {
+            "dtype": "uint8",
+            "dims": [
+                "sad_packet_number"
+            ],
+            "attrs": {}
+        },
+        "/conditions/ancillary_data/attitudes/corrected_attitudes/estimate_id_3/aocs_submode": {
+            "dtype": "uint8",
+            "dims": [
+                "sad_packet_number"
+            ],
+            "attrs": {}
+        },
+        "/conditions/ancillary_data/attitudes/corrected_attitudes/estimate_id_3/attitude_quality_indicator": {
+            "dtype": "<U13",
+            "dims": [
+                "sad_packet_number"
+            ],
+            "attrs": {}
+        },
+        "/conditions/ancillary_data/attitudes/corrected_attitudes/estimate_id_3/innovation_str1_x": {
+            "dtype": "float64",
+            "dims": [
+                "sad_packet_number"
+            ],
+            "attrs": {}
+        },
+        "/conditions/ancillary_data/attitudes/corrected_attitudes/estimate_id_3/innovation_str1_y": {
+            "dtype": "float64",
+            "dims": [
+                "sad_packet_number"
+            ],
+            "attrs": {}
+        },
+        "/conditions/ancillary_data/attitudes/corrected_attitudes/estimate_id_3/innovation_str1_z": {
+            "dtype": "float64",
+            "dims": [
+                "sad_packet_number"
+            ],
+            "attrs": {}
+        },
+        "/conditions/ancillary_data/attitudes/corrected_attitudes/estimate_id_3/innovation_str2_x": {
+            "dtype": "float64",
+            "dims": [
+                "sad_packet_number"
+            ],
+            "attrs": {}
+        },
+        "/conditions/ancillary_data/attitudes/corrected_attitudes/estimate_id_3/innovation_str2_y": {
+            "dtype": "float64",
+            "dims": [
+                "sad_packet_number"
+            ],
+            "attrs": {}
+        },
+        "/conditions/ancillary_data/attitudes/corrected_attitudes/estimate_id_3/innovation_str2_z": {
+            "dtype": "float64",
+            "dims": [
+                "sad_packet_number"
+            ],
+            "attrs": {}
+        },
+        "/conditions/ancillary_data/attitudes/corrected_attitudes/estimate_id_3/inuse_flag_6": {
+            "dtype": "bool",
+            "dims": [
+                "sad_packet_number"
+            ],
+            "attrs": {}
+        },
+        "/conditions/ancillary_data/attitudes/corrected_attitudes/estimate_id_3/inuse_flag_7": {
+            "dtype": "bool",
+            "dims": [
+                "sad_packet_number"
+            ],
+            "attrs": {}
+        },
+        "/conditions/ancillary_data/attitudes/corrected_attitudes/estimate_id_4/gps_time": {
+            "dtype": "datetime64[us]",
+            "dims": [
+                "sad_packet_number"
+            ],
+            "attrs": {}
+        },
+        "/conditions/ancillary_data/attitudes/corrected_attitudes/estimate_id_4/quaternion_x": {
+            "dtype": "float64",
+            "dims": [
+                "sad_packet_number"
+            ],
+            "attrs": {}
+        },
+        "/conditions/ancillary_data/attitudes/corrected_attitudes/estimate_id_4/quaternion_y": {
+            "dtype": "float64",
+            "dims": [
+                "sad_packet_number"
+            ],
+            "attrs": {}
+        },
+        "/conditions/ancillary_data/attitudes/corrected_attitudes/estimate_id_4/quaternion_z": {
+            "dtype": "float64",
+            "dims": [
+                "sad_packet_number"
+            ],
+            "attrs": {}
+        },
+        "/conditions/ancillary_data/attitudes/corrected_attitudes/estimate_id_4/quaternion_s": {
+            "dtype": "float64",
+            "dims": [
+                "sad_packet_number"
+            ],
+            "attrs": {}
+        },
+        "/conditions/ancillary_data/attitudes/corrected_attitudes/estimate_id_4/quaternion_validity": {
+            "dtype": "uint8",
+            "dims": [
+                "sad_packet_number"
+            ],
+            "attrs": {}
+        },
+        "/conditions/ancillary_data/attitudes/corrected_attitudes/estimate_id_4/inuse_flag_1": {
+            "dtype": "uint8",
+            "dims": [
+                "sad_packet_number"
+            ],
+            "attrs": {}
+        },
+        "/conditions/ancillary_data/attitudes/corrected_attitudes/estimate_id_4/inuse_flag_2": {
+            "dtype": "uint8",
+            "dims": [
+                "sad_packet_number"
+            ],
+            "attrs": {}
+        },
+        "/conditions/ancillary_data/attitudes/corrected_attitudes/estimate_id_4/inuse_flag_3": {
+            "dtype": "uint8",
+            "dims": [
+                "sad_packet_number"
+            ],
+            "attrs": {}
+        },
+        "/conditions/ancillary_data/attitudes/corrected_attitudes/estimate_id_4/inuse_flag_4": {
+            "dtype": "uint8",
+            "dims": [
+                "sad_packet_number"
+            ],
+            "attrs": {}
+        },
+        "/conditions/ancillary_data/attitudes/corrected_attitudes/estimate_id_4/inuse_flag_5": {
+            "dtype": "uint8",
+            "dims": [
+                "sad_packet_number"
+            ],
+            "attrs": {}
+        },
+        "/conditions/ancillary_data/attitudes/corrected_attitudes/estimate_id_4/inuse_flag_8": {
+            "dtype": "uint8",
+            "dims": [
+                "sad_packet_number"
+            ],
+            "attrs": {}
+        },
+        "/conditions/ancillary_data/attitudes/corrected_attitudes/estimate_id_4/inuse_flag_9": {
+            "dtype": "uint8",
+            "dims": [
+                "sad_packet_number"
+            ],
+            "attrs": {}
+        },
+        "/conditions/ancillary_data/attitudes/corrected_attitudes/estimate_id_4/inuse_flag_10": {
+            "dtype": "uint8",
+            "dims": [
+                "sad_packet_number"
+            ],
+            "attrs": {}
+        },
+        "/conditions/ancillary_data/attitudes/corrected_attitudes/estimate_id_4/inuse_flag_11": {
+            "dtype": "uint8",
+            "dims": [
+                "sad_packet_number"
+            ],
+            "attrs": {}
+        },
+        "/conditions/ancillary_data/attitudes/corrected_attitudes/estimate_id_4/aocs_mode": {
+            "dtype": "uint8",
+            "dims": [
+                "sad_packet_number"
+            ],
+            "attrs": {}
+        },
+        "/conditions/ancillary_data/attitudes/corrected_attitudes/estimate_id_4/aocs_submode": {
+            "dtype": "uint8",
+            "dims": [
+                "sad_packet_number"
+            ],
+            "attrs": {}
+        },
+        "/conditions/ancillary_data/attitudes/corrected_attitudes/estimate_id_4/attitude_quality_indicator": {
+            "dtype": "<U13",
+            "dims": [
+                "sad_packet_number"
+            ],
+            "attrs": {}
+        },
+        "/conditions/ancillary_data/attitudes/corrected_attitudes/estimate_id_4/innovation_str1_x": {
+            "dtype": "float64",
+            "dims": [
+                "sad_packet_number"
+            ],
+            "attrs": {}
+        },
+        "/conditions/ancillary_data/attitudes/corrected_attitudes/estimate_id_4/innovation_str1_y": {
+            "dtype": "float64",
+            "dims": [
+                "sad_packet_number"
+            ],
+            "attrs": {}
+        },
+        "/conditions/ancillary_data/attitudes/corrected_attitudes/estimate_id_4/innovation_str1_z": {
+            "dtype": "float64",
+            "dims": [
+                "sad_packet_number"
+            ],
+            "attrs": {}
+        },
+        "/conditions/ancillary_data/attitudes/corrected_attitudes/estimate_id_4/innovation_str2_x": {
+            "dtype": "float64",
+            "dims": [
+                "sad_packet_number"
+            ],
+            "attrs": {}
+        },
+        "/conditions/ancillary_data/attitudes/corrected_attitudes/estimate_id_4/innovation_str2_y": {
+            "dtype": "float64",
+            "dims": [
+                "sad_packet_number"
+            ],
+            "attrs": {}
+        },
+        "/conditions/ancillary_data/attitudes/corrected_attitudes/estimate_id_4/innovation_str2_z": {
+            "dtype": "float64",
+            "dims": [
+                "sad_packet_number"
+            ],
+            "attrs": {}
+        },
+        "/conditions/ancillary_data/attitudes/corrected_attitudes/estimate_id_4/inuse_flag_6": {
+            "dtype": "bool",
+            "dims": [
+                "sad_packet_number"
+            ],
+            "attrs": {}
+        },
+        "/conditions/ancillary_data/attitudes/corrected_attitudes/estimate_id_4/inuse_flag_7": {
+            "dtype": "bool",
+            "dims": [
+                "sad_packet_number"
+            ],
+            "attrs": {}
+        },
+        "/conditions/ancillary_data/attitudes/corrected_attitudes/estimate_id_5/gps_time": {
+            "dtype": "datetime64[us]",
+            "dims": [
+                "sad_packet_number"
+            ],
+            "attrs": {}
+        },
+        "/conditions/ancillary_data/attitudes/corrected_attitudes/estimate_id_5/quaternion_x": {
+            "dtype": "float64",
+            "dims": [
+                "sad_packet_number"
+            ],
+            "attrs": {}
+        },
+        "/conditions/ancillary_data/attitudes/corrected_attitudes/estimate_id_5/quaternion_y": {
+            "dtype": "float64",
+            "dims": [
+                "sad_packet_number"
+            ],
+            "attrs": {}
+        },
+        "/conditions/ancillary_data/attitudes/corrected_attitudes/estimate_id_5/quaternion_z": {
+            "dtype": "float64",
+            "dims": [
+                "sad_packet_number"
+            ],
+            "attrs": {}
+        },
+        "/conditions/ancillary_data/attitudes/corrected_attitudes/estimate_id_5/quaternion_s": {
+            "dtype": "float64",
+            "dims": [
+                "sad_packet_number"
+            ],
+            "attrs": {}
+        },
+        "/conditions/ancillary_data/attitudes/corrected_attitudes/estimate_id_5/quaternion_validity": {
+            "dtype": "uint8",
+            "dims": [
+                "sad_packet_number"
+            ],
+            "attrs": {}
+        },
+        "/conditions/ancillary_data/attitudes/corrected_attitudes/estimate_id_5/inuse_flag_1": {
+            "dtype": "uint8",
+            "dims": [
+                "sad_packet_number"
+            ],
+            "attrs": {}
+        },
+        "/conditions/ancillary_data/attitudes/corrected_attitudes/estimate_id_5/inuse_flag_2": {
+            "dtype": "uint8",
+            "dims": [
+                "sad_packet_number"
+            ],
+            "attrs": {}
+        },
+        "/conditions/ancillary_data/attitudes/corrected_attitudes/estimate_id_5/inuse_flag_3": {
+            "dtype": "uint8",
+            "dims": [
+                "sad_packet_number"
+            ],
+            "attrs": {}
+        },
+        "/conditions/ancillary_data/attitudes/corrected_attitudes/estimate_id_5/inuse_flag_4": {
+            "dtype": "uint8",
+            "dims": [
+                "sad_packet_number"
+            ],
+            "attrs": {}
+        },
+        "/conditions/ancillary_data/attitudes/corrected_attitudes/estimate_id_5/inuse_flag_5": {
+            "dtype": "uint8",
+            "dims": [
+                "sad_packet_number"
+            ],
+            "attrs": {}
+        },
+        "/conditions/ancillary_data/attitudes/corrected_attitudes/estimate_id_5/inuse_flag_8": {
+            "dtype": "uint8",
+            "dims": [
+                "sad_packet_number"
+            ],
+            "attrs": {}
+        },
+        "/conditions/ancillary_data/attitudes/corrected_attitudes/estimate_id_5/inuse_flag_9": {
+            "dtype": "uint8",
+            "dims": [
+                "sad_packet_number"
+            ],
+            "attrs": {}
+        },
+        "/conditions/ancillary_data/attitudes/corrected_attitudes/estimate_id_5/inuse_flag_10": {
+            "dtype": "uint8",
+            "dims": [
+                "sad_packet_number"
+            ],
+            "attrs": {}
+        },
+        "/conditions/ancillary_data/attitudes/corrected_attitudes/estimate_id_5/inuse_flag_11": {
+            "dtype": "uint8",
+            "dims": [
+                "sad_packet_number"
+            ],
+            "attrs": {}
+        },
+        "/conditions/ancillary_data/attitudes/corrected_attitudes/estimate_id_5/aocs_mode": {
+            "dtype": "uint8",
+            "dims": [
+                "sad_packet_number"
+            ],
+            "attrs": {}
+        },
+        "/conditions/ancillary_data/attitudes/corrected_attitudes/estimate_id_5/aocs_submode": {
+            "dtype": "uint8",
+            "dims": [
+                "sad_packet_number"
+            ],
+            "attrs": {}
+        },
+        "/conditions/ancillary_data/attitudes/corrected_attitudes/estimate_id_5/attitude_quality_indicator": {
+            "dtype": "<U13",
+            "dims": [
+                "sad_packet_number"
+            ],
+            "attrs": {}
+        },
+        "/conditions/ancillary_data/attitudes/corrected_attitudes/estimate_id_5/innovation_str1_x": {
+            "dtype": "float64",
+            "dims": [
+                "sad_packet_number"
+            ],
+            "attrs": {}
+        },
+        "/conditions/ancillary_data/attitudes/corrected_attitudes/estimate_id_5/innovation_str1_y": {
+            "dtype": "float64",
+            "dims": [
+                "sad_packet_number"
+            ],
+            "attrs": {}
+        },
+        "/conditions/ancillary_data/attitudes/corrected_attitudes/estimate_id_5/innovation_str1_z": {
+            "dtype": "float64",
+            "dims": [
+                "sad_packet_number"
+            ],
+            "attrs": {}
+        },
+        "/conditions/ancillary_data/attitudes/corrected_attitudes/estimate_id_5/innovation_str2_x": {
+            "dtype": "float64",
+            "dims": [
+                "sad_packet_number"
+            ],
+            "attrs": {}
+        },
+        "/conditions/ancillary_data/attitudes/corrected_attitudes/estimate_id_5/innovation_str2_y": {
+            "dtype": "float64",
+            "dims": [
+                "sad_packet_number"
+            ],
+            "attrs": {}
+        },
+        "/conditions/ancillary_data/attitudes/corrected_attitudes/estimate_id_5/innovation_str2_z": {
+            "dtype": "float64",
+            "dims": [
+                "sad_packet_number"
+            ],
+            "attrs": {}
+        },
+        "/conditions/ancillary_data/attitudes/corrected_attitudes/estimate_id_5/inuse_flag_6": {
+            "dtype": "bool",
+            "dims": [
+                "sad_packet_number"
+            ],
+            "attrs": {}
+        },
+        "/conditions/ancillary_data/attitudes/corrected_attitudes/estimate_id_5/inuse_flag_7": {
+            "dtype": "bool",
+            "dims": [
+                "sad_packet_number"
+            ],
+            "attrs": {}
+        },
+        "/conditions/ancillary_data/attitudes/raw_attitudes/imu1/temperatures/time": {
+            "dtype": "datetime64[us]",
+            "dims": [
+                "pkt_hk"
+            ],
+            "attrs": {}
+        },
+        "/conditions/ancillary_data/attitudes/raw_attitudes/imu1/temperatures/validity": {
+            "dtype": "uint8",
+            "dims": [
+                "pkt_hk"
+            ],
+            "attrs": {}
+        },
+        "/conditions/ancillary_data/attitudes/raw_attitudes/imu1/temperatures/optical_source": {
+            "dtype": "float64",
+            "dims": [
+                "pkt_hk"
+            ],
+            "attrs": {
+                "units": {
+                    "required": false,
+                    "dont_look_under": false
+                }
+            }
+        },
+        "/conditions/ancillary_data/attitudes/raw_attitudes/imu1/temperatures/voltage_offset": {
+            "dtype": "float64",
+            "dims": [
+                "pkt_hk"
+            ],
+            "attrs": {
+                "units": {
+                    "required": false,
+                    "dont_look_under": false
+                }
+            }
+        },
+        "/conditions/ancillary_data/attitudes/raw_attitudes/imu1/temperatures/voltage": {
+            "dtype": "float64",
+            "dims": [
+                "pkt_hk"
+            ],
+            "attrs": {
+                "units": {
+                    "required": false,
+                    "dont_look_under": false
+                }
+            }
+        },
+        "/conditions/ancillary_data/attitudes/raw_attitudes/imu1/temperatures/board": {
+            "dtype": "float64",
+            "dims": [
+                "pkt_hk"
+            ],
+            "attrs": {
+                "units": {
+                    "required": false,
+                    "dont_look_under": false
+                }
+            }
+        },
+        "/conditions/ancillary_data/attitudes/raw_attitudes/imu1/temperatures/organiser": {
+            "dtype": "float64",
+            "dims": [
+                "pkt_hk"
+            ],
+            "attrs": {
+                "units": {
+                    "required": false,
+                    "dont_look_under": false
+                }
+            }
+        },
+        "/conditions/ancillary_data/attitudes/raw_attitudes/imu1/temperatures/sia": {
+            "dtype": "float64",
+            "dims": [
+                "pkt_hk"
+            ],
+            "attrs": {
+                "units": {
+                    "required": false,
+                    "dont_look_under": false
+                }
+            }
+        },
+        "/conditions/ancillary_data/attitudes/raw_attitudes/imu1/temperatures/acquisition": {
+            "dtype": "uint8",
+            "dims": [
+                "pkt_hk"
+            ],
+            "attrs": {}
+        },
+        "/conditions/ancillary_data/attitudes/raw_attitudes/imu2/temperatures/time": {
+            "dtype": "datetime64[us]",
+            "dims": [
+                "pkt_hk"
+            ],
+            "attrs": {}
+        },
+        "/conditions/ancillary_data/attitudes/raw_attitudes/imu2/temperatures/validity": {
+            "dtype": "uint8",
+            "dims": [
+                "pkt_hk"
+            ],
+            "attrs": {}
+        },
+        "/conditions/ancillary_data/attitudes/raw_attitudes/imu2/temperatures/optical_source": {
+            "dtype": "float64",
+            "dims": [
+                "pkt_hk"
+            ],
+            "attrs": {
+                "units": {
+                    "required": false,
+                    "dont_look_under": false
+                }
+            }
+        },
+        "/conditions/ancillary_data/attitudes/raw_attitudes/imu2/temperatures/voltage_offset": {
+            "dtype": "float64",
+            "dims": [
+                "pkt_hk"
+            ],
+            "attrs": {
+                "units": {
+                    "required": false,
+                    "dont_look_under": false
+                }
+            }
+        },
+        "/conditions/ancillary_data/attitudes/raw_attitudes/imu2/temperatures/voltage": {
+            "dtype": "float64",
+            "dims": [
+                "pkt_hk"
+            ],
+            "attrs": {
+                "units": {
+                    "required": false,
+                    "dont_look_under": false
+                }
+            }
+        },
+        "/conditions/ancillary_data/attitudes/raw_attitudes/imu2/temperatures/board": {
+            "dtype": "float64",
+            "dims": [
+                "pkt_hk"
+            ],
+            "attrs": {
+                "units": {
+                    "required": false,
+                    "dont_look_under": false
+                }
+            }
+        },
+        "/conditions/ancillary_data/attitudes/raw_attitudes/imu2/temperatures/organiser": {
+            "dtype": "float64",
+            "dims": [
+                "pkt_hk"
+            ],
+            "attrs": {
+                "units": {
+                    "required": false,
+                    "dont_look_under": false
+                }
+            }
+        },
+        "/conditions/ancillary_data/attitudes/raw_attitudes/imu2/temperatures/sia": {
+            "dtype": "float64",
+            "dims": [
+                "pkt_hk"
+            ],
+            "attrs": {
+                "units": {
+                    "required": false,
+                    "dont_look_under": false
+                }
+            }
+        },
+        "/conditions/ancillary_data/attitudes/raw_attitudes/imu2/temperatures/acquisition": {
+            "dtype": "uint8",
+            "dims": [
+                "pkt_hk"
+            ],
+            "attrs": {}
+        },
+        "/conditions/ancillary_data/attitudes/raw_attitudes/imu3/temperatures/time": {
+            "dtype": "datetime64[us]",
+            "dims": [
+                "pkt_hk"
+            ],
+            "attrs": {}
+        },
+        "/conditions/ancillary_data/attitudes/raw_attitudes/imu3/temperatures/validity": {
+            "dtype": "uint8",
+            "dims": [
+                "pkt_hk"
+            ],
+            "attrs": {}
+        },
+        "/conditions/ancillary_data/attitudes/raw_attitudes/imu3/temperatures/optical_source": {
+            "dtype": "float64",
+            "dims": [
+                "pkt_hk"
+            ],
+            "attrs": {
+                "units": {
+                    "required": false,
+                    "dont_look_under": false
+                }
+            }
+        },
+        "/conditions/ancillary_data/attitudes/raw_attitudes/imu3/temperatures/voltage_offset": {
+            "dtype": "float64",
+            "dims": [
+                "pkt_hk"
+            ],
+            "attrs": {
+                "units": {
+                    "required": false,
+                    "dont_look_under": false
+                }
+            }
+        },
+        "/conditions/ancillary_data/attitudes/raw_attitudes/imu3/temperatures/voltage": {
+            "dtype": "float64",
+            "dims": [
+                "pkt_hk"
+            ],
+            "attrs": {
+                "units": {
+                    "required": false,
+                    "dont_look_under": false
+                }
+            }
+        },
+        "/conditions/ancillary_data/attitudes/raw_attitudes/imu3/temperatures/board": {
+            "dtype": "float64",
+            "dims": [
+                "pkt_hk"
+            ],
+            "attrs": {
+                "units": {
+                    "required": false,
+                    "dont_look_under": false
+                }
+            }
+        },
+        "/conditions/ancillary_data/attitudes/raw_attitudes/imu3/temperatures/organiser": {
+            "dtype": "float64",
+            "dims": [
+                "pkt_hk"
+            ],
+            "attrs": {
+                "units": {
+                    "required": false,
+                    "dont_look_under": false
+                }
+            }
+        },
+        "/conditions/ancillary_data/attitudes/raw_attitudes/imu3/temperatures/sia": {
+            "dtype": "float64",
+            "dims": [
+                "pkt_hk"
+            ],
+            "attrs": {
+                "units": {
+                    "required": false,
+                    "dont_look_under": false
+                }
+            }
+        },
+        "/conditions/ancillary_data/attitudes/raw_attitudes/imu3/temperatures/acquisition": {
+            "dtype": "uint8",
+            "dims": [
+                "pkt_hk"
+            ],
+            "attrs": {}
+        },
+        "/conditions/ancillary_data/attitudes/raw_attitudes/imu4/temperatures/time": {
+            "dtype": "datetime64[us]",
+            "dims": [
+                "pkt_hk"
+            ],
+            "attrs": {}
+        },
+        "/conditions/ancillary_data/attitudes/raw_attitudes/imu4/temperatures/validity": {
+            "dtype": "uint8",
+            "dims": [
+                "pkt_hk"
+            ],
+            "attrs": {}
+        },
+        "/conditions/ancillary_data/attitudes/raw_attitudes/imu4/temperatures/optical_source": {
+            "dtype": "float64",
+            "dims": [
+                "pkt_hk"
+            ],
+            "attrs": {
+                "units": {
+                    "required": false,
+                    "dont_look_under": false
+                }
+            }
+        },
+        "/conditions/ancillary_data/attitudes/raw_attitudes/imu4/temperatures/voltage_offset": {
+            "dtype": "float64",
+            "dims": [
+                "pkt_hk"
+            ],
+            "attrs": {
+                "units": {
+                    "required": false,
+                    "dont_look_under": false
+                }
+            }
+        },
+        "/conditions/ancillary_data/attitudes/raw_attitudes/imu4/temperatures/board": {
+            "dtype": "float64",
+            "dims": [
+                "pkt_hk"
+            ],
+            "attrs": {
+                "units": {
+                    "required": false,
+                    "dont_look_under": false
+                }
+            }
+        },
+        "/conditions/ancillary_data/attitudes/raw_attitudes/imu4/temperatures/organiser": {
+            "dtype": "float64",
+            "dims": [
+                "pkt_hk"
+            ],
+            "attrs": {
+                "units": {
+                    "required": false,
+                    "dont_look_under": false
+                }
+            }
+        },
+        "/conditions/ancillary_data/attitudes/raw_attitudes/imu4/temperatures/sia": {
+            "dtype": "float64",
+            "dims": [
+                "pkt_hk"
+            ],
+            "attrs": {
+                "units": {
+                    "required": false,
+                    "dont_look_under": false
+                }
+            }
+        },
+        "/conditions/ancillary_data/attitudes/raw_attitudes/imu4/temperatures/acquisition": {
+            "dtype": "uint8",
+            "dims": [
+                "pkt_hk"
+            ],
+            "attrs": {}
+        },
+        "/conditions/ancillary_data/attitudes/raw_attitudes/status_and_health_data/str1/opt_mode": {
+            "dtype": "<U11",
+            "dims": [
+                "sad_packet_number"
+            ],
+            "attrs": {}
+        },
+        "/conditions/ancillary_data/attitudes/raw_attitudes/status_and_health_data/str1/tec_mode": {
+            "dtype": "<U17",
+            "dims": [
+                "sad_packet_number"
+            ],
+            "attrs": {}
+        },
+        "/conditions/ancillary_data/attitudes/raw_attitudes/status_and_health_data/str1/sync_source": {
+            "dtype": "<U9",
+            "dims": [
+                "sad_packet_number"
+            ],
+            "attrs": {}
+        },
+        "/conditions/ancillary_data/attitudes/raw_attitudes/status_and_health_data/str1/att_result": {
+            "dtype": "<U16",
+            "dims": [
+                "sad_packet_number"
+            ],
+            "attrs": {}
+        },
+        "/conditions/ancillary_data/attitudes/raw_attitudes/status_and_health_data/str1/id_result": {
+            "dtype": "<U16",
+            "dims": [
+                "sad_packet_number"
+            ],
+            "attrs": {}
+        },
+        "/conditions/ancillary_data/attitudes/raw_attitudes/status_and_health_data/str1/target": {
+            "dtype": "uint16",
+            "dims": [
+                "sad_packet_number"
+            ],
+            "attrs": {
+                "units": {
+                    "required": false,
+                    "dont_look_under": false
+                }
+            }
+        },
+        "/conditions/ancillary_data/attitudes/raw_attitudes/status_and_health_data/str1/detector": {
+            "dtype": "int16",
+            "dims": [
+                "sad_packet_number"
+            ],
+            "attrs": {
+                "units": {
+                    "required": false,
+                    "dont_look_under": false
+                }
+            }
+        },
+        "/conditions/ancillary_data/attitudes/raw_attitudes/status_and_health_data/str1/optics": {
+            "dtype": "int16",
+            "dims": [
+                "sad_packet_number"
+            ],
+            "attrs": {
+                "units": {
+                    "required": false,
+                    "dont_look_under": false
+                }
+            }
+        },
+        "/conditions/ancillary_data/attitudes/raw_attitudes/status_and_health_data/str1/housing": {
+            "dtype": "uint16",
+            "dims": [
+                "sad_packet_number"
+            ],
+            "attrs": {
+                "units": {
+                    "required": false,
+                    "dont_look_under": false
+                }
+            }
+        },
+        "/conditions/ancillary_data/attitudes/raw_attitudes/status_and_health_data/str1/seconds_since_time_sync": {
+            "dtype": "uint8",
+            "dims": [
+                "sad_packet_number"
+            ],
+            "attrs": {
+                "units": {
+                    "required": false,
+                    "dont_look_under": false
+                }
+            }
+        },
+        "/conditions/ancillary_data/attitudes/raw_attitudes/status_and_health_data/str1/trackable_stars": {
+            "dtype": "uint8",
+            "dims": [
+                "sad_packet_number"
+            ],
+            "attrs": {}
+        },
+        "/conditions/ancillary_data/attitudes/raw_attitudes/status_and_health_data/str1/tracked_stars": {
+            "dtype": "uint8",
+            "dims": [
+                "sad_packet_number"
+            ],
+            "attrs": {}
+        },
+        "/conditions/ancillary_data/attitudes/raw_attitudes/status_and_health_data/str1/identified_stars": {
+            "dtype": "uint8",
+            "dims": [
+                "sad_packet_number"
+            ],
+            "attrs": {}
+        },
+        "/conditions/ancillary_data/attitudes/raw_attitudes/status_and_health_data/str1/used_stars": {
+            "dtype": "uint8",
+            "dims": [
+                "sad_packet_number"
+            ],
+            "attrs": {}
+        },
+        "/conditions/ancillary_data/attitudes/raw_attitudes/status_and_health_data/str2/opt_mode": {
+            "dtype": "<U11",
+            "dims": [
+                "sad_packet_number"
+            ],
+            "attrs": {}
+        },
+        "/conditions/ancillary_data/attitudes/raw_attitudes/status_and_health_data/str2/tec_mode": {
+            "dtype": "<U17",
+            "dims": [
+                "sad_packet_number"
+            ],
+            "attrs": {}
+        },
+        "/conditions/ancillary_data/attitudes/raw_attitudes/status_and_health_data/str2/sync_source": {
+            "dtype": "<U9",
+            "dims": [
+                "sad_packet_number"
+            ],
+            "attrs": {}
+        },
+        "/conditions/ancillary_data/attitudes/raw_attitudes/status_and_health_data/str2/att_result": {
+            "dtype": "<U16",
+            "dims": [
+                "sad_packet_number"
+            ],
+            "attrs": {}
+        },
+        "/conditions/ancillary_data/attitudes/raw_attitudes/status_and_health_data/str2/id_result": {
+            "dtype": "<U16",
+            "dims": [
+                "sad_packet_number"
+            ],
+            "attrs": {}
+        },
+        "/conditions/ancillary_data/attitudes/raw_attitudes/status_and_health_data/str2/target": {
+            "dtype": "uint16",
+            "dims": [
+                "sad_packet_number"
+            ],
+            "attrs": {
+                "units": {
+                    "required": false,
+                    "dont_look_under": false
+                }
+            }
+        },
+        "/conditions/ancillary_data/attitudes/raw_attitudes/status_and_health_data/str2/detector": {
+            "dtype": "int16",
+            "dims": [
+                "sad_packet_number"
+            ],
+            "attrs": {
+                "units": {
+                    "required": false,
+                    "dont_look_under": false
+                }
+            }
+        },
+        "/conditions/ancillary_data/attitudes/raw_attitudes/status_and_health_data/str2/optics": {
+            "dtype": "int16",
+            "dims": [
+                "sad_packet_number"
+            ],
+            "attrs": {
+                "units": {
+                    "required": false,
+                    "dont_look_under": false
+                }
+            }
+        },
+        "/conditions/ancillary_data/attitudes/raw_attitudes/status_and_health_data/str2/housing": {
+            "dtype": "uint16",
+            "dims": [
+                "sad_packet_number"
+            ],
+            "attrs": {
+                "units": {
+                    "required": false,
+                    "dont_look_under": false
+                }
+            }
+        },
+        "/conditions/ancillary_data/attitudes/raw_attitudes/status_and_health_data/str2/seconds_since_time_sync": {
+            "dtype": "uint8",
+            "dims": [
+                "sad_packet_number"
+            ],
+            "attrs": {
+                "units": {
+                    "required": false,
+                    "dont_look_under": false
+                }
+            }
+        },
+        "/conditions/ancillary_data/attitudes/raw_attitudes/status_and_health_data/str2/trackable_stars": {
+            "dtype": "uint8",
+            "dims": [
+                "sad_packet_number"
+            ],
+            "attrs": {}
+        },
+        "/conditions/ancillary_data/attitudes/raw_attitudes/status_and_health_data/str2/tracked_stars": {
+            "dtype": "uint8",
+            "dims": [
+                "sad_packet_number"
+            ],
+            "attrs": {}
+        },
+        "/conditions/ancillary_data/attitudes/raw_attitudes/status_and_health_data/str2/identified_stars": {
+            "dtype": "uint8",
+            "dims": [
+                "sad_packet_number"
+            ],
+            "attrs": {}
+        },
+        "/conditions/ancillary_data/attitudes/raw_attitudes/status_and_health_data/str2/used_stars": {
+            "dtype": "uint8",
+            "dims": [
+                "sad_packet_number"
+            ],
+            "attrs": {}
+        },
+        "/conditions/ancillary_data/attitudes/raw_attitudes/status_and_health_data/str3/opt_mode": {
+            "dtype": "<U11",
+            "dims": [
+                "sad_packet_number"
+            ],
+            "attrs": {}
+        },
+        "/conditions/ancillary_data/attitudes/raw_attitudes/status_and_health_data/str3/tec_mode": {
+            "dtype": "<U17",
+            "dims": [
+                "sad_packet_number"
+            ],
+            "attrs": {}
+        },
+        "/conditions/ancillary_data/attitudes/raw_attitudes/status_and_health_data/str3/sync_source": {
+            "dtype": "<U9",
+            "dims": [
+                "sad_packet_number"
+            ],
+            "attrs": {}
+        },
+        "/conditions/ancillary_data/attitudes/raw_attitudes/status_and_health_data/str3/att_result": {
+            "dtype": "<U16",
+            "dims": [
+                "sad_packet_number"
+            ],
+            "attrs": {}
+        },
+        "/conditions/ancillary_data/attitudes/raw_attitudes/status_and_health_data/str3/id_result": {
+            "dtype": "<U16",
+            "dims": [
+                "sad_packet_number"
+            ],
+            "attrs": {}
+        },
+        "/conditions/ancillary_data/attitudes/raw_attitudes/status_and_health_data/str3/target": {
+            "dtype": "uint16",
+            "dims": [
+                "sad_packet_number"
+            ],
+            "attrs": {
+                "units": {
+                    "required": false,
+                    "dont_look_under": false
+                }
+            }
+        },
+        "/conditions/ancillary_data/attitudes/raw_attitudes/status_and_health_data/str3/detector": {
+            "dtype": "int16",
+            "dims": [
+                "sad_packet_number"
+            ],
+            "attrs": {
+                "units": {
+                    "required": false,
+                    "dont_look_under": false
+                }
+            }
+        },
+        "/conditions/ancillary_data/attitudes/raw_attitudes/status_and_health_data/str3/optics": {
+            "dtype": "int16",
+            "dims": [
+                "sad_packet_number"
+            ],
+            "attrs": {
+                "units": {
+                    "required": false,
+                    "dont_look_under": false
+                }
+            }
+        },
+        "/conditions/ancillary_data/attitudes/raw_attitudes/status_and_health_data/str3/housing": {
+            "dtype": "uint16",
+            "dims": [
+                "sad_packet_number"
+            ],
+            "attrs": {
+                "units": {
+                    "required": false,
+                    "dont_look_under": false
+                }
+            }
+        },
+        "/conditions/ancillary_data/attitudes/raw_attitudes/status_and_health_data/str3/seconds_since_time_sync": {
+            "dtype": "uint8",
+            "dims": [
+                "sad_packet_number"
+            ],
+            "attrs": {
+                "units": {
+                    "required": false,
+                    "dont_look_under": false
+                }
+            }
+        },
+        "/conditions/ancillary_data/attitudes/raw_attitudes/status_and_health_data/str3/trackable_stars": {
+            "dtype": "uint8",
+            "dims": [
+                "sad_packet_number"
+            ],
+            "attrs": {}
+        },
+        "/conditions/ancillary_data/attitudes/raw_attitudes/status_and_health_data/str3/tracked_stars": {
+            "dtype": "uint8",
+            "dims": [
+                "sad_packet_number"
+            ],
+            "attrs": {}
+        },
+        "/conditions/ancillary_data/attitudes/raw_attitudes/status_and_health_data/str3/identified_stars": {
+            "dtype": "uint8",
+            "dims": [
+                "sad_packet_number"
+            ],
+            "attrs": {}
+        },
+        "/conditions/ancillary_data/attitudes/raw_attitudes/status_and_health_data/str3/used_stars": {
+            "dtype": "uint8",
+            "dims": [
+                "sad_packet_number"
+            ],
+            "attrs": {}
+        },
+        "/conditions/ancillary_data/attitudes/raw_attitudes/attitude_data/str1/quaternion_x": {
+            "dtype": "float64",
+            "dims": [
+                "sad_packet_number"
+            ],
+            "attrs": {}
+        },
+        "/conditions/ancillary_data/attitudes/raw_attitudes/attitude_data/str1/quaternion_y": {
+            "dtype": "float64",
+            "dims": [
+                "sad_packet_number"
+            ],
+            "attrs": {}
+        },
+        "/conditions/ancillary_data/attitudes/raw_attitudes/attitude_data/str1/quaternion_z": {
+            "dtype": "float64",
+            "dims": [
+                "sad_packet_number"
+            ],
+            "attrs": {}
+        },
+        "/conditions/ancillary_data/attitudes/raw_attitudes/attitude_data/str1/angular_rate_x": {
+            "dtype": "float64",
+            "dims": [
+                "sad_packet_number"
+            ],
+            "attrs": {
+                "units": {
+                    "required": false,
+                    "dont_look_under": false
+                }
+            }
+        },
+        "/conditions/ancillary_data/attitudes/raw_attitudes/attitude_data/str1/angular_rate_y": {
+            "dtype": "float64",
+            "dims": [
+                "sad_packet_number"
+            ],
+            "attrs": {
+                "units": {
+                    "required": false,
+                    "dont_look_under": false
+                }
+            }
+        },
+        "/conditions/ancillary_data/attitudes/raw_attitudes/attitude_data/str1/angular_rate_z": {
+            "dtype": "float64",
+            "dims": [
+                "sad_packet_number"
+            ],
+            "attrs": {
+                "units": {
+                    "required": false,
+                    "dont_look_under": false
+                }
+            }
+        },
+        "/conditions/ancillary_data/attitudes/raw_attitudes/attitude_data/str1/julian_date": {
+            "dtype": "uint16",
+            "dims": [
+                "sad_packet_number"
+            ],
+            "attrs": {}
+        },
+        "/conditions/ancillary_data/attitudes/raw_attitudes/attitude_data/str1/validity_rate": {
+            "dtype": "uint8",
+            "dims": [
+                "sad_packet_number"
+            ],
+            "attrs": {}
+        },
+        "/conditions/ancillary_data/attitudes/raw_attitudes/attitude_data/str1/attitude_quality": {
+            "dtype": "<U10",
+            "dims": [
+                "sad_packet_number"
+            ],
+            "attrs": {}
+        },
+        "/conditions/ancillary_data/attitudes/raw_attitudes/attitude_data/str1/rate_quality": {
+            "dtype": "<U13",
+            "dims": [
+                "sad_packet_number"
+            ],
+            "attrs": {}
+        },
+        "/conditions/ancillary_data/attitudes/raw_attitudes/attitude_data/str1/gps_time": {
+            "dtype": "datetime64[us]",
+            "dims": [
+                "sad_packet_number"
+            ],
+            "attrs": {}
+        },
+        "/conditions/ancillary_data/attitudes/raw_attitudes/attitude_data/str2/quaternion_x": {
+            "dtype": "float64",
+            "dims": [
+                "sad_packet_number"
+            ],
+            "attrs": {}
+        },
+        "/conditions/ancillary_data/attitudes/raw_attitudes/attitude_data/str2/quaternion_y": {
+            "dtype": "float64",
+            "dims": [
+                "sad_packet_number"
+            ],
+            "attrs": {}
+        },
+        "/conditions/ancillary_data/attitudes/raw_attitudes/attitude_data/str2/quaternion_z": {
+            "dtype": "float64",
+            "dims": [
+                "sad_packet_number"
+            ],
+            "attrs": {}
+        },
+        "/conditions/ancillary_data/attitudes/raw_attitudes/attitude_data/str2/angular_rate_x": {
+            "dtype": "float64",
+            "dims": [
+                "sad_packet_number"
+            ],
+            "attrs": {
+                "units": {
+                    "required": false,
+                    "dont_look_under": false
+                }
+            }
+        },
+        "/conditions/ancillary_data/attitudes/raw_attitudes/attitude_data/str2/angular_rate_y": {
+            "dtype": "float64",
+            "dims": [
+                "sad_packet_number"
+            ],
+            "attrs": {
+                "units": {
+                    "required": false,
+                    "dont_look_under": false
+                }
+            }
+        },
+        "/conditions/ancillary_data/attitudes/raw_attitudes/attitude_data/str2/angular_rate_z": {
+            "dtype": "float64",
+            "dims": [
+                "sad_packet_number"
+            ],
+            "attrs": {
+                "units": {
+                    "required": false,
+                    "dont_look_under": false
+                }
+            }
+        },
+        "/conditions/ancillary_data/attitudes/raw_attitudes/attitude_data/str2/julian_date": {
+            "dtype": "uint16",
+            "dims": [
+                "sad_packet_number"
+            ],
+            "attrs": {}
+        },
+        "/conditions/ancillary_data/attitudes/raw_attitudes/attitude_data/str2/validity_rate": {
+            "dtype": "uint8",
+            "dims": [
+                "sad_packet_number"
+            ],
+            "attrs": {}
+        },
+        "/conditions/ancillary_data/attitudes/raw_attitudes/attitude_data/str2/attitude_quality": {
+            "dtype": "<U10",
+            "dims": [
+                "sad_packet_number"
+            ],
+            "attrs": {}
+        },
+        "/conditions/ancillary_data/attitudes/raw_attitudes/attitude_data/str2/rate_quality": {
+            "dtype": "<U13",
+            "dims": [
+                "sad_packet_number"
+            ],
+            "attrs": {}
+        },
+        "/conditions/ancillary_data/attitudes/raw_attitudes/attitude_data/str2/gps_time": {
+            "dtype": "datetime64[us]",
+            "dims": [
+                "sad_packet_number"
+            ],
+            "attrs": {}
+        }
+    },
+    "attrs": {
+        "other_metadata/eopf_category": {
+            "value_regex": "eocontainer|eoproduct"
+        },
+        "stac_discovery/type": {},
+        "stac_discovery/stac_version": {},
+        "stac_discovery/stac_extensions": {},
+        "stac_discovery/id": {},
+        "stac_discovery/properties/platform": {},
+        "stac_discovery/properties/providers": {},
+        "stac_discovery/properties/datetime": {},
+        "stac_discovery/properties/start_datetime": {},
+        "stac_discovery/properties/end_datetime": {},
+        "stac_discovery/properties/created": {},
+        "stac_discovery/properties/sat:absolute_orbit": {},
+        "stac_discovery/properties/product:timeliness_category": {},
+        "stac_discovery/properties/product:timeliness": {},
+        "stac_discovery/properties/eopf:instrument_mode": {},
+        "stac_discovery/properties/processing:level": {},
+        "stac_discovery/properties/product:type": {},
+        "stac_discovery/properties/instruments": {},
+        "stac_discovery/properties/constellation": {},
+        "stac_discovery/properties/processing:version": {},
+        "stac_discovery/properties/sat:relative_orbit": {},
+        "stac_discovery/properties/sat:orbit_cycle": {},
+        "stac_discovery/links": {},
+        "stac_discovery/assets/isp/href": {},
+        "stac_discovery/assets/isp/title": {},
+        "stac_discovery/assets/packet_data_length/href": {},
+        "stac_discovery/assets/packet_data_length/title": {},
+        "processing_history": {
+            "required": false,
+            "dont_look_under": true
+        },
+        "stac_discovery/properties/processing:software": {
+            "required": false,
+            "dont_look_under": true
+        }
+    }
+}

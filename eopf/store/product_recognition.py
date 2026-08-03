@@ -115,6 +115,9 @@ class EOS01IPFProductRecognition(EOProductRecognition):
         if not product_path.basename.startswith("S1"):
             # no point in checking products that are not Sentinel-1
             return False
+        if "OCN" not in product_path.basename:
+            # only L2 products should be recognized
+            return False
         mode, ipf_version = self.get_mode_and_ipf_version(product_path)
         if mode is None or ipf_version is None:
             return False

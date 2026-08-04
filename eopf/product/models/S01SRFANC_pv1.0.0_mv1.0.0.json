@@ -1,6 +1,7 @@
 {
     "product_type": "S01SRFANC",
     "model_version": "1.0.0",
+    "processing_version": "1.0.0",
     "sub_products": {
         "S01SRFANC_20200901T031604_00001_C2016_T000_00661_HH.zarr": {
             "product_type": "S01SRFANC",

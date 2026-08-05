@@ -25,7 +25,7 @@ dependencies = [
     "deepdiff >=8.6.1", # deps-sec
     "msgpack >=1.2.1", # deps-sec GHSA-6v7p-g79w-8964
     "setuptools >=78.1.1",
-    "python-dotenv",
+    "python-dotenv >=1, <2",
     "pydantic >=2, <3",
     "Jinja2 >=3",
     "beautifulsoup4 >=4",

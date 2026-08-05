@@ -1,5 +1,5 @@
 #
-# Copyright (C) 2026 CS Group
+# Copyright 2026 CS - SOPRA STERIA
 #
 # Licensed under the Apache License, Version 2.0 (the "License");
 # you may not use this file except in compliance with the License.
@@ -24,7 +24,8 @@ from __future__ import annotations
 
 import ctypes
 import logging
-from typing import TYPE_CHECKING, Any, List, Optional, Sequence
+from collections.abc import Sequence
+from typing import TYPE_CHECKING, Any
 
 import numpy as np
 from numpy._typing import NDArray
@@ -80,9 +81,9 @@ def _load_chunk(
     sl: slice,
     shape: tuple[int],
     output_type: Any,
-    packet_length_bytes: List[Any],
-    mask: Optional[Any],
-    shift: Optional[Any],
+    packet_length_bytes: list[Any],
+    mask: Any | None,
+    shift: Any | None,
     dtype: Any = np.dtype("B"),
 ) -> Any:
     with url.open("rb") as f:
@@ -151,7 +152,7 @@ class MultipleFileMemMap:
         packet_length_stop_position_bytes : stop position of the packet length information
         """
         # packet length for writing only
-        self._size: Optional[int] = None
+        self._size: int | None = None
         self._packet_offset_bytes: Any = None
         self._packet_length_bytes: Any = 0
         self._builtin_open = open
@@ -239,8 +240,8 @@ class MultipleFileMemMap:
                 with url.open("rb") as f:
                     bytes_read = f.read()
                     self._buffer = np.frombuffer(bytes_read, np.dtype("B"))
-            except IOError as e:
-                raise IOError(f"Error While Opening {url}, {e}!") from e
+            except OSError as e:
+                raise OSError(f"Error While Opening {url}, {e}!") from e
 
             self._n_packets_per_file[url] = 0
             self._packet_length_per_file_bytes[url] = np.zeros(self._incr_step, dtype="uint16")
@@ -264,10 +265,10 @@ class MultipleFileMemMap:
                             k + self._packet_length_start_position_bytes : k + self._packet_length_stop_position_bytes
                         ],
                         "big",
-                    )  # noqa
+                    )
                     + self._ancillary_header_bytes
                     + self._primary_header_bytes
-                    + 1  # noqa
+                    + 1
                 )
                 k += int(self._packet_length_per_file_bytes[url][self._n_packets_per_file[url]])
                 self._n_packets_per_file[url] += 1
@@ -290,8 +291,8 @@ class MultipleFileMemMap:
                 # FIXME : how to handle back conversion with multiple files
                 with self.urls[0].open("wb") as f:
                     self._buffer.tofile(f)
-            except IOError as e:
-                raise IOError(f"Error While Opening {self.urls[0]}, {e}!") from e
+            except OSError as e:
+                raise OSError(f"Error While Opening {self.urls[0]}, {e}!") from e
 
     def parse_key(self, offset_in_bits: int, length_in_bits: int, output_type: Any) -> Array:
         """
@@ -348,7 +349,7 @@ class MultipleFileMemMap:
         dask, da = _dask_modules()
         nb_packet_cache: int = EOConfiguration()[PACKET_CACHE_SIZE_PARAM_NAME]
         chunk_delayed_loader = dask.delayed(_load_chunk)
-        chunks: List[Any] = []
+        chunks: list[Any] = []
         output_packets = self._n_packets
         shape_one = (output_packets,)
         start_byte = offset_in_bits // 8
@@ -437,7 +438,7 @@ class MultipleFileMemMap:
         dask, da = _dask_modules()
         nb_packet_cache: int = EOConfiguration()[PACKET_CACHE_SIZE_PARAM_NAME]
         chunk_delayed_loader = dask.delayed(_load_chunk)
-        chunks: List[Any] = []
+        chunks: list[Any] = []
         start_byte = offset_in_bits // 8
         end_byte = length_in_bits // 8 + start_byte
         count_byte = end_byte - start_byte
@@ -492,7 +493,7 @@ class MultipleFileMemMap:
         dask, da = _dask_modules()
         nb_packet_cache: int = EOConfiguration()[PACKET_CACHE_SIZE_PARAM_NAME]
         chunk_delayed_loader = dask.delayed(_load_chunk)
-        chunks: List[Any] = []
+        chunks: list[Any] = []
         start_byte = int(offset_in_bits // 8)
         # compute max packet size for output size
         max_packet_length = 0
@@ -556,7 +557,7 @@ class MultipleFileMemMap:
         None
         """
         if self._buffer is None:
-            raise IOError("Buffer is not initialized !")
+            raise OSError("Buffer is not initialized !")
 
         if isinstance(parameter, np.ndarray):
             if parameter.size == 0 and length_in_bits != 0:
@@ -613,7 +614,7 @@ class MultipleFileMemMap:
             for k in range(self._n_packets):
                 offset_byte = int(self._packet_offset_bytes[k]) + start_byte
                 if output_type == "float":
-                    self._buffer[offset_byte : offset_byte + count_byte] |= np.frombuffer(  # noqa
+                    self._buffer[offset_byte : offset_byte + count_byte] |= np.frombuffer(
                         int(
                             np.frombuffer(ctypes.c_float(parameter[k]), "uint32") << shift,
                         ).to_bytes(
@@ -625,7 +626,7 @@ class MultipleFileMemMap:
                         0,
                     )
                 elif output_type == "double":
-                    self._buffer[offset_byte : offset_byte + count_byte] |= np.frombuffer(  # noqa
+                    self._buffer[offset_byte : offset_byte + count_byte] |= np.frombuffer(
                         int(
                             np.frombuffer(ctypes.c_double(parameter[k]), "uint64") << shift,
                         ).to_bytes(
@@ -637,7 +638,7 @@ class MultipleFileMemMap:
                         0,
                     )
                 elif output_type == "uint64":
-                    self._buffer[offset_byte : offset_byte + count_byte] |= np.frombuffer(  # noqa
+                    self._buffer[offset_byte : offset_byte + count_byte] |= np.frombuffer(
                         int(
                             np.frombuffer(ctypes.c_uint64(parameter[k]), "uint64") << shift,
                         ).to_bytes(
@@ -649,7 +650,7 @@ class MultipleFileMemMap:
                         0,
                     )
                 else:
-                    self._buffer[offset_byte : offset_byte + count_byte] |= np.frombuffer(  # noqa
+                    self._buffer[offset_byte : offset_byte + count_byte] |= np.frombuffer(
                         int(parameter[k] << shift).to_bytes(count_byte, "big"),
                         "uint8",
                         count_byte,
@@ -702,7 +703,7 @@ class MultipleFileMemMap:
             0,
         )
         offset_byte = int(self._packet_offset_bytes[0]) + start_byte
-        self._buffer[offset_byte : offset_byte + count_byte] |= param  # noqa
+        self._buffer[offset_byte : offset_byte + count_byte] |= param
 
     def _write_bytearray(self, offset_in_bits: int, length_in_bits: int, parameter: NDArray[Any]) -> None:
         if parameter.ndim != 2:
@@ -712,7 +713,7 @@ class MultipleFileMemMap:
         count_byte = end_byte - start_byte
         for k in range(self._n_packets):
             offset_byte = int(self._packet_offset_bytes[k]) + start_byte
-            self._buffer[offset_byte : offset_byte + count_byte] = parameter[k, 0:count_byte]  # noqa
+            self._buffer[offset_byte : offset_byte + count_byte] = parameter[k, 0:count_byte]
 
     def _write_var_bytearray(self, offset_in_bits: int, parameter: NDArray[Any]) -> None:
         if parameter.ndim != 2:
@@ -722,7 +723,7 @@ class MultipleFileMemMap:
             end_byte = int(self._packet_length_bytes[k])
             offset_byte = int(self._packet_offset_bytes[k]) + start_byte
             count_byte = end_byte - start_byte
-            self._buffer[offset_byte : offset_byte + count_byte] = parameter[k, 0:count_byte]  # noqa
+            self._buffer[offset_byte : offset_byte + count_byte] = parameter[k, 0:count_byte]
 
 
 class MemMap(MultipleFileMemMap):
@@ -769,7 +770,7 @@ class FixedMemMap(MultipleFileMemMap):
             packet_length_start_position_bytes=0,
             packet_length_stop_position_bytes=0,
         )
-        self._size: Optional[int] = None
+        self._size: int | None = None
         if hasattr(self, "url"):
             return
         self.url: AnyPath = AnyPath.cast(url)
@@ -797,8 +798,8 @@ class FixedMemMap(MultipleFileMemMap):
 
         try:
             self._size = int(self.url.info()["size"])
-        except IOError as e:
-            raise IOError(f"Error While Opening {self.url}, {e}!") from e
+        except OSError as e:
+            raise OSError(f"Error While Opening {self.url}, {e}!") from e
 
         if self._size % self.fixed_packet_length_bytes != 0:
             logger.warning(

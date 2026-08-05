@@ -1,5 +1,5 @@
 #
-# Copyright (C) 2026 CS Group
+# Copyright 2026 CS - SOPRA STERIA
 #
 # Licensed under the Apache License, Version 2.0 (the "License");
 # you may not use this file except in compliance with the License.
@@ -29,9 +29,10 @@ from abc import ABC
 from contextlib import ExitStack
 from dataclasses import dataclass
 from pathlib import Path
-from typing import TYPE_CHECKING, Any, List, Optional, Union
+from typing import TYPE_CHECKING, Any
 
 from eopf import EOConfiguration, __version__
+from eopf.common.execution_status import reset_execution_status
 from eopf.config.secrets_manager import SecretsManager
 from eopf.exceptions.errors import TriggeringConfigurationError, TriggerInvalidWorkflow
 from eopf.logging import (
@@ -57,6 +58,8 @@ from eopf.triggering.parsers import (
     ExternalModulesSection,
     GeneralConfigurationSection,
     LoggingFilesSection,
+    ProductConventionRaw,
+    ProductConventionSection,
     QualityControlSection,
     SecretSection,
     WorkflowCallbacksSectionRaw,
@@ -70,7 +73,6 @@ from eopf.triggering.parsers import (
     load_section,
     normalize_legacy_dask_context_section,
 )
-from eopf.common.execution_status import reset_execution_status
 from eopf.triggering.workflow_types import WorkflowExecutionReport
 
 if TYPE_CHECKING:
@@ -112,6 +114,11 @@ EOConfiguration().register_requested_parameter(
     "triggering__load_default_logging",
     False,
     description="Load the default logging configuration from cpm",
+)
+EOConfiguration().register_requested_parameter(
+    "triggering__logging_offuscate",
+    True,
+    description="Install the password filter after triggering logging setup",
 )
 EOConfiguration().register_requested_parameter(
     "triggering__load_default_configuration",
@@ -174,6 +181,15 @@ EOConfiguration().register_requested_parameter(
     description="Log coarse estimated workflow progress at triggering orchestration milestones",
 )
 EOConfiguration().register_requested_parameter(
+    "triggering__output_generator_consumption",
+    "round_robin",
+    description=(
+        "How iterable workflow outputs are consumed: round_robin randomly selects the next active generator, "
+        "output_order consumes one item per generator in output order, and exhaustive consumes one generator fully "
+        "before the next"
+    ),
+)
+EOConfiguration().register_requested_parameter(
     "triggering__id",
     "",
     description="Identifier added to triggering startup logs and telemetry spans",
@@ -191,7 +207,7 @@ class ParsersResults:
     Dataclass holding the overall parsers results
     """
 
-    breakpoints: Optional[EOBreakPointParserResult]
+    breakpoints: EOBreakPointParserResult | None
     general_config: dict[str, Any]
     processing_workflow: EOProcessorWorkFlow
     io_config: EOIOParserResult
@@ -200,7 +216,7 @@ class ParsersResults:
     logging_config: list[Path]
     config: list[Path]
     secret_files: list[Path]
-    eoqc_config: Optional[EOQCTriggeringConf]
+    eoqc_config: EOQCTriggeringConf | None
 
 
 class EORunner(ABC):
@@ -227,8 +243,8 @@ class EORunner(ABC):
 
     def run_from_file(
         self,
-        payload_file: Union[Path, str],
-        working_dir: Optional[Union[Path, str]] = None,
+        payload_file: Path | str,
+        working_dir: Path | str | None = None,
     ) -> None:
         """
 
@@ -248,7 +264,9 @@ class EORunner(ABC):
 
         """
         from eopf.common.functions_utils import change_working_dir  # pylint: disable=import-outside-toplevel
-        from eopf.triggering.payload_loader import load_triggering_payload_file  # pylint: disable=import-outside-toplevel
+        from eopf.triggering.payload_loader import (
+            load_triggering_payload_file,  # pylint: disable=import-outside-toplevel
+        )
 
         payload_dir = Path(payload_file).resolve().parent
         working_dir = Path(working_dir) if working_dir is not None else payload_dir
@@ -301,6 +319,7 @@ class EORunner(ABC):
                 context_stack.enter_context(build_dask_config_context(parsers_results.dask_config))
                 for context_manager in parsers_results.context_managers:
                     context_stack.enter_context(context_manager)
+
                 workflow.run_workflow(
                     parsers_results.io_config,
                     parsers_results.eoqc_config,
@@ -329,7 +348,7 @@ class EORunner(ABC):
                     self._last_report.exception_type = type(workflow_error).__name__
                     self._last_report.exception_message = str(workflow_error)
                     self._last_report.error_count = teardown_metadata["error_count"]
-                logger.info("\n%s", self._last_report.format())
+                logger.info("%s", self._last_report.format())
             # clean-up temp dir if any and has been created by triggering
             self._clean_temporary()
 
@@ -362,7 +381,9 @@ class EORunner(ABC):
                 from eopf.common.type_utils import module_available  # pylint: disable=import-outside-toplevel
 
                 if module_available("distributed"):
-                    from eopf.dask_utils.dask_helpers import is_worker_reachable  # pylint: disable=import-outside-toplevel
+                    from eopf.dask_utils.dask_helpers import (
+                        is_worker_reachable,  # pylint: disable=import-outside-toplevel
+                    )
 
                     reachable = is_worker_reachable(temp_dir)
                 else:
@@ -403,6 +424,15 @@ class EORunner(ABC):
             EOConfiguration().clear_loaded_configurations()
             reset_logging()
             SecretsManager.clear()
+            from eopf.product.product_convention_provider import (  # pylint: disable=import-outside-toplevel
+                reset_product_convention,
+            )
+
+            reset_product_convention()
+        product_convention = load_section(payload, ProductConventionSection).product_convention
+        self.configure_product_convention(
+            product_convention.make_absolute() if product_convention is not None else None,
+        )
         config, general_config, secret_files = self._load_eo_configuration(payload)
 
         logging_config: list[Path] = [
@@ -410,7 +440,7 @@ class EORunner(ABC):
         ]
         self._setup_logging(logging_config)
         # Additional imports
-        additional_imported_modules: List[EOExternalModuleImportParserResult] = load_section(
+        additional_imported_modules: list[EOExternalModuleImportParserResult] = load_section(
             payload,
             ExternalModulesSection,
         ).external_modules
@@ -449,7 +479,7 @@ class EORunner(ABC):
 
     def _setup_logging(self, logging_config: list[Path]) -> None:
         """Configure logging from payload and EOConfiguration settings."""
-        logging_obfuscate = bool(EOConfiguration().get("logging__obfuscate", True))
+        logging_obfuscate = bool(EOConfiguration().get("triggering__logging_offuscate", True))
         use_basic_logging = bool(EOConfiguration().get("triggering__use_basic_logging", False))
         load_default_logging = bool(EOConfiguration().get("triggering__load_default_logging", default=False))
         self._validate_logging_configuration_options(
@@ -528,7 +558,9 @@ class EORunner(ABC):
         for conf in config:
             EOConfiguration().load_file(conf)
         # secrets
-        from eopf.config.secret_providers.file_secret_store import FileSecretStore  # pylint: disable=import-outside-toplevel
+        from eopf.config.secret_providers.file_secret_store import (
+            FileSecretStore,  # pylint: disable=import-outside-toplevel
+        )
 
         secret_files = [make_absolute_path(sec) for sec in load_section(payload, SecretSection).secret]
         # register the provided secret files
@@ -587,6 +619,28 @@ class EORunner(ABC):
             module_star_import = module.star_import
             self._import_one_module(global_dict, module_alias, module_folder, module_name, module_star_import)
 
+    def configure_product_convention(self, convention: ProductConventionRaw | None) -> None:
+        """Configure the payload-declared product convention before any default convention lookup."""
+        if convention is None:
+            return
+
+        global_dict = globals()
+        module_alias = convention.module
+        self._import_one_module(global_dict, module_alias, convention.folder, convention.module, False)
+        module = global_dict[module_alias]
+        try:
+            convention_class = getattr(module, convention.convention)
+        except AttributeError as err:
+            raise TriggerInvalidWorkflow(
+                f"Product convention {convention.convention} not found in module {convention.module}",
+            ) from err
+
+        from eopf.product.product_convention_provider import (  # pylint: disable=import-outside-toplevel
+            configure_product_convention,
+        )
+
+        configure_product_convention(convention_class)
+
     def _import_one_module(
         self,
         global_dict: dict[str, Any],
@@ -603,7 +657,7 @@ class EORunner(ABC):
                 import_path = module_folder.resolve()
                 if not import_path.exists():
                     raise TriggerInvalidWorkflow(
-                        "Import folder {import_path} does not exist".format(import_path=import_path),
+                        f"Import folder {import_path} does not exist",
                     )
 
                 # Add to sys.path if not already present

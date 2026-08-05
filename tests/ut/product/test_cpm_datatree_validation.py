@@ -1,5 +1,5 @@
 #
-# Copyright (C) 2026 CS Group
+# Copyright 2026 CS - SOPRA STERIA
 #
 # Licensed under the Apache License, Version 2.0 (the "License");
 # you may not use this file except in compliance with the License.
@@ -26,6 +26,7 @@ from eopf.product.datatree_product_model import EOProductModel, EOVariableModel,
 from eopf.product.datatree_product_validation import (
     check_coherent_dimension_product,
     check_eoproduct_groups,
+    check_eoproduct_validity,
     check_variable_attributes,
     validate_product_against_model,
 )
@@ -402,6 +403,24 @@ def test_product_structure_empty_groups_allow_no_top_level_groups(monkeypatch):
 
 
 @pytest.mark.unit
+def test_product_structure_top_level_group_with_dataset_is_not_empty():
+    measurements = xr.DataArray(
+        np.ones((2, 2)),
+        dims=("y", "x"),
+        name="b01",
+        attrs={"long_name": "Band 01", "short_name": "b01", "dtype": "float64"},
+    ).to_dataset()
+    product = DataTree.from_dict({"measurements": measurements}, name="product_name")
+    product.attrs["stac_discovery"] = {}
+    product.attrs["other_metadata"] = {}
+    anomalies = []
+
+    check_eoproduct_validity(product, anomalies, None)
+
+    assert all("Group /measurements cannot be empty" not in anomaly.description for anomaly in anomalies)
+
+
+@pytest.mark.unit
 def test_product_structure_none_variable_attrs_skip_attribute_validation(monkeypatch):
     monkeypatch.setattr(
         "eopf.product.datatree_product_validation.get_product_convention",
@@ -497,6 +516,8 @@ def test_product_to_model(product, product_model):
     )
     assert len(out_anoms) == 0
     print(new_model.model_dump_json(indent=4, exclude_unset=True))
+    assert new_model.model_version == "1.0.0"
+    assert "model_version" in new_model.model_dump(exclude_unset=True)
 
 
 @pytest.mark.unit

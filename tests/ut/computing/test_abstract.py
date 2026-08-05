@@ -1,5 +1,5 @@
 #
-# Copyright (C) 2026 CS Group
+# Copyright 2026 CS - SOPRA STERIA
 #
 # Licensed under the Apache License, Version 2.0 (the "License");
 # you may not use this file except in compliance with the License.
@@ -60,17 +60,6 @@ def _dask_image_functions():
         dask_ndinterp.rotate,
         dask_ndmorph.binary_opening,
     )
-
-
-class TestAbstractProcessStep(EOProcessingStep):
-    __test__ = False
-
-    def apply(
-            self,
-            *inputs: np.ndarray[Any, np.dtype[Any]],
-            dtype: DTypeLike = float,
-            **kwargs: Any,
-    ) -> np.ndarray[Any, np.dtype[Any]]: ...
 
 
 class TestAbstractProcessingUnit(EOProcessingUnit):
@@ -687,20 +676,10 @@ def test_abstract_container_processor(fake_quality_datatree):
     assert p["out"].cpm.product_kind == EOCONTAINER_CATEGORY
 
 
-class TestAbstractBlockProcessingStep(EOProcessingStep):
+class TestProcessingUnit(EOProcessingUnit):
     __test__ = False
 
-    def apply(
-            self,
-            *inputs: np.ndarray[Any, np.dtype[Any]],
-            **kwargs: Any,
-    ) -> np.ndarray[Any, np.dtype[Any]]: ...
-
-
-class TestAbstractOverlapProcessingStep(EOProcessingStep):
-    __test__ = False
-
-    def apply(
+    def run(
             self,
             *inputs: np.ndarray[Any, np.dtype[Any]],
             **kwargs: Any,
@@ -898,80 +877,63 @@ def valide_output_expected_product(variable_paths):
 
 @pytest.mark.unit
 @pytest.mark.parametrize(
-    "arrays, processing_step_type, kwargs, expected_id",
+    "arrays, processing_unit_type, kwargs, expected_id",
     [
         (
                 [np.asarray([1]) for _ in range(10)],
-                TestAbstractProcessStep,
-                {},
-                "identifier",
-        ),
-        (
-                [np.asarray([1]) for _ in range(10)],
-                TestAbstractBlockProcessingStep,
-                {},
-                "identifier",
-        ),
-        (
-                [np.asarray([1]) for _ in range(10)],
-                TestAbstractOverlapProcessingStep,
+                TestProcessingUnit,
                 {},
                 "identifier",
         ),
     ],
 )
-def test_abstract_processing_step(
+def test_abstract_processing_unit(
         arrays: list[np.ndarray],
-        processing_step_type: Type[EOProcessingStep],
+        processing_unit_type: Type[EOProcessingStep],
         kwargs,
         expected_id,
 ):
-    processing_step = processing_step_type("identifier")
-    assert processing_step.identifier == expected_id
+    processing_unit = processing_unit_type("identifier")
+    assert processing_unit.identifier == expected_id
     with mock.patch(
-            f"{processing_step.__class__.__module__}.{processing_step.__class__.__name__}.apply",
-    ) as mock_apply:
-        processing_step.apply(*arrays, **kwargs)
-    mock_apply.assert_called_once_with(*arrays, **kwargs)
-    assert all(isinstance(i, np.ndarray) for i in mock_apply.call_args.args)
-    assert kwargs == mock_apply.call_args.kwargs
+            f"{processing_unit.__class__.__module__}.{processing_unit.__class__.__name__}.run",
+    ) as mock_run:
+        result = processing_unit.run_validating(*arrays, **kwargs)
+        assert result is not None
+    mock_run.assert_called_once_with(*arrays, **kwargs)
+    assert all(isinstance(i, np.ndarray) for i in mock_run.call_args.args)
+    assert kwargs == mock_run.call_args.kwargs
 
 
 @pytest.mark.unit
 @pytest.mark.dask_only
 @pytest.mark.parametrize(
-    "arrays, processing_step_type, kwargs, expected_id",
+    "arrays, processing_unit_type, kwargs, expected_id",
     [
         (
                 [np.asarray([1]) for _ in range(10)],
-                TestAbstractBlockProcessingStep,
-                {},
-                "identifier",
-        ),
-        (
-                [np.asarray([1]) for _ in range(10)],
-                TestAbstractOverlapProcessingStep,
+                TestProcessingUnit,
                 {},
                 "identifier",
         ),
     ],
 )
-def test_maps_processing_step(
+def test_maps_processing_unit(
         arrays: list[np.ndarray],
-        processing_step_type: Type[EOProcessingStep],
+        processing_unit_type: Type[EOProcessingStep],
         kwargs,
         expected_id,
 ):
     da = _dask_array_module()
     dasks_arrays = [da.asarray(array) for array in arrays]
-    processing_step = processing_step_type("identifier")
-    assert processing_step.identifier == expected_id
+    processing_unit = processing_unit_type("identifier")
+    assert processing_unit.identifier == expected_id
     with mock.patch(
-            f"{processing_step.__class__.__module__}.{processing_step.__class__.__name__}.apply",
+            f"{processing_unit.__class__.__module__}.{processing_unit.__class__.__name__}.run",
     ) as mock_func:
         mock_func.side_effect = lambda *x: sum(x)
         ret_val = da.map_blocks(
-            processing_step.apply,
+            processing_unit.run,
             *dasks_arrays,
             dtype=float,
             meta=np.array((), dtype=float),

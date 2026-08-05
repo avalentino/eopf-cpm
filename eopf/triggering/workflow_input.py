@@ -1,5 +1,5 @@
 #
-# Copyright (C) 2026 CS Group
+# Copyright 2026 CS - SOPRA STERIA
 #
 # Licensed under the Apache License, Version 2.0 (the "License");
 # you may not use this file except in compliance with the License.
@@ -18,8 +18,9 @@
 from __future__ import annotations
 
 import logging
+from collections.abc import Mapping
 from types import MappingProxyType
-from typing import TYPE_CHECKING, Any, Mapping
+from typing import TYPE_CHECKING, Any
 
 from zarr.errors import GroupNotFoundError
 
@@ -32,6 +33,7 @@ from eopf.exceptions.errors import (
     StoreLoadFailure,
     TriggerInvalidWorkflow,
 )
+from eopf.logging import obfuscate_passwords
 from eopf.triggering.interfaces import EOADFStoreParserResult, EOInputProductParserResult, PathType
 from eopf.triggering.workflow_types import WorkflowProducts
 
@@ -128,7 +130,8 @@ class WorkflowInputManager:
             except Exception as err:
                 if adf_id in self._plan.requested_io_adfs:
                     raise TriggerInvalidWorkflow(
-                        f"{adf_id} adf is requested for {self._plan.requested_io_adfs[adf_id]} but is not able to open it",
+                        f"{adf_id} adf is requested for {self._plan.requested_io_adfs[adf_id]} "
+                        "but is not able to open it",
                     ) from err
 
         return io_interpreted_adf
@@ -204,7 +207,7 @@ class WorkflowInputManager:
             return [p.get_url_and_params()[0] for p in product_path_list]
         if input_type == PathType.Folder:
             return [p.get_url_and_params()[0] for p in input_product_anypath.ls()]
-        raise ValueError("Unsupported input type {}".format(input_type))
+        raise ValueError(f"Unsupported input type {input_type}")
 
     @staticmethod
     def open_product(
@@ -219,7 +222,7 @@ class WorkflowInputManager:
 
         reader_params = dict(reader_params)
         reader_engine = reader_params.pop("engine", engine)
-        logger.debug(f"Reading : {path} with params {reader_params}")
+        logger.debug("Reading : %s with params %s", path, obfuscate_passwords(repr(reader_params)))
         product = open_datatree(engine=reader_engine, filename_or_obj=path, **reader_params)
         product.name = product_id
         return product

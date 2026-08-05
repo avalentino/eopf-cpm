@@ -1,5 +1,5 @@
 #
-# Copyright (C) 2026 CS Group
+# Copyright 2026 CS - SOPRA STERIA
 #
 # Licensed under the Apache License, Version 2.0 (the "License");
 # you may not use this file except in compliance with the License.
@@ -20,17 +20,13 @@ Extension for supporting CPM operation on xarray datatree
 """
 
 import logging
+from collections.abc import Hashable, Iterator, Mapping
 from pathlib import Path
 from types import MappingProxyType
 from typing import (
     TYPE_CHECKING,
     Any,
-    Dict,
-    Hashable,
-    Iterator,
-    Mapping,
     Optional,
-    Tuple,
     cast,
 )
 from warnings import warn
@@ -192,7 +188,8 @@ class CPMProductAccessor:
         """
         if self.tree.parent is not None:
             raise RuntimeError(
-                f"This CPM accessor function must be used on the top-level DataTree only, but accessed on subnode '{self.tree.path}'",
+                "This CPM accessor function must be used on the top-level DataTree only, "
+                f"but accessed on subnode '{self.tree.path}'",
             )
 
     def _assert_product_or_container_child(self) -> None:
@@ -212,7 +209,7 @@ class CPMProductAccessor:
     # PRODUCT METADATA (product type, version, STAC...)
     # ======================================================================
     @property
-    def id(self) -> Optional[str]:
+    def id(self) -> str | None:
         self._assert_product_or_container_child()
         return get_product_convention().id(self.tree)
 
@@ -222,7 +219,7 @@ class CPMProductAccessor:
         get_product_convention().set_id(self.tree, value)
 
     @property
-    def product_type(self) -> Optional[str]:
+    def product_type(self) -> str | None:
         self._assert_product_or_container_child()
         return get_product_convention().product_type(self.tree)
 
@@ -285,7 +282,7 @@ class CPMProductAccessor:
     # ======================================================================
 
     @property
-    def processing_version(self) -> Optional[str]:
+    def processing_version(self) -> str | None:
         self._assert_product_or_container_child()
         return get_product_convention().processing_version(self.tree)
 
@@ -434,7 +431,7 @@ class CPMProductAccessor:
     # ======================================================================
     # PROCESSING HISTORY
     # ======================================================================
-    def add_processing_event(self, level: str, entry: Dict[str, Any]) -> None:
+    def add_processing_event(self, level: str, entry: dict[str, Any]) -> None:
         self._assert_root()
         ph = self.tree.attrs.setdefault(PROCESSING_HISTORY_ATTR, {})
         ph.setdefault(level, []).append(entry)
@@ -508,10 +505,9 @@ class CPMProductAccessor:
     # ======================================================================
     def walk(self) -> Iterator[DataTree]:
         """DFS over datatree nodes."""
-        for node in self.tree.subtree:
-            yield node
+        yield from self.tree.subtree
 
-    def walk_vars(self) -> Iterator[Tuple[str, xr.DataArray]]:
+    def walk_vars(self) -> Iterator[tuple[str, xr.DataArray]]:
         """Yield (full_path, variable) pairs."""
         for node in self.tree.subtree:
             for var_name, var in node.data_vars.items():
@@ -543,7 +539,7 @@ class CPMProductAccessor:
     # DASK stuffs
     # ======================================================================
 
-    def export_dask_graph(self, folder: Optional[str | Path] = None) -> None:
+    def export_dask_graph(self, folder: str | Path | None = None) -> None:
         """
         Export Dask graphs of ALL variables in the entire DataTree.
 

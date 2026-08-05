@@ -1,5 +1,5 @@
 #
-# Copyright (C) 2026 CS Group
+# Copyright 2026 CS - SOPRA STERIA
 #
 # Licensed under the Apache License, Version 2.0 (the "License");
 # you may not use this file except in compliance with the License.
@@ -21,12 +21,11 @@ Abstract definition for the formatting module
 
 import logging
 from abc import ABC, abstractmethod
-from typing import Any, List, Optional, Self, Union
+from typing import Any, Self
 
 import lxml.etree
 
 from eopf.common import xml_utils
-
 
 logger = logging.getLogger(__name__)
 
@@ -34,7 +33,7 @@ logger = logging.getLogger(__name__)
 class EOAbstractFormatter(ABC):
     """Abstract formatter representation"""
 
-    def __init__(self, inner_formatter: Optional[Self] = None) -> None:
+    def __init__(self, inner_formatter: Self | None = None) -> None:
         self._inner_formatter = inner_formatter
 
     @property
@@ -72,7 +71,7 @@ class EOAbstractTextFormatter(EOAbstractFormatter):
     """Abstract formatter representation for a text value"""
 
     @abstractmethod
-    def format_text(self, text: Union[List[str], str, None]) -> Any:
+    def format_text(self, text: list[str] | str | None) -> Any:
         """abstract method to format the xpath result from the stac_mapper function"""
         raise NotImplementedError
 
@@ -91,11 +90,10 @@ class EOAbstractSingleValueFormatter(EOAbstractTextFormatter):
         """Function that returns the formatted input"""
         raise NotImplementedError
 
-    def format_text(self, text: Union[List[str], str, None]) -> Any:
+    def format_text(self, text: list[str] | str | None) -> Any:
         """format xpath first result"""
-        if isinstance(text, list):
-            if len(text) > 0:
-                return self.format(text[0])
+        if isinstance(text, list) and len(text) > 0:
+            return self.format(text[0])
         return self.format(text)
 
 
@@ -103,11 +101,11 @@ class EOAbstractListValuesFormatter(EOAbstractTextFormatter):
     """Abstract formatter representation for a list"""
 
     @abstractmethod
-    def _format(self, xpath_input: List[str]) -> Any:
+    def _format(self, xpath_input: list[str]) -> Any:
         """Function that returns the formatted input"""
         raise NotImplementedError
 
-    def format_text(self, text: Union[List[str], str, None]) -> Any:
+    def format_text(self, text: list[str] | str | None) -> Any:
         """format xpath results list, not only the first element"""
         if text:
             return self.format(text)
@@ -119,7 +117,7 @@ class EOAbstractXMLFormatter(EOAbstractFormatter):
     """Abstract formatter representation for xml"""
 
     @abstractmethod
-    def _format(self, xpath_input: List[lxml.etree._Element]) -> Any:
+    def _format(self, xpath_input: list[lxml.etree._Element]) -> Any:
         """Function that returns the formatted input"""
         raise NotImplementedError
 

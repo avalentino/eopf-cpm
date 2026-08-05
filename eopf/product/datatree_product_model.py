@@ -1,5 +1,5 @@
 #
-# Copyright (C) 2026 CS Group
+# Copyright 2026 CS - SOPRA STERIA
 #
 # Licensed under the Apache License, Version 2.0 (the "License");
 # you may not use this file except in compliance with the License.
@@ -15,7 +15,7 @@
 """Product validation models and model conversion helpers."""
 
 from pathlib import Path
-from typing import Any, Dict, List, Optional
+from typing import Any
 
 import numpy as np
 import xarray
@@ -28,21 +28,23 @@ from eopf.product.datatree_validation import AttributeModel
 from eopf.product.product_convention_provider import get_product_convention
 from eopf.product.structure_convention_protocol import ensure_product_structure_convention
 
+DEFAULT_GENERATED_MODEL_VERSION = "1.0.0"
+
 
 class EOVariableModel(BaseModel):
     """
     Pydantic model for variable validation.
     """
 
-    dtype: Optional[str] = None
-    dims: Optional[List[str]] = None
-    attrs: Optional[Dict[str, "AttributeModel"]] = None
-    attrs_schema: Optional[Dict[str, Any]] = None
+    dtype: str | None = None
+    dims: list[str] | None = None
+    attrs: dict[str, "AttributeModel"] | None = None
+    attrs_schema: dict[str, Any] | None = None
     required: bool = True
 
     @field_validator("dtype", mode="before")
     @classmethod
-    def normalize_dtype(cls, v: Any) -> Optional[str]:
+    def normalize_dtype(cls, v: Any) -> str | None:
         return np.dtype(v).name if isinstance(v, (np.dtype, type)) else str(v) if v is not None else None
 
 
@@ -59,9 +61,9 @@ class EOProductModel(BaseModel):
     processing_version: str | None = None
     model_version: str | None = None
 
-    variables: Optional[Dict[str, "EOVariableModel"]] = None
-    attrs: Optional[Dict[str, "AttributeModel"]] = None
-    attrs_schema: Optional[Dict[str, Any]] = None
+    variables: dict[str, "EOVariableModel"] | None = None
+    attrs: dict[str, "AttributeModel"] | None = None
+    attrs_schema: dict[str, Any] | None = None
     required: bool = True
 
     @field_validator("product_type")
@@ -117,6 +119,7 @@ def product_to_model(product: DataTree) -> EOProductModel:
     model = EOProductModel(
         product_type=product_type,
         processing_version=product_version,
+        model_version=DEFAULT_GENERATED_MODEL_VERSION,
         attrs=product_attrs_model,
         variables=_fill_variables_model(product),
     )

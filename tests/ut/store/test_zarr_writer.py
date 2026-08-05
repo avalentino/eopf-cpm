@@ -1,5 +1,5 @@
 #
-# Copyright (C) 2026 CS Group
+# Copyright 2026 CS - SOPRA STERIA
 #
 # Licensed under the Apache License, Version 2.0 (the "License");
 # you may not use this file except in compliance with the License.
@@ -22,14 +22,14 @@ from xarray import DataTree
 
 from eopf.common.file_utils import AnyPath
 from eopf.store.zarr_reader import EODataTreeZarrReader
-from eopf.store.zarr_writer import EODataTreeZarrWriter
+from eopf.store.zarr_writer import EODataTreeSubDataTreeZarrWriter, EODataTreeZarrWriter
 
 
 @pytest.mark.unit
 def test_zarr_write(OUTPUT_DIR, fake_quality_datatree):
     output_file = Path(OUTPUT_DIR) / "olci_zarr_test_output.zarr"
 
-    EODataTreeZarrWriter().write(dtree=fake_quality_datatree, filename_or_obj=output_file)
+    EODataTreeZarrWriter().write(dtree=fake_quality_datatree, filename_or_obj=output_file, consolidated = False)
 
 
 @pytest.mark.unit
@@ -40,7 +40,7 @@ def test_zarr_write_by_subdatatree_rebases_path_encoding():
         dataset=xr.Dataset({"measurement": ("x", [1, 2, 3])}),
     )
 
-    write_kwargs = EODataTreeZarrWriter()._get_node_dataset_write_kwargs(
+    write_kwargs = EODataTreeSubDataTreeZarrWriter()._get_node_dataset_write_kwargs(
         filename_or_obj="encoded.zarr",
         node=product["measurements"],
         zarr_format=2,
@@ -81,28 +81,43 @@ def test_zarr_write_by_subdatatree_matches_normal_write(tmp_path):
         ),
     )
     writer = EODataTreeZarrWriter()
+    subdatatree_writer = EODataTreeSubDataTreeZarrWriter()
     reader = EODataTreeZarrReader()
     normal_path = tmp_path / "normal.zarr"
     subdatatree_path = tmp_path / "subdatatree.zarr"
 
     writer.write(product, normal_path, zarr_format=2)
-    writer.write(product, subdatatree_path, zarr_format=2, write_by_subdatatree=True)
+    subdatatree_writer.write(product, subdatatree_path, zarr_format=2)
 
     xr.testing.assert_identical(
-        reader.open_datatree(normal_path),
-        reader.open_datatree(subdatatree_path),
+        reader.open_datatree(normal_path, consolidated=True),
+        reader.open_datatree(subdatatree_path, consolidated=True),
     )
 
 
 @pytest.mark.unit
-def test_zarr_write_by_subdatatree_rejects_compute_false(tmp_path):
-    with pytest.raises(NotImplementedError, match="write_by_subdatatree does not support compute=False"):
-        EODataTreeZarrWriter().write(
+def test_zarr_subdatatree_writer_rejects_compute_false(tmp_path, caplog):
+    caplog.set_level("WARNING", logger="eopf.store.xarray_zarr_writer")
+
+    with pytest.raises(NotImplementedError, match="cpm_zarr_subdatatree does not support compute=False"):
+        EODataTreeSubDataTreeZarrWriter().write(
             DataTree(name="product", dataset=xr.Dataset({"value": ("x", [1])})),
             tmp_path / "subdatatree-lazy.zarr",
             zarr_format=2,
-            write_by_subdatatree=True,
             compute=False,
+        )
+
+    assert "Experimental feature: cpm_zarr_subdatatree writes one DataTree node at a time" in caplog.text
+    assert "local filesystem Zarr targets" in caplog.text
+
+
+@pytest.mark.unit
+def test_zarr_subdatatree_writer_rejects_direct_s3_target():
+    with pytest.raises(NotImplementedError, match="direct S3 targets are not supported"):
+        EODataTreeSubDataTreeZarrWriter().write(
+            DataTree(name="product", dataset=xr.Dataset({"value": ("x", [1])})),
+            "s3://bucket/product.zarr",
+            zarr_format=2,
         )
 
 
@@ -116,6 +131,7 @@ def test_zarr_write_s3(OUTPUT_DIR, fake_quality_datatree, s3_output_test_data, s
         dtree=fake_quality_datatree,
         filename_or_obj=output_file,
         storage_options=s3_output_config_real,
+        consolidated = False,
     )
 
     AnyPath(output_file, **s3_output_config_real).rm(recursive=True)
@@ -155,6 +171,7 @@ def test_zarr_write_s3_obstore(
             dtree=fake_quality_datatree,
             filename_or_obj=ObjectStore(store),
             mode="w",
+            consolidated = False,
         )
     except Exception as e:
         pytest.xfail(f"Conditional PUT not supported by backend: {e}")
@@ -238,10 +255,12 @@ def test_write_real_s3(
     try:
         in_path = f"{in_protocol}://{in_base_path}/olci_zarr_test.zarr"
         assert AnyPath(in_path, **s3_config_real).exists()
-
+        zarr_format = 2
         eop = EODataTreeZarrReader().open_datatree(
             in_path,
             storage_options=s3_config_real,
+            zarr_format=zarr_format,
+            consolidated=(zarr_format == 2),
         )
 
         out_path.mkdir(exist_ok=True)
@@ -252,6 +271,7 @@ def test_write_real_s3(
             out_filename,
             storage_options=s3_output_config_real,
             encoding={},
+            consolidated = False,
         )
 
         assert (out_path / "olci_zarr_test_cpy.zarr").exists() is True

@@ -1,5 +1,5 @@
 #
-# Copyright (C) 2026 CS Group
+# Copyright 2026 CS - SOPRA STERIA
 #
 # Licensed under the Apache License, Version 2.0 (the "License");
 # you may not use this file except in compliance with the License.
@@ -21,9 +21,10 @@ write_datatree
 
 from __future__ import annotations
 
+import importlib
 import logging
 from pathlib import Path
-from typing import TYPE_CHECKING, Any, Optional
+from typing import TYPE_CHECKING, Any
 
 from eopf.exceptions.errors import EONoRegisteredWriterError
 from eopf.store.writer_registry import EOWriterRegistry
@@ -36,34 +37,35 @@ if TYPE_CHECKING:
 _DEFAULT_WRITER_NAMES = ("cpm_netcdf", "cpm_zarr")
 logger = logging.getLogger(__name__)
 
+# Maps writer name → (module, class, extra register kwargs)
+_BUILTIN_WRITERS: dict[str, tuple[str, str, dict[str, Any]]] = {
+    "cpm_netcdf": ("eopf.store.netcdf_writer", "EODataTreeNetCdfWriter", {}),
+    "cpm_zarr": ("eopf.store.zarr_writer", "EODataTreeZarrWriter", {}),
+    "fast_zarr": ("eopf.store.fast_zarr_writer", "EODataTreeFastZarrWriter", {"discoverable_by_target": False}),
+    "cpm_zarr_subdatatree": (
+        "eopf.store.zarr_writer",
+        "EODataTreeSubDataTreeZarrWriter",
+        {"discoverable_by_target": False},
+    ),
+    "fast_zarr_subdatatree": (
+        "eopf.store.fast_zarr_writer",
+        "EODataTreeFastSubDataTreeZarrWriter",
+        {"discoverable_by_target": False},
+    ),
+}
+
 
 def _ensure_default_writer_registered(name: str) -> bool:
     """Register one built-in writer by name and report whether the name is built in."""
     if EOWriterRegistry.contains(name):
         return True
-
-    if name == "cpm_netcdf":
-        from eopf.store.netcdf_writer import EODataTreeNetCdfWriter  # pylint: disable=import-outside-toplevel
-
-        if not EOWriterRegistry.contains(name):
-            EOWriterRegistry.register(name)(EODataTreeNetCdfWriter)
-        return True
-
-    if name == "cpm_zarr":
-        from eopf.store.zarr_writer import EODataTreeZarrWriter  # pylint: disable=import-outside-toplevel
-
-        if not EOWriterRegistry.contains(name):
-            EOWriterRegistry.register(name)(EODataTreeZarrWriter)
-        return True
-
-    if name == "fast_zarr":
-        from eopf.store.fast_zarr_writer import EODataTreeFastZarrWriter  # pylint: disable=import-outside-toplevel
-
-        if not EOWriterRegistry.contains(name):
-            EOWriterRegistry.register(name, discoverable_by_target=False)(EODataTreeFastZarrWriter)
-        return True
-
-    return False
+    if name not in _BUILTIN_WRITERS:
+        return False
+    module_path, class_name, kwargs = _BUILTIN_WRITERS[name]
+    writer_cls = getattr(importlib.import_module(module_path), class_name)
+    if not EOWriterRegistry.contains(name):
+        EOWriterRegistry.register(name, **kwargs)(writer_cls)
+    return True
 
 
 def _ensure_default_writers_registered(filename_or_obj: str | Path | Any | None = None) -> None:
@@ -75,6 +77,8 @@ def _ensure_default_writers_registered(filename_or_obj: str | Path | Any | None 
 def get_writer_by_name(name: str) -> type[EOWriter]:
     """Get a writer by name after registering built-in writers lazily."""
     _ensure_default_writer_registered(name)
+    if not EOWriterRegistry.contains(name):
+        _ensure_default_writers_registered()
     return EOWriterRegistry.get_by_name(name)
 
 
@@ -92,8 +96,8 @@ def _writer_name(writer_cls: type[EOWriter]) -> str:
 
 
 def assert_writer_available(
-    path: Optional[str] = None,
-    engine: Optional[str] = None,
+    path: str | None = None,
+    engine: str | None = None,
 ) -> None:
     """
     Test if a writer is available to handle this file

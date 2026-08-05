@@ -1,5 +1,5 @@
 #
-# Copyright (C) 2026 CS Group
+# Copyright 2026 CS - SOPRA STERIA
 #
 # Licensed under the Apache License, Version 2.0 (the "License");
 # you may not use this file except in compliance with the License.
@@ -19,16 +19,16 @@ template factory pattern
 
 """
 
-import logging
 import ast
 import collections.abc
 import importlib
 import json
+import logging
 import re
 from abc import ABC, abstractmethod
 from collections.abc import Mapping
 from pathlib import Path
-from typing import Any, Dict, List, Optional, Union, cast
+from typing import Any, cast
 
 import numpy as np
 import xarray as xr
@@ -39,7 +39,6 @@ from eopf.common import file_utils
 from eopf.config.config import EOConfiguration
 from eopf.exceptions import MissingConfigurationParameterError
 from eopf.exceptions.errors import MissingArgumentError, TemplateMissingError
-
 
 logger = logging.getLogger(__name__)
 
@@ -101,10 +100,10 @@ class EOPFTemplateFactory(EOPFAbstractTemplateFactory):  # pragma: no cover
 
     def get_template(
         self,
-        file_path: Optional[str] = None,
-        product_type: Optional[str] = None,
-        context_overcharge: Optional[Dict[str, Any]] = None,
-    ) -> Optional[Dict[str, Any]]:
+        file_path: str | None = None,
+        product_type: str | None = None,
+        context_overcharge: dict[str, Any] | None = None,
+    ) -> dict[str, Any] | None:
         """
         Parameters
         ----------
@@ -147,7 +146,7 @@ class EOPFTemplateFactory(EOPFAbstractTemplateFactory):  # pragma: no cover
         raise TemplateMissingError(f"No template was found for product: {file_path} and product_type {product_type}")
 
     @staticmethod
-    def process_root_attrs(d: Dict[str, Any] | List[Dict[str, Any]]) -> List[Dict[str, Any]] | Dict[str, Any] | None:
+    def process_root_attrs(d: dict[str, Any] | list[dict[str, Any]]) -> list[dict[str, Any]] | dict[str, Any] | None:
         """
         Process a dictionary by handling 'required', 'value', and 'dtype' attributes.
 
@@ -170,7 +169,7 @@ class EOPFTemplateFactory(EOPFAbstractTemplateFactory):  # pragma: no cover
         return d
 
     @staticmethod
-    def process_dict_root_attrs(d: Dict[str, Any]) -> Dict[str, Any] | None:
+    def process_dict_root_attrs(d: dict[str, Any]) -> dict[str, Any] | None:
         """Normalize root-attribute template dictionaries."""
         # Check if the dict has the required structure
         if "required" in d and "value" in d and "dtype" in d:
@@ -188,9 +187,9 @@ class EOPFTemplateFactory(EOPFAbstractTemplateFactory):  # pragma: no cover
 
     @staticmethod
     def update_dict_recursively(
-        original_dict: Dict[str, Any],
+        original_dict: dict[str, Any],
         dict_used_to_update: Mapping[Any, Any],
-    ) -> Dict[str, Any]:
+    ) -> dict[str, Any]:
         """
         Recursively update a dictionary with another dictionary's values.
 
@@ -216,8 +215,8 @@ class EOPFTemplateFactory(EOPFAbstractTemplateFactory):  # pragma: no cover
     @staticmethod
     def load_jinja_template(
         jinja_template_path: str,
-        context_overcharge: Optional[Dict[str, Any]] = None,
-    ) -> Dict[str, Any]:
+        context_overcharge: dict[str, Any] | None = None,
+    ) -> dict[str, Any]:
         """
         Load and render a Jinja template with a given context, then process the root attributes.
 
@@ -248,7 +247,7 @@ class EOPFTemplateFactory(EOPFAbstractTemplateFactory):  # pragma: no cover
         return rendered_json
 
     @staticmethod
-    def get_context_template(jinja_template_path: str) -> Dict[str, Any]:
+    def get_context_template(jinja_template_path: str) -> dict[str, Any]:
         """
         Extract the context dictionary from a Jinja template file.
 
@@ -293,7 +292,7 @@ class EOPFTemplateFactory(EOPFAbstractTemplateFactory):  # pragma: no cover
         return context_dict
 
     @staticmethod
-    def guess_can_read(json_template_data: Dict[str, Any], recognised: str, recogniton_key: str) -> bool:
+    def guess_can_read(json_template_data: dict[str, Any], recognised: str, recogniton_key: str) -> bool:
         """
         Determine if a given string matches a recognition pattern in the template data.
 
@@ -351,7 +350,7 @@ class EOPFTemplateFactory(EOPFAbstractTemplateFactory):  # pragma: no cover
             else:
                 product_types_availables.append(product_type)
 
-    def create_from_tempate(self, data_variables: Dict[str, Any]) -> DataTree:
+    def create_from_tempate(self, data_variables: dict[str, Any]) -> DataTree:
         """
         Builds a DataTree object from a dictionary of data variables.
 
@@ -368,7 +367,7 @@ class EOPFTemplateFactory(EOPFAbstractTemplateFactory):  # pragma: no cover
         root.attrs = root_attrs
 
         # Function to create DataTree nodes recursively
-        def create_tree(parent: DataTree, path: str, content: Dict[str, Any]) -> None:
+        def create_tree(parent: DataTree, path: str, content: dict[str, Any]) -> None:
             parts = path.strip("/").split("/")
             for i, part in enumerate(parts):
                 # Check if the part already exists as a child
@@ -419,7 +418,7 @@ class EOPFTemplateFactory(EOPFAbstractTemplateFactory):  # pragma: no cover
         return root
 
     @staticmethod
-    def get_attrs_by_short_name(template: Dict[str, Any], short_name: str) -> Dict[str, Any]:
+    def get_attrs_by_short_name(template: dict[str, Any], short_name: str) -> dict[str, Any]:
         """
         Retrieve attributes by the short name from the template.
 
@@ -438,13 +437,13 @@ class EOPFTemplateFactory(EOPFAbstractTemplateFactory):  # pragma: no cover
         """
         for group, group_data in template["data"].items():
             if group != "/":
-                for _, var_data in group_data["data_vars"].items():
+                for var_data in group_data["data_vars"].values():
                     if var_data["attrs"]["short_name"] == short_name:
                         return var_data["attrs"]
         return {}
 
     @staticmethod
-    def create_nd_array(shape: List[Union[str, ast.AST]], dtype: np.dtype[Any]) -> np.ndarray[Any, Any]:
+    def create_nd_array(shape: list[str | ast.AST], dtype: np.dtype[Any]) -> np.ndarray[Any, Any]:
         """
         Create an n-dimensional array with the specified shape and data type.
 

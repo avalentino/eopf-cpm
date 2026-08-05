@@ -1,5 +1,5 @@
 #
-# Copyright (C) 2026 CS Group
+# Copyright 2026 CS - SOPRA STERIA
 #
 # Licensed under the Apache License, Version 2.0 (the "License");
 # you may not use this file except in compliance with the License.
@@ -20,17 +20,18 @@ transformers utility functions
 """
 
 import logging
+from collections.abc import Callable, Hashable, Mapping
 from copy import copy, deepcopy
 from re import match
-from typing import Any, Callable, Dict, Hashable, List, Mapping, Tuple, Union, cast
+from typing import Any, cast
 from warnings import warn
 
+import dask.dataframe as ddf
 import lxml
 import numpy as np
 from lxml import etree
 from xarray import DataArray, Dataset
 from xarray.core.types import ErrorOptionsWithWarn
-import dask.dataframe as ddf
 
 from eopf.common.constants import (
     ADD_OFFSET,
@@ -66,7 +67,7 @@ long_time_units_to_iso_units = {
 }
 
 
-def transformation_astype_datetime64(da_in: Union[DataArray | Dataset], parameter: str) -> Union[DataArray, Dataset]:
+def transformation_astype_datetime64(da_in: DataArray | Dataset, parameter: str) -> DataArray | Dataset:
     LOGGER = logging.getLogger("eopf.product.utils")
 
     if not isinstance(da_in, DataArray):
@@ -127,7 +128,7 @@ def transformation_astype_datetime64(da_in: Union[DataArray | Dataset], paramete
     )
 
 
-def transformation_astype(da_in: Union[DataArray, Dataset], parameter: str) -> Union[DataArray, Dataset]:
+def transformation_astype(da_in: DataArray | Dataset, parameter: str) -> DataArray | Dataset:
     """Apply a specific dtype to a variable.
 
     Parameters
@@ -166,7 +167,7 @@ def transformation_astype(da_in: Union[DataArray, Dataset], parameter: str) -> U
 # ---------------------------------------------------------------------------
 
 
-def transformation_expand_dims(da_in: Union[DataArray | Dataset], parameter: Dict[str, Any]) -> DataArray:
+def transformation_expand_dims(da_in: DataArray | Dataset, parameter: dict[str, Any]) -> DataArray:
     """Expand DataArray dimensions according to mapping parameters."""
     if not isinstance(da_in, DataArray):
         raise TypeError("Only DataArray accepted")
@@ -178,7 +179,7 @@ def transformation_expand_dims(da_in: Union[DataArray | Dataset], parameter: Dic
     return DataArray(data, dims=tuple(parameter["dimensions"]), attrs=da_in.attrs)
 
 
-def transformation_squeeze(da_in: Union[DataArray | Dataset], parameter: Dict[str, Any]) -> DataArray:
+def transformation_squeeze(da_in: DataArray | Dataset, parameter: dict[str, Any]) -> DataArray:
     """Squeeze DataArray dimensions according to mapping parameters."""
     if not isinstance(da_in, DataArray):
         raise TypeError("Only DataArray accepted")
@@ -189,7 +190,7 @@ def transformation_squeeze(da_in: Union[DataArray | Dataset], parameter: Dict[st
     return DataArray(data, dims=tuple(parameter["dimensions"]), attrs=da_in.attrs)
 
 
-def transformation_transpose(da_in: Union[DataArray | Dataset], parameter: Union[List[int], Tuple[int]]) -> DataArray:
+def transformation_transpose(da_in: DataArray | Dataset, parameter: list[int] | tuple[int]) -> DataArray:
     """Transpose a DataArray using the provided axis order."""
     if not isinstance(da_in, DataArray):
         raise TypeError("Only DataArray accepted")
@@ -198,7 +199,7 @@ def transformation_transpose(da_in: Union[DataArray | Dataset], parameter: Union
     return DataArray(name=da_in.name, data=data, dims=da_in.dims, attrs=da_in.attrs)
 
 
-def transformation_dopplerTime(da_in: Union[DataArray | Dataset], parameter: Union[List[int], Tuple[int]]) -> DataArray:
+def transformation_dopplerTime(da_in: DataArray | Dataset, parameter: list[int] | tuple[int]) -> DataArray:
     """Transpose EOVariables data such that raster dims are the last one in the list of dims
 
     Parameters
@@ -236,7 +237,7 @@ def transformation_dopplerTime(da_in: Union[DataArray | Dataset], parameter: Uni
     return DataArray(new_data, dims=dims, attrs=da_in.attrs)
 
 
-def transformation_dimensions(da_in: Union[DataArray | Dataset], parameter: Any) -> Union[DataArray | Dataset]:
+def transformation_dimensions(da_in: DataArray | Dataset, parameter: Any) -> DataArray | Dataset:
     """
     Replace DataArray dimension names positionally, supporting duplicate input dims.
 
@@ -290,9 +291,9 @@ def _can_swap_dims(da_in: DataArray, new_dims: tuple[Any], old_dims: tuple[Hasha
 
 
 def transformation_attributes(
-    da_in: Union[DataArray | Dataset],
-    parameter: Dict[str, Any],
-) -> Union[DataArray | Dataset]:
+    da_in: DataArray | Dataset,
+    parameter: dict[str, Any],
+) -> DataArray | Dataset:
     """Update DataArray attributes and optionally cast its dtype."""
     if not isinstance(da_in, DataArray):
         return da_in
@@ -316,7 +317,7 @@ def transformation_attributes(
 # ---------------------------------------------------------------------------
 
 
-def transformation_sub_array(da_in: Union[DataArray | Dataset], parameter: dict[str, Any]) -> DataArray:
+def transformation_sub_array(da_in: DataArray | Dataset, parameter: dict[str, Any]) -> DataArray:
     """Select a sub-array using xarray indexer parameters."""
     if not isinstance(da_in, DataArray):
         raise TypeError("Only DataArray accepted")
@@ -336,7 +337,7 @@ def _block_pack_bit(array: np.ndarray[Any, Any], *args: Any, **kwargs: Any) -> n
     return result.squeeze(axis=kwargs["axis"])
 
 
-def transformation_pack_bits(da_in: Union[DataArray | Dataset], parameter: Any) -> DataArray:
+def transformation_pack_bits(da_in: DataArray | Dataset, parameter: Any) -> DataArray:
     """Pack bit the parameter dimension of eo_obj."""
     if not isinstance(da_in, DataArray):
         raise TypeError("Only DataArray accepted")
@@ -380,7 +381,7 @@ def _xarray_to_data_map_block(
 # ---------------------------------------------------------------------------
 
 
-def transformation_rechunk(da_in: Union[DataArray | Dataset], parameter: Dict[str, Any]) -> Union[DataArray | Dataset]:
+def transformation_rechunk(da_in: DataArray | Dataset, parameter: dict[str, Any]) -> DataArray | Dataset:
     if not isinstance(da_in, DataArray):
         return da_in
     chunks = {dim: parameter[str(dim)] for dim in da_in.dims if dim in parameter}
@@ -391,9 +392,9 @@ def transformation_rechunk(da_in: Union[DataArray | Dataset], parameter: Dict[st
 # masc and scale (attributes update only)
 # ---------------------------------------------------------------------------
 def transformation_mask_and_scale_attributes(
-    eo_obj: Union[DataArray | Dataset],
+    eo_obj: DataArray | Dataset,
     parameter: Any,
-) -> Union[DataArray | Dataset]:
+) -> DataArray | Dataset:
     """
     Add the mask/scale attributes to the data array. Do not apply it
 
@@ -408,7 +409,7 @@ def transformation_mask_and_scale_attributes(
     return _transformation_scale_attributes(eo_obj, parameter)
 
 
-def _transformation_mask_attributes(eo_obj: Union[DataArray | Dataset], parameter: Any) -> Union[DataArray | Dataset]:
+def _transformation_mask_attributes(eo_obj: DataArray | Dataset, parameter: Any) -> DataArray | Dataset:
     """
     Add the mask attributes to the data array. Do not apply it
 
@@ -433,7 +434,7 @@ def _transformation_mask_attributes(eo_obj: Union[DataArray | Dataset], paramete
     return eo_obj
 
 
-def _transformation_scale_attributes(eo_obj: Union[DataArray | Dataset], parameter: Any) -> Union[DataArray | Dataset]:
+def _transformation_scale_attributes(eo_obj: DataArray | Dataset, parameter: Any) -> DataArray | Dataset:
     """
     Add the scale attributes to the data array. Do not apply it
 
@@ -459,9 +460,9 @@ def _transformation_scale_attributes(eo_obj: Union[DataArray | Dataset], paramet
 
 
 def transformation_apply_spacing(
-    eo_obj: Union[DataArray | Dataset],
+    eo_obj: DataArray | Dataset,
     parameter: dict[str, Any],
-) -> Union[DataArray | Dataset]:
+) -> DataArray | Dataset:
     """
     scaling transform
 

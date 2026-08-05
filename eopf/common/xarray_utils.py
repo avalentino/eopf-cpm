@@ -1,5 +1,5 @@
 #
-# Copyright (C) 2026 CS Group
+# Copyright 2026 CS - SOPRA STERIA
 #
 # Licensed under the Apache License, Version 2.0 (the "License");
 # you may not use this file except in compliance with the License.
@@ -20,10 +20,10 @@ datatree utils
 """
 
 import json
-from collections.abc import Hashable
+from collections.abc import Hashable, Mapping, Sequence
 from copy import deepcopy
 from pathlib import Path
-from typing import Any, Literal, Mapping, Optional, Sequence, Union
+from typing import Any, Literal
 
 import numpy as np
 from numcodecs import Blosc
@@ -70,7 +70,7 @@ def datatree_log_summary(dtree: DataTree) -> str:
     return f"name={dtree.name!r}, children={child_count}, data_vars={data_var_count}"
 
 
-def split_key_to_group_var(key: str) -> tuple[Optional[str], str]:
+def split_key_to_group_var(key: str) -> tuple[str | None, str]:
     """
     Split accessor path into xarray group path and variable name.
 
@@ -163,7 +163,7 @@ def _deep_merge_dicts(
 
 
 def get_default_xarray_zarr_encoding(
-    dtree_or_array: Union[DataTree, DataArray],
+    dtree_or_array: DataTree | DataArray,
     zarr_format: ZarrFormat,
     encoding: Mapping[Hashable, Any] | None = None,
     default_codec: Any = None,

@@ -1,5 +1,5 @@
 #
-# Copyright (C) 2026 CS Group
+# Copyright 2026 CS - SOPRA STERIA
 #
 # Licensed under the Apache License, Version 2.0 (the "License");
 # you may not use this file except in compliance with the License.
@@ -18,6 +18,7 @@ from typing import Any, Optional
 
 import pytest
 
+from eopf.config import EOConfiguration
 from eopf.config.secret_providers.dict_secret_store import DictSecretStore
 from eopf.config.secret_providers.file_secret_store import FileSecretStore
 from eopf.config.secrets_manager import SecretsManager
@@ -37,6 +38,16 @@ def secret_conf_file2(FOLDER_WITH_CONFIGS):
 def clean_credential_store():
     SecretsManager.clear()
     yield
+    SecretsManager.clear()
+
+
+@pytest.fixture
+def clean_credential_store_and_config():
+    """Reset both the SecretsManager singleton and the secrets__file config value."""
+    SecretsManager.clear()
+    original = EOConfiguration().get("secrets__file", None)
+    yield
+    EOConfiguration()["secrets__file"] = original
     SecretsManager.clear()
 
 
@@ -327,3 +338,115 @@ def test_secret_store_returns_first_provider_binding_when_multiple_providers_mat
 
     assert secret_store.resolve_secret_name("s3://bucket/object") == "first-secret"
     assert "Duplicate secret provider : first-secret" in caplog.text
+
+
+@pytest.mark.unit
+@pytest.mark.no_autouse_fixture
+def test_secrets_file_config_parameter_is_registered():
+    """secrets__file is a known EOConfiguration parameter with None as default."""
+    assert EOConfiguration().get("secrets__file", "MISSING") is None
+
+
+@pytest.mark.unit
+@pytest.mark.no_autouse_fixture
+def test_default_secret_file_auto_loaded_on_secrets_call(
+    clean_credential_store_and_config, tmp_path, monkeypatch,
+):
+    """When secrets__file is set in EOConfiguration, SecretsManager loads it automatically on first secrets() call."""
+    monkeypatch.setenv("AUTO_SECRET", "auto-value")
+    secret_file = tmp_path / "auto_secrets.yaml"
+    secret_file.write_text(
+        "secret_bindings:\n  s3://auto-bucket: auto\nauto:\n  key: auto-key\n  secret: ${AUTO_SECRET}\n",
+        encoding="utf-8",
+    )
+
+    EOConfiguration()["secrets__file"] = str(secret_file)
+    store = SecretsManager()
+    assert not store.providers  # no provider manually registered
+
+    result = store.secrets("auto")
+
+    assert result == {"key": "auto-key", "secret": "auto-value"}
+    assert len(store.providers) == 1
+
+
+@pytest.mark.unit
+@pytest.mark.no_autouse_fixture
+def test_default_secret_file_auto_loaded_on_resolve_secret_name(
+    clean_credential_store_and_config, tmp_path,
+):
+    """When secrets__file is set, resolve_secret_name also triggers auto-load."""
+    secret_file = tmp_path / "auto_secrets.yaml"
+    secret_file.write_text(
+        "secret_bindings:\n  s3://resolve-bucket: resolve-secret\nresolve-secret:\n  key: k\n  secret: s\n",
+        encoding="utf-8",
+    )
+
+    EOConfiguration()["secrets__file"] = str(secret_file)
+    store = SecretsManager()
+
+    name = store.resolve_secret_name("s3://resolve-bucket/product.zarr")
+
+    assert name == "resolve-secret"
+
+
+@pytest.mark.unit
+@pytest.mark.no_autouse_fixture
+def test_default_secret_file_not_loaded_when_unset(clean_credential_store_and_config):
+    """When secrets__file is not set, no provider is added automatically."""
+    EOConfiguration()["secrets__file"] = None
+    store = SecretsManager()
+    store._load_default_secret_file()
+
+    assert not store.providers
+
+
+@pytest.mark.unit
+@pytest.mark.no_autouse_fixture
+def test_default_secret_file_loaded_only_once(clean_credential_store_and_config, tmp_path):
+    """Auto-load of secrets__file happens at most once per SecretsManager instance."""
+    secret_file = tmp_path / "once.yaml"
+    secret_file.write_text("once:\n  key: k\n  secret: s\n", encoding="utf-8")
+
+    EOConfiguration()["secrets__file"] = str(secret_file)
+    store = SecretsManager()
+    store._load_default_secret_file()
+    store._load_default_secret_file()  # second call must be a no-op
+
+    assert len(store.providers) == 1
+
+
+@pytest.mark.unit
+@pytest.mark.no_autouse_fixture
+def test_manually_registered_provider_takes_precedence_over_default_secret_file(
+    clean_credential_store_and_config, tmp_path,
+):
+    """An explicitly registered provider is used even when secrets__file is also configured."""
+    secret_file = tmp_path / "default.yaml"
+    secret_file.write_text("common:\n  key: file-key\n  secret: file-secret\n", encoding="utf-8")
+
+    EOConfiguration()["secrets__file"] = str(secret_file)
+    store = SecretsManager()
+    store.add_provider(DictSecretStore({"common": {"key": "explicit-key", "secret": "explicit-secret"}}))
+
+    result = store.secrets("common")
+
+    assert result == {"key": "explicit-key", "secret": "explicit-secret"}
+
+
+@pytest.mark.unit
+@pytest.mark.no_autouse_fixture
+def test_default_secret_file_loaded_from_env_var(
+    clean_credential_store_and_config, tmp_path, monkeypatch,
+):
+    """EOPF_SECRETS__FILE env var is applied to EOConfiguration and triggers auto-load."""
+    secret_file = tmp_path / "env_secrets.yaml"
+    secret_file.write_text("env-secret:\n  key: env-key\n  secret: env-val\n", encoding="utf-8")
+
+    monkeypatch.setenv("EOPF_SECRETS__FILE", str(secret_file))
+    EOConfiguration().refresh_environ()
+
+    store = SecretsManager()
+    result = store.secrets("env-secret")
+
+    assert result == {"key": "env-key", "secret": "env-val"}

@@ -129,6 +129,13 @@ Triggering connects them with identifiers:
 - ``workflow[*].outputs`` maps a processing-unit output name to either
   an output product id, an intermediate workflow output, or ``cache``.
 
+When a processing unit returns several iterable output streams, triggering
+consumes them during output writing according to
+``triggering__output_generator_consumption``. Regular outputs are submitted
+first. The default ``round_robin`` mode randomly selects the next active stream.
+Set ``output_order`` to request one item per active stream in output declaration
+order, or ``exhaustive`` to consume one stream fully before the next.
+
 The most common cases are:
 
 - ``INPUT_ID``: read from ``io.input_products``
@@ -150,6 +157,7 @@ Most users start with one of these situations:
 
 You usually do not need these features at first:
 
+- ``product_convention`` for custom product metadata semantics
 - ``external_modules`` for dynamic imports
 - advanced Dask context tuning beyond the cluster or client setup
   required by your processor

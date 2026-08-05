@@ -1,5 +1,5 @@
 #
-# Copyright (C) 2026 CS Group
+# Copyright 2026 CS - SOPRA STERIA
 #
 # Licensed under the Apache License, Version 2.0 (the "License");
 # you may not use this file except in compliance with the License.
@@ -24,7 +24,6 @@ from typing import TYPE_CHECKING, Any
 
 import dask.config
 from distributed.config import initialize_logging
-
 
 if TYPE_CHECKING:  # pragma: no cover
     from distributed.client import Client

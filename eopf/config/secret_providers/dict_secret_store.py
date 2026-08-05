@@ -1,5 +1,5 @@
 #
-# Copyright (C) 2026 CS Group
+# Copyright 2026 CS - SOPRA STERIA
 #
 # Licensed under the Apache License, Version 2.0 (the "License");
 # you may not use this file except in compliance with the License.
@@ -20,7 +20,7 @@ Secret manager from a dict
 
 """
 
-from typing import Any, Optional
+from typing import Any
 
 
 class DictSecretStore:
@@ -48,7 +48,7 @@ class DictSecretStore:
         """Create a dictionary-backed secret provider."""
         self._secrets: dict[str, dict[Any, Any]] = in_secrets
 
-    def secrets(self, secret_name: Optional[str] = None) -> Optional[dict[str, Any]]:
+    def secrets(self, secret_name: str | None = None) -> dict[str, Any] | None:
         """Return one named secret, all secrets, or None if the name is not present."""
         if secret_name:
             if secret_name not in self._secrets:
@@ -56,7 +56,7 @@ class DictSecretStore:
             return self._secrets[secret_name]
         return self._secrets
 
-    def resolve_secret_name(self, path: str) -> Optional[str]:
+    def resolve_secret_name(self, path: str) -> str | None:
         """Return the first secret name whose binding prefix matches ``path``."""
         if "secret_bindings" not in self._secrets:
             return None

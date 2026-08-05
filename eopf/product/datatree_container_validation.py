@@ -1,5 +1,5 @@
 #
-# Copyright (C) 2026 CS Group
+# Copyright 2026 CS - SOPRA STERIA
 #
 # Licensed under the Apache License, Version 2.0 (the "License");
 # you may not use this file except in compliance with the License.
@@ -21,17 +21,13 @@ EOContainer validation implementation
 
 import re
 from logging import Logger
-from typing import List, Optional, Tuple
 
 from xarray import DataTree
 
 from eopf.common.constants import EOCONTAINER_CATEGORY, EOPRODUCT_CATEGORY
 from eopf.common.file_utils import load_json_file
 from eopf.product.datatree_container_model import (
-    EOContainerModel as EOContainerModel,
-    container_to_model as container_to_model,
-    container_to_model_json_file as container_to_model_json_file,
-    model_to_container as model_to_container,
+    EOContainerModel,
 )
 from eopf.product.datatree_product_validation import (
     check_coherent_dimension_product,
@@ -73,7 +69,7 @@ from eopf.product.model_factory import EOPFModelFactory
 ############################################
 
 
-def check_eocontainer_validity(container: DataTree, out_anomalies: List[AnomalyDescriptor], logger: Logger) -> None:
+def check_eocontainer_validity(container: DataTree, out_anomalies: list[AnomalyDescriptor], logger: Logger) -> None:
     """
     Check if the input container has a valid format.
     A generic EOContainer validation is applied for all products.
@@ -89,7 +85,7 @@ def check_eocontainer_validity(container: DataTree, out_anomalies: List[AnomalyD
     # Check mandatory attribute categories exist in the EOProduct
     check_attributes_top_category(container, out_anomalies, logger)
 
-    for _, element in container.children.items():
+    for element in container.children.values():
         if element.cpm.product_kind == EOPRODUCT_CATEGORY:
             check_eoproduct_validity(element, out_anomalies, logger)
         if element.cpm.product_kind == EOCONTAINER_CATEGORY:
@@ -98,8 +94,8 @@ def check_eocontainer_validity(container: DataTree, out_anomalies: List[AnomalyD
 
 def check_coherent_dimension_container(
     eo_container: DataTree,
-    out_anomalies: List[AnomalyDescriptor],
-    logger: Optional[Logger],
+    out_anomalies: list[AnomalyDescriptor],
+    logger: Logger | None,
 ) -> None:
     """
     Check that the dimensions of the container are coherent together
@@ -128,7 +124,7 @@ def check_coherent_dimension_container(
 
 def validate_container_against_installed_model(
     container: DataTree,
-    out_anomalies: List[AnomalyDescriptor],
+    out_anomalies: list[AnomalyDescriptor],
     logger: Logger,
     validate_children_against_installed_models: bool = True,
 ) -> None:
@@ -292,7 +288,7 @@ def validate_container_against_model(
 def _validate_container_type(
     container: DataTree,
     model: EOContainerModel,
-    out_anomalies: List["AnomalyDescriptor"],
+    out_anomalies: list["AnomalyDescriptor"],
     logger: Logger,
 ) -> None:
     """
@@ -335,7 +331,7 @@ def _validate_container_type(
 def _validate_container_version(
     container: DataTree,
     model: EOContainerModel,
-    out_anomalies: List["AnomalyDescriptor"],
+    out_anomalies: list["AnomalyDescriptor"],
     logger: Logger,
 ) -> None:
     """
@@ -380,7 +376,7 @@ def _validate_mandatory_container_elements(
     container: DataTree,
     model: EOContainerModel,
     mode: ModelValidationMode,
-    out_anomalies: List[AnomalyDescriptor],
+    out_anomalies: list[AnomalyDescriptor],
     logger: Logger,
     container_regex_matched: list[str],
     product_regex_matched: list[str],
@@ -427,9 +423,9 @@ def _validate_container_elements(
     container: DataTree,
     model: EOContainerModel,
     mode: ModelValidationMode,
-    out_anomalies: List[AnomalyDescriptor],
+    out_anomalies: list[AnomalyDescriptor],
     logger: Logger,
-) -> Tuple[list[str], list[str]]:
+) -> tuple[list[str], list[str]]:
     """
     Validate sub element of container
 
@@ -457,8 +453,9 @@ def _validate_container_elements(
                         f"Product '{name}' not matched in model but is in {container.name}",
                         logger,
                     )
-        elif element.cpm.product_kind == EOCONTAINER_CATEGORY:
-            if not _validate_sub_container(
+        elif (
+            element.cpm.product_kind == EOCONTAINER_CATEGORY
+            and not _validate_sub_container(
                 element,
                 model,
                 mode,
@@ -466,14 +463,15 @@ def _validate_container_elements(
                 logger,
                 name,
                 container_regex_matched,
-            ):
-                if mode == "EXACT":
-                    append_to_anomalies(
-                        out_anomalies,
-                        "MODEL",
-                        f"Sub-container '{name}' not matched in model but is in {container.name}",
-                        logger,
-                    )
+            )
+            and mode == "EXACT"
+        ):
+            append_to_anomalies(
+                out_anomalies,
+                "MODEL",
+                f"Sub-container '{name}' not matched in model but is in {container.name}",
+                logger,
+            )
     return product_regex_matched, container_regex_matched
 
 
@@ -481,7 +479,7 @@ def _validate_sub_container(
     container: DataTree,
     model: EOContainerModel,
     mode: ModelValidationMode,
-    out_anomalies: List[AnomalyDescriptor],
+    out_anomalies: list[AnomalyDescriptor],
     logger: Logger,
     name: str,
     container_regex_matched: list[str],
@@ -518,7 +516,7 @@ def _validate_sub_product(
     product: DataTree,
     model: EOContainerModel,
     mode: ModelValidationMode,
-    out_anomalies: List[AnomalyDescriptor],
+    out_anomalies: list[AnomalyDescriptor],
     logger: Logger,
     name: str,
     product_regex_matched: list[str],

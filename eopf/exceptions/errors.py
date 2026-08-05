@@ -1,5 +1,5 @@
 #
-# Copyright (C) 2026 CS Group
+# Copyright 2026 CS - SOPRA STERIA
 #
 # Licensed under the Apache License, Version 2.0 (the "License");
 # you may not use this file except in compliance with the License.
@@ -18,7 +18,7 @@ Exception recovering mechanism
 """
 
 from abc import ABC, abstractmethod
-from typing import Any, Optional
+from typing import Any
 
 import click
 
@@ -76,7 +76,7 @@ class RecoverableException(ExceptionWithExitCode):
         self,
         *args: Any,
         context: Any = None,
-        policy: Optional[BaseRecoveryPolicy] = None,
+        policy: BaseRecoveryPolicy | None = None,
     ) -> None:
         """
         Constructor

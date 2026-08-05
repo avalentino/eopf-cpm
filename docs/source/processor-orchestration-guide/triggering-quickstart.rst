@@ -96,6 +96,10 @@ Do not combine ``triggering__use_basic_logging`` with
 ``general_configuration.logging.level`` is only used by
 ``triggering__use_basic_logging``. It does not override levels from default or
 custom logging configuration files.
+Triggering installs the EOPF password filter after any of these logging setup
+modes by default. Set
+``general_configuration.triggering__logging_offuscate: false`` only when
+unmasked logs are explicitly needed for local debugging.
 
 Two-step payload
 ================

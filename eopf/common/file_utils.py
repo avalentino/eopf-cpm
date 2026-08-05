@@ -1,5 +1,5 @@
 #
-# Copyright (C) 2026 CS Group
+# Copyright 2026 CS - SOPRA STERIA
 #
 # Licensed under the Apache License, Version 2.0 (the "License");
 # you may not use this file except in compliance with the License.
@@ -20,12 +20,12 @@ file handling utilities
 """
 
 import json
+import logging
 import os
 import posixpath
 import re
 import shutil
-import warnings
-from collections.abc import Hashable
+from collections.abc import Hashable, Mapping, MutableMapping
 from concurrent.futures import ThreadPoolExecutor
 from dataclasses import dataclass
 from hashlib import md5
@@ -33,12 +33,8 @@ from pathlib import Path, PurePath, PurePosixPath
 from typing import (
     TYPE_CHECKING,
     Any,
-    Mapping,
-    MutableMapping,
     Optional,
     Self,
-    Tuple,
-    Union,
     cast,
 )
 from urllib.parse import unquote, urlparse, urlunparse
@@ -51,7 +47,7 @@ from fsspec.implementations.local import make_path_posix
 from fsspec.implementations.reference import ReferenceFileSystem
 from fsspec.utils import get_protocol
 
-from eopf.exceptions import JSONParsingError, MissingConfigurationParameterError
+from eopf.exceptions import JSONParsingError
 
 if TYPE_CHECKING:
     from obstore.store import S3Config
@@ -63,6 +59,8 @@ PROTOCOL_MARK = "://"
 PROTOCOL_SEP = "::"
 
 URL_PROTOCOLS = ("s3://", "file://", "http://", "https://")
+
+logger = logging.getLogger(__name__)
 
 
 @dataclass(frozen=True)
@@ -263,7 +261,7 @@ def resolve_storage_options_from_secrets(
 
     # Format and validate credentials
     opts = {} if opts is None else dict(opts)
-    creds = format_s3_cloud_config(cfg.secrets(secret_name))
+    creds = format_s3_cloud_config(cfg.secrets(secret_name), source=f"secret '{secret_name}' for S3 path '{filename}'")
 
     # Merge without overriding explicit user values
     for k, v in creds.items():
@@ -346,7 +344,7 @@ class AnyPath:
         self._detect_sub_filesystems()
 
     @staticmethod
-    def _resolve_protocols(path: str) -> Tuple[int, str, int, list[str]]:
+    def _resolve_protocols(path: str) -> tuple[int, str, int, list[str]]:
         # start by detecting protocol (default is 'local')
         protocol = "local"
         prefix_size = 0
@@ -385,7 +383,10 @@ class AnyPath:
                 from eopf.config.secrets_manager import SecretsManager
 
                 if (new_secret := SecretsManager().resolve_secret_name(path)) is not None:
-                    credentials: dict[str, Any] = format_s3_cloud_config(SecretsManager().secrets(new_secret))
+                    credentials: dict[str, Any] = format_s3_cloud_config(
+                        SecretsManager().secrets(new_secret),
+                        source=f"secret '{new_secret}' for S3 path '{path}'",
+                    )
                 else:
                     credentials = {}
                 # Merge credentials into kwargs
@@ -562,7 +563,7 @@ class AnyPath:
 
     def __repr__(self) -> str:
         if self._fs is not None:
-            fs_repr = f"{type(self._fs)}: {str(self._fs)}"
+            fs_repr = f"{type(self._fs)}: {self._fs!s}"
         else:
             fs_repr = "None: NotInitialized"
         return f"AnyPath({self.url}):(fs={fs_repr}, protocols={self.protocol_list()},fs_path={self.fs_path})"
@@ -1198,7 +1199,7 @@ class AnyPath:
             tuple(self.protocol_list()),
         )
 
-    def __eq__(self, other: Any) -> bool:
+    def __eq__(self, other: object) -> bool:
         """
         Return whether another object represents the same logical path.
         """
@@ -1304,7 +1305,7 @@ def make_absolute_path(path: Path | str, reference: Path | None = None) -> Path:
     return (base / path).absolute()
 
 
-def load_json_file(json_path: Union[str, AnyPath, Path]) -> Any:
+def load_json_file(json_path: str | AnyPath | Path) -> Any:
     """
     Load a json file and raise exception if not correctly read
     """
@@ -1389,7 +1390,7 @@ def pattern_missing_in_matching_files(
     )
 
 
-def replace_text_in_json(json_obj: Union[list[Any], dict[Any, Any]], text: str, replacement: str) -> Any:
+def replace_text_in_json(json_obj: list[Any] | dict[Any, Any], text: str, replacement: str) -> Any:
     """Replace text in a JSON-compatible object and return the decoded result."""
     obj_str = json.dumps(json_obj).replace(text, replacement)
     return json.loads(obj_str)
@@ -1418,7 +1419,7 @@ def compute_json_size(adict: MutableMapping[Hashable, Any]) -> int:
     return size_in_octets
 
 
-def load_yaml_file(yaml_path: Union[str, AnyPath, Path]) -> Any:
+def load_yaml_file(yaml_path: str | AnyPath | Path) -> Any:
     """
     Load a YAML file.
     """
@@ -1452,9 +1453,9 @@ def file_md5(file_path: AnyPath | str) -> str:
     return md5_hash.hexdigest()
 
 
-def format_s3_cloud_config(s3_cloud: dict[str, Any]) -> dict[str, Any]:
+def format_s3_cloud_config(s3_cloud: dict[str, Any], source: str | None = None) -> dict[str, Any]:
     """
-    Validate and normalize S3 filesystem configuration.
+    Validate S3 filesystem configuration.
 
     Parameters
     ----------
@@ -1470,24 +1471,13 @@ def format_s3_cloud_config(s3_cloud: dict[str, Any]) -> dict[str, Any]:
                 },
             }
 
-        Deprecated format::
-
-            {
-                "key": "<key>",
-                "secret": "<secret>",
-                "endpoint_url": "<url>",
-                "region_name": "<region>",
-            }
+    source :
+        Optional secret name or S3 path context included in validation errors.
 
     Returns
     -------
     dict[str, Any]
         Formatted S3 cloud configuration.
-
-    Raises
-    ------
-    MissingConfigurationParameterError
-        If a required S3 filesystem configuration parameter is missing.
     """
     retval = s3_cloud.copy()
 
@@ -1495,32 +1485,24 @@ def format_s3_cloud_config(s3_cloud: dict[str, Any]) -> dict[str, Any]:
     required_client_kwargs = ["endpoint_url", "region_name"]
 
     missing = []
-
     for key in required_top_level:
         if key not in s3_cloud:
             missing.append(f"s3_cloud.{key}")
 
     client_kwargs = s3_cloud.get("client_kwargs")
-    if client_kwargs is None:
-        warnings.warn(
-            "endpoint_url and region_name should be provided in client_kwargs",
-            DeprecationWarning,
-        )
-        retval["client_kwargs"] = {}
-        for key in required_client_kwargs:
-            if key not in s3_cloud:
-                missing.append(f"s3_cloud.{key}")
-            else:
-                retval["client_kwargs"][key] = s3_cloud[key]
-                retval.pop(key)
-    else:
+    if client_kwargs is not None:
         for key in required_client_kwargs:
             if key not in client_kwargs:
                 missing.append(f"s3_cloud.client_kwargs.{key}")
+    else:
+        missing.extend(f"s3_cloud.client_kwargs.{key}" for key in required_client_kwargs)
 
     if missing:
-        raise MissingConfigurationParameterError(
-            "Missing required S3 configuration parameter(s): " + ", ".join(missing),
+        context = f" for {source}" if source else ""
+        logger.warning(
+            "Missing S3 configuration parameter(s)%s: %s. Falling back to filesystem or environment defaults.",
+            context,
+            ", ".join(missing),
         )
     return retval
 

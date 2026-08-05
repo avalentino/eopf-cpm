@@ -1,5 +1,5 @@
 #
-# Copyright (C) 2026 CS Group
+# Copyright 2026 CS - SOPRA STERIA
 #
 # Licensed under the Apache License, Version 2.0 (the "License");
 # you may not use this file except in compliance with the License.
@@ -41,7 +41,8 @@ def test_build_coordinates():
         "range_sampling_rate": 2.0,
     }
 
-    azimuth_time, pixel, line, ground_range, slant_range_time = build_coordinates(additional_info)
+    azimuth_time, ground_range = build_coordinates(additional_info, "ground_range")
+    azimuth_time, slant_range_time = build_coordinates(additional_info, "slant_range_time")
 
     np.testing.assert_array_equal(
         azimuth_time.values,
@@ -51,8 +52,6 @@ def test_build_coordinates():
             periods=3,
         ).values,
     )
-    np.testing.assert_array_equal(pixel, np.array([0, 1, 2, 3]))
-    np.testing.assert_array_equal(line, np.array([0, 1, 2]))
     np.testing.assert_allclose(ground_range, np.array([0.0, 10.0, 20.0, 30.0]))
     np.testing.assert_allclose(slant_range_time, np.array([0.5, 1.0, 1.5, 2.0]))
 

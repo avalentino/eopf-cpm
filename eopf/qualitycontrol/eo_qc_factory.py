@@ -1,5 +1,5 @@
 #
-# Copyright (C) 2026 CS Group
+# Copyright 2026 CS - SOPRA STERIA
 #
 # Licensed under the Apache License, Version 2.0 (the "License");
 # you may not use this file except in compliance with the License.
@@ -21,7 +21,8 @@ Factory pattern for the quality checks
 
 """
 
-from typing import Any, Callable, Self, Type
+from collections.abc import Callable
+from typing import Any, Self
 
 import dacite
 import numpy as np
@@ -37,7 +38,7 @@ class EOQCFactory:
 
     """
 
-    qc_dict: dict[str, Type[EOQC]] = {}
+    qc_dict: dict[str, type[EOQC]] = {}
 
     def __new__(cls, *args: Any, **kwargs: Any) -> Self:
         """
@@ -51,7 +52,7 @@ class EOQCFactory:
         raise TypeError("EOStoreFactory can not be instantiated : static class !!")
 
     @classmethod
-    def register_eoqc(cls, name: str) -> Callable[[Type[EOQC]], Type[EOQC]]:
+    def register_eoqc(cls, name: str) -> Callable[[type[EOQC]], type[EOQC]]:
         """
         Class decorator to register an EOQC in the factory
         Parameters
@@ -64,14 +65,14 @@ class EOQCFactory:
 
         """
 
-        def inner_register(wrapped: Type[EOQC]) -> Type[EOQC]:
+        def inner_register(wrapped: type[EOQC]) -> type[EOQC]:
             cls.qc_dict[name] = wrapped
             return wrapped
 
         return inner_register
 
     @classmethod
-    def get_eoqc_type(cls, eoqc_name: str) -> Type[EOQC]:
+    def get_eoqc_type(cls, eoqc_name: str) -> type[EOQC]:
         """
         Get the EOQC for this name
 
@@ -109,7 +110,7 @@ class EOQCFactory:
         return eoqc
 
     @classmethod
-    def get_eoqc_available(cls) -> dict[str, Type[EOQC]]:
+    def get_eoqc_available(cls) -> dict[str, type[EOQC]]:
         """
         Get the dict of the available eoqc registered in the factory
         Returns

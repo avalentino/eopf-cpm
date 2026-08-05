@@ -1,5 +1,5 @@
 #
-# Copyright (C) 2026 CS Group
+# Copyright 2026 CS - SOPRA STERIA
 #
 # Licensed under the Apache License, Version 2.0 (the "License");
 # you may not use this file except in compliance with the License.
@@ -20,8 +20,9 @@ Utility functions for dask context creation
 """
 
 import logging
+from collections.abc import Callable
 from functools import wraps
-from typing import Any, Callable
+from typing import Any
 
 from eopf.config.config import EOConfiguration
 from eopf.dask_utils.dask_cluster_type import ClusterType
@@ -220,7 +221,7 @@ def remote_dask_cluster_decorator(config: dict[Any, Any]) -> Any:
                 cluster_type=ClusterType.GATEWAY,
                 cluster_config=config["cluster_config"],
                 client_config=config["client_config"],
-            ) as ctx:  # noqa
+            ) as ctx:
                 if ctx.client is not None:
                     logger.info(f"Dask dashboard address: {ctx.client.dashboard_link}")
                 return fn(*args, **kwargs)

@@ -41,6 +41,21 @@ If any anomaly is detected the processing will not be started.
 If ``validate_product_model`` is true, it will apply the product models available in the model on the
 corresponding inputs.
 
+On ``EOProcessingUnit``, the processing contract is now exposed through
+``processor_contract()`` and enabled with the ``PROCESSOR_CONTRACT`` class
+flag.
+
+.. code:: python
+
+   class MyProcessor(EOProcessingUnit):
+       PROCESSOR_NAME = "MyProcessor"
+       PROCESSOR_VERSION = "1.0.0"
+       PROCESSOR_CONTRACT = True
+
+   model = MyProcessor.processor_contract()
+
+The old ``processing_model()`` accessor has been removed.
+
 
 Iterable Handling
 --------------------

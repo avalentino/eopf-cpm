@@ -1,5 +1,5 @@
 #
-# Copyright (C) 2026 CS Group
+# Copyright 2026 CS - SOPRA STERIA
 #
 # Licensed under the Apache License, Version 2.0 (the "License");
 # you may not use this file except in compliance with the License.
@@ -24,8 +24,9 @@ Numpy etc
 
 import datetime
 import importlib
+from collections.abc import Callable, Sequence
 from functools import cache
-from typing import Any, Callable, Literal, Optional, Sequence, SupportsFloat, SupportsInt, cast
+from typing import Any, Literal, SupportsFloat, SupportsInt, cast
 
 import numpy as np
 from packaging.version import Version
@@ -298,13 +299,13 @@ def reverse_conv(data_type: Any, obj: Any) -> Any:
     return obj
 
 
-def get_managed_numpy_dtype(type_: Optional[str] = None) -> tuple[type, ...]:
+def get_managed_numpy_dtype(type_: str | None = None) -> tuple[type, ...]:
     """Retrieve OS dependent dtype for numpy"""
     managed_type: dict[str, Sequence[str]] = {"uint": ("uint64", "uint32", "uint16", "uint8")}
     managed_type["int"] = ("int64", "int32", "int16", "int8", *managed_type["uint"])
     managed_type["float"] = ("float64", "float32", "float16")
     if type_:
-        types = managed_type.get(type_, tuple())
+        types = managed_type.get(type_, ())
     else:
         types = [dtype for type_group in managed_type.values() for dtype in type_group]
     return tuple(getattr(np, attr) for attr in types if hasattr(np, attr))

@@ -1,5 +1,5 @@
 #
-# Copyright (C) 2026 CS Group
+# Copyright 2026 CS - SOPRA STERIA
 #
 # Licensed under the Apache License, Version 2.0 (the "License");
 # you may not use this file except in compliance with the License.
@@ -33,7 +33,7 @@ class ProductConvention(Protocol):
     """
 
     @staticmethod
-    def id(dtree: DataTree) -> Optional[str]:
+    def id(dtree: DataTree) -> str | None:
         """Return the convention-specific product identifier."""
         raise NotImplementedError
 
@@ -43,7 +43,7 @@ class ProductConvention(Protocol):
         raise NotImplementedError
 
     @staticmethod
-    def product_type(dtree: DataTree) -> Optional[str]:
+    def product_type(dtree: DataTree) -> str | None:
         """Return the product type stored by the convention."""
         raise NotImplementedError
 
@@ -89,7 +89,7 @@ class ProductConvention(Protocol):
     # VERSIONING
     # ======================================================================
     @staticmethod
-    def processing_version(dtree: DataTree) -> Optional[str]:
+    def processing_version(dtree: DataTree) -> str | None:
         """Return the processing version stored by the convention."""
         raise NotImplementedError
 

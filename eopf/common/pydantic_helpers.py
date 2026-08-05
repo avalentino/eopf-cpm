@@ -1,5 +1,5 @@
 #
-# Copyright (C) 2026 CS Group
+# Copyright 2026 CS - SOPRA STERIA
 #
 # Licensed under the Apache License, Version 2.0 (the "License");
 # you may not use this file except in compliance with the License.
@@ -19,7 +19,7 @@ Pydantic helpers common
 
 """
 
-from typing import Annotated, Any, Optional, Self
+from typing import Annotated, Any, Self
 
 from pydantic import BaseModel, Field, model_validator
 
@@ -32,7 +32,7 @@ class BaseRegexSpec(BaseModel):
 
     min_occurs: Annotated[int, Field(ge=0, description="Minimum number of matches required")] = 1
     max_occurs: Annotated[
-        Optional[int],
+        int | None,
         Field(ge=1, description="Maximum number of matches allowed (None = unlimited)"),
     ] = None
 

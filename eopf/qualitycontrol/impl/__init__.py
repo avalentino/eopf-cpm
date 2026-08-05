@@ -1,5 +1,5 @@
 #
-# Copyright (C) 2026 CS Group
+# Copyright 2026 CS - SOPRA STERIA
 #
 # Licensed under the Apache License, Version 2.0 (the "License");
 # you may not use this file except in compliance with the License.
@@ -32,15 +32,15 @@ from .eo_qc_impl import EOQCFormula, EOQCRunner, EOQCValid
 from .eo_qc_var_impl import EOQCCountVar, EOQCPathAvailable, EOQCVarInRange
 
 __all__ = [
-    "EOQCRunner",
-    "EOQCValid",
-    "EOQCFormula",
     "EOQCAttrAvailable",
-    "EOQCAttrInRange",
     "EOQCAttrInPossibleValues",
+    "EOQCAttrInRange",
     "EOQCAttrRegexMatch",
     "EOQCCountAttr",
-    "EOQCPathAvailable",
-    "EOQCVarInRange",
     "EOQCCountVar",
+    "EOQCFormula",
+    "EOQCPathAvailable",
+    "EOQCRunner",
+    "EOQCValid",
+    "EOQCVarInRange",
 ]

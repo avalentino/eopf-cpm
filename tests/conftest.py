@@ -1,5 +1,5 @@
 #
-# Copyright (C) 2026 CS Group
+# Copyright 2026 CS - SOPRA STERIA
 #
 # Licensed under the Apache License, Version 2.0 (the "License");
 # you may not use this file except in compliance with the License.
@@ -26,7 +26,7 @@ import pytest
 from eopf.common.constants import EOPF_CPM_PATH
 from eopf.common.file_utils import AnyPath
 from eopf.common.yaml_codecs import register_yaml_codecs
-
+pytest.register_assert_rewrite("tests.ut.store.utils")
 # ----------------------------------#
 # --- pytest command line options --#
 # ----------------------------------#

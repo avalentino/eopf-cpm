@@ -10,8 +10,8 @@ general_configuration:
     mode: "w"
     compute: false
 workflow:
-  - module: tests.ut.computing.test_abstract
-    processing_unit: TestAbstractProcessor
+  - module: eopf.computing.utils
+    processing_unit: EOImageGeneratorUnit
     name: test_abstract_processor
     outputs:
       out: output
@@ -35,8 +35,8 @@ workflow:
         - "/measurements/image/oa09_radiance"
         - "/measurements/image/oa10_radiance"
       dest_path: "/measurements/variable"
-  - module: tests.ut.computing.test_abstract
-    processing_unit: TestHeavyProcessingProcessor
+  - module: eopf.computing.utils
+    processing_unit: EOHeavyProcessingUnit
     name: test_heavy_processor
     inputs:
       in: output

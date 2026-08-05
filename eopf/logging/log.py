@@ -1,5 +1,5 @@
 #
-# Copyright (C) 2026 CS Group
+# Copyright 2026 CS - SOPRA STERIA
 #
 # Licensed under the Apache License, Version 2.0 (the "License");
 # you may not use this file except in compliance with the License.
@@ -25,11 +25,12 @@ from __future__ import annotations
 import copy
 import logging
 import re
+from collections.abc import Iterator, Sequence
 from json import load
 from logging import CRITICAL, DEBUG, ERROR, INFO, NOTSET, WARNING, LogRecord
 from logging.config import dictConfig
 from pathlib import Path
-from typing import Any, Iterator, Sequence
+from typing import Any
 
 import yaml
 from yaml import SafeLoader
@@ -62,7 +63,7 @@ class PasswordFilter(logging.Filter):
         return True
 
 
-SENSITIVE_TAGS = ["password", "pwd", "passphrase", "api_token", "username", "key", "secret"]
+SENSITIVE_TAGS = ["password", "pwd", "passphrase", "api_token", "username", "key", "secret", "token"]
 
 
 def obfuscate_passwords(text: str, mask: str = "****") -> str:
@@ -194,12 +195,25 @@ def _has_password_filter(filters: Sequence[Any]) -> bool:
 
 def install_password_filter(logger_name: str | None = None) -> None:
     """
-    Install the password filter on a logger and on its existing handlers.
+    Install the password filter on loggers and existing handlers.
 
-    This is idempotent. DictConfig users can also reference
+    By default this covers the root logger and all currently registered
+    loggers. Pass ``logger_name`` to limit installation to one logger. This is
+    idempotent. DictConfig users can also reference
     ``eopf.logging.log.PasswordFilter`` directly in their logging file.
     """
+    if logger_name is None:
+        _install_password_filter_on_logger(logging.getLogger())
+        for logger in logging.Logger.manager.loggerDict.values():
+            if isinstance(logger, logging.Logger):
+                _install_password_filter_on_logger(logger)
+        return
+
     logger = logging.getLogger(logger_name)
+    _install_password_filter_on_logger(logger)
+
+
+def _install_password_filter_on_logger(logger: logging.Logger) -> None:
     if not _has_password_filter(logger.filters):
         logger.addFilter(PasswordFilter())
     for handler in logger.handlers:
@@ -218,9 +232,9 @@ def setup_basic_logging(
     format_str = DEFAULT_LOG_FORMAT if format is None else format
     normalized_level = _normalize_level(level)
     if file is not None:
-        logging.basicConfig(level=normalized_level, format=format_str, filename=file)
+        logging.basicConfig(level=normalized_level, format=format_str, filename=file, force=True)
     else:
-        logging.basicConfig(level=normalized_level, format=format_str)
+        logging.basicConfig(level=normalized_level, format=format_str, force=True)
     if obfuscate:
         install_password_filter()
 

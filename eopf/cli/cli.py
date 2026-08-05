@@ -1,5 +1,5 @@
 #
-# Copyright (C) 2026 CS Group
+# Copyright 2026 CS - SOPRA STERIA
 #
 # Licensed under the Apache License, Version 2.0 (the "License");
 # you may not use this file except in compliance with the License.
@@ -16,12 +16,14 @@
 
 import asyncio
 import importlib
+from collections.abc import Callable, Coroutine
 from functools import wraps
-from typing import Any, Callable, Coroutine, TypeVar
+from typing import Any, TypeVar
 
 import click
 
-from eopf import __version__
+from eopf import EOConfiguration, __version__
+from eopf.logging import setup_basic_logging
 
 
 class EOPFCLI(click.Group):
@@ -66,13 +68,18 @@ class EOPFCLI(click.Group):
 )
 def eopf_cli() -> None:  # pragma: no cover
     """Root command group for CPM command-line tools."""
-    return None
+    return
+
+
+def setup_cli_basic_logging() -> None:
+    """Set up default console logging for standalone CLI commands."""
+    setup_basic_logging(level=EOConfiguration().get("logging__level", "INFO"))
 
 
 T = TypeVar("T")
 
 
-def async_cmd(func: Callable[..., Coroutine[Any, Any, T]]) -> Callable[..., T]:
+def async_cmd[T](func: Callable[..., Coroutine[Any, Any, T]]) -> Callable[..., T]:
     """Wrap an async Click command so it runs in an event loop."""
 
     @wraps(func)

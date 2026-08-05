@@ -1,5 +1,5 @@
 #
-# Copyright (C) 2026 CS Group
+# Copyright 2026 CS - SOPRA STERIA
 #
 # Licensed under the Apache License, Version 2.0 (the "License");
 # you may not use this file except in compliance with the License.
@@ -27,7 +27,6 @@ from pandas import Timedelta, to_datetime
 from pytz import UTC
 
 from eopf.exceptions import FormattingError
-
 from eopf.formatting.abstract import EOAbstractSingleValueFormatter
 
 

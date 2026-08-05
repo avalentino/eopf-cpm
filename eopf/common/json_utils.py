@@ -1,5 +1,5 @@
 #
-# Copyright (C) 2026 CS Group
+# Copyright 2026 CS - SOPRA STERIA
 #
 # Licensed under the Apache License, Version 2.0 (the "License");
 # you may not use this file except in compliance with the License.
@@ -19,9 +19,10 @@ json format utilities to centralize calls
 
 """
 
+from collections.abc import Mapping
 from json import JSONDecodeError, dumps, loads
 from numbers import Number
-from typing import Any, Mapping
+from typing import Any
 
 import xarray
 

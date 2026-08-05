@@ -11,6 +11,10 @@ List of available command line tools
 
 All the command line tools are available using the 'eopf' command :
 
+Standalone commands configure basic console logging using ``logging__level``,
+or ``INFO`` when it is not configured. The ``trigger`` command is an exception:
+triggering keeps its own payload-driven logging setup.
+
 .. code-block:: text
 
     Usage: eopf [OPTIONS] COMMAND [ARGS]...
@@ -42,32 +46,34 @@ convert
 
     Usage: eopf convert [OPTIONS] SOURCE_PATH TARGET_PATH
 
-    Convert a product to an other format
+      Convert a product to another format.
 
-    CPM Version 3.0.0rc2
-
-    Args:
-
-      source_path = Source product to convert
-
-      target_path = Product to write the result to or directory
-
-      [--target_engine] = specify the target engine, mandatory with PRODUCT_NAME
-      or PRODUCT_ID naming (ex: zarr)
-
-      [--mapping-folder] = specify alternative mapping folder
-
-      [--naming_strategy] = specify naming strategy
+      CPM Version 3.0.0rc4
 
     Options:
-      --target_engine TEXT
-      --mapping-folder PATH
-      --naming-strategy TEXT  naming strategy; GIVEN : keep origin target_path,
-                              PRODUCT_NAME : target_path / product.name + engine
-                              extension, PRODUCT_ID: target_path / product.id +
-                              engine extension
-      --help                  Show this message and exit.
-
+      --version                       Show the version and exit.
+      --target-engine TEXT            Target engine to use for output.
+      --mapping-folder PATH           Alternative mapping folder. If relative,
+                                      relative to the current working directory.
+      --naming-strategy [given|product_name|product_id]
+                                      Naming strategy: GIVEN = keep target_path as
+                                      given, PRODUCT_NAME = target_path /
+                                      product.name + engine extension, PRODUCT_ID =
+                                      target_path / product.id + engine extension.
+      --use-dask-config               Use the Dask context configured in
+                                      EOConfiguration unless a Dask client
+                                      already exists.
+      --stage-source                  Download the source product to a local
+                                      temporary folder before converting. Useful for
+                                      S3 sources.
+      --stage-output                  Write the converted product to a local
+                                      temporary folder first, then upload to the
+                                      target path. Useful for S3 targets.
+      --source-s3-alias TEXT          Secret alias for source S3 credentials
+                                      (resolved via SecretsManager).
+      --output-s3-alias TEXT          Secret alias for output S3 credentials
+                                      (resolved via SecretsManager).
+      --help                          Show this message and exit.
 
 
 kafka-consumer
@@ -128,6 +134,7 @@ model
 
     Commands:
         create    Generate the json model of a product
+        generate  Generate a dummy Zarr product from a model
         validate  Validate a product against its model
 
 .. code-block::
@@ -146,8 +153,49 @@ model
         product_type.json along the product
 
     Options:
-        --target_path PATH
+        --target-path PATH
         --help              Show this message and exit.
+
+.. code-block::
+
+    Usage: eopf model generate [OPTIONS] [PRODUCT_TYPE]
+
+    Generate a dummy Zarr product from a model
+
+    CPM Version 2.6.2
+
+    Args:
+
+        [product_type] = Product type used to select an installed model.
+
+    Options:
+        --target-path PATH
+        --model-path PATH
+        --processing-version TEXT
+        --model-version TEXT
+        --overwrite                 Overwrite the target Zarr if it already exists.
+        --help                      Show this message and exit.
+
+    Examples:
+
+        eopf model generate S02MSIL1C --target-path dummy.zarr
+
+        eopf model generate S02MSIL1C --processing-version 1.0.0 \
+            --model-version 1.2.0 --target-path dummy.zarr
+
+        eopf model generate --model-path S02MSIL1C_pv1.0.0_mv1.0.0.json \
+            --target-path dummy.zarr
+
+    Notes:
+
+        Without --model-path, PRODUCT_TYPE is mandatory and the installed
+        model repository is searched using the same product_type,
+        processing_version and model_version selection rules as model
+        validation.
+
+        The output is written with engine cpm_zarr. The default write mode is
+        w-, so an existing Zarr store is not replaced unless --overwrite is
+        provided.
 
 .. code-block::
 
@@ -165,7 +213,7 @@ model
         official ones
 
     Options:
-        --model_path PATH
+        --model-path PATH
         --help             Show this message and exit.
 
 

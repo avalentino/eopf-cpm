@@ -1,5 +1,5 @@
 #
-# Copyright (C) 2026 CS Group
+# Copyright 2026 CS - SOPRA STERIA
 #
 # Licensed under the Apache License, Version 2.0 (the "License");
 # you may not use this file except in compliance with the License.
@@ -22,15 +22,15 @@ cluster state monitor
 import logging
 import time
 import weakref
+from collections.abc import Mapping
 from enum import Flag, auto
-from typing import Any, Dict, Mapping
+from typing import Any
 
 from distributed import Client
 
 from eopf.common.type_utils import format_bytes
 from eopf.dask_utils import dask_helpers
 from eopf.dask_utils.failure_monitor_plugin import FailureMonitorPlugin
-
 
 logger = logging.getLogger(__name__)
 
@@ -82,7 +82,7 @@ class DaskClusterMonitor:
         self._memory_threshold = memory_threshold
         self._max_cpu_threshold = max_cpu_threshold
         self._idle_threshold = idle_threshold
-        self._cluster_state_log: Dict[ClusterState, float] = {}
+        self._cluster_state_log: dict[ClusterState, float] = {}
 
     def _cleanup(self) -> None:
         if (

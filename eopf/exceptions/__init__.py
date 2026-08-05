@@ -1,5 +1,5 @@
 #
-# Copyright (C) 2026 CS Group
+# Copyright 2026 CS - SOPRA STERIA
 #
 # Licensed under the Apache License, Version 2.0 (the "License");
 # you may not use this file except in compliance with the License.
@@ -49,34 +49,34 @@ from .errors import (
 )
 
 __all__ = [
-    "EOGroupExistError",
-    "EOObjectMultipleParentError",
-    "InvalidProductError",
-    "MissingConfigurationParameterError",
-    "StoreNotDefinedError",
-    "StoreNotOpenError",
     "AccessorNotDefinedError",
     "AccessorNotOpenError",
-    "XmlParsingError",
+    "DaskProfilerError",
+    "EOContainerSetitemError",
+    "EOGroupExistError",
+    "EOObjectMultipleParentError",
+    "EOQCConfigMalformed",
+    "EOQCConfigMissing",
+    "EOQCInspectionMalformed",
+    "EOQCInspectionMissing",
+    "FormattingDecoratorMissingUri",
+    "FormattingError",
+    "InvalidProductError",
     "JSONParsingError",
     "LoggingConfigurationDirDoesNotExist",
+    "LoggingConfigurationFileIsNotValid",
     "LoggingConfigurationFileTypeNotSupported",
     "LoggingConfigurationNotRegistered",
-    "LoggingConfigurationFileIsNotValid",
-    "DaskProfilerError",
-    "SingleThreadProfilerError",
-    "FormattingError",
-    "FormattingDecoratorMissingUri",
-    "XmlManifestNetCDFError",
-    "EOQCConfigMissing",
-    "EOQCConfigMalformed",
-    "EOQCInspectionMissing",
-    "EOQCInspectionMalformed",
-    "TriggeringConfigurationError",
+    "LoggingDictConfigurationInvalid",
+    "MissingConfigurationParameterError",
+    "ProductNotLoaded",
     "ProgressConfigurationError",
     "ProgressStepProgress",
-    "ProductNotLoaded",
+    "SingleThreadProfilerError",
     "StoreMissingAttr",
-    "LoggingDictConfigurationInvalid",
-    "EOContainerSetitemError",
+    "StoreNotDefinedError",
+    "StoreNotOpenError",
+    "TriggeringConfigurationError",
+    "XmlManifestNetCDFError",
+    "XmlParsingError",
 ]

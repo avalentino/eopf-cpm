@@ -1,5 +1,5 @@
 #
-# Copyright (C) 2026 CS Group
+# Copyright 2026 CS - SOPRA STERIA
 #
 # Licensed under the Apache License, Version 2.0 (the "License");
 # you may not use this file except in compliance with the License.
@@ -172,25 +172,25 @@ def test_eoqc_impl_init(name, qc_dict):
             "attr_in_list",
             check_data("passed_attr_in_list"),
             True,
-            "PASSED: other_metadata/datatake_type:INS-NOBS is in the possible list \['INS-NOBS'\]",
+            r"PASSED: other_metadata/datatake_type:INS-NOBS is in the possible list \['INS-NOBS'\]",
         ),
         (
             "attr_in_list",
             check_data("failed_attr_in_list"),
             False,
-            "FAILED: other_metadata/datatake_type:INS-NOBS is not in the possible list \['INS-DASC'\]",
+            r"FAILED: other_metadata/datatake_type:INS-NOBS is not in the possible list \['INS-DASC'\]",
         ),
         (
             "attr_matches",
             check_data("passed_attr_match"),
             True,
-            "PASSED: other_metadata/datatake_type value INS-NOBS is matching the pattern INS-\[A-Z\]\{4\}",
+            r"PASSED: other_metadata/datatake_type value INS-NOBS is matching the pattern INS-\[A-Z\]\{4\}",
         ),
         (
             "attr_matches",
             check_data("failed_attr_match"),
             False,
-            "FAILED: other_metadata/datatake_type value INS-NOBS is not matching the pattern \[a-z\]\*",
+            r"FAILED: other_metadata/datatake_type value INS-NOBS is not matching the pattern \[a-z\]\*",
         ),
         (
             "attr_exists",

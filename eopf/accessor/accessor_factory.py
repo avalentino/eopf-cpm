@@ -1,5 +1,5 @@
 #
-# Copyright (C) 2026 CS Group
+# Copyright 2026 CS - SOPRA STERIA
 #
 # Licensed under the Apache License, Version 2.0 (the "License");
 # you may not use this file except in compliance with the License.
@@ -21,7 +21,7 @@ accessor factory pattern implementation
 """
 
 import logging
-from typing import Callable, Optional, Type
+from collections.abc import Callable
 
 from eopf.accessor import EOAccessor
 from eopf.exceptions import AccessorNotDefinedError
@@ -33,12 +33,12 @@ class EOAccessorRegistry:
 
     """
 
-    accessor_ids: dict[str, Type[EOAccessor]] = {}
-    accessor_types: set[Type[EOAccessor]] = set()
+    accessor_ids: dict[str, type[EOAccessor]] = {}
+    accessor_types: set[type[EOAccessor]] = set()
     unavailable_accessor_ids: dict[str, str] = {}
 
     @classmethod
-    def register_accessor(cls, *args: str) -> Callable[[Type[EOAccessor]], Type[EOAccessor]]:
+    def register_accessor(cls, *args: str) -> Callable[[type[EOAccessor]], type[EOAccessor]]:
         """
         register a new accessor class decorator
         Parameters
@@ -50,7 +50,7 @@ class EOAccessorRegistry:
 
         """
 
-        def inner_register(wrapped: Type[EOAccessor]) -> Type[EOAccessor]:
+        def inner_register(wrapped: type[EOAccessor]) -> type[EOAccessor]:
             """
             The actual decorator
             Parameters
@@ -86,8 +86,8 @@ class EOAccessorRegistry:
     def get_accessor_class(
         cls,
         file_path: str,
-        accessor_id: Optional[str] = None,
-    ) -> Type[EOAccessor]:
+        accessor_id: str | None = None,
+    ) -> type[EOAccessor]:
         """
         Get the accessor class able to handle this type of file
         Or directly the accessor name

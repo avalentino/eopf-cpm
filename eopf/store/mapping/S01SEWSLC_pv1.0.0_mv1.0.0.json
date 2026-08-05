@@ -135,6 +135,7 @@
                 "transform": {
                     "attributes": {
                         "long_name": "measurement data set for SLC sub-swath",
+                        "short_name": "slc",
                         "dtype": "<c8",
                         "dimensions": "azimuth_time slant_range_time"
                     },
@@ -156,7 +157,7 @@
             "transform": {
                 "attributes": {
                     "long_name": "zero doppler azimuth time of terrain height measurement",
-                    "dtype": "<M8[ns]",
+                    "short_name": "azimuth_time",
                     "dimensions": "azimuth_time"
                 },
                 "dimensions": [
@@ -176,6 +177,7 @@
                 "transform": {
                     "attributes": {
                         "long_name": "doppler centroid estimated from data, expressed as polynomial with 5 coefficients: doppler centroid = d0 + d1(tsr-t0) + d2(tsr-t0)^2 + d3(tsr-t0)^3 + d4(tsr-t0)^4, where tsr = 2-way slant range time",
+                        "short_name": "data_dc_polynomial",
                         "dtype": "<f4",
                         "dimensions": "azimuth_time degree"
                     },
@@ -198,6 +200,7 @@
                 "transform": {
                     "attributes": {
                         "long_name": "RMS error of the doppler centroid estimate (calculated as the average of the individual RMS residual errors between input fine doppler centroid estimates and the fitted polynomial; if the doppler centroid was not estimated from data, this is set to 0)",
+                        "short_name": "data_dc_rms_error",
                         "dtype": "<f8",
                         "dimensions": "azimuth_time"
                     },
@@ -219,6 +222,7 @@
                 "transform": {
                     "attributes": {
                         "long_name": "false if the RMS error is less than the acceptable threshold for the doppler centroid estimated from the data; true if the RMS error is more than or equal to the acceptable threshold",
+                        "short_name": "data_dc_rms_error_above_threshold",
                         "dtype": "<b1",
                         "dimensions": "azimuth_time"
                     },
@@ -240,7 +244,7 @@
                 "transform": {
                     "attributes": {
                         "long_name": "First zero Doppler azimuth time of the block of signal data used for the fine DC estimates [UTC]",
-                        "dtype": "<M8[ns]",
+                        "short_name": "fine_dce_azimuth_start_time",
                         "dimensions": "azimuth_time"
                     },
                     "dimensions": [
@@ -261,7 +265,7 @@
                 "transform": {
                     "attributes": {
                         "long_name": "Last zero Doppler azimuth time of the block of signal data used for the fine DC estimates [UTC]",
-                        "dtype": "<M8[ns]",
+                        "short_name": "fine_dce_azimuth_stop_time",
                         "dimensions": "azimuth_time"
                     },
                     "dimensions": [
@@ -282,6 +286,7 @@
                 "transform": {
                     "attributes": {
                         "long_name": "doppler centroid estimated from orbit, expressed as polynomial with 5 coefficients: doppler centroid = d0 + d1(tsr-t0) + d2(tsr-t0)^2 + d3(tsr-t0)^3 + d4(tsr-t0)^4, where tsr = 2-way slant range time",
+                        "short_name": "geometry_dc_polynomial",
                         "dtype": "<f4",
                         "dimensions": "azimuth_time degree"
                     },
@@ -304,6 +309,7 @@
                 "transform": {
                     "attributes": {
                         "long_name": "two-way slant range time origin for doppler centroid estimate",
+                        "short_name": "t0",
                         "units": "s",
                         "dtype": "<f8",
                         "dimensions": "azimuth_time"
@@ -325,6 +331,7 @@
                 "transform": {
                     "attributes": {
                         "long_name": "reference image measurement data set line to which this geolocation grid point applies",
+                        "short_name": "line",
                         "dtype": "<i4",
                         "dimensions": "grid_point"
                     },
@@ -345,6 +352,7 @@
                 "transform": {
                     "attributes": {
                         "long_name": "reference image measurement data set sample to which this geolocation grid point applies",
+                        "short_name": "pixel",
                         "dtype": "<i4",
                         "dimensions": "grid_point"
                     },
@@ -366,7 +374,7 @@
                 "transform": {
                     "attributes": {
                         "long_name": "zero doppler azimuth time to which grid point applies",
-                        "dtype": "<M8[ns]",
+                        "short_name": "azimuth_time_gcp",
                         "dimensions": "grid_point"
                     },
                     "dimensions": [
@@ -387,6 +395,7 @@
                 "transform": {
                     "attributes": {
                         "long_name": "two-way slant range time to grid point",
+                        "short_name": "slant_range_time_gcp",
                         "units": "s",
                         "dtype": "<f8",
                         "dimensions": "grid_point"
@@ -409,6 +418,7 @@
                 "transform": {
                     "attributes": {
                         "long_name": "elevation angle to grid point",
+                        "short_name": "elevation_angle",
                         "units": "degrees",
                         "dtype": "<f8",
                         "dimensions": "grid_point"
@@ -431,6 +441,7 @@
                 "transform": {
                     "attributes": {
                         "long_name": "height of the grid point above ellipsoid",
+                        "short_name": "height",
                         "units": "m",
                         "dtype": "<f8",
                         "dimensions": "grid_point"
@@ -453,6 +464,7 @@
                 "transform": {
                     "attributes": {
                         "long_name": "incidence angle to grid point",
+                        "short_name": "incidence_angle",
                         "units": "degrees",
                         "dtype": "<f8",
                         "dimensions": "grid_point"
@@ -475,6 +487,7 @@
                 "transform": {
                     "attributes": {
                         "long_name": "geodetic latitude of grid point",
+                        "short_name": "latitude",
                         "units": "degrees",
                         "dtype": "<f8",
                         "dimensions": "grid_point"
@@ -497,6 +510,7 @@
                 "transform": {
                     "attributes": {
                         "long_name": "geodetic longitude of grid point",
+                        "short_name": "longitude",
                         "units": "degrees",
                         "dtype": "<f8",
                         "dimensions": "grid_point"
@@ -518,7 +532,7 @@
                 "transform": {
                     "attributes": {
                         "long_name": "time stamp at which orbit state vectors apply",
-                        "dtype": "<M8[ns]",
+                        "short_name": "azimuth_time",
                         "dimensions": "azimuth_time"
                     },
                     "dimensions": [
@@ -539,6 +553,7 @@
                 "transform": {
                     "attributes": {
                         "long_name": "platform pitch angle calculated from ancillary attitude data",
+                        "short_name": "pitch",
                         "units": "degrees",
                         "dtype": "<f8",
                         "dimensions": "azimuth_time"
@@ -561,6 +576,7 @@
                 "transform": {
                     "attributes": {
                         "long_name": "q0 attitude quaternion as extracted from ancillary attitude data",
+                        "short_name": "q0",
                         "dtype": "<f4",
                         "dimensions": "azimuth_time"
                     },
@@ -582,6 +598,7 @@
                 "transform": {
                     "attributes": {
                         "long_name": "q1 attitude quaternion as extracted from ancillary attitude data",
+                        "short_name": "q1",
                         "dtype": "<f4",
                         "dimensions": "azimuth_time"
                     },
@@ -603,6 +620,7 @@
                 "transform": {
                     "attributes": {
                         "long_name": "q2 attitude quaternion as extracted from ancillary attitude data",
+                        "short_name": "q2",
                         "dtype": "<f4",
                         "dimensions": "azimuth_time"
                     },
@@ -624,6 +642,7 @@
                 "transform": {
                     "attributes": {
                         "long_name": "q3 attitude quaternion as extracted from ancillary attitude data",
+                        "short_name": "q3",
                         "dtype": "<f4",
                         "dimensions": "azimuth_time"
                     },
@@ -645,6 +664,7 @@
                 "transform": {
                     "attributes": {
                         "long_name": "platform roll angle calculated from ancillary attitude data",
+                        "short_name": "roll",
                         "units": "degrees",
                         "dtype": "<f8",
                         "dimensions": "azimuth_time"
@@ -667,6 +687,7 @@
                 "transform": {
                     "attributes": {
                         "long_name": "x component of angular velocity vector as extracted from ancillary attitude data",
+                        "short_name": "wx",
                         "units": "degrees/s",
                         "dtype": "<f8",
                         "dimensions": "azimuth_time"
@@ -689,6 +710,7 @@
                 "transform": {
                     "attributes": {
                         "long_name": "y component of angular velocity vector as extracted from ancillary attitude data",
+                        "short_name": "wy",
                         "units": "degrees/s",
                         "dtype": "<f8",
                         "dimensions": "azimuth_time"
@@ -711,6 +733,7 @@
                 "transform": {
                     "attributes": {
                         "long_name": "z component of angular velocity vector as extracted from ancillary attitude data",
+                        "short_name": "wz",
                         "units": "degrees/s",
                         "dtype": "<f8",
                         "dimensions": "azimuth_time"
@@ -733,6 +756,7 @@
                 "transform": {
                     "attributes": {
                         "long_name": "platform yaw angle calculated from ancillary attitude data",
+                        "short_name": "yaw",
                         "units": "degrees",
                         "dtype": "<f8",
                         "dimensions": "azimuth_time"
@@ -754,7 +778,7 @@
                 "transform": {
                     "attributes": {
                         "long_name": "time stamp at which orbit state vectors apply",
-                        "dtype": "<M8[ns]",
+                        "short_name": "azimuth_time",
                         "dimensions": "azimuth_time"
                     },
                     "dimensions": [
@@ -775,6 +799,7 @@
                 "transform": {
                     "attributes": {
                         "long_name": "position vector",
+                        "short_name": "position",
                         "units": "m",
                         "dtype": "<f8",
                         "dimensions": "azimuth_time axis"
@@ -798,6 +823,7 @@
                 "transform": {
                     "attributes": {
                         "long_name": "velocity vector",
+                        "short_name": "velocity",
                         "units": "m/s",
                         "dtype": "<f8",
                         "dimensions": "azimuth_time axis"
@@ -820,7 +846,7 @@
                 "transform": {
                     "attributes": {
                         "long_name": "zero doppler azimuth time of antenna pattern measurement",
-                        "dtype": "<M8[ns]",
+                        "short_name": "azimuth_time",
                         "dimensions": "azimuth_time"
                     },
                     "dimensions": [
@@ -841,7 +867,8 @@
                 "coords_namespace": "antenna_pattern_{{product_name}}",
                 "transform": {
                     "attributes": {
-                        "long_name": "Swath",
+                        "long_name": "swath",
+                        "short_name": "swath",
                         "dtype": "U3",
                         "dimensions": "azimuth_time"
                     },
@@ -863,6 +890,7 @@
                 "transform": {
                     "attributes": {
                         "long_name": "two-way slant range time to sample",
+                        "short_name": "slant_range_time_ap",
                         "dtype": "<f8",
                         "units": "s",
                         "dimensions": "azimuth_time count"
@@ -886,6 +914,7 @@
                 "transform": {
                     "attributes": {
                         "long_name": "elevation angle to grid point",
+                        "short_name": "elevation_angle",
                         "units": "degrees",
                         "dtype": "<f4",
                         "dimensions": "azimuth_time count"
@@ -909,6 +938,7 @@
                 "transform": {
                     "attributes": {
                         "long_name": "incidence angle to grid point",
+                        "short_name": "incidence_angle",
                         "units": "degrees",
                         "dtype": "<f4",
                         "dimensions": "azimuth_time count"
@@ -932,6 +962,7 @@
                 "transform": {
                     "attributes": {
                         "long_name": "estimated roll angle for this antenna pattern",
+                        "short_name": "roll",
                         "units": "degrees",
                         "dtype": "<f8",
                         "dimensions": "azimuth_time"
@@ -954,6 +985,7 @@
                 "transform": {
                     "attributes": {
                         "long_name": "mean terrain height in range for this antenna pattern (in metres above the ellipsoid) for the given zero-doppler azimuth time",
+                        "short_name": "terrain_height",
                         "units": "m",
                         "dtype": "<f8",
                         "dimensions": "azimuth_time"
@@ -975,7 +1007,7 @@
                 "transform": {
                     "attributes": {
                         "long_name": "zero doppler azimuth time of terrain height measurement",
-                        "dtype": "<M8[ns]",
+                        "short_name": "azimuth_time",
                         "dimensions": "azimuth_time"
                     },
                     "dimensions": [
@@ -995,7 +1027,7 @@
                 "transform": {
                     "attributes": {
                         "long_name": "zero doppler azimuth time at which noise vector applies",
-                        "dtype": "<M8[ns]",
+                        "short_name": "azimuth_time",
                         "dimensions": "azimuth_time"
                     },
                     "dimensions": [
@@ -1016,7 +1048,7 @@
                 "transform": {
                     "attributes": {
                         "long_name": "zero doppler azimuth time at which noise vector applies",
-                        "dtype": "<M8[ns]",
+                        "short_name": "azimuth_time",
                         "dimensions": "azimuth_time"
                     },
                     "dimensions": [
@@ -1037,6 +1069,7 @@
                 "transform": {
                     "attributes": {
                         "long_name": "image pixel at which the noise vector applies (this array contains the count attribute number of integer values (i.e. one value per point in the noise vector); the maximum length of this array is one value for every pixel in an image line, however in general the vector is subsampled",
+                        "short_name": "pixel",
                         "dtype": "<u4",
                         "dimensions": "azimuth_time slant_range_time"
                     },
@@ -1059,6 +1092,7 @@
                 "transform": {
                     "attributes": {
                         "long_name": "image pixel at which the noise vector applies (this array contains the count attribute number of integer values (i.e. one value per point in the noise vector); the maximum length of this array is one value for every pixel in an image line, however in general the vector is subsampled",
+                        "short_name": "line",
                         "dtype": "<i4",
                         "dimensions": "azimuth_time"
                     },
@@ -1081,6 +1115,7 @@
                 "transform": {
                     "attributes": {
                         "long_name": "range thermal noise correction vector power values (this array contains the count attribute number of floating point values)",
+                        "short_name": "noise_range_lut",
                         "dtype": "<f4",
                         "dimensions": "azimuth_time slant_range_time"
                     },
@@ -1103,6 +1138,7 @@
                 "transform": {
                     "attributes": {
                         "long_name": "line",
+                        "short_name": "line",
                         "dtype": "<i4",
                         "dimensions": "swath azimuth_time"
                     },
@@ -1124,7 +1160,8 @@
                 },
                 "transform": {
                     "attributes": {
-                        "long_name": "Swath",
+                        "long_name": "swath",
+                        "short_name": "swath",
                         "dtype": "U3",
                         "dimensions": "swath"
                     },
@@ -1147,6 +1184,7 @@
                 "transform": {
                     "attributes": {
                         "long_name": "azimuth thermal noise correction vector power values (this array contains the count attribute number of floating point values)",
+                        "short_name": "noise_azimuth_lut",
                         "dtype": "<f4",
                         "dimensions": "swath line"
                     },
@@ -1170,6 +1208,7 @@
                 "transform": {
                     "attributes": {
                         "long_name": "first azimuth line azimuth thermal noise correction",
+                        "short_name": "first_azimuth_line",
                         "dtype": "<i4",
                         "dimensions": "swath"
                     },
@@ -1192,6 +1231,7 @@
                 "transform": {
                     "attributes": {
                         "long_name": "last azimuth line azimuth thermal noise correction",
+                        "short_name": "last_azimuth_line",
                         "dtype": "<i4",
                         "dimensions": "swath"
                     },
@@ -1214,6 +1254,7 @@
                 "transform": {
                     "attributes": {
                         "long_name": "first range sample azimuth thermal noise correction",
+                        "short_name": "first_range_sample",
                         "dtype": "<i4",
                         "dimensions": "swath"
                     },
@@ -1236,6 +1277,7 @@
                 "transform": {
                     "attributes": {
                         "long_name": "last range sample azimuth thermal noise correction",
+                        "short_name": "last_range_sample",
                         "dtype": "<i4",
                         "dimensions": "swath"
                     },
@@ -1256,7 +1298,7 @@
                 "transform": {
                     "attributes": {
                         "long_name": "zero doppler azimuth time at which calibration vector applies",
-                        "dtype": "<M8[ns]",
+                        "short_name": "azimuth_time",
                         "dimensions": "azimuth_time"
                     },
                     "dimensions": [
@@ -1276,6 +1318,7 @@
                 "transform": {
                     "attributes": {
                         "long_name": "image line at which the calibration vector applies",
+                        "short_name": "line",
                         "dtype": "<i4",
                         "dimensions": "azimuth_time"
                     },
@@ -1296,6 +1339,7 @@
                 "transform": {
                     "attributes": {
                         "long_name": "image pixel at which the calibration vector applies (this array contains the count attribute number of integer values (i.e. one value per point in the noise vector); the maximum length of this array is one value for every pixel in an image line, however in general the vector is subsampled)",
+                        "short_name": "pixel",
                         "dtype": "<i4",
                         "dimensions": "azimuth_time slant_range_time"
                     },
@@ -1318,6 +1362,7 @@
                 "transform": {
                     "attributes": {
                         "long_name": "digital number calibration vector (this array contains the count attribute number of floating point values; the values in this vector are aligned with the pixel vector)",
+                        "short_name": "dn",
                         "dtype": "<f4",
                         "dimensions": "azimuth_time slant_range_time"
                     },
@@ -1340,6 +1385,7 @@
                 "transform": {
                     "attributes": {
                         "long_name": "gamma calibration vector (this array contains the count attribute number of floating point values; the values in this vector are aligned with the pixel vector)",
+                        "short_name": "gamma",
                         "dtype": "<f4",
                         "dimensions": "azimuth_time slant_range_time"
                     },
@@ -1362,6 +1408,7 @@
                 "transform": {
                     "attributes": {
                         "long_name": "sigma nought calibration vector (this array contains the count attribute number of floating point values; the values in this vector are aligned with the pixel vector)",
+                        "short_name": "sigma_nought",
                         "dtype": "<f4",
                         "dimensions": "azimuth_time slant_range_time"
                     },
@@ -1384,6 +1431,7 @@
                 "transform": {
                     "attributes": {
                         "long_name": "beta nought calibration vector (this array contains the count attribute number of floating point values; the values in this vector are aligned with the pixel vector)",
+                        "short_name": "beta_nought",
                         "dtype": "<f4",
                         "dimensions": "azimuth_time slant_range_time"
                     },
@@ -1668,6 +1716,7 @@
         "geometry": "to_geoJson(metadataSection/metadataObject[@ID='measurementFrameSet']/metadataWrap/xmlData/safe:frameSet/safe:frame/safe:footPrint/gml:coordinates)",
         "bbox": "to_bbox(metadataSection/metadataObject[@ID='measurementFrameSet']/metadataWrap/xmlData/safe:frameSet/safe:frame/safe:footPrint/gml:coordinates)",
         "properties": {
+            "mission": "Text(copernicus)",
             "datetime": "to_datetime(metadataSection/metadataObject[@ID='acquisitionPeriod']/metadataWrap/xmlData/*[local-name() = 'acquisitionPeriod']/*[contains(local-name(), 'Time')])",
             "start_datetime": "corrected_Date_ISO8601(metadataSection/metadataObject[@ID='acquisitionPeriod']/metadataWrap/xmlData/safe:acquisitionPeriod/safe:startTime)",
             "end_datetime": "corrected_Date_ISO8601(metadataSection/metadataObject[@ID='acquisitionPeriod']/metadataWrap/xmlData/safe:acquisitionPeriod/safe:stopTime)",
@@ -1694,6 +1743,8 @@
             "product:type": "Text(S01SWVSLC)",
             "product:timeliness_category": "metadataSection/metadataObject[@ID='generalProductInformation']/metadataWrap/xmlData/s1sarl1:standAloneProductInformation/s1sarl1:productTimelinessCategory",
             "product:timeliness": "to_product_timeliness(metadataSection/metadataObject[@ID='generalProductInformation']/metadataWrap/xmlData/s1sarl1:standAloneProductInformation/s1sarl1:productTimelinessCategory)",
+            "processing:datetime": "to_datetime(metadataSection/metadataObject[@ID='acquisitionPeriod']/metadataWrap/xmlData/*[local-name() = 'acquisitionPeriod']/*[contains(local-name(), 'Time')])",
+            "processing:facility": "to_providers(metadataSection/metadataObject[@ID='processing']/metadataWrap/xmlData/safe:processing/safe:facility/@name)",
             "processing:software": "to_processing_software(metadataSection/metadataObject[@ID='processing']/metadataWrap/xmlData/safe:processing/safe:facility/safe:software)",
             "processing:lineage": "Text(systematic)",
             "sat:platform_international_designator": "metadataSection/metadataObject[@ID='platform']/metadataWrap/xmlData/safe:platform/safe:nssdcIdentifier",
@@ -1725,8 +1776,7 @@
             "sar:pixel_spacing_range": "to_float(imageAnnotation/imageInformation/rangePixelSpacing)",
             "sar:pixel_spacing_azimuth": "to_float(imageAnnotation/imageInformation/azimuthPixelSpacing)",
             "view:incidence_angle": "to_float(imageAnnotation/imageInformation/incidenceAngleMidSwath)",
-            "sar:center_frequency": "to_float(generalAnnotation/productInformation/radarFrequency)",
-            "sar:polarization": "adsHeader/polarisation"
+            "sar:center_frequency": "to_float(generalAnnotation/productInformation/radarFrequency)"
         }
     },
     "stac_discovery_annotation_manifest": {
@@ -1778,14 +1828,6 @@
     },
     "processing_history": "to_processing_history_s01(metadataSection/metadataObject[@ID='processing']/metadataWrap/xmlData/safe:processing)",
     "other_metadata_annotations": {
-        "burst_info": {
-            "lines_per_burst": "to_int(swathTiming/linesPerBurst)",
-            "azimuth_time_interval": "to_float(imageAnnotation/imageInformation/azimuthTimeInterval)",
-            "burst_id": "swathTiming/burstList/burst/burstId",
-            "burst_azimuth_time": "swathTiming/burstList/burst/azimuthTime",
-            "first_valid_sample": "swathTiming/burstList/burst/firstValidSample",
-            "last_valid_sample": "swathTiming/burstList/burst/lastValidSample"
-        },
         "image_number": "to_str(adsHeader/imageNumber)",
         "eopf_category": "Text(eoproduct)",
         "timeliness_category": "generalAnnotation/productInformation/timelinessCategory",

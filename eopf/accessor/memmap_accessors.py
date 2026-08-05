@@ -1,5 +1,5 @@
 #
-# Copyright (C) 2026 CS Group
+# Copyright 2026 CS - SOPRA STERIA
 #
 # Licensed under the Apache License, Version 2.0 (the "License");
 # you may not use this file except in compliance with the License.
@@ -26,16 +26,17 @@ import errno
 import logging
 import os
 from ast import literal_eval
+from collections.abc import MutableMapping
 from pathlib import PurePath
-from typing import TYPE_CHECKING, Any, Dict, MutableMapping, Optional, cast
+from typing import TYPE_CHECKING, Any
 
 import numpy as np
 from xarray import DataArray
 
 from eopf.accessor import EOAccessorRegistry
 from eopf.accessor.abstract import AccessorStatus, EOAccessor, EOReadOnlyAccessor
-from eopf.common.opening import OpeningMode
 from eopf.common.file_utils import AnyPath
+from eopf.common.opening import OpeningMode
 from eopf.common.type_utils import require_dask
 from eopf.common.types import ChunkType
 from eopf.exceptions.errors import (
@@ -94,7 +95,6 @@ class MemMapAccessor(EOAccessor):
              "packet_length_stop_position_bytes" : packet length info in packets stop position
         """
         super().__init__(url, *args, **kwargs)
-        self.url = cast(AnyPath, getattr(self, "url"))
         if not self.url.exists():
             # resolve regex, assuming the pattern is inside the basename only
             file_regex = self.url.basename
@@ -125,9 +125,9 @@ class MemMapAccessor(EOAccessor):
     def open(
         self,
         mode: OpeningMode = "r",
-        chunk_sizes: Optional[ChunkType] = None,
+        chunk_sizes: ChunkType | None = None,
         **kwargs: Any,
-    ) -> "EOAccessor":
+    ) -> EOAccessor:
         """Open the store in the given mode
 
         Parameters
@@ -194,7 +194,7 @@ class MemMapAccessor(EOAccessor):
         new_conf.pop("target_type", "")
         return new_conf
 
-    def get_data(self, key: str, **kwargs: Any) -> "DataArray":
+    def get_data(self, key: str, **kwargs: Any) -> DataArray:
         """
         This method is used to return eo_variables if parameters value match
 
@@ -249,7 +249,7 @@ class MemMapAccessor(EOAccessor):
 
         self._memmap.write_key(offset_in_bits, length_in_bits, np.asarray(value), self._target_type)
 
-    def write_attrs(self, group_path: str, attrs: Optional[MutableMapping[str, Any]] = None) -> None:
+    def write_attrs(self, group_path: str, attrs: MutableMapping[str, Any] | None = None) -> None:
         raise NotImplementedError()
 
 
@@ -283,7 +283,6 @@ class MultipleFilesMemMapAccessor(EOAccessor):
         kwargs
         """
         super().__init__(url, *args, **kwargs)
-        self.url = cast(AnyPath, getattr(self, "url"))
         self._urls = sorted(self.url.glob(""))
 
         try:
@@ -312,14 +311,14 @@ class MultipleFilesMemMapAccessor(EOAccessor):
                 packet_length_start_position_bytes=self._packet_length_start_position_bytes,
                 packet_length_stop_position_bytes=self._packet_length_stop_position_bytes,
             )
-        self._target_type: Optional[str] = None
+        self._target_type: str | None = None
 
     def open(
         self,
         mode: OpeningMode = "r",
-        chunk_sizes: Optional[ChunkType] = None,
+        chunk_sizes: ChunkType | None = None,
         **kwargs: Any,
-    ) -> "EOAccessor":
+    ) -> EOAccessor:
         """
         Same as MemMapAccessor but with multiple files to handle
 
@@ -362,7 +361,7 @@ class MultipleFilesMemMapAccessor(EOAccessor):
         self._memmap.reset()
         return super().close()
 
-    def get_data(self, key: str, **kwargs: Any) -> "DataArray":
+    def get_data(self, key: str, **kwargs: Any) -> DataArray:
         """
         This method is used to return eo_variable with an array containing either one array
         or one value for each packet of each file
@@ -421,7 +420,7 @@ class MultipleFilesMemMapAccessor(EOAccessor):
         self._memmap.build_buffer(self._reconversion_attrs)
         self._memmap.write_key(offset_in_bits, length_in_bits, np.asarray(value), self._target_type)
 
-    def write_attrs(self, group_path: str, attrs: Optional[MutableMapping[str, Any]] = None) -> None:
+    def write_attrs(self, group_path: str, attrs: MutableMapping[str, Any] | None = None) -> None:
         raise NotImplementedError()
 
     @staticmethod
@@ -460,7 +459,6 @@ class FixedMemMapAccessor(EOAccessor):
             should at least contains 'packet_length_bytes', the fixed length of each packet
         """
         super().__init__(url, *args, **kwargs)
-        self.url = cast(AnyPath, getattr(self, "url"))
         existing_urls = self.url.glob("")
         if len(existing_urls) > 0:
             self.url = existing_urls[0]
@@ -478,9 +476,9 @@ class FixedMemMapAccessor(EOAccessor):
     def open(
         self,
         mode: OpeningMode = "r",
-        chunk_sizes: Optional[ChunkType] = None,
+        chunk_sizes: ChunkType | None = None,
         **kwargs: Any,
-    ) -> "EOAccessor":
+    ) -> EOAccessor:
         """
         See MemMapAccessor open docstring
 
@@ -521,7 +519,7 @@ class FixedMemMapAccessor(EOAccessor):
         self._memmap.reset()
         return super().close()
 
-    def get_data(self, key: str, **kwargs: Any) -> "DataArray":
+    def get_data(self, key: str, **kwargs: Any) -> DataArray:
         """
         This method is used to return eo_variable with an array containing either one array or one value for each packet
 
@@ -584,7 +582,7 @@ class FixedMemMapAccessor(EOAccessor):
             self._target_type,
         )
 
-    def write_attrs(self, group_path: str, attrs: Optional[MutableMapping[str, Any]] = None) -> None:
+    def write_attrs(self, group_path: str, attrs: MutableMapping[str, Any] | None = None) -> None:
         raise NotImplementedError()
 
     @staticmethod
@@ -611,7 +609,7 @@ class DatAttr:
         self,
         mapping_path: str,
         attr_path: PurePath,
-        types_mapping: Dict[str, Any],
+        types_mapping: dict[str, Any],
         product_path: AnyPath,
     ) -> None:
         self._formatters: list[EOAbstractFormatter] = []
@@ -691,9 +689,9 @@ class MemMapToAttrAccessor(EOReadOnlyAccessor):
     def open(
         self,
         mode: OpeningMode = "r",
-        chunk_sizes: Optional[ChunkType] = None,
+        chunk_sizes: ChunkType | None = None,
         **kwargs: Any,
-    ) -> "EOAccessor":
+    ) -> EOAccessor:
         # check mandatory config parameterss
         for p in self.MANDATORY_CONFIG_PARAMS:
             if p not in kwargs:
@@ -706,10 +704,10 @@ class MemMapToAttrAccessor(EOReadOnlyAccessor):
         super().open(mode=mode, chunk_sizes=chunk_sizes)
         # check the existence of the product when reading
         if not self.url.exists():
-            raise IOError(errno.ENOENT, os.strerror(errno.ENOENT), self.url)
+            raise OSError(errno.ENOENT, os.strerror(errno.ENOENT), self.url)
         return self
 
-    def _extract_dat_attrs(self, dict_attrs: Dict[str, Any], attr_path: PurePath) -> list[DatAttr]:
+    def _extract_dat_attrs(self, dict_attrs: dict[str, Any], attr_path: PurePath) -> list[DatAttr]:
         """
         This method recursively find dat attrs among the dict of attrs and adds them to a list
 
@@ -742,7 +740,7 @@ class MemMapToAttrAccessor(EOReadOnlyAccessor):
 
         return list_dat_attrs
 
-    def _dict_update(self, indict: Dict[str, Any], path: PurePath, value: Any) -> Dict[str, Any]:
+    def _dict_update(self, indict: dict[str, Any], path: PurePath, value: Any) -> dict[str, Any]:
         """
         This method recursively add a key value pair in dictionary at a specific path
 
@@ -783,7 +781,7 @@ class MemMapToAttrAccessor(EOReadOnlyAccessor):
 
         return indict
 
-    def _index_by_file(self, list_dat_attrs: list[DatAttr]) -> Dict[AnyPath, list[DatAttr]]:
+    def _index_by_file(self, list_dat_attrs: list[DatAttr]) -> dict[AnyPath, list[DatAttr]]:
         """
         This method indexes a list of dat attrs per file and returns a dictionary with
         keys beeing files and values as list of dat attrs
@@ -799,7 +797,7 @@ class MemMapToAttrAccessor(EOReadOnlyAccessor):
             a dictionary of dat attrs indexed by file
         """
 
-        file_indexed_dat_attrs: Dict[AnyPath, list[DatAttr]] = {}
+        file_indexed_dat_attrs: dict[AnyPath, list[DatAttr]] = {}
         for attr in list_dat_attrs:
             if attr.file_path in file_indexed_dat_attrs:
                 file_indexed_dat_attrs[attr.file_path].append(attr)
@@ -808,7 +806,7 @@ class MemMapToAttrAccessor(EOReadOnlyAccessor):
 
         return file_indexed_dat_attrs
 
-    def get_data(self, key: str, **kwargs: Any) -> "DataArray":
+    def get_data(self, key: str, **kwargs: Any) -> DataArray:
         """
         This method is used to return an EOGroup with attrs retrieved from .dat files
 
@@ -832,7 +830,7 @@ class MemMapToAttrAccessor(EOReadOnlyAccessor):
         file_indexed_dat_attrs = self._index_by_file(list_dat_attrs)
 
         # dictionary of EOG attrs
-        eog_attrs: Dict[str, Any] = {}
+        eog_attrs: dict[str, Any] = {}
 
         # iterate over all files
         for file_path, dat_attrs in file_indexed_dat_attrs.items():
@@ -856,7 +854,6 @@ class MemMapToAttrAccessor(EOReadOnlyAccessor):
                     else:
                         raise AccessorRetrieveError(
                             f"No file match for {dat_attr.attr_path} with regex {dat_attr.file_regex} under {self.url}",
-                            # noqa
                         )
             else:
                 # create a memmap for each file and retrieve all requested data from it
@@ -871,7 +868,7 @@ class MemMapToAttrAccessor(EOReadOnlyAccessor):
                     packet_length_stop_position_bytes=self.kwargs["packet_length_stop_position_bytes"],
                 )
                 memmap.load_buffer_infos()
-                for dat_attr in file_indexed_dat_attrs[file_path]:
+                for dat_attr in dat_attrs:
                     # iterate over all .dat attr to be retrieved from currnet file
                     try:
                         retrieved_data = memmap.parse_key(

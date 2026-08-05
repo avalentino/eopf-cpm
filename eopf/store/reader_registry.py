@@ -1,5 +1,5 @@
 #
-# Copyright (C) 2026 CS Group
+# Copyright 2026 CS - SOPRA STERIA
 #
 # Licensed under the Apache License, Version 2.0 (the "License");
 # you may not use this file except in compliance with the License.
@@ -19,8 +19,9 @@ EOReaderRegistry
 
 """
 
+from collections.abc import Callable
 from pathlib import Path
-from typing import Any, Callable, Type
+from typing import Any
 
 from eopf.exceptions.errors import EONoRegisteredReaderError, EONoRegisteredWriterError
 from eopf.store.abstract import EOReader
@@ -31,15 +32,15 @@ class EOReaderRegistry:
     The EOReader registry
     """
 
-    _readers: dict[str, Type[EOReader]] = {}
+    _readers: dict[str, type[EOReader]] = {}
 
     @classmethod
     def register(
         cls,
         name: str,
     ) -> Callable[
-        [Type[EOReader]],
-        Type[EOReader],
+        [type[EOReader]],
+        type[EOReader],
     ]:
         """
         Register a EOReader
@@ -53,8 +54,8 @@ class EOReaderRegistry:
         """
 
         def decorator(
-            writer_cls: Type[EOReader],
-        ) -> Type[EOReader]:
+            writer_cls: type[EOReader],
+        ) -> type[EOReader]:
             if name in cls._readers and not cls._readers[name] == writer_cls:
                 raise ValueError(
                     f"Reader {name!r} already registered with a different class : {cls._readers[name]} , {writer_cls}",
@@ -65,7 +66,7 @@ class EOReaderRegistry:
         return decorator
 
     @classmethod
-    def get_candidates_by_target(cls, filename_or_obj: str | Path | Any) -> list[Type[EOReader]]:
+    def get_candidates_by_target(cls, filename_or_obj: str | Path | Any) -> list[type[EOReader]]:
         """
         Get the reader able to read this filename, this is a simple dummy test on the filename
         Parameters
@@ -87,7 +88,7 @@ class EOReaderRegistry:
         return matches
 
     @classmethod
-    def get_by_name(cls, name: str) -> Type[EOReader]:
+    def get_by_name(cls, name: str) -> type[EOReader]:
         """
         Get the reader by asking with a specific name ( zarr_store etc)
         Parameters
@@ -107,7 +108,7 @@ class EOReaderRegistry:
     @classmethod
     def available(
         cls,
-    ) -> dict[str, Type[EOReader]]:
+    ) -> dict[str, type[EOReader]]:
         """
         Get the available product reader dict
         Returns

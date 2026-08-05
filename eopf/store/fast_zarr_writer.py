@@ -1,5 +1,5 @@
 #
-# Copyright (C) 2026 CS Group
+# Copyright 2026 CS - SOPRA STERIA
 #
 # Licensed under the Apache License, Version 2.0 (the "License");
 # you may not use this file except in compliance with the License.
@@ -31,7 +31,7 @@ import numpy as np
 from xarray import DataTree
 
 from eopf.common.file_utils import AnyPath
-from eopf.common.json_utils import encode_all_attrs
+from eopf.common.json_utils import RESTRICTED_ATTRS
 from eopf.common.type_utils import installed_zarr_format, module_available
 from eopf.common.types import ZarrFormat, ensure_zarr_format
 from eopf.common.xarray_utils import (
@@ -86,7 +86,7 @@ class EODataTreeFastZarrWriter(EOWriter):
     - ``mode`` is limited to ``"w"`` and ``"w-"``.
     - ``compute``, ``group``, ``consolidated``, ``storage_options``,
       ``default_codec``, and ``zarr_format`` are supported.
-    - ``write_by_subdatatree`` is supported only with ``compute=True``.
+    - Use ``engine="fast_zarr_subdatatree"`` to flush one DataTree node at a time.
     - ``use_obstore`` is accepted for S3-backed Zarr stores.
     - ``encoding`` is supported only for ``chunks``, ``dtype``, ``_FillValue``,
       ``fill_value``, ``compressor``, and ``compressors``.
@@ -98,7 +98,6 @@ class EODataTreeFastZarrWriter(EOWriter):
     EXTENSIONS = ZARR_EXTENSIONS
     DEFAULT_EXTENSION = ".zarr"
     ALLOWED_MODE = ZARR_XARRAY_ALLOWED_MODES
-    SUPPORTS_WRITE_BY_SUBDATATREE = True
 
     def write(
         self,
@@ -108,7 +107,6 @@ class EODataTreeFastZarrWriter(EOWriter):
         zarr_format: ZarrFormat | None = None,
         encoding: Mapping[Hashable, Any] | None = None,
         default_codec: BloscSpec | Any = None,
-        write_by_subdatatree: bool = False,
         **kwargs: Any,
     ) -> Any:
         """
@@ -116,10 +114,51 @@ class EODataTreeFastZarrWriter(EOWriter):
 
         Parameters follow the xarray writer where supported. ``compute=False``
         writes metadata immediately and returns a Dask delayed object for array
-        data writes. Experimental ``write_by_subdatatree=True`` flushes each
-        DataTree node before moving to the next one and does not support
-        ``compute=False``.
+        data writes.
         """
+        return self._write_direct_zarr(
+            dtree=dtree,
+            filename_or_obj=filename_or_obj,
+            zarr_format=zarr_format,
+            encoding=encoding,
+            default_codec=default_codec,
+            write_by_subdatatree=False,
+            **kwargs,
+        )
+
+    def validate_write_options(
+        self,
+        filename_or_obj: str | Path | Any,
+        *,
+        zarr_format: ZarrFormat | None = None,
+        encoding: Mapping[Hashable, Any] | None = None,
+        default_codec: BloscSpec | Any = None,
+        **kwargs: Any,
+    ) -> None:
+        """Validate direct Zarr writer options without opening the output store."""
+        super().validate_write_options(filename_or_obj, **kwargs)
+        self._write_options(
+            dtree=DataTree(name="validation"),
+            filename_or_obj=filename_or_obj,
+            zarr_format=zarr_format,
+            encoding=encoding,
+            default_codec=default_codec,
+            write_by_subdatatree=False,
+            **kwargs,
+        )
+
+    def _write_direct_zarr(
+        self,
+        *,
+        dtree: DataTree,
+        filename_or_obj: str | Path | Any,
+        zarr_format: ZarrFormat | None,
+        encoding: Mapping[Hashable, Any] | None,
+        default_codec: BloscSpec | Any,
+        write_by_subdatatree: bool,
+        **kwargs: Any,
+    ) -> Any:
+        """Write a DataTree through direct Zarr API calls."""
         import zarr  # pylint: disable=import-outside-toplevel
 
         options = self._write_options(
@@ -131,6 +170,7 @@ class EODataTreeFastZarrWriter(EOWriter):
             write_by_subdatatree=write_by_subdatatree,
             **kwargs,
         )
+        self._warn_experimental_fast_zarr()
         store = self._zarr_store(
             filename_or_obj=filename_or_obj,
             storage_options=options.storage_options,
@@ -161,6 +201,33 @@ class EODataTreeFastZarrWriter(EOWriter):
             write_by_subdatatree,
         )
         return result
+
+    @staticmethod
+    def _warn_experimental_fast_zarr() -> None:
+        """Warn that the direct fast Zarr writer is experimental."""
+        logger.warning(
+            "Experimental feature: fast_zarr is a narrow performance writer and is not a stable replacement for "
+            "engine='cpm_zarr'. Behavior may change in a future release.",
+        )
+
+    @staticmethod
+    def _warn_experimental_subdatatree() -> None:
+        """Warn that sub-DataTree writing is experimental and local-target oriented."""
+        logger.warning(
+            "Experimental feature: fast_zarr_subdatatree writes one DataTree node at a time and is supported "
+            "only for local filesystem Zarr targets. Behavior may change in a future release.",
+        )
+
+    @staticmethod
+    def _reject_s3_write_by_subdatatree(filename_or_obj: str | Path | Any) -> None:
+        """Reject direct S3 targets for sub-DataTree writes."""
+        is_s3_path = isinstance(filename_or_obj, str) and filename_or_obj.startswith("s3://")
+        is_s3_any_path = isinstance(filename_or_obj, AnyPath) and filename_or_obj.protocol == "s3"
+        if is_s3_path or is_s3_any_path:
+            raise NotImplementedError(
+                "sub-DataTree writers only support local filesystem Zarr targets; direct S3 targets are not "
+                "supported. Use S3 output staging or write without write_by_subdatatree.",
+            )
 
     def _write_options(
         self,
@@ -337,6 +404,62 @@ def _consolidate_metadata_after(write_result: Any, store: Any) -> Any:
     return consolidate_after(write_result)
 
 
+@EOWriterRegistry.register("fast_zarr_subdatatree", discoverable_by_target=False)
+class EODataTreeFastSubDataTreeZarrWriter(EODataTreeFastZarrWriter):
+    """Experimental direct Zarr writer that flushes one DataTree node at a time."""
+
+    def write(
+        self,
+        dtree: DataTree,
+        filename_or_obj: str | Path | Any,
+        *,
+        zarr_format: ZarrFormat | None = None,
+        encoding: Mapping[Hashable, Any] | None = None,
+        default_codec: BloscSpec | Any = None,
+        **kwargs: Any,
+    ) -> Any:
+        """Write a DataTree one node at a time through direct Zarr API calls."""
+        self._reject_s3_write_by_subdatatree(filename_or_obj)
+        self._warn_experimental_subdatatree()
+        return self._write_direct_zarr(
+            dtree=dtree,
+            filename_or_obj=filename_or_obj,
+            zarr_format=zarr_format,
+            encoding=encoding,
+            default_codec=default_codec,
+            write_by_subdatatree=True,
+            **kwargs,
+        )
+
+    def validate_write_options(
+        self,
+        filename_or_obj: str | Path | Any,
+        *,
+        zarr_format: ZarrFormat | None = None,
+        encoding: Mapping[Hashable, Any] | None = None,
+        default_codec: BloscSpec | Any = None,
+        **kwargs: Any,
+    ) -> None:
+        """Validate direct sub-DataTree Zarr writer options without opening the output store."""
+        super().validate_write_options(
+            filename_or_obj,
+            zarr_format=zarr_format,
+            encoding=encoding,
+            default_codec=default_codec,
+            **kwargs,
+        )
+        self._reject_s3_write_by_subdatatree(filename_or_obj)
+        self._write_options(
+            dtree=DataTree(name="validation"),
+            filename_or_obj=filename_or_obj,
+            zarr_format=zarr_format,
+            encoding=encoding,
+            default_codec=default_codec,
+            write_by_subdatatree=True,
+            **kwargs,
+        )
+
+
 class _DirectDataTreeZarrWriter:
     """Small direct Zarr writer extracted from the legacy fast store writer."""
 
@@ -359,7 +482,9 @@ class _DirectDataTreeZarrWriter:
         for node in dtree.subtree:
             group_path = self._node_group_path(node)
             group = self._require_group(group_path)
-            group.attrs.update(self._encoded_attrs(node.attrs))
+            group.attrs.update(
+                {str(key): value for key, value in node.attrs.items() if str(key) not in RESTRICTED_ATTRS},
+            )
             for variable_name, data_array in node.ds.variables.items():
                 self._write_data_array(
                     group=group,
@@ -444,14 +569,10 @@ class _DirectDataTreeZarrWriter:
         return dict(value) if isinstance(value, Mapping) else {}
 
     def _array_attrs(self, data_array: Any) -> dict[str, Any]:
-        attrs = self._encoded_attrs(data_array.attrs)
+        attrs = {str(key): value for key, value in data_array.attrs.items() if str(key) not in RESTRICTED_ATTRS}
         if self.zarr_format == 2:
             attrs["_ARRAY_DIMENSIONS"] = [str(dim) for dim in data_array.dims]
         return attrs
-
-    @staticmethod
-    def _encoded_attrs(attrs: Mapping[Hashable, Any]) -> dict[str, Any]:
-        return encode_all_attrs({str(key): value for key, value in attrs.items()})
 
     @staticmethod
     def _chunks(*, array_data: Any, shape: tuple[int, ...], encoding: Mapping[str, Any]) -> Any:

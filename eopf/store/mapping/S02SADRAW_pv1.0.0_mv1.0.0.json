@@ -3,7 +3,7 @@
     "processing_version": "1.0.0",
     "mapping_version": "1.0.0",
     "recognition": {
-        "filename_pattern": "S2[A-Z]_OPER_AUX_SADATA|S02SADRAW.*"
+        "filename_pattern": "S2[A-Z]_OPER_AUX_SADATA.*|S02SADRAW.*"
     },
     "chunk_sizes": {},
     "l0_mapping": {

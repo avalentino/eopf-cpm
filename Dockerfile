@@ -18,6 +18,7 @@ RUN uv build --wheel --out-dir /opt/dist
 RUN uv export \
     --frozen \
     --no-dev \
+    --extra cluster-plugin \
     --no-editable \
     --no-emit-workspace \
     -o /opt/requirements.txt
@@ -33,7 +34,7 @@ LABEL org.opencontainers.image.source="https://gitlab.eopf.copernicus.eu/cpm/eop
 LABEL org.opencontainers.image.url="https://gitlab.eopf.copernicus.eu/cpm/eopf-cpm/-/blob/main/Dockerfile"
 LABEL org.opencontainers.image.revision="$CI_COMMIT_SHA"
 LABEL org.opencontainers.image.vendor="ESA"
-LABEL org.opencontainers.image.authors="CS Group"
+LABEL org.opencontainers.image.authors="CS - SOPRA STERIA"
 LABEL org.opencontainers.image.base.name="python:3.13.12-bookworm"
 
 # Install uv (runtime only needed for install step; you can remove it after if you want)
@@ -53,6 +54,12 @@ RUN set -eux; \
     uv pip install --system -r /opt/requirements.txt; \
     WHEEL="$(ls -1 /opt/dist/*.whl | head -n 1)"; \
     uv pip install --system --no-deps "$WHEEL"
+
+# Some Dask launchers still call the legacy executable names directly.
+RUN set -eux; \
+    printf '%s\n' '#!/bin/sh' 'exec dask scheduler "$@"' > /usr/local/bin/dask-scheduler; \
+    printf '%s\n' '#!/bin/sh' 'exec dask worker "$@"' > /usr/local/bin/dask-worker; \
+    chmod +x /usr/local/bin/dask-scheduler /usr/local/bin/dask-worker
 LABEL org.opencontainers.image.base.name="python:3.13.12-bookworm"
 
 # Create a non-root user to run as

@@ -1,5 +1,5 @@
 #
-# Copyright (C) 2026 CS Group
+# Copyright 2026 CS - SOPRA STERIA
 #
 # Licensed under the Apache License, Version 2.0 (the "License");
 # you may not use this file except in compliance with the License.
@@ -24,12 +24,12 @@ from typing import Any
 from eopf import EOConfiguration, __version__
 from eopf.common.type_utils import module_available
 from eopf.triggering.workflow_callbacks import (
-    WORKFLOW_EVENT_AFTER_UNIT,
     WORKFLOW_EVENT_AFTER_OUTPUT_WRITE_FLUSH,
     WORKFLOW_EVENT_AFTER_OUTPUT_WRITE_SUBMIT,
-    WORKFLOW_EVENT_BEFORE_UNIT,
+    WORKFLOW_EVENT_AFTER_UNIT,
     WORKFLOW_EVENT_BEFORE_OUTPUT_WRITE_FLUSH,
     WORKFLOW_EVENT_BEFORE_OUTPUT_WRITE_SUBMIT,
+    WORKFLOW_EVENT_BEFORE_UNIT,
     WORKFLOW_EVENT_ON_OUTPUT_WRITE_FLUSH_ERROR,
     WORKFLOW_EVENT_ON_OUTPUT_WRITE_SUBMIT_ERROR,
     WORKFLOW_EVENT_ON_UNIT_ERROR,

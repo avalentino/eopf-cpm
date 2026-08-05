@@ -1,5 +1,5 @@
 #
-# Copyright (C) 2026 CS Group
+# Copyright 2026 CS - SOPRA STERIA
 #
 # Licensed under the Apache License, Version 2.0 (the "License");
 # you may not use this file except in compliance with the License.
@@ -134,7 +134,7 @@ def test_fast_zarr_write_by_subdatatree_matches_normal_write(tmp_path):
     reader = EODataTreeZarrReader()
 
     write_datatree(product, normal_path, engine="fast_zarr", zarr_format=2)
-    write_datatree(product, subdatatree_path, engine="fast_zarr", zarr_format=2, write_by_subdatatree=True)
+    write_datatree(product, subdatatree_path, engine="fast_zarr_subdatatree", zarr_format=2)
 
     xr.testing.assert_identical(
         reader.open_datatree(normal_path),
@@ -143,7 +143,19 @@ def test_fast_zarr_write_by_subdatatree_matches_normal_write(tmp_path):
 
 
 @pytest.mark.unit
-def test_fast_zarr_write_by_subdatatree_flushes_each_dask_node(tmp_path, monkeypatch):
+def test_fast_zarr_experimental_warnings_are_logged(caplog):
+    caplog.set_level("WARNING", logger="eopf.store.fast_zarr_writer")
+
+    EODataTreeFastZarrWriter._warn_experimental_fast_zarr()
+    EODataTreeFastZarrWriter._warn_experimental_subdatatree()
+
+    assert "Experimental feature: fast_zarr is a narrow performance writer" in caplog.text
+    assert "Experimental feature: fast_zarr_subdatatree writes one DataTree node at a time" in caplog.text
+    assert "local filesystem Zarr targets" in caplog.text
+
+
+@pytest.mark.unit
+def test_fast_zarr_subdatatree_writer_flushes_each_dask_node(tmp_path, monkeypatch):
     import dask.array as da
 
     product = DataTree(name="product", dataset=xr.Dataset(attrs={"root_attr": "root"}))
@@ -164,21 +176,31 @@ def test_fast_zarr_write_by_subdatatree_flushes_each_dask_node(tmp_path, monkeyp
 
     monkeypatch.setattr(da, "store", recording_store)
 
-    write_datatree(product, tmp_path / "fast-subdatatree-dask.zarr", engine="fast_zarr", write_by_subdatatree=True)
+    write_datatree(product, tmp_path / "fast-subdatatree-dask.zarr", engine="fast_zarr_subdatatree")
 
     assert store_calls == [1, 1]
 
 
 @pytest.mark.unit
-def test_fast_zarr_write_by_subdatatree_rejects_compute_false(tmp_path):
+def test_fast_zarr_subdatatree_writer_rejects_compute_false(tmp_path):
     with pytest.raises(NotImplementedError, match="write_by_subdatatree does not support compute=False"):
         write_datatree(
             _fast_zarr_reference_product(),
             tmp_path / "fast-subdatatree-lazy.zarr",
-            engine="fast_zarr",
+            engine="fast_zarr_subdatatree",
             zarr_format=2,
-            write_by_subdatatree=True,
             compute=False,
+        )
+
+
+@pytest.mark.unit
+def test_fast_zarr_subdatatree_writer_rejects_direct_s3_target():
+    with pytest.raises(NotImplementedError, match="direct S3 targets are not supported"):
+        write_datatree(
+            _fast_zarr_reference_product(),
+            "s3://bucket/fast-subdatatree.zarr",
+            engine="fast_zarr_subdatatree",
+            zarr_format=2,
         )
 
 
@@ -190,12 +212,12 @@ def test_fast_zarr_matches_cpm_zarr_for_zarr_format(tmp_path, zarr_format):
     fast_zarr_path = tmp_path / f"fast-v{zarr_format}.zarr"
     reader = EODataTreeZarrReader()
 
-    write_datatree(product, cpm_zarr_path, engine="cpm_zarr", zarr_format=zarr_format)
-    write_datatree(product, fast_zarr_path, engine="fast_zarr", zarr_format=zarr_format)
+    write_datatree(product, cpm_zarr_path, engine="cpm_zarr", zarr_format=zarr_format, consolidated=(zarr_format == 2))
+    write_datatree(product, fast_zarr_path, engine="fast_zarr", zarr_format=zarr_format, consolidated=(zarr_format == 2))
 
     xr.testing.assert_identical(
-        reader.open_datatree(cpm_zarr_path),
-        reader.open_datatree(fast_zarr_path),
+        reader.open_datatree(cpm_zarr_path, consolidated=(zarr_format == 2)),
+        reader.open_datatree(fast_zarr_path, consolidated=(zarr_format == 2)),
     )
     if zarr_format == 2:
         assert (cpm_zarr_path / ".zmetadata").exists()
@@ -218,12 +240,12 @@ def test_fast_zarr_matches_cpm_zarr_with_encoding(tmp_path, zarr_format):
         },
     }
 
-    write_datatree(product, cpm_zarr_path, engine="cpm_zarr", zarr_format=zarr_format, encoding=encoding)
-    write_datatree(product, fast_zarr_path, engine="fast_zarr", zarr_format=zarr_format, encoding=encoding)
+    write_datatree(product, cpm_zarr_path, engine="cpm_zarr", zarr_format=zarr_format, encoding=encoding, consolidated=(zarr_format == 2))
+    write_datatree(product, fast_zarr_path, engine="fast_zarr", zarr_format=zarr_format, encoding=encoding, consolidated=(zarr_format == 2))
 
     xr.testing.assert_identical(
-        reader.open_datatree(cpm_zarr_path),
-        reader.open_datatree(fast_zarr_path),
+        reader.open_datatree(cpm_zarr_path, consolidated=(zarr_format == 2)),
+        reader.open_datatree(fast_zarr_path, consolidated=(zarr_format == 2)),
     )
 
 

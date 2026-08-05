@@ -1,5 +1,5 @@
 #
-# Copyright (C) 2026 CS Group
+# Copyright 2026 CS - SOPRA STERIA
 #
 # Licensed under the Apache License, Version 2.0 (the "License");
 # you may not use this file except in compliance with the License.
@@ -20,8 +20,12 @@ from __future__ import annotations
 import gc
 import logging
 import re
+import secrets
 import time
-from typing import TYPE_CHECKING, Any, Callable, Iterable, Mapping
+from collections.abc import Callable, Iterable, Iterator, Mapping
+from dataclasses import dataclass
+from enum import StrEnum
+from typing import TYPE_CHECKING, Any
 
 from xarray import DataTree
 
@@ -40,21 +44,41 @@ from eopf.triggering.workflow_callbacks import (
     WORKFLOW_EVENT_ON_OUTPUT_WRITE_FLUSH_ERROR,
     WORKFLOW_EVENT_ON_OUTPUT_WRITE_SUBMIT_ERROR,
 )
-from eopf.triggering.workflow_writer import ProductWriter
 from eopf.triggering.workflow_types import (
     WORKFLOW_CACHE_OUTPUT,
     OutputWriteStatus,
     OutputWriteStatuses,
-    WrittenProductReport,
     WorkflowProducts,
+    WrittenProductReport,
 )
+from eopf.triggering.workflow_writer import ProductWriter
 
 if TYPE_CHECKING:
-    from eopf.triggering.workflow_plan import WorkFlowUnitDescription, WorkflowPlan
+    from eopf.triggering.workflow_plan import WorkflowPlan, WorkFlowUnitDescription
 
 logger = logging.getLogger(__name__)
 
 WorkflowCallbackRunner = Callable[[str, "WorkFlowUnitDescription | None", Mapping[str, Any] | None], None]
+
+
+class OutputGeneratorConsumption(StrEnum):
+    """Supported iterable output consumption strategies."""
+
+    ROUND_ROBIN = "round_robin"
+    EXHAUSTIVE = "exhaustive"
+    OUTPUT_ORDER = "output_order"
+
+
+@dataclass
+class ActiveOutputGenerator:
+    """One lazy output stream consumed during output writing."""
+
+    output_name: str
+    iterator: Iterator[Any]
+    output_io_param: EOOutputProductParserResult
+    output_payload_id: str
+    unit_description: WorkFlowUnitDescription
+    eoqc_processor: EOQCProcessor
 
 
 def _log_write_job_finished(store_result: OutputWriteStatus, *, action: str) -> None:
@@ -106,9 +130,10 @@ class WorkflowOutputManager:
         unit_outputs: MappingDataType,
     ) -> None:
         """Persist declared outputs and retain intermediate products for downstream units."""
+        active_generators: list[ActiveOutputGenerator] = []
         for output_payload_regex, output_payload_id in unit_description.outputs.items():
             matched = False
-            for output_name in unit_outputs.keys():
+            for output_name in unit_outputs:
                 if re.match(output_payload_regex, output_name):
                     matched = True
                     logger.debug(
@@ -128,7 +153,7 @@ class WorkflowOutputManager:
                     )
 
                     current_output = unit_outputs[output_name]
-                    self._handle_unit_output(
+                    active_generator = self._handle_unit_output(
                         current_output,
                         output_name,
                         output_io_param,
@@ -136,11 +161,14 @@ class WorkflowOutputManager:
                         unit_description,
                         eoqc_processor,
                     )
+                    if active_generator is not None:
+                        active_generators.append(active_generator)
             if not matched:
                 logger.warning(
                     f"{output_payload_regex} haven't match with any of {unit_description.identifier} outputs, "
                     f"available outputs : {unit_outputs.keys()}",
                 )
+        self._consume_output_generators(active_generators)
         if not self._plan.processing_units_weak_graph.is_leaf(self._plan.punits_indices[unit_description.identifier]):
             for unit_output in unit_outputs.items():
                 # Keep direct in-memory references only while a later unit can consume them.
@@ -154,36 +182,22 @@ class WorkflowOutputManager:
         output_payload_id: str,
         unit_description: WorkFlowUnitDescription,
         eoqc_processor: EOQCProcessor,
-    ) -> None:
+    ) -> ActiveOutputGenerator | None:
         """Validate and write one matched output value."""
         if not isinstance(current_output, DataTree) and isinstance(
             current_output,
             Iterable,
         ):
-            logger.debug(f"Iterable found in {output_name}")
-
+            logger.debug("Detected generator output: %s", output_name)
             self.store_instances[f"{unit_description.identifier}.{output_name}.{output_payload_id}"] = []
-            for eo_data in current_output:
-                if isinstance(eo_data, DataTree):
-                    store_instance = self._write_output(
-                        eo_data,
-                        eoqc_processor=eoqc_processor,
-                        output_io_param=output_io_param,
-                        output_id=output_io_param.id,
-                        output_name=output_name,
-                        unit_description=unit_description,
-                    )
-                    self.store_instances[f"{unit_description.identifier}.{output_name}.{output_payload_id}"].append(
-                        store_instance,
-                    )
-                    self.available_store_instances[f"outputs.{output_payload_id}"].append(
-                        store_instance,
-                    )
-                else:
-                    raise TriggerInvalidWorkflow(
-                        f"Output {output_name} contains invalid data : {type(eo_data)} {type(current_output)}",
-                    )
-            return
+            return ActiveOutputGenerator(
+                output_name=output_name,
+                iterator=iter(current_output),
+                output_io_param=output_io_param,
+                output_payload_id=output_payload_id,
+                unit_description=unit_description,
+                eoqc_processor=eoqc_processor,
+            )
         if isinstance(current_output, DataTree):
             store_instance = self._write_output(
                 current_output,
@@ -197,8 +211,93 @@ class WorkflowOutputManager:
                 store_instance,
             ]
             self.available_store_instances[f"outputs.{output_payload_id}"].append(store_instance)
-            return
+            return None
         raise TriggerInvalidWorkflow(f"Output {output_name} is not a valid output DataType")
+
+    def _consume_output_generators(self, active_generators: list[ActiveOutputGenerator]) -> None:
+        """Consume lazy output streams according to triggering__output_generator_consumption."""
+        if not active_generators:
+            return
+
+        raw_mode = str(
+            EOConfiguration().get(
+                "triggering__output_generator_consumption",
+                OutputGeneratorConsumption.ROUND_ROBIN.value,
+            ),
+        )
+        try:
+            mode = OutputGeneratorConsumption(raw_mode)
+        except ValueError as exc:
+            raise TriggeringConfigurationError(
+                "Invalid triggering__output_generator_consumption="
+                f"{raw_mode!r}. Expected one of {[mode.value for mode in OutputGeneratorConsumption]}",
+            ) from exc
+
+        if mode == OutputGeneratorConsumption.EXHAUSTIVE:
+            self._consume_output_generators_exhaustively(active_generators)
+            return
+
+        if mode == OutputGeneratorConsumption.OUTPUT_ORDER:
+            self._consume_output_generators_in_output_order(active_generators)
+            return
+
+        self._consume_output_generators_round_robin(active_generators)
+
+    def _consume_next_generated_output(self, active_generator: ActiveOutputGenerator) -> bool:
+        try:
+            eo_data = next(active_generator.iterator)
+        except StopIteration:
+            logger.debug("Output generator exhausted: %s", active_generator.output_name)
+            return False
+        except Exception as exc:
+            logger.exception("Failed while consuming output generator: %s", active_generator.output_name)
+            raise TriggerInvalidWorkflow(
+                f"Failed while consuming output generator {active_generator.output_name!r}",
+            ) from exc
+
+        logger.debug("Writing generated item from output: %s", active_generator.output_name)
+        self._write_generated_output(eo_data, active_generator)
+        return True
+
+    def _consume_output_generators_exhaustively(self, active_generators: list[ActiveOutputGenerator]) -> None:
+        for active_generator in active_generators:
+            while self._consume_next_generated_output(active_generator):
+                pass
+
+    def _consume_output_generators_in_output_order(self, active_generators: list[ActiveOutputGenerator]) -> None:
+        while active_generators:
+            active_generators = [
+                active_generator
+                for active_generator in active_generators
+                if self._consume_next_generated_output(active_generator)
+            ]
+
+    def _consume_output_generators_round_robin(self, active_generators: list[ActiveOutputGenerator]) -> None:
+        while active_generators:
+            active_generator = secrets.choice(active_generators)
+            if not self._consume_next_generated_output(active_generator):
+                active_generators.remove(active_generator)
+
+    def _write_generated_output(self, eo_data: Any, active_generator: ActiveOutputGenerator) -> None:
+        if not isinstance(eo_data, DataTree):
+            raise TriggerInvalidWorkflow(
+                f"Output {active_generator.output_name} contains invalid data : "
+                f"{type(eo_data)} {type(active_generator.iterator)}",
+            )
+        store_instance = self._write_output(
+            eo_data,
+            eoqc_processor=active_generator.eoqc_processor,
+            output_io_param=active_generator.output_io_param,
+            output_id=active_generator.output_io_param.id,
+            output_name=active_generator.output_name,
+            unit_description=active_generator.unit_description,
+        )
+        self.store_instances[
+            f"{active_generator.unit_description.identifier}."
+            f"{active_generator.output_name}."
+            f"{active_generator.output_payload_id}"
+        ].append(store_instance)
+        self.available_store_instances[f"outputs.{active_generator.output_payload_id}"].append(store_instance)
 
     def _write_output(
         self,

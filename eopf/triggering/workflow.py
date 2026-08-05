@@ -1,5 +1,5 @@
 #
-# Copyright (C) 2026 CS Group
+# Copyright 2026 CS - SOPRA STERIA
 #
 # Licensed under the Apache License, Version 2.0 (the "License");
 # you may not use this file except in compliance with the License.
@@ -19,7 +19,8 @@ from __future__ import annotations
 import gc
 import logging
 import time
-from typing import TYPE_CHECKING, Any, Mapping, Optional, Sequence
+from collections.abc import Mapping, Sequence
+from typing import TYPE_CHECKING, Any
 
 from eopf import EOConfiguration
 from eopf.common.functions_utils import parse_flag_expr
@@ -42,7 +43,7 @@ from eopf.triggering.workflow_callbacks import (
 )
 from eopf.triggering.workflow_input import WorkflowInputManager
 from eopf.triggering.workflow_output import WorkflowOutputManager
-from eopf.triggering.workflow_plan import WorkFlowUnitDescription, WorkflowPlan, WorkflowPlanner
+from eopf.triggering.workflow_plan import WorkflowPlan, WorkflowPlanner, WorkFlowUnitDescription
 from eopf.triggering.workflow_progress import WorkflowProgressLogger
 from eopf.triggering.workflow_pu_runner import WorkflowProcessingUnitRunner
 from eopf.triggering.workflow_types import WorkflowExecutionReport, WorkflowUnitReport
@@ -120,7 +121,7 @@ class EOProcessorWorkFlow:
     def run_workflow(
         self,
         io_config: EOIOParserResult,
-        eoqc_cfg: Optional[EOQCTriggeringConf],
+        eoqc_cfg: EOQCTriggeringConf | None,
         *,
         emit_lifecycle_callbacks: bool = True,
     ) -> None:

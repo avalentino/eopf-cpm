@@ -1,5 +1,5 @@
 #
-# Copyright (C) 2026 CS Group
+# Copyright 2026 CS - SOPRA STERIA
 #
 # Licensed under the Apache License, Version 2.0 (the "License");
 # you may not use this file except in compliance with the License.
@@ -26,7 +26,7 @@ import os.path
 import re
 import threading
 import zlib
-from collections.abc import Hashable
+from collections.abc import Callable, Generator, Hashable, Iterable, Iterator, Mapping, Sized
 from contextlib import contextmanager
 from enum import Flag
 from hashlib import md5
@@ -35,17 +35,7 @@ from pathlib import Path
 from queue import Queue
 from typing import (
     Any,
-    Callable,
-    Dict,
-    Generator,
-    Iterable,
-    Iterator,
-    List,
     Literal,
-    Mapping,
-    Optional,
-    Sized,
-    Type,
     TypeVar,
 )
 
@@ -92,7 +82,7 @@ def nested_apply(nested_dict: Any, func: Callable[[Any], Any]) -> Any:
 T = TypeVar("T")
 
 
-def not_none(obj: Optional[T]) -> T:
+def not_none[T](obj: T | None) -> T:
     """Check that obj is not None. Raises TypeError if it is.
 
     This is meant to help get code to type check that uses Optional types.
@@ -161,7 +151,7 @@ def resolve_paths_in_dict_with_regex(data: dict[Hashable, Any], path: str, separ
     keys = path.strip(separator).split(separator)
 
     key = keys[0]
-    for t in data.keys():
+    for t in data:
         if re.fullmatch(key, str(t)):
             # Not the last part
             if len(keys) > 1:
@@ -192,7 +182,7 @@ def get_all_paths_in_dict(indict: dict[Hashable, Any]) -> list[str]:
     return result
 
 
-def deep_merge_lists(list_a: List[Any], list_b: List[Any]) -> List[Any]:
+def deep_merge_lists(list_a: list[Any], list_b: list[Any]) -> list[Any]:
     """
     Recursively merge two lists representing EOP attributes.
 
@@ -248,7 +238,7 @@ def deep_merge_lists(list_a: List[Any], list_b: List[Any]) -> List[Any]:
     return list_a
 
 
-def deep_merge_dicts(dict_a: Dict[str, Any], dict_b: Dict[str, Any]) -> Dict[str, Any]:
+def deep_merge_dicts(dict_a: dict[str, Any], dict_b: dict[str, Any]) -> dict[str, Any]:
     """
     Recursively merge two dictionaries representing EOP attributes.
 
@@ -277,8 +267,8 @@ def deep_merge_dicts(dict_a: Dict[str, Any], dict_b: Dict[str, Any]) -> Dict[str
         The merged dictionary (same object as ``dict_a``).
     """
 
-    for k in dict_b.keys():
-        if k in dict_a.keys():
+    for k in dict_b:
+        if k in dict_a:
             if isinstance(dict_a[k], dict) and isinstance(dict_b[k], dict):
                 dict_a[k] = deep_merge_dicts(dict_a[k], dict_b[k])
             elif isinstance(dict_a[k], list) and isinstance(dict_b[k], list):
@@ -315,7 +305,7 @@ def nested_dict_from_paths(paths: list[str]) -> dict[str, Any]:
     return root
 
 
-def extract_values(data: Any) -> Generator[str, None, None]:
+def extract_values(data: Any) -> Generator[str]:
     """Recursively extract all values from a nested dictionary or list."""
     if isinstance(data, dict):
         for value in data.values():
@@ -327,9 +317,9 @@ def extract_values(data: Any) -> Generator[str, None, None]:
         yield str(data)
 
 
-def flatten_dict(d: Dict[str, Any], parent_key: str = "", sep: str = ".") -> Dict[str, Any]:
+def flatten_dict(d: dict[str, Any], parent_key: str = "", sep: str = ".") -> dict[str, Any]:
     """Flatten a nested dictionary using dot notation."""
-    items: Dict[str, Any] = {}
+    items: dict[str, Any] = {}
 
     for k, v in d.items():
         new_key = f"{parent_key}{sep}{k}" if parent_key else k
@@ -342,7 +332,7 @@ def flatten_dict(d: Dict[str, Any], parent_key: str = "", sep: str = ".") -> Dic
     return items
 
 
-def check_conflicts(flat: Dict[str, Any]) -> None:
+def check_conflicts(flat: dict[str, Any]) -> None:
     """Detect conflicting keys like 'a' and 'a.b'."""
     keys = sorted(flat.keys())
 
@@ -362,7 +352,7 @@ def compute_crc(data: Any, digits: int = 8) -> str:
     return f"{crc_value & ((1 << (4 * digits)) - 1):0{digits}X}"
 
 
-def compute_dict_crc(attrs_dict: Dict[Hashable, Any], nb_digits: int = 3) -> str:
+def compute_dict_crc(attrs_dict: dict[Hashable, Any], nb_digits: int = 3) -> str:
     return md5(dumps(attrs_dict, sort_keys=True).encode(), usedforsecurity=False).hexdigest()[0:nb_digits].upper()
 
 
@@ -485,8 +475,8 @@ class SafeAstEvaluator(ast.NodeVisitor):
 
 def safe_eval(
     expression: str,
-    variables: Optional[dict[str, Any]] = None,
-    modules: Optional[dict[str, Any]] = None,
+    variables: dict[str, Any] | None = None,
+    modules: dict[str, Any] | None = None,
 ) -> Any:
     """
     Evaluate a Python expression with controlled access to variables and modules.
@@ -530,7 +520,7 @@ def safe_eval(
 FlagLike = TypeVar("FlagLike", bound=Flag)
 
 
-def parse_flag_expr(expr: str, enum_cls: Type[FlagLike]) -> FlagLike:
+def parse_flag_expr[FlagLike: Flag](expr: str, enum_cls: type[FlagLike]) -> FlagLike:
     """
     Parse a FlagLike expression to the corresponding flagLike
 
@@ -629,7 +619,7 @@ def run_with_timeout(func: Callable[..., Any], timeout: int, *args: Any, **kwarg
         except Exception as e:  # pylint: disable=broad-except
             queue_in.put(("exception", e))
 
-    queue: "Queue[Any]" = Queue()
+    queue: Queue[Any] = Queue()
     thread = threading.Thread(target=wrapper, args=(queue, *args), kwargs=kwargs)
     thread.daemon = True  # ensures it won't block program exit
     thread.start()
@@ -651,7 +641,7 @@ def run_with_timeout(func: Callable[..., Any], timeout: int, *args: Any, **kwarg
 
 
 def catch_and_raise(
-    custom_exception: Type[ExceptionWithExitCode],
+    custom_exception: type[ExceptionWithExitCode],
 ) -> Callable[[...], Any]:
     """
     Decorator to catch an exception and re-brand it
@@ -759,7 +749,7 @@ def is_serializable(obj: object, method: str = "pickle") -> bool:
 
 
 @contextmanager
-def change_working_dir(destination: None | Path | str) -> Generator[None, Any, None]:
+def change_working_dir(destination: None | Path | str) -> Generator[None, Any]:
     """
     Temporarily change the working directory if destination is local.
     Automatically returns to the previous directory afterward.

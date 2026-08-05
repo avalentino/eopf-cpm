@@ -1,5 +1,5 @@
 #
-# Copyright (C) 2026 CS Group
+# Copyright 2026 CS - SOPRA STERIA
 #
 # Licensed under the Apache License, Version 2.0 (the "License");
 # you may not use this file except in compliance with the License.
@@ -21,9 +21,10 @@ Convenience utility function
 
 """
 
-import logging
 import contextlib
-from typing import Any, Iterator
+import logging
+from collections.abc import Iterator
+from typing import Any
 
 from eopf.accessor import EOAccessor
 from eopf.common.opening import OpeningMode

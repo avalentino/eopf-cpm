@@ -1,4 +1,4 @@
-# Copyright (C) 2026 CS Group
+# Copyright 2026 CS - SOPRA STERIA
 #
 # Licensed under the Apache License, Version 2.0 (the "License");
 # you may not use this file except in compliance with the License.
@@ -24,7 +24,7 @@ import pathlib
 import warnings
 from collections.abc import MutableMapping
 from operator import methodcaller
-from typing import Any, List, Optional, Union
+from typing import Any, Union
 
 import dask
 import numpy as np
@@ -36,8 +36,8 @@ from xarray import DataArray, Dataset
 from eopf.accessor import EOAccessor, EOAccessorRegistry
 from eopf.accessor.abstract import AccessorStatus, EOReadOnlyAccessor
 from eopf.common import xml_utils
-from eopf.common.opening import OpeningMode
 from eopf.common.file_utils import AnyPath
+from eopf.common.opening import OpeningMode
 from eopf.common.types import ChunkType
 from eopf.exceptions import AccessorNotOpenError
 from eopf.exceptions.errors import AccessorInvalidRequestError, MissingArgumentError
@@ -70,7 +70,7 @@ class EORasterIOAccessor(EOAccessor):
 
     def __init__(self, url: str | AnyPath, *args: Any, **kwargs: Any) -> None:
         super().__init__(url, *args, **kwargs)
-        self._raster: Optional[xarray.Dataset | xarray.DataArray | list[xarray.Dataset]] = None
+        self._raster: xarray.Dataset | xarray.DataArray | list[xarray.Dataset] | None = None
 
     def get_data(self, key: str, **kwargs: Any) -> Union["DataArray", "Dataset"]:
         """
@@ -135,7 +135,7 @@ class EORasterIOAccessor(EOAccessor):
     def open(
         self,
         mode: OpeningMode = "r",
-        chunk_sizes: Optional[ChunkType] = None,
+        chunk_sizes: ChunkType | None = None,
         **kwargs: Any,
     ) -> "EOAccessor":
         """TBD"""
@@ -163,7 +163,7 @@ class EORasterIOAccessor(EOAccessor):
     def write_attrs(
         self,
         group_path: str,
-        attrs: Optional[MutableMapping[str, Any]] = None,
+        attrs: MutableMapping[str, Any] | None = None,
     ) -> None:  # pragma: no cover
         pass
 
@@ -185,7 +185,7 @@ class EORasterIOAccessor(EOAccessor):
         new = xarray.Dataset(data_vars=data_vars)
         return new
 
-    def _select_node(self, path: str) -> Union[xarray.DataArray, xarray.Variable, xarray.Dataset]:
+    def _select_node(self, path: str) -> xarray.DataArray | xarray.Variable | xarray.Dataset:
         self._raster_is_ok()
 
         if isinstance(self._raster, (xarray.Variable, xarray.DataArray)):
@@ -202,8 +202,7 @@ class EORasterIOAccessor(EOAccessor):
                 path = path.partition("coordinates")[-1]
                 if not path:
                     return EORasterIOAccessor.coords_to_data_vars(self._raster)
-                if path.startswith("/"):
-                    path = path[1:]
+                path = path.removeprefix("/")
                 if path in self._raster.coords:
                     return self._raster.coords[path].variable.to_base_variable()
         raise AccessorInvalidRequestError(f"Not able to fullfill the {path} request on {self.url}")
@@ -268,7 +267,7 @@ class EORasterIOAccessorToAttr(EORasterIOAccessor):
             "jp2metadata:crs_wkt": self._extract_jp2_crs_wkt,
         }
 
-        self._raster: Optional[Any] = None
+        self._raster: Any | None = None
         self._attrs_mapping: dict[str, Any] | None = None
         self._translated_attrs: dict[str, Any] = {}
 
@@ -276,7 +275,7 @@ class EORasterIOAccessorToAttr(EORasterIOAccessor):
     def open(
         self,
         mode: OpeningMode = "r",
-        chunk_sizes: Optional[ChunkType] = None,
+        chunk_sizes: ChunkType | None = None,
         **kwargs: Any,
     ) -> "EORasterIOAccessorToAttr":
         """TBD"""
@@ -303,7 +302,7 @@ class EORasterIOAccessorToAttr(EORasterIOAccessor):
 
         return self
 
-    def _extract_jp2_bounds(self) -> List[float]:
+    def _extract_jp2_bounds(self) -> list[float]:
         if self._raster is None:
             raise AccessorNotOpenError("Accessor must be open before access ")
         return list(self._raster.rio.bounds())
@@ -374,13 +373,13 @@ class EOMultiSourceRasterIOAccessor(EOReadOnlyAccessor):
             self.urls = [p for p in self.url.glob("") if p.exists()]
         if not self.urls:
             raise FileNotFoundError(f"No file found in : {self.url} {self.urls}")
-        self._source_order: List[str] = []
-        self._stores: List[EORasterIOAccessor] = []
+        self._source_order: list[str] = []
+        self._stores: list[EORasterIOAccessor] = []
 
     def open(
         self,
         mode: OpeningMode = "r",
-        chunk_sizes: Optional[ChunkType] = None,
+        chunk_sizes: ChunkType | None = None,
         **kwargs: Any,
     ) -> "EOAccessor":
         """
@@ -434,7 +433,7 @@ class EOMultiSourceRasterIOAccessor(EOReadOnlyAccessor):
         padded_shape = np.stack([arr.shape for arr in ndarray_list]).max(axis=0)
         # Shortcut with only one raster
         if len(ndarray_list) == 1:
-            if sum(abs((padded_shape - ndarray_list[0].shape))) != 0:
+            if sum(abs(padded_shape - ndarray_list[0].shape)) != 0:
                 pad_width = []
                 pad_width.append([0, padded_shape - ndarray_list[0].shape])
                 return dask.array.pad(ndarray_list[0], pad_width, constant_values=np.nan)
@@ -514,7 +513,7 @@ class EOFoldedMultiSourceRasterIOAccessor(EOMultiSourceRasterIOAccessor):
     def open(
         self,
         mode: OpeningMode = "r",
-        chunk_sizes: Optional[ChunkType] = None,
+        chunk_sizes: ChunkType | None = None,
         **kwargs: Any,
     ) -> "EOAccessor":
         super().open(chunk_sizes=chunk_sizes, mode=mode, **kwargs)

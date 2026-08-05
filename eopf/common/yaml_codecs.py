@@ -1,5 +1,5 @@
 #
-# Copyright (C) 2026 CS Group
+# Copyright 2026 CS - SOPRA STERIA
 #
 # Licensed under the Apache License, Version 2.0 (the "License");
 # you may not use this file except in compliance with the License.
@@ -16,11 +16,12 @@
 yaml codec setup for special constructor handling
 """
 
+from collections.abc import Mapping
 from dataclasses import dataclass
-from typing import Any, Mapping
+from typing import Any
 
-from aiohttp import BasicAuth
 import yaml
+from aiohttp import BasicAuth
 
 from eopf.common.env_utils import resolve_env_vars
 from eopf.common.type_utils import BloscCnameLiteral, get_blosc_codec

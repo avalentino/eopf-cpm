@@ -1,5 +1,5 @@
 #
-# Copyright (C) 2026 CS Group
+# Copyright 2026 CS - SOPRA STERIA
 #
 # Licensed under the Apache License, Version 2.0 (the "License");
 # you may not use this file except in compliance with the License.
@@ -19,8 +19,9 @@ Types for computing modules
 
 """
 
+from collections.abc import Iterable, Mapping
 from dataclasses import dataclass
-from typing import Any, Iterable, Mapping, Optional, TypeAlias
+from typing import Any
 
 from xarray import DataTree
 
@@ -36,7 +37,7 @@ class AuxiliaryDataFile:
 
     name: str
     path: str
-    adf_params: Optional[dict[str, Any]] = None
+    adf_params: dict[str, Any] | None = None
     # Data pointer to store opened data or whatever you wants
     data_ptr: Any = None
 
@@ -54,12 +55,12 @@ class AuxiliaryDataFile:
         return f"ADF {self.name} : {self.path} : {self.data_ptr}"
 
 
-ADF: TypeAlias = AuxiliaryDataFile
-MappingAuxiliary: TypeAlias = Mapping[str, AuxiliaryDataFile]
-DataType: TypeAlias = DataTree
-DataTypeValue: TypeAlias = DataType | Iterable[DataType]
-MappingDataType: TypeAlias = Mapping[str, DataTypeValue]
-MutableMappingDataType: TypeAlias = dict[str, DataTypeValue]
+type ADF = AuxiliaryDataFile
+type MappingAuxiliary = Mapping[str, AuxiliaryDataFile]
+type DataType = DataTree
+type DataTypeValue = DataType | Iterable[DataType]
+type MappingDataType = Mapping[str, DataTypeValue]
+type MutableMappingDataType = dict[str, DataTypeValue]
 
 
 def is_iterable(value: Any) -> bool:

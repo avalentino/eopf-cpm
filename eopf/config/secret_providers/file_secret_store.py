@@ -1,5 +1,5 @@
 #
-# Copyright (C) 2026 CS Group
+# Copyright 2026 CS - SOPRA STERIA
 #
 # Licensed under the Apache License, Version 2.0 (the "License");
 # you may not use this file except in compliance with the License.
@@ -22,7 +22,7 @@ Secret manager from a JSON, YAML, or TOML file
 
 import json
 from pathlib import Path
-from typing import Any, Optional
+from typing import Any
 
 import toml
 import yaml
@@ -98,7 +98,7 @@ class FileSecretStore:
             f"Unsupported secret file format '{suffix}'. Supported formats are: .json, .yaml, .yml, .toml",
         )
 
-    def secrets(self, secret_name: Optional[str] = None) -> Optional[dict[str, Any]]:
+    def secrets(self, secret_name: str | None = None) -> dict[str, Any] | None:
         """Return one named secret, all secrets, or None if the name is not present."""
         if secret_name:
             if secret_name not in self._secrets:
@@ -106,11 +106,22 @@ class FileSecretStore:
             return self._secrets[secret_name]
         return self._secrets
 
-    def resolve_secret_name(self, path: str) -> Optional[str]:
+    def resolve_secret_name(self, path: str) -> str | None:
         """Return the first secret name whose binding prefix matches ``path``."""
         if "secret_bindings" not in self._secrets:
             return None
-        for k, v in self._secrets["secret_bindings"].items():
-            if path.startswith(k):
-                return v
-        return None
+
+        candidates = {path}
+        if path.startswith("s3://"):
+            candidates.add(path[len("s3://") :])
+        else:
+            candidates.add(f"s3://{path}")
+
+        matches = [
+            (binding, secret_name)
+            for binding, secret_name in self._secrets["secret_bindings"].items()
+            if any(candidate.startswith(binding) for candidate in candidates)
+        ]
+        if not matches:
+            return None
+        return max(matches, key=lambda item: len(item[0]))[1]

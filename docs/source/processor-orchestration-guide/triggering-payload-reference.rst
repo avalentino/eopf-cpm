@@ -59,8 +59,6 @@ following template can be found in the installation folder
       temporary__folder: s3::${S3_OUTPUT_TEST_DATA_PATH}/temporary
       # S3 secret name to get in secrets files, optional, only if using S3
       temporary__folder_s3_secret: test_data
-      # Create the temporary_folder if it does not exist, optional, default to true
-      temporary__folder_create_folder: true
       # Activate the dask monitor
       triggering__dask_monitor__enabled: true
       # Allows the dask monitor to cancel the processing
@@ -81,6 +79,12 @@ following template can be found in the installation folder
       # Or an external accessor
     - name: empty_test_store
       folder: ./tests/store # Optional, add this folder in sys.path to import modules that are not in the current PYTHON_PATH
+    # Product convention: configure metadata semantics before products are opened or validated.
+    # This is preferred over configuring it as an external module import side effect.
+    product_convention: # Optional
+      module: my_project.product_conventions
+      convention: MyProductConvention
+      folder: ./src # Optional, add this folder in sys.path before importing module
     # Breakpoints: activate intermediate data dump
     # see eopf.computing.breakpoint
     breakpoints: # Optional
@@ -89,7 +93,7 @@ following template can be found in the installation folder
       - example_breakpoint_1 # activate breakpoint named example_breakpoint_1
       folder: ./breakpoints # define the breakpoint folder
       breakpoints_params:
-        # storage options directly in the payload ( not recommended, better use s3_secret_alias )
+        # storage options directly in the payload ( not recommended, better use secret_alias )
         storage_options:
             key: <key>
             secret: <secret>
@@ -110,6 +114,8 @@ following template can be found in the installation folder
       module: eopf.computing.utils
       # python class to import from the module
       processing_unit: EORechunkingUnit
+      # Optional safety check: must match the class PROCESSOR_VERSION when set.
+      processor_version: "1.0.0"
       # input products identifications
       inputs: # Optional
         # "processing_unit_input_name" : "io input id" | "source_processing_unit_name.outputname"
@@ -308,8 +314,8 @@ Rules by section
 
       ---
       *_params:
-          # s3 params taken from the common secret, see EOConfiguration().secrets
-          s3_secret_alias : <alias>
+          # storage/auth parameters taken from the common secret
+          secret_alias : <alias>
       # or
       *_params:
       # storage options taken from env vars
@@ -360,26 +366,34 @@ general_configuration:
     * **"triggering__load_default_configuration"** : load the default EOConfiguration file before payload configuration files, default to true. Set it to false to only use configuration files and values provided by the triggering payload.
     * **"triggering__load_default_logging"** : load the default EOPF logging configuration files installed along the software. This is incompatible with ``triggering__use_basic_logging`` and the top-level ``logging`` section.
     * **"logging__level"** or nested **"logging.level"** : logging level used only by ``triggering__use_basic_logging``. It is not enforced globally and does not override levels declared in default or custom logging configuration files.
+    * **"triggering__logging_offuscate"** : install the EOPF password filter after triggering logging setup. Default true. Set to false only for controlled local debugging.
     * **"triggering__wait_before_exit"** : wait this time before exit dask context etc, in order to access the dask dashboard in case of LocalCluster
     * **"triggering__create_temporary"** : create a temp folder at startup, optional, default to true
     * **"triggering__temporary_shared"** : ensure that the temporary folder is reachable from the workers, default to false
     * **"triggering__clean_temporary"** : Clean the temporary folder if it has been created by triggering
     * **"triggering__stage_s3_outputs"** : experimental; write S3 workflow outputs through a local temporary product before upload, default false
     * **"triggering__stage_s3_outputs_min_size"** : minimum product logical size in bytes required before using experimental S3 workflow output staging, default 0
-    * **"triggering__stage_s3_memory_fit_safety_ratio"** : fraction of available runner memory a staged S3 Zarr output may use before switching to experimental ``write_by_subdatatree``, default 0.25
+    * **"triggering__stage_s3_memory_fit_safety_ratio"** : fraction of available runner memory a staged S3 Zarr output may use before switching to the experimental sub-DataTree writer, default 0.25
     * **"triggering__stage_s3_temporary_prefix"** : experimental; when staged S3 outputs are enabled, upload to a
       temporary S3 prefix before copying to the final prefix, default false
     * **"triggering__cache_writer_params"** : writer parameters forwarded when writing special ``cache`` workflow outputs. Temporary storage options are added automatically. Cache outputs always use the ``cpm_zarr`` writer for compatibility.
     * **"triggering__cache_reader_params"** : reader parameters forwarded when reopening special ``cache`` workflow outputs. Temporary storage options are added automatically. Cache outputs always use the ``cpm_zarr`` reader for compatibility.
     * **"triggering__progress_logging"** : log workflow progress at orchestration milestones, default to true. Percentages are weighted with minimal input-read weight, each processing unit's ``PROCESSING_COMPLEXITY`` marker, and the number of declared outputs including ``cache`` outputs. Per-unit timings measure the processing unit call and output handling, so lazy Dask computation or delayed writes may complete later.
+    * **"triggering__output_generator_consumption"** : iterable workflow output consumption mode. ``round_robin`` randomly selects the next active output generator and is the default. ``output_order`` consumes one item per active generator in output declaration order. ``exhaustive`` consumes one generator fully before moving to the next.
     * **"logging__progress_level"** : log level used for workflow progress messages, default ``INFO``. Set it to ``PROGRESS`` to emit progress records with the custom CPM progress logging level.
     * **"logging__progress_format"** : progress log message format, default ``FULL``. Set it to ``PERCENTAGE`` to log only the percentage, for example ``42%``. The aliases ``PERCENT`` and ``PERCENTAGE_ONLY`` are also accepted.
     * **"triggering__error_policy"** : FAIL_FAST by default, see :ref:`exception_handling`
     * **"triggering__opentelemetry_enabled"** : enable optional OpenTelemetry spans for triggering workflows and processing units, default false. When false, OpenTelemetry is not imported.
     * **"triggering__opentelemetry_configure_sdk"** : let CPM install the process-global OpenTelemetry tracer provider and configure the SDK/exporter from standard ``OTEL_*`` environment variables, default true. Set it to false when another bootstrap mechanism already owns the tracer provider, for example ``opentelemetry-instrument``, deployment code, test setup, or a platform-managed OpenTelemetry configuration.
     * **"temporary__folder"** : temporary folder parameters, optional, folder default to gettempdir()
+      Missing temporary base folders are created automatically.
     * **"temporary__folder_s3_secret"** : S3 secret name to get in secrets files, optional, only if using S3
-    * **"temporary__folder_create_folder"** : create the temporary_folder if it does not exist, optional, default to true
+
+    For ``*_params`` sections, ``secret_alias`` is generic. It resolves a
+    secret through ``SecretsManager`` and forwards it as ``storage_options``.
+    CPM only applies S3-specific validation/normalization when the target path
+    starts with ``s3://``. Non-S3 targets such as ``https://`` keep their
+    ``storage_options`` unchanged.
     * **"triggering__dask_monitor__enabled"** : Enable the dask monitor, see :ref:`dask_monitor`, default true
     * **"triggering__dask_monitor__cancel"** : Allows to cancel remaining computation, default false
     * **"triggering__dask_monitor__state"** : State in which the computation is cancelled
@@ -433,6 +447,28 @@ external_modules:
     * **"folder"** : (optional) folder to add in sys.path to import the requested module
 
 
+product_convention:
+    (``optional``) Configure the process-wide
+    :class:`eopf.product.product_convention.ProductConvention` used by the
+    ``DataTree.cpm`` accessor, product readers, model selection and validation.
+
+    This section is applied before the default product convention is requested.
+    Use it when a triggering run must use non-default product metadata semantics.
+    It is more explicit than importing an ``external_modules`` entry whose import
+    side effect calls ``configure_product_convention()``.
+
+    * **"module"** : Python module containing the convention class.
+    * **"convention"** : class name to configure.
+    * **"folder"** : (optional) folder to add in ``sys.path`` before importing the module.
+
+    Example::
+
+      product_convention:
+        module: my_project.product_conventions
+        convention: MyProductConvention
+        folder: ./src
+
+
 breakpoints:
     (``optional``) Configure the breakpoint component :ref:`breakpoint-usage`
 
@@ -457,6 +493,8 @@ workflow:
         * **"name"**: identifier for the processing unit, can be used as `related_unit` in **"breakpoints"**
         * **"module"**: string corresponding to the python path of the module (ex: "eopf.computing")
         * **"processing_unit"**: EOProcessingUnit class name (e.g. "SumProcessor")
+        * **"processor_version"**: (optional) expected ``PROCESSOR_VERSION`` for the processing unit class.
+          If set, triggering raises an error when the imported class declares a different version.
         * **"inputs"**: dict of product name or processing unit output identifier to use as inputs
           Can also use an output id from the ``io.output_products`` section if a previous processing unit had used it for output writing.
           In this case, this firstly writes it to disc then reload it for the next processing unit.
@@ -495,14 +533,17 @@ io:
       ``s3://`` are staged through a local temporary product path first, then
       uploaded to S3. Set ``triggering__stage_s3_outputs_min_size`` to avoid
       staging outputs below a logical byte-size threshold; the default is ``0``.
-      S3 output staging is experimental and its behavior may still change.
+      S3 output staging is experimental and its behavior, configuration, and
+      failure recovery may still change.
       With a remote Dask scheduler, CPM materializes the result on the runner
       before local disk I/O. If a Zarr product is estimated not to fit within
       ``triggering__stage_s3_memory_fit_safety_ratio`` of available runner
       memory, the Zarr writer materializes and writes one DataTree node at a
-      time using the experimental ``write_by_subdatatree`` mode. This mode is
-      synchronous and does not support ``compute=False``. The default ratio is
-      ``0.25``. Configure
+      time using the experimental sub-DataTree writer. This writer is
+      intended for local filesystem Zarr targets only, is synchronous, and does
+      not support ``compute=False``. Direct ``s3://`` sub-DataTree writes are
+      rejected; S3 staging uses it only against the local temporary staged
+      product before upload. The default ratio is ``0.25``. Configure
       ``temporary__folder_local`` if the default local temporary directory is
       not appropriate.
       Set ``triggering__stage_s3_temporary_prefix`` to ``true`` to upload the
@@ -512,6 +553,70 @@ io:
       cost of an extra S3-to-S3 copy. The final promotion is still S3
       copy-based and is not atomic: a reader observing the destination prefix
       while the promotion runs may still see a partial product.
+
+      For large or deeply nested Zarr products, prefer S3 staging instead of a
+      direct S3 writer. With a remote Dask scheduler, staging can switch to the
+      experimental sub-DataTree writer so that CPM writes one DataTree node at
+      a time to the local staged product, instead of asking xarray/Dask to
+      schedule the whole product write graph at once.
+
+      Use the staging options as follows:
+
+      * ``triggering__stage_s3_outputs``: enable the feature. When ``true``,
+        final outputs whose path starts with ``s3://`` are written first to a
+        local temporary product, then uploaded to S3.
+      * ``triggering__stage_s3_outputs_min_size``: minimum logical product size
+        required before staging is used. ``0`` means stage every S3 output.
+        Increase it when small products should continue to use the normal
+        direct writer path.
+      * ``triggering__stage_s3_memory_fit_safety_ratio``: memory threshold used
+        for staged Zarr outputs with a remote Dask scheduler. If the estimated
+        product size is greater than this fraction of available runner memory,
+        triggering writes the local staged Zarr product with the experimental
+        sub-DataTree writer to reduce peak memory pressure. The default
+        ``0.25`` means "switch to node-by-node writing when the product is
+        larger than 25% of available runner memory".
+      * ``triggering__stage_s3_temporary_prefix``: publish more safely by
+        uploading to a temporary S3 prefix first, then copying to the final
+        prefix and cleaning the temporary prefix. This avoids exposing the
+        final prefix during the initial upload, but it adds an S3-to-S3 copy
+        and the final promotion is still not atomic.
+
+      Example staged S3 Zarr output::
+
+        general_configuration:
+          triggering__stage_s3_outputs: true
+          triggering__stage_s3_outputs_min_size: 0
+          triggering__stage_s3_memory_fit_safety_ratio: 0.25
+          triggering__stage_s3_temporary_prefix: true
+
+        io:
+          output_products:
+            - id: OUTPUT_L2
+              path: s3://bucket/products/output.zarr
+              type: file
+              engine: cpm_zarr
+              writer_params:
+                mode: "w"
+                compute: true
+
+      To force node-by-node writes for a local Zarr output, select the
+      experimental writer explicitly::
+
+        io:
+          output_products:
+            - id: OUTPUT_L2
+              path: ./output.zarr
+              type: file
+              engine: cpm_zarr_subdatatree
+              writer_params:
+                mode: "w"
+                compute: true
+
+      Do not use ``cpm_zarr_subdatatree`` or ``fast_zarr_subdatatree`` with a
+      direct ``s3://`` path. Triggering validates this configuration and
+      rejects it before running the workflow. Use ``triggering__stage_s3_outputs``
+      for S3 instead.
 
       Example::
 

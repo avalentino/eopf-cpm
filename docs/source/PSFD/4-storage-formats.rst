@@ -333,7 +333,7 @@ The following tree shows an example of an OLCI L1B product in zarr format.
 
 ::
 
-   $ tree S03OLCEFR_20200101T101517_0179_A053_S8F1.zarr
+   $ tree S03OLCEFR_20200101T101517_00179_A0053_S8F1.zarr
    ├── .zgroup
    ├── .zmetadata
    ├── .zattrs
@@ -379,7 +379,7 @@ zarr format with the group hierarchy and leaf directories for variables
 It is a standard zarr structure.
 
 ·       The name of the directory is <product-name>.zarr as defined in
-section 3.2, e.g. S03OLCEFR_20200101T101517_0179_A053_S8F1.zarr
+section 3.2, e.g. S03OLCEFR_20200101T101517_00179_A0053_S8F1.zarr
 
 ·       The top-level subdirectories are the EOPF groups measurements,
 quality, and conditions. Leaf directories are
@@ -412,7 +412,7 @@ DEFAULT_COMPRESSOR = Blosc(cname='zstd', clevel=3, shuffle=BITSHUFFLE, blocksize
 
 If stored in a zip file, the zip file is named
 
-S03OLCEFR_20200101T101517_0179_A053_T8F1.zarr.zip
+S03OLCEFR_20200101T101517_00179_A0053_T8F1.zarr.zip
 
 The zip file should be uncompressed for cloud access and contain the zarr files.
 
@@ -479,7 +479,7 @@ COG can then be used as a format to store tiffable variables:
 
 ·       An EOProduct is represented as a directory tree with the group
 hierarchy. Directories represent groups. The name of the top directory is
-<product-name>.cog as defined in section 3.2, e.g. S03OLCEFR_20200101T101517_0179_A053_S8F1.cog
+<product-name>.cog as defined in section 3.2, e.g. S03OLCEFR_20200101T101517_00179_A0053_S8F1.cog
 
 ·       2D variables are represented by TIFF files with the name of the
 variable and extension .tif . They are placed in the directory of their group.
@@ -507,7 +507,7 @@ variable are always the two last dimensions.
 
 ::
 
-    $ tree S02MSIL1C_20211122T043109_0028_B133_T5F2_45QYD.cog
+    $ tree S02MSIL1C_20211122T043109_00028_B0133_T5F2_45QYD.cog
     ├── attrs.json
     ├── measurements
     │   ├── reflectances_10m
@@ -877,7 +877,7 @@ The EOContainer is a ZARR wrapper of several EOProducts,
 with STAC and specific metadata in JSON at top level.
 
 The EOContainer name uses the same naming convention as EOProduct:
-MMMSSSCCC_YYYYMMDDTHHMMSS_UUUU_PRRR_XVVV[_Z*]
+MMMSSSCCC_YYYYMMDDTHHMMSS_UUUUU_PRRRR_XVVV[_Z*]
 where Z* is mission-specific.
 
 In the following text, the character "X" is used for the sake of reading clarity,
@@ -912,12 +912,12 @@ The other_metadata part should at least provide eopf_category = eocontainer or e
 
 **Examples of EOContainer:**
 
-- Sentinel-1 Level-1 GRD EOContainer including both polarisations HH and HV (of the same product:type): S01SEWGRD_20240201T164915_0025_A146_S01A_5464A_DH.zarr
+- Sentinel-1 Level-1 GRD EOContainer including both polarisations HH and HV (of the same product:type): S01SEWGRD_20240201T164915_00025_A0146_S01A_5464A_DH.zarr
 
-- Sentinel-1 Level-0 EOContainer for several IW burst EOProducts (of the same product:type): S01SIWRAW_20220406T130116_0032_A056_T4D6_5025C_HH.zarr
+- Sentinel-1 Level-0 EOContainer for several IW burst EOProducts (of the same product:type): S01SIWRAW_20220406T130116_00032_A0056_T4D6_5025C_HH.zarr
 
 - Sentinel-2 Level-2A EOContainer for several UTM zone EOProducts (of the same product:type):
-  S02MSIL2A_20240503T120923_0185_A122_T90B.zarr
+  S02MSIL2A_20240503T120923_00185_A0122_T90B.zarr
 
 
 

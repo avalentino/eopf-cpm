@@ -1,5 +1,5 @@
 #
-# Copyright (C) 2026 CS Group
+# Copyright 2026 CS - SOPRA STERIA
 #
 # Licensed under the Apache License, Version 2.0 (the "License");
 # you may not use this file except in compliance with the License.
@@ -66,3 +66,64 @@ def test_convert_s3(OUTPUT_DIR: str, s3_test_data, s3_config_real):
     measurements = products[0].glob("measurements")
     assert len(measurements) == 1
     products[0].rm(recursive=True)
+
+
+@pytest.mark.unit
+@pytest.mark.real_s3
+def test_convert_s3_with_stage_source(OUTPUT_DIR: str, s3_test_data, s3_config_real):
+    """Source is downloaded to local temp before conversion — the typical S3 input scenario."""
+    protocol, base_path = s3_test_data
+    input_path = f"{protocol}://{base_path}/S3B_OL_1_ERR____20230506T015316_20230506T015616_20230711T065804_0179_079_117______LR1_D_NR_003.SEN3"
+    output_path = os.path.join(
+        OUTPUT_DIR,
+        "convert_s3_stage_source/S3B_OL_1_ERR____20230506T015316_20230506T015616_20230711T065804_0179_079_117______LR1_D_NR_003.zarr",
+    )
+
+    convert(
+        input_path,
+        output_path,
+        source_store_kwargs={"storage_options": s3_config_real},
+        stage_source=True,
+    )
+
+    products = AnyPath.cast(os.path.join(OUTPUT_DIR, "convert_s3_stage_source")).glob("S3B_OL_1_ERR*")
+    assert len(products) > 0
+    measurements = products[0].glob("measurements")
+    assert len(measurements) == 1
+    products[0].rm(recursive=True)
+
+
+@pytest.mark.unit
+@pytest.mark.real_s3
+def test_convert_s3_with_stage_source_and_stage_target(
+    OUTPUT_DIR: str,
+    s3_test_data,
+    s3_config_real,
+    s3_output_test_data,
+    s3_output_config_real,
+):
+    """Source downloaded locally, output written locally then uploaded to S3.
+
+    Both stage_source and stage_target are required for the typical full S3→S3
+    pipeline: most product types cannot be read directly from S3.
+    """
+    protocol, base_path = s3_test_data
+    input_path = f"{protocol}://{base_path}/S3B_OL_1_ERR____20230506T015316_20230506T015616_20230711T065804_0179_079_117______LR1_D_NR_003.SEN3"
+
+    out_protocol, out_base_path = s3_output_test_data
+    output_path = f"{out_protocol}://{out_base_path}/convert_stage_both/S3B_OL_1_ERR____20230506T015316_20230506T015616_20230711T065804_0179_079_117______LR1_D_NR_003.zarr"
+
+    convert(
+        input_path,
+        output_path,
+        source_store_kwargs={"storage_options": s3_config_real},
+        target_store_kwargs={"engine": "cpm_zarr", "mode": "w", "storage_options": s3_output_config_real},
+        stage_source=True,
+        stage_target=True,
+    )
+
+    output_anypath = AnyPath.cast(output_path, **s3_output_config_real)
+    assert output_anypath.exists()
+    measurements = output_anypath.glob("measurements")
+    assert len(measurements) == 1
+    output_anypath.rm(recursive=True)

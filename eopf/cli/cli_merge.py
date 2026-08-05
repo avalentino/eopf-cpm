@@ -1,5 +1,5 @@
 #
-# Copyright (C) 2026 CS Group
+# Copyright 2026 CS - SOPRA STERIA
 #
 # Licensed under the Apache License, Version 2.0 (the "License");
 # you may not use this file except in compliance with the License.
@@ -19,11 +19,13 @@ Merging CLI command implementation
 """
 
 import logging
+
 import click
 from zarr.errors import ContainsGroupError
 
 import eopf.computing.merge
 from eopf import __version__
+from eopf.cli.cli import setup_cli_basic_logging
 from eopf.cli.configuration import load_default_cli_configuration
 
 
@@ -63,6 +65,7 @@ def merge_cli(
 ) -> int:
     """Merge multiple products into a single output product."""
     load_default_cli_configuration()
+    setup_cli_basic_logging()
 
     logger = logging.getLogger("eopf.cli.merge")
     logger.info(f"CPM Version {__version__}")

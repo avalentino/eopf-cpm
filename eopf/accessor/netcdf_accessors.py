@@ -1,5 +1,5 @@
 #
-# Copyright (C) 2026 CS Group
+# Copyright 2026 CS - SOPRA STERIA
 #
 # Licensed under the Apache License, Version 2.0 (the "License");
 # you may not use this file except in compliance with the License.
@@ -20,7 +20,7 @@ NetCDF EOAccessor implementation
 """
 
 import logging
-from typing import Any, Dict, Optional, Union
+from typing import Any, Union
 
 import numpy as np
 import xarray as xr
@@ -28,8 +28,8 @@ from xarray import DataArray, Dataset
 
 from eopf.accessor import EOAccessor, EOAccessorRegistry
 from eopf.accessor.abstract import AccessorStatus, EOReadOnlyAccessor
-from eopf.common.opening import OpeningMode
 from eopf.common.file_utils import AnyPath
+from eopf.common.opening import OpeningMode
 from eopf.common.types import ChunkType
 from eopf.common.xarray_utils import decode_dataset_attrs, scalarize_dataarray_value, split_key_to_group_var
 from eopf.exceptions import AccessorNotOpenError
@@ -74,7 +74,7 @@ class EONetCDFAccessor(EOReadOnlyAccessor):
 
     def __init__(self, url: str | AnyPath, **kwargs: Any) -> None:
         super().__init__(url, **kwargs)
-        self._chunk_sizes: Optional[ChunkType] = None
+        self._chunk_sizes: ChunkType | None = None
         self._engine: str | None = kwargs.get("engine")
         self._decode_cf: bool = kwargs.get("decode_cf", False)
         self._mask_and_scale: bool = kwargs.get("mask_and_scale", False)
@@ -83,7 +83,7 @@ class EONetCDFAccessor(EOReadOnlyAccessor):
     def open(
         self,
         mode: OpeningMode = "r",
-        chunk_sizes: Optional[ChunkType] = None,
+        chunk_sizes: ChunkType | None = None,
         **kwargs: Any,
     ) -> "EOAccessor":
         if mode != "r":
@@ -96,7 +96,7 @@ class EONetCDFAccessor(EOReadOnlyAccessor):
         self._chunk_sizes = chunk_sizes
         return self
 
-    def get_data(self, key: str, **kwargs: Any) -> Union[DataArray, Dataset]:
+    def get_data(self, key: str, **kwargs: Any) -> DataArray | Dataset:
         if self.status != AccessorStatus.OPEN:
             raise AccessorNotOpenError("Accessor must be open before calls")
 
@@ -152,12 +152,12 @@ class EONetCDFDimensionAccessor(EOReadOnlyAccessor):
         self._decode_cf: bool = kwargs.get("decode_cf", False)
         self._mask_and_scale: bool = kwargs.get("mask_and_scale", False)
         self._decode_times: bool = kwargs.get("decode_times", False)
-        self._ds: Optional[Dataset] = None
+        self._ds: Dataset | None = None
 
     def open(
         self,
         mode: OpeningMode = "r",
-        chunk_sizes: Optional[ChunkType] = None,
+        chunk_sizes: ChunkType | None = None,
         **kwargs: Any,
     ) -> "EOAccessor":
         if mode != "r":
@@ -245,8 +245,8 @@ class EONetCDFDAttrAccessor(EOReadOnlyAccessor):
         self._decode_times: bool = kwargs.get("decode_times", False)
         # the outpute dict should only contain the keys retrieved
         # by the current accessor
-        self._attrs_mapping: Optional[Dict[str, Any]] = None
-        self.nc_attrs: Dict[str, Any] = {}
+        self._attrs_mapping: dict[str, Any] | None = None
+        self.nc_attrs: dict[str, Any] = {}
 
     def get_data(self, key: str, **kwargs: Any) -> Union["DataArray", "Dataset"]:
         if not self.status == AccessorStatus.OPEN:
@@ -268,7 +268,7 @@ class EONetCDFDAttrAccessor(EOReadOnlyAccessor):
     def open(
         self,
         mode: OpeningMode = "r",
-        chunk_sizes: Optional[ChunkType] = None,
+        chunk_sizes: ChunkType | None = None,
         **kwargs: Any,
     ) -> "EOAccessor":
         if mode != "r":
@@ -297,7 +297,7 @@ class EONetCDFDAttrAccessor(EOReadOnlyAccessor):
         """
         return False  # We don't want this store to be our default netcdf store.
 
-    def _parse_attr_dict(self, attrs_mapping: Dict[str, Any]) -> dict[str, Any]:
+    def _parse_attr_dict(self, attrs_mapping: dict[str, Any]) -> dict[str, Any]:
         """
         Parse the netcdf attr dict to construct the output attribute dict
 
@@ -402,10 +402,10 @@ class EONetCDFMetadataAccessor(EOReadOnlyAccessor):
         self._decode_times: bool = kwargs.get("decode_times", False)
         # the outpute dict should only contain the keys retrieved
         # by the current accessor
-        self._attrs_mapping: Optional[Dict[str, Any]] = None
-        self.nc_attrs: Dict[str, Any] = {}
+        self._attrs_mapping: dict[str, Any] | None = None
+        self.nc_attrs: dict[str, Any] = {}
 
-    def get_data(self, key: str, **kwargs: Any) -> Union[DataArray, Dataset]:
+    def get_data(self, key: str, **kwargs: Any) -> DataArray | Dataset:
         if self.status != AccessorStatus.OPEN:
             raise AccessorNotOpenError("Accessor must be open before access")
 
@@ -425,7 +425,7 @@ class EONetCDFMetadataAccessor(EOReadOnlyAccessor):
     def open(
         self,
         mode: OpeningMode = "r",
-        chunk_sizes: Optional[ChunkType] = None,
+        chunk_sizes: ChunkType | None = None,
         **kwargs: Any,
     ) -> "EOAccessor":
         # the mapping kwarg identifies the dictionary of attrs to be parsed
@@ -452,7 +452,7 @@ class EONetCDFMetadataAccessor(EOReadOnlyAccessor):
         """
         return False  # We don't want this store to be our default netcdf store.
 
-    def _parse_attr_dict(self, attrs_mapping: Dict[str, Any]) -> None:
+    def _parse_attr_dict(self, attrs_mapping: dict[str, Any]) -> None:
         self.nc_attrs = {}
         local_path = self.url.get()
 

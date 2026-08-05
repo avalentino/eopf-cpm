@@ -1,5 +1,5 @@
 #
-# Copyright (C) 2026 CS Group
+# Copyright 2026 CS - SOPRA STERIA
 #
 # Licensed under the Apache License, Version 2.0 (the "License");
 # you may not use this file except in compliance with the License.
@@ -23,8 +23,9 @@ import inspect
 import os.path
 import warnings
 from abc import ABC, abstractmethod
+from collections.abc import Mapping
 from pathlib import Path
-from typing import Any, List, Mapping, Optional, Type
+from typing import Any
 
 from xarray.core.datatree import DataTree
 
@@ -71,7 +72,7 @@ class EOProcessingBase(ABC):
         return f"{self.__class__.__name__}<{self.identifier}>"
 
     def __repr__(self) -> str:
-        return f"[{id(self)}]{str(self)}"
+        return f"[{id(self)}]{self!s}"
 
 
 class EOProcessingStep(EOProcessingBase):
@@ -115,7 +116,7 @@ class EOProcessingStep(EOProcessingBase):
         """
 
 
-def _load_processing_model(cls: Type[Any], processor_name: str, processor_version: str) -> EOProcessingModel:
+def _load_processing_model(cls: type[Any], processor_name: str, processor_version: str) -> EOProcessingModel:
     if not processor_name or not processor_version:
         raise ValueError("PROCESSOR_NAME and PROCESSOR_VERSION can't be empty")
 
@@ -155,14 +156,28 @@ class EOProcessingUnit(EOProcessingBase):
     PROCESSOR_NAME = ""
     PROCESSOR_VERSION = ""
     PROCESSOR_LEVEL = ""
-    PROCESSOR_MODEL = True
+    PROCESSOR_CONTRACT = True
     PROCESSING_COMPLEXITY = 1.0
-    _processing_model: Optional[EOProcessingModel] = None
+    _processing_model: EOProcessingModel | None = None
 
     def __init_subclass__(cls) -> None:
         super().__init_subclass__()
-        if cls.PROCESSOR_NAME and cls.PROCESSOR_VERSION and cls.PROCESSOR_MODEL:
+        if cls.PROCESSOR_NAME and cls.PROCESSOR_VERSION and cls._processor_contract_enabled():
             cls._processing_model = _load_processing_model(cls, cls.PROCESSOR_NAME, cls.PROCESSOR_VERSION)
+
+    @classmethod
+    def _processor_contract_enabled(cls) -> bool:
+        """Return whether processing-contract loading is enabled for this class."""
+        if "PROCESSOR_CONTRACT" in cls.__dict__:
+            return bool(cls.PROCESSOR_CONTRACT)
+        if "PROCESSOR_MODEL" in cls.__dict__:
+            warnings.warn(
+                "PROCESSOR_MODEL is deprecated; use PROCESSOR_CONTRACT instead.",
+                DeprecationWarning,
+                stacklevel=2,
+            )
+            return bool(cls.__dict__["PROCESSOR_MODEL"])
+        return True
 
     def __init__(self, identifier: Any = "") -> None:
         super().__init__(identifier)
@@ -176,7 +191,7 @@ class EOProcessingUnit(EOProcessingBase):
         self._load_default_configuration()
 
     @classmethod
-    def processing_model(cls) -> Optional[EOProcessingModel]:
+    def processor_contract(cls) -> EOProcessingModel | None:
         return cls._processing_model
 
     def get_processing_complexity(self, **kwargs: Any) -> float:
@@ -184,7 +199,7 @@ class EOProcessingUnit(EOProcessingBase):
         return float(self.PROCESSING_COMPLEXITY)
 
     @classmethod
-    def get_available_modes(cls) -> List[str]:
+    def get_available_modes(cls) -> list[str]:
         """
         Get the list of available mode for the processor
 
@@ -192,7 +207,7 @@ class EOProcessingUnit(EOProcessingBase):
         -------
         The list of processor's mode
         """
-        processing_model = cls.processing_model()
+        processing_model = cls.processor_contract()
         if processing_model is None:
             return ["default"]
         return processing_model.available_modes
@@ -206,13 +221,13 @@ class EOProcessingUnit(EOProcessingBase):
         -------
         The default processor mode
         """
-        processing_model = cls.processing_model()
+        processing_model = cls.processor_contract()
         if processing_model is None:
             return "default"
         return processing_model.default_mode
 
     @classmethod
-    def get_tasktable_description(cls, mode: Optional[str] = None, **kwargs: Any) -> Mapping[str, Any]:
+    def get_tasktable_description(cls, mode: str | None = None, **kwargs: Any) -> Mapping[str, Any]:
         """
         Return the tasktable description for the Processing unit
         Parameters
@@ -224,7 +239,7 @@ class EOProcessingUnit(EOProcessingBase):
         -------
         Dictionary describing the tasktable
         """
-        mode = regularize_mode(cls.processing_model(), mode)
+        mode = regularize_mode(cls.processor_contract(), mode)
         tasktable_file_path = Path(
             os.path.join(
                 Path(inspect.getfile(cls)).parent,
@@ -237,7 +252,7 @@ class EOProcessingUnit(EOProcessingBase):
         raise KeyError(f"No tasktable file found for {mode} in {tasktable_file_path}")
 
     @classmethod
-    def _load_default_configuration(cls, mode: Optional[str] = None, **kwargs: Any) -> None:
+    def _load_default_configuration(cls, mode: str | None = None, **kwargs: Any) -> None:
         """
         Get the configuration file installed if any and load it
         Parameters
@@ -249,7 +264,7 @@ class EOProcessingUnit(EOProcessingBase):
         -------
         Dictionary describing the tasktable
         """
-        mode = regularize_mode(cls.processing_model(), mode)
+        mode = regularize_mode(cls.processor_contract(), mode)
 
         try:
             source_file_path = inspect.getfile(cls)
@@ -268,7 +283,7 @@ class EOProcessingUnit(EOProcessingBase):
             EOConfiguration().load_file(conf_file_path, policy="old")
 
     @classmethod
-    def get_mandatory_input_list(cls, mode: Optional[str] = None, **kwargs: Any) -> list[str]:
+    def get_mandatory_input_list(cls, mode: str | None = None, **kwargs: Any) -> list[str]:
         """
         Get the list of mandatory inputs names regexes to be provided for the run method.
         In some cases, this list might depend on parameters and ADFs.
@@ -284,13 +299,13 @@ class EOProcessingUnit(EOProcessingBase):
         -------
         the list of mandatory products to be provided
         """
-        processing_model = cls.processing_model()
+        processing_model = cls.processor_contract()
         if processing_model is None:
             return []
         return get_mandatory_input_list(processing_model, mode)
 
     @classmethod
-    def get_mandatory_adf_list(cls, mode: Optional[str] = None, **kwargs: Any) -> list[str]:
+    def get_mandatory_adf_list(cls, mode: str | None = None, **kwargs: Any) -> list[str]:
         """
         Get the list of mandatory ADF input names to be provided for the run method.
         In some cases, this list might depend on parameters.
@@ -307,13 +322,13 @@ class EOProcessingUnit(EOProcessingBase):
         -------
         the list of mandatory ADFs to be provided
         """
-        processing_model = cls.processing_model()
+        processing_model = cls.processor_contract()
         if processing_model is None:
             return []
         return get_mandatory_adf_list(processing_model, mode)
 
     @classmethod
-    def get_provided_output_list(cls, mode: Optional[str] = None, **kwargs: Any) -> list[str]:
+    def get_provided_output_list(cls, mode: str | None = None, **kwargs: Any) -> list[str]:
         """
         Get the list of provided outputs for a given mode and params
 
@@ -327,7 +342,7 @@ class EOProcessingUnit(EOProcessingBase):
         the list of products provided
 
         """
-        processing_model = cls.processing_model()
+        processing_model = cls.processor_contract()
         if processing_model is None:
             return []
         return get_provided_output_list(processing_model, mode)
@@ -336,8 +351,8 @@ class EOProcessingUnit(EOProcessingBase):
     def run(
         self,
         inputs: MappingDataType,
-        adfs: Optional[MappingAuxiliary] = None,
-        mode: Optional[str] = None,
+        adfs: MappingAuxiliary | None = None,
+        mode: str | None = None,
         **kwargs: Any,
     ) -> MappingDataType:
         """
@@ -364,8 +379,8 @@ class EOProcessingUnit(EOProcessingBase):
     def run_validating(
         self,
         inputs: MappingDataType,
-        adfs: Optional[MappingAuxiliary] = None,
-        mode: Optional[str] = None,
+        adfs: MappingAuxiliary | None = None,
+        mode: str | None = None,
         validation_mode: ValidationMode = ValidationMode.STRUCTURE,
         **kwargs: Any,
     ) -> MappingDataType:
@@ -388,9 +403,9 @@ class EOProcessingUnit(EOProcessingBase):
         -------
         dict[str, DataType]
         """
-        mode = regularize_mode(self.processing_model(), mode)
+        mode = regularize_mode(self.processor_contract(), mode)
         # verify that the parameters are valid to run
-        processing_model = self.processing_model()
+        processing_model = self.processor_contract()
         if processing_model is not None:
             _ = validate_run_parameters(
                 processing_model,
@@ -424,7 +439,7 @@ class EOProcessingUnit(EOProcessingBase):
         inputs: MappingDataType,
         outputs: MappingDataType,
         mode: str,
-        adfs: Optional[MappingAuxiliary] = None,
+        adfs: MappingAuxiliary | None = None,
         **kwargs: Any,
     ) -> None:
         if not self._update_history:
@@ -511,7 +526,7 @@ class EOProcessingUnit(EOProcessingBase):
                 p.cpm.validate(validation_mode)
 
 
-def _build_id_list(mapping_data: MappingDataType) -> List[str]:
+def _build_id_list(mapping_data: MappingDataType) -> list[str]:
     """
     Extract the list of ids of the given MappingDataType,
     Goes through the iterables also

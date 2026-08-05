@@ -1,5 +1,5 @@
 #
-# Copyright (C) 2026 CS Group
+# Copyright 2026 CS - SOPRA STERIA
 #
 # Licensed under the Apache License, Version 2.0 (the "License");
 # you may not use this file except in compliance with the License.
@@ -24,7 +24,7 @@ import importlib
 from dataclasses import dataclass
 from datetime import datetime
 from re import match
-from typing import Any, Tuple
+from typing import Any
 
 from xarray import DataTree
 
@@ -161,7 +161,7 @@ class EOQCValid(EOQC):
         return EOQCPartialCheckResult(status=result_valid and result_sensing_time, message=message)
 
     @staticmethod
-    def _check_datetime(eo_object: DataTree) -> Tuple[str, bool]:
+    def _check_datetime(eo_object: DataTree) -> tuple[str, bool]:
         """
         Check the validity of the datetime
         Parameters

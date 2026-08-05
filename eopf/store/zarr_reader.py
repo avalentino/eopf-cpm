@@ -1,5 +1,5 @@
 #
-# Copyright (C) 2026 CS Group
+# Copyright 2026 CS - SOPRA STERIA
 #
 # Licensed under the Apache License, Version 2.0 (the "License");
 # you may not use this file except in compliance with the License.
@@ -29,6 +29,7 @@ from xarray import DataTree
 from eopf.common.file_utils import storage_options_to_obstore_config
 from eopf.common.type_utils import zarr_v3
 from eopf.common.xarray_utils import get_xarray_zarr_read_kwargs
+from eopf.logging import obfuscate_passwords
 from eopf.store.abstract import EOReader
 from eopf.store.constants import ZARR_EXTENSIONS
 from eopf.store.reader_registry import EOReaderRegistry
@@ -71,7 +72,7 @@ class EODataTreeZarrReader(EOReader):
                 used_read_kwargs.pop("storage_options", None)
 
         logger.info("used_read_kwargs")
-        logger.info(used_read_kwargs)
+        logger.info("%s", obfuscate_passwords(repr(used_read_kwargs)))
 
         dtree = xr.open_datatree(filename_or_obj=source, **used_read_kwargs)
         dtree.name = name

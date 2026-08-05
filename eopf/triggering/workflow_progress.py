@@ -1,5 +1,5 @@
 #
-# Copyright (C) 2026 CS Group
+# Copyright 2026 CS - SOPRA STERIA
 #
 # Licensed under the Apache License, Version 2.0 (the "License");
 # you may not use this file except in compliance with the License.
@@ -59,7 +59,7 @@ class WorkflowProgressLogger:
         workflow_units: Sequence[WorkFlowUnitDescription],
         *,
         input_product_count: int = 0,
-    ) -> "WorkflowProgressLogger":
+    ) -> WorkflowProgressLogger:
         """Create a progress logger using static workflow work markers."""
         progress_logger = cls(total_units=len(workflow_units))
         progress_logger._input_read_weight = max(input_product_count, 0) * _INPUT_PRODUCT_READ_WEIGHT

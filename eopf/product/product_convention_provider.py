@@ -1,5 +1,5 @@
 #
-# Copyright (C) 2026 CS Group
+# Copyright 2026 CS - SOPRA STERIA
 #
 # Licensed under the Apache License, Version 2.0 (the "License");
 # you may not use this file except in compliance with the License.
@@ -33,6 +33,14 @@ def configure_product_convention(convention: type[ProductConvention]) -> None:
         raise RuntimeError("Product convention has already been requested, can't be changed !!!")
 
     _product_convention = convention
+
+
+def reset_product_convention() -> None:
+    """Reset the process-wide product convention for a new isolated execution."""
+    global _product_convention, _product_convention_locked
+
+    _product_convention = None
+    _product_convention_locked = False
 
 
 def get_product_convention() -> type[ProductConvention]:

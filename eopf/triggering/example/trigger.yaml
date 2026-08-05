@@ -31,7 +31,7 @@ general_configuration: # Optional
   triggering__stage_s3_outputs: false
   # Minimum logical product size in bytes before S3 output staging is used, default to 0
   triggering__stage_s3_outputs_min_size: 0
-  # Fraction of available runner memory allowed before staged Zarr outputs switch to write_by_subdatatree
+  # Fraction of available runner memory allowed before staged Zarr outputs switch to the sub-DataTree writer
   triggering__stage_s3_memory_fit_safety_ratio: 0.25
   # When S3 staging is enabled, upload first to a temporary S3 prefix before final copy, default to false
   triggering__stage_s3_temporary_prefix: false
@@ -39,6 +39,8 @@ general_configuration: # Optional
   triggering__validate_run: true
   # Validate and log the workflow plan without opening products, running units, or writing outputs
   triggering__dry_run: false
+  # Iterable output consumption: round_robin, output_order, or exhaustive
+  triggering__output_generator_consumption: round_robin
   # Validation mode on product if validate_run is True
   # METADATA enforces the ProductConvention, including STAC and CPM metadata rules
   triggering__validate_mode: METADATA
@@ -48,8 +50,6 @@ general_configuration: # Optional
   temporary__folder: s3::${S3_OUTPUT_TEST_DATA_PATH}/temporary
   # S3 secret name to get in secrets files, optional, only if using S3
   temporary__folder_s3_secret: common
-  # Create the temporary_folder if doesn't exist, optional, default to true
-  temporary__folder_create_folder: true
   # Export the dask graph for variables at writing time
   dask__export_graphs: ./graphs/
 # external modules allows to import needed modules in the global scope
@@ -70,7 +70,7 @@ breakpoints: # Optional
   folder: ./breakpoints # define the breakpoint folder
   breakpoints_params:
     # storage options from the secret file
-    s3_secret_alias: common
+    secret_alias: common
 # > worflow : define the processing unit orchestration workflow
 # the workflow should describe an acyclic graph
 workflow:
@@ -83,6 +83,8 @@ workflow:
     module: eopf.computing.utils
     # python class to import from the module
     processing_unit: EORechunkingUnit
+    # Optional safety check: must match the class PROCESSOR_VERSION when set.
+    # processor_version: "1.0.0"
     # input products IDs
     inputs: # Optional
       # "processing_unit_input_name" : "I/O input id" | "source_processing_unit_name.outputname"

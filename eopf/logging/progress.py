@@ -1,5 +1,5 @@
 #
-# Copyright (C) 2026 CS Group
+# Copyright 2026 CS - SOPRA STERIA
 #
 # Licensed under the Apache License, Version 2.0 (the "License");
 # you may not use this file except in compliance with the License.
@@ -16,11 +16,11 @@
 
 from __future__ import annotations
 
-from enum import StrEnum
 import logging
+from enum import StrEnum
 
-from eopf.config.config import EOConfiguration
 from eopf.common.execution_status import get_execution_status, update_execution_progress
+from eopf.config.config import EOConfiguration
 from eopf.logging.log import PROGRESS_LOG_LEVEL as _PROGRESS_LOG_LEVEL  # noqa: F401
 
 PROGRESS_LOG_LEVEL_PARAM = "logging__progress_level"

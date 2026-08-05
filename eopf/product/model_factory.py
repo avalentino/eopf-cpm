@@ -1,5 +1,5 @@
 #
-# Copyright (C) 2026 CS Group
+# Copyright 2026 CS - SOPRA STERIA
 #
 # Licensed under the Apache License, Version 2.0 (the "License");
 # you may not use this file except in compliance with the License.
@@ -18,9 +18,10 @@ from __future__ import annotations
 
 import logging
 import os
+from collections.abc import Callable
 from dataclasses import dataclass
 from pathlib import Path
-from typing import Any, Callable, Optional
+from typing import Any
 
 from eopf.common.constants import EOPF_CPM_PATH
 from eopf.common.file_utils import load_json_file
@@ -129,7 +130,7 @@ class EOPFModelFactory:
     - duplicates (same product_type, processing_version, model_version) are forbidden
     """
 
-    def __init__(self, model_path: Optional[str | Path] = "default") -> None:
+    def __init__(self, model_path: str | Path | None = "default") -> None:
         """
         Initialize the model factory and register model files.
 

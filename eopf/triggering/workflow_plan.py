@@ -1,5 +1,5 @@
 #
-# Copyright (C) 2026 CS Group
+# Copyright 2026 CS - SOPRA STERIA
 #
 # Licensed under the Apache License, Version 2.0 (the "License");
 # you may not use this file except in compliance with the License.
@@ -19,8 +19,9 @@ from __future__ import annotations
 import logging
 import re
 from collections import defaultdict
+from collections.abc import Sequence
 from dataclasses import dataclass
-from typing import Any, List, Sequence, Tuple
+from typing import Any
 
 from eopf.computing import EOProcessingUnit
 from eopf.computing.validation import validate_adf_keys, validate_input_keys
@@ -56,7 +57,7 @@ class Graph:
         """Return whether no vertex references this vertex."""
         return not any(u in v for v in self._graph.values())
 
-    def topological_sort_util(self, v: int, visited: List[Any], stack: List[Any]) -> None:
+    def topological_sort_util(self, v: int, visited: list[Any], stack: list[Any]) -> None:
         """A recursive function used by topological sort"""
         visited[v] = True
         for i in self._graph[v]:
@@ -64,10 +65,10 @@ class Graph:
                 self.topological_sort_util(i, visited, stack)
         stack.insert(0, v)
 
-    def topological_sort(self) -> List[Any]:
+    def topological_sort(self) -> list[Any]:
         """The function to do Topological Sort. It uses recursive ``togopologicalSortUtil()``"""
         visited = [False] * self.V
-        stack: List[Any] = []
+        stack: list[Any] = []
         for i in range(self.V):
             if not visited[i]:
                 self.topological_sort_util(i, visited, stack)
@@ -201,7 +202,7 @@ class WorkflowPlanner:
         processing_units_names: list[str],
         requested_io_inputs: dict[str, list[str]],
         workflow_units: Sequence[WorkFlowUnitDescription],
-    ) -> Tuple[list[WorkFlowUnitDescription], dict[Any, int], Graph, Graph]:
+    ) -> tuple[list[WorkFlowUnitDescription], dict[Any, int], Graph, Graph]:
         """Build dependency graphs and return the ordered active workflow."""
         punits_indices, indexed_unit_workflow, output_of_units_dict = self._preprocess_mandatory(workflow_units)
         allowed_to_fail_units = {
@@ -337,7 +338,7 @@ class WorkflowPlanner:
     def _preprocess_mandatory(
         self,
         workflow_units: Sequence[WorkFlowUnitDescription],
-    ) -> Tuple[dict[Any, int], dict[int, WorkFlowUnitDescription], dict[str, list[str]]]:
+    ) -> tuple[dict[Any, int], dict[int, WorkFlowUnitDescription], dict[str, list[str]]]:
         """Index active units and validate declared mandatory I/O keys."""
         index = 0
         punits_indices = {}
@@ -349,7 +350,7 @@ class WorkflowPlanner:
             punits_indices[workflow_unit.identifier] = index
             indexed_unit_workflow[index] = workflow_unit
             index += 1
-            model: EOProcessingModel | None = workflow_unit.processing_unit.processing_model()
+            model: EOProcessingModel | None = workflow_unit.processing_unit.processor_contract()
             if model is not None:
                 self._validate_io_keys(model, workflow_unit)
             for output in workflow_unit.outputs.items():

@@ -1,18 +1,18 @@
 default_language_version:
-  python: python3.13
+  python: python3
 default_stages:
   - pre-commit
 repos:
   - repo: https://github.com/astral-sh/uv-pre-commit
     # uv version.
-    rev: 0.11.7
+    rev: 0.11.32
     hooks:
       - id: uv-lock
       - id: uv-export
-        args: [ "--frozen", "--output-file=requirements.txt", "--quiet" ]
+        args: [ "--frozen", "--output-file=requirements.txt", "--quiet", "--no-hashes" ]
         name: export mandatory requirements
       - id: uv-export
-        args: [ "--frozen", "--extra=dev", "--output-file=requirements-dev.txt", "--quiet" ]
+        args: [ "--frozen", "--extra=dev", "--output-file=requirements-dev.txt", "--quiet", "--no-hashes" ]
         name: export dev requirements
 
   - repo: https://github.com/pre-commit/pre-commit-hooks
@@ -38,14 +38,14 @@ repos:
           - --unsafe
 
   - repo: https://github.com/commitizen-tools/commitizen
-    rev: v4.13.9
+    rev: v4.16.5
     hooks:
       - id: commitizen
         stages:
           - commit-msg
 
   - repo: https://github.com/astral-sh/ruff-pre-commit
-    rev: v0.15.11
+    rev: v0.16.0
     hooks:
       # Run the linter.
       - id: ruff-check
@@ -79,7 +79,7 @@ repos:
         additional_dependencies: [ 'rstcheck[sphinx]' ]
 
   - repo: https://github.com/yunojuno/pre-commit-xenon
-    rev: cc59b0431a5d072786b59430e9b342b2881064f6
+    rev: v0.1
     hooks:
       - id: xenon
         # dask_context_utils enumerates EOConfiguration prefixes; the

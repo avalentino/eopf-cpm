@@ -283,7 +283,7 @@ def input_dir(tmp_path: Path) -> str:
                 )
 
             dt = DataTree.from_dict(datatree_dict)
-            dt.to_zarr(path / f"tile_{counter:02d}.zarr")
+            dt.to_zarr(path / f"tile_{counter:02d}.zarr", consolidated=False)
     return str(path)
 
 
@@ -406,7 +406,7 @@ def input_dir_to_update(tmp_path: Path) -> str:
             )
 
         dt = DataTree.from_dict(datatree_dict)
-        dt.to_zarr(path / f"tile_{counter:02d}.zarr")
+        dt.to_zarr(path / f"tile_{counter:02d}.zarr", consolidated=False)
     return str(path)
 
 
@@ -425,7 +425,7 @@ def dt_to_update(monkeypatch: MonkeyPatch, input_dir_to_update: str) -> DataTree
 @pytest.mark.unit
 def test_merge_attrs_updated(dt_to_update: DataTree) -> None:
     stac_discovery = dt_to_update["/"].attrs["stac_discovery"]
-    assert stac_discovery["id"] == "S02MSIL1C_20210101T010101_0000_B128_TD59"
+    assert stac_discovery["id"] == "S02MSIL1C_20210101T010101_00000_B0128_TD59"
     assert stac_discovery["properties"]["eo:cloud_cover"] == 31.858407079646017
     assert stac_discovery["properties"]["eo:snow_cover"] == 17.699115044247787
     other_metadata = dt_to_update["/"].attrs["other_metadata"]
@@ -548,5 +548,5 @@ def test_merge_sanity_check(monkeypatch: MonkeyPatch, input_dir: str, dt: DataTr
 @pytest.mark.unit
 def test_merge_to_zarr(tmp_path: Path, dt: DataTree) -> None:
     path = tmp_path / "combined.zarr"
-    dt.to_zarr(path)
-    open_datatree(path, engine="zarr")
+    dt.to_zarr(path, consolidated = False)
+    open_datatree(path, engine="zarr", consolidated = False)

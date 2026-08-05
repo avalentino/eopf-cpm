@@ -1,5 +1,5 @@
 #
-# Copyright (C) 2026 CS Group
+# Copyright 2026 CS - SOPRA STERIA
 #
 # Licensed under the Apache License, Version 2.0 (the "License");
 # you may not use this file except in compliance with the License.
@@ -24,8 +24,8 @@ from eopf.exceptions.errors import TriggerInvalidWorkflow
 from eopf.product.datatree_validation import ValidationMode
 
 if TYPE_CHECKING:
-    from eopf.triggering.workflow_plan import WorkFlowUnitDescription
     from eopf.triggering.workflow_output import WorkflowOutputManager
+    from eopf.triggering.workflow_plan import WorkFlowUnitDescription
 
 logger = logging.getLogger(__name__)
 

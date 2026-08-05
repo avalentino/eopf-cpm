@@ -1,5 +1,5 @@
 #
-# Copyright (C) 2026 CS Group
+# Copyright 2026 CS - SOPRA STERIA
 #
 # Licensed under the Apache License, Version 2.0 (the "License");
 # you may not use this file except in compliance with the License.
@@ -20,10 +20,10 @@ merging tool utilities to merge attributes
 
 """
 
-from datetime import datetime
 import logging
+from datetime import datetime
 from logging import Logger
-from typing import Any, Tuple
+from typing import Any
 
 import numpy as np
 from shapely import Polygon, unary_union
@@ -308,7 +308,7 @@ def recompute_s2_l1c_l2a_attributes(dt: DataTree, heavy_compute: bool = False) -
             dt.attrs["stac_discovery"]["properties"]["eopf:image_size"] = compute_get_image_size_info(dt)
 
 
-def compute_clouds_snow_cover(dt: DataTree) -> Tuple[float, float]:
+def compute_clouds_snow_cover(dt: DataTree) -> tuple[float, float]:
     """
     Compute cloud and snow cover from l1c_classification mask
 
@@ -333,9 +333,9 @@ def compute_clouds_snow_cover(dt: DataTree) -> Tuple[float, float]:
     FLAG_CIRRUS = flags[flag_meanings.index("CIRRUS")]
     FLAG_SNOW_ICE = flags[flag_meanings.index("SNOW_ICE")]
 
-    count_opaque = count_flag[FLAG_OPAQUE] if FLAG_OPAQUE in count_flag else 0
-    count_cirrus = count_flag[FLAG_CIRRUS] if FLAG_CIRRUS in count_flag else 0
-    count_snow = count_flag[FLAG_SNOW_ICE] if FLAG_SNOW_ICE in count_flag else 0
+    count_opaque = count_flag.get(FLAG_OPAQUE, 0)
+    count_cirrus = count_flag.get(FLAG_CIRRUS, 0)
+    count_snow = count_flag.get(FLAG_SNOW_ICE, 0)
 
     cloud_percentage = (count_opaque + count_cirrus) / image_length * 100
     snow_percentage = count_snow / image_length * 100
@@ -343,7 +343,7 @@ def compute_clouds_snow_cover(dt: DataTree) -> Tuple[float, float]:
     return cloud_percentage, snow_percentage
 
 
-def compute_sun_angles(dt: DataTree) -> Tuple[float, float]:
+def compute_sun_angles(dt: DataTree) -> tuple[float, float]:
     """
     Compute azimuth and zenith angles mean
 

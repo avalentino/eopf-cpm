@@ -24,15 +24,25 @@ If you look at the example provided in eopf/triggering/example you can see that:
   to a temporary S3 prefix before copying it to the final output prefix. The
   final promotion is S3 copy-based and is not atomic. S3 output staging is
   experimental and its behavior may still change.
-  With a remote Dask scheduler, staged Zarr outputs switch to sub-DataTree
-  writing with experimental ``write_by_subdatatree`` when the estimated product
-  size is greater than 25% of available runner memory. This mode is synchronous
-  and does not support ``compute=False``.
+  With a remote Dask scheduler, staged Zarr outputs switch to the experimental
+  sub-DataTree writer when the estimated product size is greater than 25% of
+  available runner memory. This writer is synchronous and does not support
+  ``compute=False``. It is intended for local filesystem Zarr targets, and
+  direct ``s3://`` targets are rejected. S3 staging uses it only for the local
+  temporary product before uploading the completed Zarr directory.
 - ``dask_context`` is removed from triggering payloads. Use the generic
   ``context_managers`` section and declare
   ``eopf.dask_utils.dask_context_manager.DaskContext`` there instead.
 - ``type: filename`` in input and output product declarations is renamed to ``type: file``.
   Omitted ``type`` values also default to ``file``.
+- Iterable workflow outputs are now consumed according to
+  ``triggering__output_generator_consumption``. The default is
+  ``round_robin``. Set ``output_order`` to consume one item per output in
+  declaration order, or ``exhaustive`` to consume one output generator fully
+  before the next.
+- Workflow units can set ``processor_version`` as a safety check. When present,
+  it must match the imported processing unit class ``PROCESSOR_VERSION`` exactly.
+  Old payloads without this field keep the previous behavior.
 
   Before:
 
@@ -170,6 +180,11 @@ Path that should always be local or treated with pathlib.Path and no longer AnyP
 This concerns the logging path, configuration or secrets.
 
 All paths, parameters and storage_options are forwarded to eopf.open_datatree or eopf.write_datatree
+
+``*_params`` sections now use ``secret_alias`` when they need to resolve
+storage options from the secrets manager. The former ``s3_secret_alias`` key is
+gone. S3-specific configuration validation is only applied when the target path
+starts with ``s3://``.
 
 As said in the store migration guide the lifecycle of the delayed writing is now handled in triggering and no longer in the
 stores

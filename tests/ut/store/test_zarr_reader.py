@@ -1,5 +1,5 @@
 #
-# Copyright (C) 2026 CS Group
+# Copyright 2026 CS - SOPRA STERIA
 #
 # Licensed under the Apache License, Version 2.0 (the "License");
 # you may not use this file except in compliance with the License.
@@ -44,6 +44,30 @@ def test_zarr_read():
 
 
 @pytest.mark.unit
+def test_zarr_reader_does_not_log_storage_secrets(monkeypatch, caplog):
+    monkeypatch.setattr(
+        "eopf.store.zarr_reader.xr.open_datatree",
+        lambda filename_or_obj, **kwargs: DataTree(name="product"),
+    )
+
+    with caplog.at_level("INFO", logger="eopf.store.zarr_reader"):
+        EODataTreeZarrReader().open_datatree(
+            filename_or_obj="product.zarr",
+            use_obstore=False,
+            storage_options={
+                "key": "clear-key",
+                "secret": "clear-secret",
+                "client_kwargs": {"endpoint_url": "https://example.invalid"},
+            },
+        )
+
+    assert "clear-secret" not in caplog.text
+    assert "clear-key" not in caplog.text
+    assert "'secret': '****'" in caplog.text
+    assert "'key': '****'" in caplog.text
+
+
+@pytest.mark.unit
 @pytest.mark.real_s3
 def test_zarr_read_s3(s3_test_data, s3_config_real):
     input_file = f"{s3_test_data[0]}://{s3_test_data[1]}/olci_zarr_test.zarr"
@@ -82,11 +106,11 @@ def test_zarr_read_obstore(s3_test_data, obstore_s3_config_real):
     "store, raw_path",
     [
         (
-                EODataTreeZarrReader,
+            EODataTreeZarrReader,
             "S3_TEST_DATA_FOLDER/olci_zarr_test_nothere.zarr.zip",
         ),
         (
-                EODataTreeZarrReader,
+            EODataTreeZarrReader,
             "S3_TEST_DATA_FOLDER/olci_zarr_test_nothere.zarr",
         ),
         # (
@@ -115,6 +139,7 @@ def test_read_real_s3_not_found(
         store().open_datatree(
             filename_or_obj=path,
             storage_options=s3_config_real,
+            consolidated= False,
         )
 
 
@@ -152,7 +177,7 @@ def zarr_product_written_on_disk(setup_and_cleanup_files, tmp_path: Path):
     shn = SHORT_NAME
     eova = ZARR_EOV_ATTRS
 
-    root = zarr.open_group(file_name, mode="w")
+    root = zarr.open_group(file_name, mode="w",zarr_format=3)
     root.attrs["top_level"] = True
     root.attrs["other_metadata"] = {"eopf_category": "eoproduct"}
     root.create_group("coordinates")
@@ -165,19 +190,13 @@ def zarr_product_written_on_disk(setup_and_cleanup_files, tmp_path: Path):
             "radiance": (("rows", "columns"), np.zeros((2, 3))),
             "orphan": (("depths", "length"), np.zeros((2, 3))),
         },
-    ).to_zarr(
-        store=f"{file_name}/coordinates/grid",
-        mode="a",
-    )
+    ).to_zarr(store=f"{file_name}/coordinates/grid", mode="a", consolidated=False)
     xarray.Dataset(
         {
             "radiance": (("rows", "columns"), np.zeros((2, 3))),
             "orphan": (("depths", "length"), np.zeros((2, 3))),
         },
-    ).to_zarr(
-        store=f"{file_name}/coordinates/tie_point",
-        mode="a",
-    )
+    ).to_zarr(store=f"{file_name}/coordinates/tie_point", mode="a", consolidated=False)
 
     root.create_group("measurements")
     root["measurements"].attrs["description"] = "measurements Data Group"
@@ -197,7 +216,7 @@ def zarr_product_written_on_disk(setup_and_cleanup_files, tmp_path: Path):
                 attrs={dims: ["rows", "dim2"], eova: {shn: "alt_cart"}},
             ),
         },
-    ).to_zarr(store=f"{file_name}/measurements/geo_position/altitude", mode="a")
+    ).to_zarr(store=f"{file_name}/measurements/geo_position/altitude", consolidated=False, mode="a")
     xarray.Dataset(
         {
             "polarian": xarray.DataArray(
@@ -209,7 +228,7 @@ def zarr_product_written_on_disk(setup_and_cleanup_files, tmp_path: Path):
                 attrs={dims: ["rows", "dim2"], eova: {shn: "lat_cart"}},
             ),
         },
-    ).to_zarr(store=f"{file_name}/measurements/geo_position/latitude", mode="a")
+    ).to_zarr(store=f"{file_name}/measurements/geo_position/latitude", consolidated=False, mode="a")
     xarray.Dataset(
         {
             "polarian": xarray.DataArray(
@@ -221,7 +240,7 @@ def zarr_product_written_on_disk(setup_and_cleanup_files, tmp_path: Path):
                 attrs={dims: ["rows", "columns"], eova: {shn: "lon_cart"}},
             ),
         },
-    ).to_zarr(store=f"{file_name}/measurements/geo_position/longitude", mode="a")
+    ).to_zarr(store=f"{file_name}/measurements/geo_position/longitude", consolidated=False, mode="a")
     zarr.consolidate_metadata(root.store)
 
     return file_name
@@ -308,7 +327,7 @@ def test_load_container_from_zarr_2(
     "store, raw_path",
     [
         (
-                EODataTreeZarrReader,
+            EODataTreeZarrReader,
             "S3_TEST_DATA_FOLDER/test_zarr_container.zarr",
         ),
     ],

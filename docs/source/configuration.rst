@@ -70,11 +70,21 @@ One can find here a few rules on how to write input parameters in a new configur
 
 .. note::
 
-    One can change the default configuration folder by editing the ``EOPF_CONFIGURATION_FOLDER`` environment variable:
+    One can change the default configuration file loaded by
+    ``EOConfiguration().load_default_file()`` with the
+    ``EOPF_CONFIGURATION_FOLDER`` environment variable. This variable must
+    point to a folder containing an ``eopf.toml`` file:
 
     .. code-block:: bash
 
-       export EOPF_CONFIGURATION_FOLDER = '/path/to/your/default/configuration/folder'
+       export EOPF_CONFIGURATION_FOLDER=/path/to/your/default/configuration/folder
+
+    With this setting, ``EOConfiguration().load_default_file()`` loads
+    ``/path/to/your/default/configuration/folder/eopf.toml`` instead of the
+    installed CPM default configuration file. The file is not loaded
+    automatically by importing ``EOConfiguration``; it is loaded only by code
+    that calls ``load_default_file()``, such as CPM CLI commands and triggering
+    payloads when ``triggering__load_default_configuration`` is true.
 
 
 Set an additional configuration parameters
@@ -155,6 +165,10 @@ configuration parameters. There are several ways to do it:
          os.environ["EOPF_BAND_RESOLUTION"] = "60"
 
    **Remark:** Environment variable prevails on any other configuration as it is the strongest way to configure.
+
+   ``EOPF_CONFIGURATION_FOLDER`` is reserved and is not loaded as a regular
+   configuration parameter. It only selects the folder used by
+   ``EOConfiguration().load_default_file()``.
 
 
 #. **directly set the parameters:**

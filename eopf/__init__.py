@@ -1,5 +1,5 @@
 #
-# Copyright (C) 2026 CS Group
+# Copyright 2026 CS - SOPRA STERIA
 #
 # Licensed under the Apache License, Version 2.0 (the "License");
 # you may not use this file except in compliance with the License.
@@ -23,13 +23,13 @@ from .product import datatree_cpm_accessor as _datatree_cpm_accessor  # noqa: F4
 from .store.reader_dispatcher import open_datatree
 from .store.writer_dispatcher import write_datatree
 
-__version__ = "3.0.0rc4"
+__version__ = "3.0.0"
 
 
 # More features to be imported and listed here
 __all__ = [
+    "EOConfiguration",
     "__version__",
     "open_datatree",
     "write_datatree",
-    "EOConfiguration",
 ]

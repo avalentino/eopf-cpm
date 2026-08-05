@@ -1,5 +1,5 @@
 #
-# Copyright (C) 2026 CS Group
+# Copyright 2026 CS - SOPRA STERIA
 #
 # Licensed under the Apache License, Version 2.0 (the "License");
 # you may not use this file except in compliance with the License.
@@ -12,9 +12,11 @@
 # WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
 # See the License for the specific language governing permissions and
 # limitations under the License.
+import io
 import json
 import logging
 import os
+import sys
 import traceback
 import types
 import uuid
@@ -46,6 +48,7 @@ from eopf.common import (
     set_execution_exit_code,
 )
 from eopf.logging import PROGRESS_LOG_LEVEL, log_progress, reset_logging
+from eopf.logging.log import DEFAULT_LOG_FORMAT
 from eopf.product.datatree_validation import ValidationMode
 from eopf.store.reader_registry import EOReaderRegistry
 from eopf.store.writer_registry import EOWriterRegistry
@@ -58,12 +61,14 @@ from eopf.triggering.parsers import (
     ContextManagersSectionRaw,
     DotEnvSection,
     EOIOSectionRaw,
+    EOOutputRaw,
     SecretSection,
     WorkflowCallbacksSectionRaw,
     WorkflowRaw,
     WorkflowSectionRaw,
     build_context_managers,
     build_io,
+    build_output_product,
     build_workflow_callbacks,
     build_workflow_unit,
     load_section,
@@ -86,14 +91,69 @@ from eopf.triggering.workflow_callbacks import (
 from eopf.triggering.workflow_input import WorkflowInputManager
 from eopf.triggering.workflow_output import WorkflowOutputManager
 from eopf.triggering.workflow_progress import WorkflowProgressLogger
-from eopf.triggering.workflow_types import OutputWriteStatus, WorkflowExecutionReport
+from eopf.triggering.workflow_types import (
+    OutputWriteStatus,
+    WorkflowExecutionReport,
+    WorkflowUnitReport,
+    WrittenProductReport,
+)
 from eopf.triggering.workflow_writer import ProductWriter
 
 WORKFLOW_CALLBACK_INVOCATIONS: list[tuple[str, str | None, str | None]] = []
 CONTEXT_MANAGER_EVENTS: list[str] = []
+
+
+class TriggeringTestProductConvention:
+    pass
+
+
 SAMPLE_OL_1_EFR_ZIP = (
     "S3A_OL_1_EFR____20231011T123858_20231011T124158_20231011T143747_0179_104_209_2160_PS1_O_NR_003.SEN3"
 )
+
+
+@pytest.mark.unit
+def test_resolve_storage_options_formats_secret_alias_for_s3_path():
+    with mock.patch("eopf.triggering.general_utils.SecretsManager") as secrets_manager:
+        secrets_manager.return_value.secrets.return_value = {
+            "key": "my-key",
+            "secret": "my-secret",
+            "client_kwargs": {
+                "endpoint_url": "https://s3.example.com",
+                "region_name": "eu-west-1",
+            },
+        }
+
+        result = resolve_storage_options({"secret_alias": "common"}, "s3://bucket/data")
+
+    assert result == {
+        "storage_options": {
+            "key": "my-key",
+            "secret": "my-secret",
+            "client_kwargs": {
+                "endpoint_url": "https://s3.example.com",
+                "region_name": "eu-west-1",
+            },
+        },
+    }
+
+
+@pytest.mark.unit
+def test_resolve_storage_options_keeps_non_s3_secret_alias_raw():
+    with mock.patch("eopf.triggering.general_utils.SecretsManager") as secrets_manager:
+        secrets_manager.return_value.secrets.return_value = {
+            "token": "abc123",
+            "username": "user",
+        }
+
+        result = resolve_storage_options({"secret_alias": "common"}, "/tmp/data")
+
+    assert result == {
+        "storage_options": {
+            "token": "abc123",
+            "username": "user",
+        },
+    }
 
 
 def _mock_processing_unit(
@@ -103,7 +163,7 @@ def _mock_processing_unit(
 ) -> mock.Mock:
     processing_unit = mock.Mock()
     processing_unit.identifier = identifier
-    processing_unit.processing_model.return_value = None
+    processing_unit.processor_contract.return_value = None
     processing_unit.get_mandatory_input_list.return_value = mandatory_inputs or []
     processing_unit.get_mandatory_adf_list.return_value = []
     processing_unit.get_processing_complexity.return_value = 1.0
@@ -141,6 +201,233 @@ def _workflow_unit(
         validate=True,
         allowed_to_fail=allowed_to_fail,
     )
+
+
+class _RecordingProductWriter:
+    def __init__(self) -> None:
+        self.calls: list[tuple[str, str]] = []
+
+    def write(
+        self,
+        eo_data: DataTree,
+        *,
+        output_id: str,
+        output_path: str,
+        engine: str | None = None,
+        writer_params: dict[str, Any] | None = None,
+        reopen_params: dict[str, Any] | None = None,
+        **_: Any,
+    ) -> OutputWriteStatus:
+        self.calls.append((output_id, eo_data.name))
+        return OutputWriteStatus(
+            writer_params=writer_params or {},
+            reopen_params=reopen_params,
+            product_path=output_path,
+            product_name=eo_data.name,
+            product_id=output_id,
+            engine=engine,
+            job=None,
+            write_started_at=0.0,
+            write_is_delayed=False,
+        )
+
+
+def _output_io(output_id: str) -> EOOutputProductParserResult:
+    return EOOutputProductParserResult(
+        id=output_id,
+        path=f"memory://{output_id}",
+        path_type=PathType.File,
+        apply_eoqc=False,
+    )
+
+
+def _output_manager(product_writer: _RecordingProductWriter) -> WorkflowOutputManager:
+    plan = mock.Mock()
+    plan.punits_indices = {"unit": 0}
+    plan.processing_units_weak_graph.is_leaf.return_value = True
+    return WorkflowOutputManager(
+        plan=plan,
+        product_writer=product_writer,
+        product_opener=mock.Mock(),
+        initial_products={},
+    )
+
+
+def _named_products(*names: str):
+    for name in names:
+        yield DataTree(name=name)
+
+
+def _set_output_generator_consumption(mode: str) -> str:
+    previous = EOConfiguration().get("triggering__output_generator_consumption", "round_robin")
+    EOConfiguration()["triggering__output_generator_consumption"] = mode
+    return previous
+
+
+@pytest.mark.unit
+def test_multiple_output_generators_are_consumed_in_output_order():
+    previous_mode = _set_output_generator_consumption("output_order")
+    product_writer = _RecordingProductWriter()
+    manager = _output_manager(product_writer)
+
+    try:
+        manager.handle_unit_outputs(
+            _NoQCProcessor(),
+            {"out_a": _output_io("out_a"), "out_b": _output_io("out_b"), "out_c": _output_io("out_c")},
+            _workflow_unit(_mock_processing_unit("unit"), outputs={"a": "out_a", "b": "out_b", "c": "out_c"}),
+            {
+                "a": _named_products("a1", "a2", "a3"),
+                "b": _named_products("b1", "b2"),
+                "c": _named_products("c1"),
+            },
+        )
+    finally:
+        EOConfiguration()["triggering__output_generator_consumption"] = previous_mode
+
+    assert product_writer.calls == [
+        ("out_a", "a1"),
+        ("out_b", "b1"),
+        ("out_c", "c1"),
+        ("out_a", "a2"),
+        ("out_b", "b2"),
+        ("out_a", "a3"),
+    ]
+
+
+@pytest.mark.unit
+def test_exhausted_output_generator_is_removed_from_output_order():
+    previous_mode = _set_output_generator_consumption("output_order")
+    product_writer = _RecordingProductWriter()
+    manager = _output_manager(product_writer)
+
+    try:
+        manager.handle_unit_outputs(
+            _NoQCProcessor(),
+            {"out_a": _output_io("out_a"), "out_b": _output_io("out_b")},
+            _workflow_unit(_mock_processing_unit("unit"), outputs={"a": "out_a", "b": "out_b"}),
+            {
+                "a": _named_products("a1", "a2", "a3"),
+                "b": _named_products("b1"),
+            },
+        )
+    finally:
+        EOConfiguration()["triggering__output_generator_consumption"] = previous_mode
+
+    assert product_writer.calls == [("out_a", "a1"), ("out_b", "b1"), ("out_a", "a2"), ("out_a", "a3")]
+
+
+@pytest.mark.unit
+def test_output_generators_can_be_consumed_exhaustively():
+    previous_mode = _set_output_generator_consumption("exhaustive")
+    product_writer = _RecordingProductWriter()
+    manager = _output_manager(product_writer)
+
+    try:
+        manager.handle_unit_outputs(
+            _NoQCProcessor(),
+            {"out_a": _output_io("out_a"), "out_b": _output_io("out_b")},
+            _workflow_unit(_mock_processing_unit("unit"), outputs={"a": "out_a", "b": "out_b"}),
+            {
+                "a": _named_products("a1", "a2"),
+                "b": _named_products("b1", "b2"),
+            },
+        )
+    finally:
+        EOConfiguration()["triggering__output_generator_consumption"] = previous_mode
+
+    assert product_writer.calls == [("out_a", "a1"), ("out_a", "a2"), ("out_b", "b1"), ("out_b", "b2")]
+
+
+@pytest.mark.unit
+def test_regular_outputs_are_written_before_generator_output_order():
+    previous_mode = _set_output_generator_consumption("output_order")
+    product_writer = _RecordingProductWriter()
+    manager = _output_manager(product_writer)
+
+    try:
+        manager.handle_unit_outputs(
+            _NoQCProcessor(),
+            {"regular": _output_io("regular"), "stream": _output_io("stream")},
+            _workflow_unit(_mock_processing_unit("unit"), outputs={"regular": "regular", "stream": "stream"}),
+            {
+                "regular": DataTree(name="regular_product"),
+                "stream": _named_products("stream1", "stream2"),
+            },
+        )
+    finally:
+        EOConfiguration()["triggering__output_generator_consumption"] = previous_mode
+
+    assert product_writer.calls == [
+        ("regular", "regular_product"),
+        ("stream", "stream1"),
+        ("stream", "stream2"),
+    ]
+
+
+@pytest.mark.unit
+def test_output_generators_are_not_materialized_before_output_order_progress():
+    previous_mode = _set_output_generator_consumption("output_order")
+    product_writer = _RecordingProductWriter()
+    manager = _output_manager(product_writer)
+    second_stream_consumed = False
+
+    def first_stream():
+        yield DataTree(name="a1")
+        if not second_stream_consumed:
+            raise AssertionError("first stream consumed twice before second stream progressed")
+        yield DataTree(name="a2")
+
+    def second_stream():
+        nonlocal second_stream_consumed
+        second_stream_consumed = True
+        yield DataTree(name="b1")
+
+    try:
+        manager.handle_unit_outputs(
+            _NoQCProcessor(),
+            {"out_a": _output_io("out_a"), "out_b": _output_io("out_b")},
+            _workflow_unit(_mock_processing_unit("unit"), outputs={"a": "out_a", "b": "out_b"}),
+            {"a": first_stream(), "b": second_stream()},
+        )
+    finally:
+        EOConfiguration()["triggering__output_generator_consumption"] = previous_mode
+
+    assert product_writer.calls == [("out_a", "a1"), ("out_b", "b1"), ("out_a", "a2")]
+
+
+@pytest.mark.unit
+def test_single_output_generator_is_still_consumed_fully():
+    product_writer = _RecordingProductWriter()
+    manager = _output_manager(product_writer)
+
+    manager.handle_unit_outputs(
+        _NoQCProcessor(),
+        {"stream": _output_io("stream")},
+        _workflow_unit(_mock_processing_unit("unit"), outputs={"stream": "stream"}),
+        {"stream": _named_products("stream1", "stream2")},
+    )
+
+    assert product_writer.calls == [("stream", "stream1"), ("stream", "stream2")]
+
+
+@pytest.mark.unit
+def test_output_generator_error_includes_output_name():
+    product_writer = _RecordingProductWriter()
+    manager = _output_manager(product_writer)
+
+    def broken_generator():
+        yield DataTree(name="stream1")
+        raise RuntimeError("boom")
+
+    with pytest.raises(TriggerInvalidWorkflow, match="stream"):
+        manager.handle_unit_outputs(
+            _NoQCProcessor(),
+            {"stream": _output_io("stream")},
+            _workflow_unit(_mock_processing_unit("unit"), outputs={"stream": "stream"}),
+            {"stream": broken_generator()},
+        )
+
+    assert product_writer.calls == [("stream", "stream1")]
 
 
 @pytest.mark.unit
@@ -224,8 +511,6 @@ def test_product_writer_stages_s3_zarr_output_locally(monkeypatch: pytest.Monkey
     write_calls: list[dict[str, Any]] = []
     uploads: list[dict[str, Any]] = []
 
-    from eopf import write_datatree as real_write_datatree
-
     def recording_write_datatree(dtree, filename_or_obj, engine=None, **kwargs):
         write_calls.append(
             {
@@ -235,7 +520,8 @@ def test_product_writer_stages_s3_zarr_output_locally(monkeypatch: pytest.Monkey
                 "kwargs": kwargs,
             },
         )
-        return real_write_datatree(dtree, filename_or_obj, engine=engine, **kwargs)
+        Path(filename_or_obj).mkdir(parents=True, exist_ok=True)
+        return None
 
     def fake_upload_staged_product(*, local_product_path, product_path, writer_params):
         assert Path(local_product_path).exists()
@@ -250,7 +536,10 @@ def test_product_writer_stages_s3_zarr_output_locally(monkeypatch: pytest.Monkey
     monkeypatch.setattr("eopf.write_datatree", recording_write_datatree)
     monkeypatch.setattr(ProductWriter, "_upload_staged_product", staticmethod(fake_upload_staged_product))
     monkeypatch.setattr(ProductWriter, "_has_remote_distributed_client", staticmethod(lambda: True))
-    monkeypatch.setattr(ProductWriter, "_fits_available_memory", staticmethod(lambda _eo_data: False))
+    monkeypatch.setattr(
+        "eopf.store.staging.psutil.virtual_memory",
+        lambda: types.SimpleNamespace(available=1),
+    )
 
     try:
         status = ProductWriter().write(
@@ -271,8 +560,9 @@ def test_product_writer_stages_s3_zarr_output_locally(monkeypatch: pytest.Monkey
     assert status.write_is_delayed is False
     assert len(write_calls) == 1
     assert write_calls[0]["filename_or_obj"] != status.product_path
+    assert write_calls[0]["engine"] == "cpm_zarr_subdatatree"
     assert write_calls[0]["kwargs"]["compute"] is True
-    assert write_calls[0]["kwargs"]["write_by_subdatatree"] is True
+    assert "write_by_subdatatree" not in write_calls[0]["kwargs"]
     assert "storage_options" not in write_calls[0]["kwargs"]
     assert uploads == [
         {
@@ -282,6 +572,25 @@ def test_product_writer_stages_s3_zarr_output_locally(monkeypatch: pytest.Monkey
         },
     ]
     assert "Wrote staged S3 output s3://bucket/output.zarr locally at " in caplog.text
+
+
+@pytest.mark.unit
+def test_product_writer_logs_experimental_s3_staging_warning(monkeypatch: pytest.MonkeyPatch, caplog):
+    caplog.set_level(logging.WARNING, logger="eopf.triggering.workflow_writer")
+
+    monkeypatch.setattr("eopf.write_datatree", lambda **_: None)
+    monkeypatch.setattr(ProductWriter, "_upload_staged_product", staticmethod(lambda **_: None))
+    monkeypatch.setattr(ProductWriter, "_has_remote_distributed_client", staticmethod(lambda: False))
+
+    ProductWriter()._write_staged_s3_product(
+        eo_data=DataTree(name="product"),
+        engine="cpm_zarr",
+        writer_params={"mode": "w", "storage_options": {"token": "secret"}},
+        product_path="s3://bucket/output.zarr",
+    )
+
+    assert "Experimental feature: S3 output staging writes s3://bucket/output.zarr" in caplog.text
+    assert "Behavior and failure recovery may change" in caplog.text
 
 
 @pytest.mark.unit
@@ -401,7 +710,6 @@ def test_product_writer_staged_s3_upload_can_use_temporary_prefix(
 ):
     local_product_path = tmp_path / "output.zarr"
     local_product_path.mkdir()
-    temporary_target = AnyPath.cast("s3://bucket/output.zarr.tmp-test", anon=True)
     copy_calls: list[dict[str, str]] = []
     prepared_targets: list[dict[str, str]] = []
     cleaned_targets: list[str] = []
@@ -413,7 +721,7 @@ def test_product_writer_staged_s3_upload_can_use_temporary_prefix(
         prepared_targets.append({"target": target.fs_path, "mode": mode})
 
     monkeypatch.setattr(AnyPath, "copy_to", fake_copy_to)
-    monkeypatch.setattr(ProductWriter, "_temporary_s3_target", staticmethod(lambda target: temporary_target))
+    monkeypatch.setattr("eopf.triggering.workflow_writer.uuid.uuid4", lambda: "test")
     monkeypatch.setattr(
         ProductWriter,
         "_check_staged_target_can_be_replaced",
@@ -451,7 +759,6 @@ def test_product_writer_staged_s3_temporary_prefix_is_cleaned_after_upload_failu
 ):
     local_product_path = tmp_path / "output.zarr"
     local_product_path.mkdir()
-    temporary_target = AnyPath.cast("s3://bucket/output.zarr.tmp-test", anon=True)
     cleaned_targets: list[str] = []
     prepared_targets: list[str] = []
 
@@ -459,7 +766,7 @@ def test_product_writer_staged_s3_temporary_prefix_is_cleaned_after_upload_failu
         raise RuntimeError("upload failed")
 
     monkeypatch.setattr(AnyPath, "copy_to", failing_copy_to)
-    monkeypatch.setattr(ProductWriter, "_temporary_s3_target", staticmethod(lambda target: temporary_target))
+    monkeypatch.setattr("eopf.triggering.workflow_writer.uuid.uuid4", lambda: "test")
     monkeypatch.setattr(
         ProductWriter,
         "_check_staged_target_can_be_replaced",
@@ -585,76 +892,106 @@ def test_product_writer_skips_s3_staging_for_iterable_output(monkeypatch: pytest
 
 
 @pytest.mark.unit
-def test_product_writer_memory_fit_uses_cpm_datasize(monkeypatch: pytest.MonkeyPatch):
-    product = DataTree(name="product")
-    product["measurements"] = DataTree(
-        name="measurements",
-        dataset=xr.Dataset({"measurement": ("x", [1, 2, 3])}),
-    )
-
-    monkeypatch.setattr(
-        "eopf.triggering.workflow_writer.psutil.virtual_memory",
-        lambda: types.SimpleNamespace(available=100),
-    )
-
-    assert ProductWriter._fits_available_memory(product) is True
-
-
-@pytest.mark.unit
-def test_product_writer_memory_fit_rejects_products_over_safety_margin(monkeypatch: pytest.MonkeyPatch):
+def test_product_writer_staged_s3_remote_zarr_uses_normal_writer_when_product_fits_memory(
+    monkeypatch: pytest.MonkeyPatch,
+):
     product = DataTree(name="product")
     product["measurements"] = DataTree(
         name="measurements",
         dataset=xr.Dataset({"measurement": ("x", list(range(4)))}),
     )
+    write_calls: list[dict[str, Any]] = []
 
+    def recording_write_datatree(dtree, filename_or_obj, engine=None, **kwargs):
+        write_calls.append({"dtree": dtree, "filename_or_obj": filename_or_obj, "engine": engine, "kwargs": kwargs})
+        Path(filename_or_obj).mkdir(parents=True, exist_ok=True)
+
+    monkeypatch.setattr("eopf.write_datatree", recording_write_datatree)
+    monkeypatch.setattr(ProductWriter, "_upload_staged_product", staticmethod(lambda **_: None))
+    monkeypatch.setattr(ProductWriter, "_has_remote_distributed_client", staticmethod(lambda: True))
     monkeypatch.setattr(
-        "eopf.triggering.workflow_writer.psutil.virtual_memory",
-        lambda: types.SimpleNamespace(available=100),
-    )
-
-    assert ProductWriter._fits_available_memory(product) is False
-
-
-@pytest.mark.unit
-def test_product_writer_memory_fit_uses_configured_safety_ratio(monkeypatch: pytest.MonkeyPatch):
-    product = DataTree(name="product")
-    product["measurements"] = DataTree(
-        name="measurements",
-        dataset=xr.Dataset({"measurement": ("x", list(range(4)))}),
-    )
-
-    monkeypatch.setattr(
-        "eopf.triggering.workflow_writer.psutil.virtual_memory",
+        "eopf.store.staging.psutil.virtual_memory",
         lambda: types.SimpleNamespace(available=100),
     )
 
     EOConfiguration()["triggering__stage_s3_memory_fit_safety_ratio"] = 0.5
     try:
-        assert ProductWriter._fits_available_memory(product) is True
+        ProductWriter()._write_staged_s3_product(
+            eo_data=product,
+            engine="cpm_zarr",
+            writer_params={"mode": "w", "compute": False, "storage_options": {"token": "secret"}},
+            product_path="s3://bucket/output.zarr",
+        )
     finally:
         EOConfiguration()["triggering__stage_s3_memory_fit_safety_ratio"] = 0.25
 
+    assert write_calls[0]["engine"] == "cpm_zarr"
+    assert write_calls[0]["kwargs"]["compute"] is True
+
 
 @pytest.mark.unit
-def test_product_writer_can_use_subdatatree_write_with_fast_zarr(monkeypatch: pytest.MonkeyPatch):
+def test_product_writer_staged_s3_remote_netcdf_rejects_large_product_before_compute(
+    monkeypatch: pytest.MonkeyPatch,
+):
     product = DataTree(name="product")
     product["measurements"] = DataTree(
         name="measurements",
         dataset=xr.Dataset({"measurement": ("x", list(range(4)))}),
     )
 
+    monkeypatch.setattr("eopf.write_datatree", lambda **_: pytest.fail("large NetCDF should fail before writing"))
+    monkeypatch.setattr(ProductWriter, "_upload_staged_product", staticmethod(lambda **_: None))
     monkeypatch.setattr(ProductWriter, "_has_remote_distributed_client", staticmethod(lambda: True))
-    monkeypatch.setattr(ProductWriter, "_fits_available_memory", staticmethod(lambda _eo_data: False))
-
-    assert (
-        ProductWriter._should_write_zarr_by_subdatatree(
-            eo_data=product,
-            engine="fast_zarr",
-            product_path="s3://bucket/output.zarr",
-        )
-        is True
+    monkeypatch.setattr(
+        "eopf.store.staging.psutil.virtual_memory",
+        lambda: types.SimpleNamespace(available=1),
     )
+
+    with pytest.raises(ValueError, match="outputs without a sub-DataTree writer"):
+        ProductWriter()._write_staged_s3_product(
+            eo_data=product,
+            engine="cpm_netcdf",
+            writer_params={"mode": "w", "compute": False, "storage_options": {"token": "secret"}},
+            product_path="s3://bucket/output.nc",
+        )
+
+
+@pytest.mark.unit
+def test_product_writer_staged_s3_remote_fast_zarr_uses_subdatatree_when_product_exceeds_memory(
+    monkeypatch: pytest.MonkeyPatch,
+):
+    product = DataTree(name="product")
+    product["measurements"] = DataTree(
+        name="measurements",
+        dataset=xr.Dataset({"measurement": ("x", list(range(4)))}),
+    )
+    write_calls: list[dict[str, Any]] = []
+
+    def recording_write_datatree(dtree, filename_or_obj, engine=None, **kwargs):
+        write_calls.append({"dtree": dtree, "filename_or_obj": filename_or_obj, "engine": engine, "kwargs": kwargs})
+        Path(filename_or_obj).mkdir(parents=True, exist_ok=True)
+
+    monkeypatch.setattr("eopf.write_datatree", recording_write_datatree)
+    monkeypatch.setattr(ProductWriter, "_upload_staged_product", staticmethod(lambda **_: None))
+    monkeypatch.setattr(ProductWriter, "_has_remote_distributed_client", staticmethod(lambda: True))
+    monkeypatch.setattr(
+        "eopf.store.staging.psutil.virtual_memory",
+        lambda: types.SimpleNamespace(available=1),
+    )
+
+    ProductWriter()._write_staged_s3_product(
+        eo_data=product,
+        engine="fast_zarr",
+        writer_params={"mode": "w", "compute": False, "storage_options": {"token": "secret"}},
+        product_path="s3://bucket/output.zarr",
+    )
+
+    assert write_calls[0] == {
+        "dtree": product,
+        "filename_or_obj": write_calls[0]["filename_or_obj"],
+        "engine": "fast_zarr_subdatatree",
+        "kwargs": {"mode": "w", "compute": True},
+    }
 
 
 @pytest.mark.unit
@@ -783,6 +1120,117 @@ def test_basic_logging_is_exclusive_with_logging_configuration(payload):
 
 
 @pytest.mark.unit
+def test_basic_logging_overrides_implicit_handler_from_default_configuration(monkeypatch):
+    original_load_default_file = EOConfiguration.load_default_file
+
+    def load_default_file_with_early_log(self, *args, **kwargs):
+        logging.warning("early log before basic logging setup")
+        return original_load_default_file(self, *args, **kwargs)
+
+    stderr = io.StringIO()
+    monkeypatch.setattr(sys, "stderr", stderr)
+    monkeypatch.setattr(EOConfiguration, "load_default_file", load_default_file_with_early_log)
+
+    EORunner(clean=True).extract_from_payload_and_init_conf_logging(
+        {
+            "general_configuration": {
+                "logging": {"level": "DEBUG"},
+                "triggering__use_basic_logging": True,
+            },
+            "io": {},
+            "workflow": [
+                {
+                    "name": "unit",
+                    "module": "tests.ut.computing.test_dummy",
+                    "processing_unit": "TestDummyProcessor",
+                },
+            ],
+        },
+    )
+
+    root_logger = logging.getLogger()
+    assert root_logger.level == logging.DEBUG
+    assert len(root_logger.handlers) == 1
+    root_handler = root_logger.handlers[0]
+    assert isinstance(root_handler, logging.StreamHandler)
+    assert root_handler.formatter is not None
+    assert root_handler.formatter._fmt == DEFAULT_LOG_FORMAT
+
+    logging.getLogger("third_party_module").info("third party info emitted")
+    root_handler.flush()
+    assert "third party info emitted" in stderr.getvalue()
+
+
+@pytest.mark.unit
+def test_triggering_custom_logging_installs_password_filter(tmp_path):
+    reset_logging()
+    EOConfiguration().clear_loaded_configurations()
+    log_file = tmp_path / "triggering.log"
+    logging_config = tmp_path / "logging.json"
+    logging_config.write_text(
+        json.dumps(
+            {
+                "version": 1,
+                "handlers": {
+                    "file": {
+                        "class": "logging.FileHandler",
+                        "filename": str(log_file),
+                    },
+                },
+                "loggers": {
+                    "eopf.test.triggering.mask": {
+                        "handlers": ["file"],
+                        "level": "INFO",
+                        "propagate": False,
+                    },
+                },
+            },
+        ),
+    )
+
+    EORunner(clean=False)._setup_logging([logging_config])
+    logging.getLogger("eopf.test.triggering.mask").info("token=clear-secret")
+
+    assert "token=****" in log_file.read_text()
+    assert "clear-secret" not in log_file.read_text()
+    reset_logging()
+    EOConfiguration().clear_loaded_configurations()
+
+
+@pytest.mark.unit
+def test_triggering_password_filter_can_be_disabled(tmp_path):
+    reset_logging()
+    EOConfiguration().clear_loaded_configurations()
+    EOConfiguration().load_dict({"triggering__logging_offuscate": False})
+    log_file = tmp_path / "triggering.log"
+    logging_config = tmp_path / "logging.json"
+    logging_config.write_text(
+        json.dumps(
+            {
+                "version": 1,
+                "handlers": {
+                    "file": {
+                        "class": "logging.FileHandler",
+                        "filename": str(log_file),
+                    },
+                },
+                "root": {
+                    "handlers": ["file"],
+                    "level": "INFO",
+                },
+            },
+        ),
+    )
+
+    EORunner(clean=False)._setup_logging([logging_config])
+    logging.getLogger().info("token=clear-secret")
+
+    assert "token=clear-secret" in log_file.read_text()
+    reset_logging()
+    EOConfiguration().clear_loaded_configurations()
+
+
+@pytest.mark.unit
 def test_clean_runner_clears_configuration_and_logging():
     EOConfiguration().load_dict({"test__clean_runner_marker": "kept"})
     test_logger = logging.getLogger("eopf.test.clean_runner")
@@ -889,7 +1337,10 @@ def test_extract_payload_template(TRIGGER_YAML_TEMPLATE, TEST_DATA_FAKE_SECRET, 
             assert EOReaderRegistry.contains(product.engine)
 
         assert product.path == input_product_data.get("path")
-        assert product.reader_params == resolve_storage_options(input_product_data.get("reader_params", {}))
+        assert product.reader_params == resolve_storage_options(
+            input_product_data.get("reader_params", {}),
+            input_product_data.get("path"),
+        )
 
     output_product_data = payload["io"].get("output_products")
 
@@ -905,6 +1356,7 @@ def test_extract_payload_template(TRIGGER_YAML_TEMPLATE, TEST_DATA_FAKE_SECRET, 
             "writer_params",
             {},
         ),
+        output_product_data[0].get("path"),
     )
 
     # external import test
@@ -1219,6 +1671,10 @@ def test_validate_triggering_payload_structure_has_no_runtime_side_effects():
             },
         ],
         "external_modules": [{"name": "missing_module"}],
+        "product_convention": {
+            "module": "tests.ut.triggering.test_triggering",
+            "convention": "TriggeringTestProductConvention",
+        },
         "workflow": [
             {
                 "name": "unit",
@@ -1235,13 +1691,104 @@ def test_validate_triggering_payload_structure_has_no_runtime_side_effects():
 
     assert payload == original_payload
     assert structure.io.io.input_products[0].engine == "missing-reader"
+    assert structure.product_convention.product_convention.convention == "TriggeringTestProductConvention"
     assert structure.workflow.workflow[0].module == "missing_module"
+
+
+@pytest.mark.unit
+def test_triggering_configures_product_convention_before_default_lookup(monkeypatch):
+    from eopf.product import product_convention_provider
+    from eopf.product.product_stac_convention import StacProductConvention
+
+    monkeypatch.setattr(product_convention_provider, "_product_convention", StacProductConvention)
+    monkeypatch.setattr(product_convention_provider, "_product_convention_locked", True)
+
+    def assert_convention_configured(_payload):
+        assert product_convention_provider._product_convention is TriggeringTestProductConvention
+        assert product_convention_provider._product_convention_locked is False
+        raise RuntimeError("stop after convention configuration")
+
+    monkeypatch.setattr(EORunner, "_load_eo_configuration", staticmethod(assert_convention_configured))
+
+    with pytest.raises(RuntimeError, match="stop after convention configuration"):
+        EORunner(clean=True).extract_from_payload_and_init_conf_logging(
+            {
+                "product_convention": {
+                    "module": "tests.ut.triggering.test_triggering",
+                    "convention": "TriggeringTestProductConvention",
+                },
+            },
+        )
 
 
 @pytest.mark.unit
 def test_validate_triggering_payload_structure_rejects_missing_io():
     with pytest.raises(Exception, match="io"):
         validate_triggering_payload_structure({"workflow": []})
+
+
+@pytest.mark.unit
+def test_build_output_product_validates_fast_zarr_mode_before_write():
+    with pytest.raises(
+        TriggeringConfigurationError,
+        match="Invalid writer configuration for output output: fast_zarr only supports mode",
+    ):
+        build_output_product(
+            EOOutputRaw(
+                id="output",
+                path="output.zarr",
+                engine="fast_zarr",
+                writer_params={"mode": "a"},
+            ),
+        )
+
+
+@pytest.mark.unit
+def test_build_output_product_validates_generic_writer_mode_before_write():
+    with pytest.raises(
+        TriggeringConfigurationError,
+        match="Invalid writer configuration for output output: bad not allowed by store EODataTreeZarrWriter",
+    ):
+        build_output_product(
+            EOOutputRaw(
+                id="output",
+                path="output.zarr",
+                engine="cpm_zarr",
+                writer_params={"mode": "bad"},
+            ),
+        )
+
+
+@pytest.mark.unit
+def test_build_output_product_validates_fast_zarr_unsupported_kwargs_before_write():
+    with pytest.raises(
+        TriggeringConfigurationError,
+        match="Invalid writer configuration for output output: fast_zarr does not support these xarray Zarr keyword "
+        "arguments: append_dim",
+    ):
+        build_output_product(
+            EOOutputRaw(
+                id="output",
+                path="output.zarr",
+                engine="fast_zarr",
+                writer_params={"append_dim": "time"},
+            ),
+        )
+
+
+@pytest.mark.unit
+def test_build_output_product_validates_subdatatree_s3_before_write():
+    with pytest.raises(
+        TriggeringConfigurationError,
+        match="Invalid writer configuration for output output: sub-DataTree writers only support local filesystem",
+    ):
+        build_output_product(
+            EOOutputRaw(
+                id="output",
+                path="s3://bucket/output.zarr",
+                engine="cpm_zarr_subdatatree",
+            ),
+        )
 
 
 @pytest.mark.unit
@@ -1480,7 +2027,7 @@ def test_workflow_run_emits_setup_teardown_callbacks_and_progress(caplog):
     caplog.set_level(logging.INFO, logger="eopf.triggering.workflow")
     processing_unit = mock.Mock()
     processing_unit.identifier = "unit"
-    processing_unit.processing_model.return_value = None
+    processing_unit.processor_contract.return_value = None
     processing_unit.get_mandatory_input_list.return_value = []
     processing_unit.get_mandatory_adf_list.return_value = []
     processing_unit.run.return_value = {"out": DataTree(name="output")}
@@ -1640,7 +2187,9 @@ def test_triggering_processing_unit_can_set_exit_code(tmp_path, monkeypatch):
         return parser_results
 
     EOConfiguration()["triggering__create_temporary"] = False
-    monkeypatch.setattr(EORunner, "extract_from_payload_and_init_conf_logging", extract_from_payload_and_init_conf_logging)
+    monkeypatch.setattr(
+        EORunner, "extract_from_payload_and_init_conf_logging", extract_from_payload_and_init_conf_logging,
+    )
     try:
         result = CliRunner().invoke(trigger_cli, args=["local", str(payload_file)])
     finally:
@@ -1660,7 +2209,7 @@ def test_workflow_teardown_callback_runs_after_pending_output_flush():
 
     processing_unit = mock.Mock()
     processing_unit.identifier = "unit"
-    processing_unit.processing_model.return_value = None
+    processing_unit.processor_contract.return_value = None
     processing_unit.get_mandatory_input_list.return_value = []
     processing_unit.get_mandatory_adf_list.return_value = []
     processing_unit.run.return_value = {"out": DataTree(name="output")}
@@ -1770,6 +2319,63 @@ def test_workflow_execution_report_collects_timings_and_written_products():
     assert report.written_products[0].path == "output.zarr"
     assert report.written_products[0].unit_identifier == "unit"
     assert report.written_products[0].output_name == "out"
+
+
+@pytest.mark.unit
+def test_workflow_execution_report_formats_as_single_json_line():
+    report = WorkflowExecutionReport(
+        workflow_id="run-id",
+        status="completed",
+        dry_run=False,
+        overall_seconds=9.591,
+        input_opening_seconds=3.134,
+        processing_seconds=0.024,
+        output_writing_seconds=5.895,
+        output_flush_seconds=0.264,
+        error_count=0,
+        input_ids=["L1C"],
+        adf_ids=["GIP_CONVERT"],
+        output_ids=["output_pvi"],
+        units=[
+            WorkflowUnitReport(
+                identifier="example_processor_1",
+                processing_seconds=0.024,
+                output_writing_seconds=0.0,
+                output_names=["tci"],
+            ),
+        ],
+        written_products=[
+            WrittenProductReport(
+                product_id="output_pvi",
+                path="outputs/S2MSIPVI_20220306T100031_00000_A0122_T626.zarr",
+                unit_identifier="example_processor_1",
+                output_name="tci",
+                engine="cpm_zarr",
+                write_total_seconds=5.895,
+            ),
+        ],
+    )
+
+    formatted = report.format()
+
+    assert "\n" not in formatted
+    parsed = json.loads(formatted)
+    assert parsed["message"] == "Workflow execution report"
+    assert parsed["workflow_id"] == "run-id"
+    assert parsed["overall"] == 9.59
+    assert parsed["processing_units"] == 0.02
+    assert parsed["inputs"] == ["L1C"]
+    assert parsed["declared_outputs"] == ["output_pvi"]
+    assert parsed["units"] == [
+        {
+            "identifier": "example_processor_1",
+            "processing": 0.02,
+            "output_writing": 0.0,
+            "outputs": ["tci"],
+        },
+    ]
+    assert parsed["written_products"][0]["path"] == "outputs/S2MSIPVI_20220306T100031_00000_A0122_T626.zarr"
+    assert parsed["written_products"][0]["write"] == 5.89
 
 
 @pytest.mark.unit
@@ -2100,6 +2706,36 @@ def test_workflow_unit_active_rejects_non_boolean_expression():
     )
 
     with pytest.raises(TriggeringConfigurationError, match="Expression must evaluate to a boolean"):
+        build_workflow_unit(raw)
+
+
+@pytest.mark.unit
+def test_workflow_unit_accepts_matching_processor_version():
+    raw = WorkflowRaw(
+        name="unit",
+        module="tests.ut.computing.test_abstract",
+        processing_unit="TestHistoryProcessor",
+        processor_version="1.2",
+        inputs={"in": "input"},
+        adfs={"dem": "dem"},
+    )
+
+    unit = build_workflow_unit(raw)
+
+    assert unit is not None
+    assert unit.processing_unit.PROCESSOR_VERSION == "1.2"
+
+
+@pytest.mark.unit
+def test_workflow_unit_rejects_processor_version_mismatch():
+    raw = WorkflowRaw(
+        name="unit",
+        module="tests.ut.computing.test_abstract",
+        processing_unit="TestHistoryProcessor",
+        processor_version="9.9",
+    )
+
+    with pytest.raises(TriggeringConfigurationError, match="Processor version mismatch.*TestHistoryProcessor"):
         build_workflow_unit(raw)
 
 

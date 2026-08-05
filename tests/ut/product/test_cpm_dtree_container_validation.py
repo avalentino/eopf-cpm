@@ -1,5 +1,5 @@
 #
-# Copyright (C) 2026 CS Group
+# Copyright 2026 CS - SOPRA STERIA
 #
 # Licensed under the Apache License, Version 2.0 (the "License");
 # you may not use this file except in compliance with the License.
@@ -282,6 +282,9 @@ def test_container_to_model(container):
     print(new_model.model_dump_json(indent=4, exclude_unset=True))
 
     assert len(out_anoms) == 0
+    assert new_model.model_version == "1.0.0"
+    assert "model_version" in new_model.model_dump(exclude_unset=True)
+    assert new_model.sub_products["product"].model_version == "1.0.0"
 
 
 @pytest.mark.unit

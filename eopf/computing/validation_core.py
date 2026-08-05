@@ -1,5 +1,5 @@
 #
-# Copyright (C) 2026 CS Group
+# Copyright 2026 CS - SOPRA STERIA
 #
 # Licensed under the Apache License, Version 2.0 (the "License");
 # you may not use this file except in compliance with the License.
@@ -20,8 +20,9 @@ Processing Unit input/output validation internal functions
 """
 
 import re
+from collections.abc import Mapping
 from logging import Logger
-from typing import Any, Mapping, Tuple
+from typing import Any
 
 from xarray import DataTree
 
@@ -418,7 +419,7 @@ def _get_pattern_and_spec_output(
     output_model: dict[str, "DataTypeModel"],
     computing_anomalies: list[ComputingAnomalyDescriptor],
     logger: Logger,
-) -> Tuple[str, "DataTypeModel | None"]:
+) -> tuple[str, "DataTypeModel | None"]:
     matched = _match_regex_key(user_key, output_model)
     if not matched:
         _append_to_computing_anomalies(
@@ -618,7 +619,7 @@ def _validate_single_kwarg_value(
     key: str,
     logger: Logger,
     spec: ParameterSpec,
-    value: bool | int | float | Any,
+    value: bool | float | Any,
 ) -> None:
     # String regex validation
     if spec.pattern is not None:

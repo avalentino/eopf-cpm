@@ -1,5 +1,5 @@
 #
-# Copyright (C) 2026 CS Group
+# Copyright 2026 CS - SOPRA STERIA
 #
 # Licensed under the Apache License, Version 2.0 (the "License");
 # you may not use this file except in compliance with the License.
@@ -403,7 +403,7 @@ def test_datatree_short_names(fake_quality_datatree):
 @pytest.mark.unit
 def test_get_product_id(fake_quality_datatree):
     print(fake_quality_datatree.cpm.product_id())
-    assert fake_quality_datatree.cpm.product_id() == "FAKEONE_20220614T130043_0717_A238_TF09"
+    assert fake_quality_datatree.cpm.product_id() == "FAKEONE_20220614T130043_00717_A0238_TF09"
     assert not fake_quality_datatree.cpm.product_id().endswith("_")
     assert fake_quality_datatree.cpm.product_id("T248").endswith(
         "_T248",

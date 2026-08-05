@@ -1,5 +1,5 @@
 #
-# Copyright (C) 2026 CS Group
+# Copyright 2026 CS - SOPRA STERIA
 #
 # Licensed under the Apache License, Version 2.0 (the "License");
 # you may not use this file except in compliance with the License.
@@ -21,9 +21,9 @@ Breakpoint data exporter implementation
 
 import logging
 import os
-from collections.abc import Iterable
+from collections.abc import Callable, Iterable
 from functools import wraps
-from typing import Any, Callable, Optional
+from typing import Any
 
 import xarray
 from xarray.core.datatree import DataTree
@@ -58,7 +58,7 @@ EOConfiguration().register_requested_parameter(
 def write_xarray_dataarray(
     da: xarray.DataArray,
     path: AnyPath,
-    filename_prefix: Optional[str] = None,
+    filename_prefix: str | None = None,
 ) -> None:
     """
     Write an xarray dataarray in zarr.
@@ -85,7 +85,7 @@ def write_xarray_dataarray(
 def write_xarray_datatree(
     da: DataTree,
     path: AnyPath,
-    filename_prefix: Optional[str] = None,
+    filename_prefix: str | None = None,
 ) -> None:
     """
     Write an xarray datatree in zarr.
@@ -166,7 +166,7 @@ class TypeFunctionWritersDispatcher:
         return None
 
     @staticmethod
-    def handle_value(value: Any, path: AnyPath, filename_prefix: Optional[str] = None) -> None:
+    def handle_value(value: Any, path: AnyPath, filename_prefix: str | None = None) -> None:
         """
 
         Parameters
@@ -199,8 +199,8 @@ class TypeFunctionWritersDispatcher:
 def declare_as_breakpoint(
     data: Any,
     identifier: str,
-    description: Optional[str] = None,
-    filename_prefix: Optional[str] = None,
+    description: str | None = None,
+    filename_prefix: str | None = None,
 ) -> Callable[..., Any]:
     """
     Declare a data as a breakpoint.
@@ -265,8 +265,8 @@ def get_breakpoints_config() -> dict[str, Any]:
 
 def eopf_breakpoint_decorator(
     identifier: str,
-    description: Optional[str] = None,
-    filename_prefix: Optional[str] = None,
+    description: str | None = None,
+    filename_prefix: str | None = None,
 ) -> Callable[..., Any]:
     """A decorator use to wrap callable with break point mechanism
 
@@ -333,7 +333,7 @@ def eopf_breakpoint_decorator(
                 TypeFunctionWritersDispatcher.handle_value(obj, breakpoint_folder, filename_prefix)
             except Exception as err:
                 logger.error(err)
-                raise err
+                raise
 
             return obj
 

@@ -1,5 +1,5 @@
 #
-# Copyright (C) 2026 CS Group
+# Copyright 2026 CS - SOPRA STERIA
 #
 # Licensed under the Apache License, Version 2.0 (the "License");
 # you may not use this file except in compliance with the License.
@@ -24,7 +24,8 @@ from dataclasses import dataclass
 from enum import Flag, auto
 from logging import Logger
 from pathlib import Path
-from typing import Annotated, Any, Dict, List, Literal, Optional, Pattern
+from re import Pattern
+from typing import Annotated, Any, Literal
 
 import jsonschema
 from jsonschema import ValidationError
@@ -66,7 +67,7 @@ def append_to_anomalies(
     out_anomalies: list[AnomalyDescriptor],
     category: ValidationAnomalyCategories,
     reason: str,
-    logger: Optional[Logger],
+    logger: Logger | None,
 ) -> None:
     """
     Append to the anomaly list
@@ -120,7 +121,7 @@ class AttributeModel(BaseModel):
         description="Optional regex the attribute value must match.",
     )
     # INTERNAL normalized field — always Pattern[str] | None
-    _regex_compiled: Optional[Pattern[str]] = PrivateAttr(default=None)
+    _regex_compiled: Pattern[str] | None = PrivateAttr(default=None)
 
     @field_validator("value_regex", mode="before")
     @classmethod
@@ -142,7 +143,7 @@ class AttributeModel(BaseModel):
             self._regex_compiled = re.compile(vr)
 
     @field_serializer("value_regex")
-    def serialize_regex(self, v: str | Pattern[str] | None) -> Optional[str]:
+    def serialize_regex(self, v: str | Pattern[str] | None) -> str | None:
         if v is None:
             return None
         return v.pattern if isinstance(v, re.Pattern) else v
@@ -159,10 +160,10 @@ class AttributeModel(BaseModel):
 
 def validate_attrs_against_jsonschema(
     eo_object: DataTree | Dataset | DataArray,
-    attrs_jsonschema: Optional[Dict[str, Any]],
+    attrs_jsonschema: dict[str, Any] | None,
     mode: ModelValidationMode,
     out_anomalies: list[AnomalyDescriptor],
-    logger: Optional[Logger],
+    logger: Logger | None,
 ) -> None:
     """
     Validate attrs against the schema
@@ -188,10 +189,10 @@ def validate_attrs_against_jsonschema(
 
 def validate_attrs_against_model(
     eo_object: DataTree | Dataset | DataArray,
-    attrs_constraints: Optional[Dict[str, "AttributeModel"]],
+    attrs_constraints: dict[str, "AttributeModel"] | None,
     mode: ModelValidationMode,
     out_anomalies: list[AnomalyDescriptor],
-    logger: Optional[Logger],
+    logger: Logger | None,
 ) -> None:
     """
     validate attrs when its a list
@@ -218,7 +219,8 @@ def validate_attrs_against_model(
                     append_to_anomalies(
                         out_anomalies,
                         "MODEL",
-                        f"Attribute {attr_name} value {attr_value} is not matching the regex {constraint.value_regex} from the model",
+                        f"Attribute {attr_name} value {attr_value} is not matching the regex "
+                        f"{constraint.value_regex} from the model",
                         logger,
                     )
                 available_in_products.append(attr_name)
@@ -257,7 +259,7 @@ def _validate_unwanted_attrs_against_model(
         )
 
 
-def _has_oblivion_ancestors(path: str, attrs_constraints: Dict[str, "AttributeModel"]) -> bool:
+def _has_oblivion_ancestors(path: str, attrs_constraints: dict[str, "AttributeModel"]) -> bool:
     """
     Find an ancestor to this path that says not to look under it
     Parameters
@@ -284,8 +286,8 @@ def _has_oblivion_ancestors(path: str, attrs_constraints: Dict[str, "AttributeMo
 
 def check_attributes_top_category(
     product: DataTree,
-    out_anomalies: List[AnomalyDescriptor],
-    logger: Optional[Logger],
+    out_anomalies: list[AnomalyDescriptor],
+    logger: Logger | None,
 ) -> None:
     """Validate mandatory top-level attribute categories."""
     from eopf.product.product_convention_provider import get_product_convention
@@ -301,7 +303,8 @@ def check_attributes_top_category(
         append_to_anomalies(
             out_anomalies,
             "STRUCTURE",
-            f"Missing top-level attribute category from the mandatory list: {mandatory_attr_category} found {list(product.attrs.keys())} in {product.name}:{product.path}",
+            f"Missing top-level attribute category from the mandatory list: {mandatory_attr_category} "
+            f"found {list(product.attrs.keys())} in {product.name}:{product.path}",
             logger,
         )
     optional_attr_category = product_convention.get_optional_attr_category()
@@ -316,6 +319,7 @@ def check_attributes_top_category(
         append_to_anomalies(
             out_anomalies,
             "STRUCTURE",
-            f"Found invalid top-level attribute categories in {product.name}:{product.path}: {invalid_attr_category}. Allowed optionals are: {optional_attr_category}",
+            f"Found invalid top-level attribute categories in {product.name}:{product.path}: "
+            f"{invalid_attr_category}. Allowed optionals are: {optional_attr_category}",
             logger,
         )

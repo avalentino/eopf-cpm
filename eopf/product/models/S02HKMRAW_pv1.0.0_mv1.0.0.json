@@ -1,0 +1,207 @@
+{
+    "product_type": "S02HKMRAW",
+    "processing_version": "1.0.0",
+    "model_version": "1.0.0",
+    "variables": {
+        "/measurements/transfer_frames": {
+            "dtype": "uint8",
+            "dims": [
+                "transfer_frame_number",
+                "transfer_frame_length"
+            ],
+            "attrs": {
+                "long_name": {
+                    "required": false,
+                    "dont_look_under": false
+                },
+                "short_name": {
+                    "required": false,
+                    "dont_look_under": false
+                }
+            }
+        },
+        "/conditions/transfer_frame_version_number": {
+            "dtype": "uint8",
+            "dims": [
+                "transfer_frame_number"
+            ],
+            "attrs": {
+                "long_name": {
+                    "required": false,
+                    "dont_look_under": false
+                },
+                "short_name": {
+                    "required": false,
+                    "dont_look_under": false
+                }
+            }
+        },
+        "/conditions/spacecraft_id": {
+            "dtype": "uint8",
+            "dims": [
+                "transfer_frame_number"
+            ],
+            "attrs": {
+                "long_name": {
+                    "required": false,
+                    "dont_look_under": false
+                },
+                "short_name": {
+                    "required": false,
+                    "dont_look_under": false
+                }
+            }
+        },
+        "/conditions/virtual_channel_id": {
+            "dtype": "uint8",
+            "dims": [
+                "transfer_frame_number"
+            ],
+            "attrs": {
+                "long_name": {
+                    "required": false,
+                    "dont_look_under": false
+                },
+                "short_name": {
+                    "required": false,
+                    "dont_look_under": false
+                }
+            }
+        },
+        "/conditions/virtual_channel_frame_count": {
+            "dtype": "uint32",
+            "dims": [
+                "transfer_frame_number"
+            ],
+            "attrs": {
+                "long_name": {
+                    "required": false,
+                    "dont_look_under": false
+                },
+                "short_name": {
+                    "required": false,
+                    "dont_look_under": false
+                }
+            }
+        },
+        "/conditions/replay_flag": {
+            "dtype": "uint8",
+            "dims": [
+                "transfer_frame_number"
+            ],
+            "attrs": {
+                "long_name": {
+                    "required": false,
+                    "dont_look_under": false
+                },
+                "short_name": {
+                    "required": false,
+                    "dont_look_under": false
+                }
+            }
+        },
+        "/conditions/reserved_spare_flags": {
+            "dtype": "uint8",
+            "dims": [
+                "transfer_frame_number"
+            ],
+            "attrs": {
+                "long_name": {
+                    "required": false,
+                    "dont_look_under": false
+                },
+                "short_name": {
+                    "required": false,
+                    "dont_look_under": false
+                }
+            }
+        },
+        "/conditions/frame_header_error_control": {
+            "dtype": "uint16",
+            "dims": [
+                "transfer_frame_number"
+            ],
+            "attrs": {
+                "long_name": {
+                    "required": false,
+                    "dont_look_under": false
+                },
+                "short_name": {
+                    "required": false,
+                    "dont_look_under": false
+                }
+            }
+        },
+        "/conditions/m_pdu_headers": {
+            "dtype": "uint16",
+            "dims": [
+                "transfer_frame_number"
+            ],
+            "attrs": {
+                "long_name": {
+                    "required": false,
+                    "dont_look_under": false
+                },
+                "short_name": {
+                    "required": false,
+                    "dont_look_under": false
+                }
+            }
+        }
+    },
+    "attrs": {
+        "stac_discovery/type": {},
+        "stac_discovery/stac_version": {},
+        "stac_discovery/stac_extensions": {},
+        "stac_discovery/properties/datetime": {},
+        "stac_discovery/properties/start_datetime": {},
+        "stac_discovery/properties/end_datetime": {},
+        "stac_discovery/properties/created": {},
+        "stac_discovery/properties/sat:platform_international_designator": {},
+        "stac_discovery/properties/sat:relative_orbit": {},
+        "stac_discovery/properties/sat:absolute_orbit": {},
+        "stac_discovery/properties/sat:orbit_cycle": {},
+        "stac_discovery/properties/processing:expression": {},
+        "stac_discovery/properties/processing:facility": {},
+        "stac_discovery/properties/platform": {},
+        "stac_discovery/properties/providers": {},
+        "stac_discovery/properties/product:timeliness_category": {},
+        "stac_discovery/properties/product:timeliness": {},
+        "stac_discovery/properties/processing:level": {},
+        "stac_discovery/properties/product:type": {},
+        "stac_discovery/properties/instruments": {},
+        "stac_discovery/properties/constellation": {},
+        "stac_discovery/properties/processing:version": {},
+        "stac_discovery/links": {},
+        "stac_discovery/assets/transfer_frames/href": {},
+        "stac_discovery/assets/transfer_frames/title": {},
+        "stac_discovery/assets/transfer_frame_version_number/href": {},
+        "stac_discovery/assets/transfer_frame_version_number/title": {},
+        "stac_discovery/assets/spacecraft_id/href": {},
+        "stac_discovery/assets/spacecraft_id/title": {},
+        "stac_discovery/assets/virtual_channel_id/href": {},
+        "stac_discovery/assets/virtual_channel_id/title": {},
+        "stac_discovery/assets/virtual_channel_frame_count/href": {},
+        "stac_discovery/assets/virtual_channel_frame_count/title": {},
+        "stac_discovery/assets/replay_flag/href": {},
+        "stac_discovery/assets/replay_flag/title": {},
+        "stac_discovery/assets/reserved_spare_flags/href": {},
+        "stac_discovery/assets/reserved_spare_flags/title": {},
+        "stac_discovery/assets/frame_header_error_control/href": {},
+        "stac_discovery/assets/frame_header_error_control/title": {},
+        "stac_discovery/assets/m_pdu_headers/href": {},
+        "stac_discovery/assets/m_pdu_headers/title": {},
+        "stac_discovery/id": {},
+        "other_metadata/eopf_category": {
+            "value_regex": "eocontainer|eoproduct"
+        },
+        "processing_history": {
+            "required": false,
+            "dont_look_under": true
+        },
+        "stac_discovery/properties/processing:software": {
+            "required": false,
+            "dont_look_under": true
+        }
+    }
+}

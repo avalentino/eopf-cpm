@@ -1585,7 +1585,7 @@ requires-dist = [
     { name = "pytest-cov", marker = "extra == 'tests'", specifier = ">=4" },
     { name = "pytest-error-for-skips", marker = "extra == 'tests'", specifier = ">=2" },
     { name = "pytest-xdist", marker = "extra == 'tests'" },
-    { name = "python-dotenv" },
+    { name = "python-dotenv", specifier = ">=1,<2" },
     { name = "python-gitlab", marker = "extra == 'doc'", specifier = ">=4" },
     { name = "pytz", specifier = ">=2024" },
     { name = "pyyaml", specifier = ">=6" },

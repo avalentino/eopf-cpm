@@ -7179,7 +7179,7 @@
                     ]
                 },
                 "attributes": {
-                    "dtype": "<f8",
+                    "dtype": "<M8[ns]",
                     "long_name": "UTC at 1Hz in gregorian calendar",
                     "units": "seconds since 2000-01-01 00:00:00.0",
                     "standard_name": "time"
@@ -7201,7 +7201,7 @@
                     ]
                 },
                 "attributes": {
-                    "dtype": "<f8",
+                    "dtype": "<M8[ns]",
                     "long_name": "UTC at 1Hz in gregorian calendar",
                     "units": "seconds since 2000-01-01 00:00:00.0",
                     "standard_name": "time"
@@ -7223,7 +7223,7 @@
                     ]
                 },
                 "attributes": {
-                    "dtype": "<f8",
+                    "dtype": "<M8[ns]",
                     "long_name": "UTC at 1Hz in gregorian calendar",
                     "units": "seconds since 2000-01-01 00:00:00.0",
                     "standard_name": "time"
@@ -7245,7 +7245,7 @@
                     ]
                 },
                 "attributes": {
-                    "dtype": "<f8",
+                    "dtype": "<M8[ns]",
                     "long_name": "UTC for 20Hz C band and PLRM, in gregorian calendar",
                     "units": "seconds since 2000-01-01 00:00:00.0",
                     "standard_name": "time"
@@ -7267,7 +7267,7 @@
                     ]
                 },
                 "attributes": {
-                    "dtype": "<f8",
+                    "dtype": "<M8[ns]",
                     "long_name": "UTC for 20Hz C band and PLRM, in gregorian calendar",
                     "units": "seconds since 2000-01-01 00:00:00.0",
                     "standard_name": "time"
@@ -7289,7 +7289,7 @@
                     ]
                 },
                 "attributes": {
-                    "dtype": "<f8",
+                    "dtype": "<M8[ns]",
                     "long_name": "UTC for 20Hz C band and PLRM, in gregorian calendar",
                     "units": "seconds since 2000-01-01 00:00:00.0",
                     "standard_name": "time"
@@ -7311,7 +7311,7 @@
                     ]
                 },
                 "attributes": {
-                    "dtype": "<f8",
+                    "dtype": "<M8[ns]",
                     "long_name": "UTC for 20Hz C band and PLRM, in gregorian calendar",
                     "units": "seconds since 2000-01-01 00:00:00.0",
                     "standard_name": "time"
@@ -7333,7 +7333,7 @@
                     ]
                 },
                 "attributes": {
-                    "dtype": "<f8",
+                    "dtype": "<M8[ns]",
                     "long_name": "UTC for 20Hz C band and pseudo-LRM, in gregorian calendar",
                     "units": "seconds since 2000-01-01 00:00:00.0",
                     "standard_name": "time"
@@ -7355,7 +7355,7 @@
                     ]
                 },
                 "attributes": {
-                    "dtype": "<f8",
+                    "dtype": "<M8[ns]",
                     "long_name": "UTC for 20Hz C band and pseudo-LRM, in gregorian calendar",
                     "units": "seconds since 2000-01-01 00:00:00.0",
                     "standard_name": "time"
@@ -7377,7 +7377,7 @@
                     ]
                 },
                 "attributes": {
-                    "dtype": "<f8",
+                    "dtype": "<M8[ns]",
                     "long_name": "UTC for 20Hz Ku band SAR mode, in gregorian calendar",
                     "units": "seconds since 2000-01-01 00:00:00.0",
                     "standard_name": "time"
@@ -7399,7 +7399,7 @@
                     ]
                 },
                 "attributes": {
-                    "dtype": "<f8",
+                    "dtype": "<M8[ns]",
                     "long_name": "UTC for 20Hz Ku band SAR mode, in gregorian calendar",
                     "units": "seconds since 2000-01-01 00:00:00.0",
                     "standard_name": "time"
@@ -7421,7 +7421,7 @@
                     ]
                 },
                 "attributes": {
-                    "dtype": "<f8",
+                    "dtype": "<M8[ns]",
                     "long_name": "UTC for 20Hz Ku band SAR mode, in gregorian calendar",
                     "units": "seconds since 2000-01-01 00:00:00.0",
                     "standard_name": "time"
@@ -8077,7 +8077,7 @@
                     ]
                 },
                 "attributes": {
-                    "dtype": "<f8",
+                    "dtype": "<M8[ns]",
                     "long_name": "UTC of the 1Hz measurement, in gregorian calendar",
                     "units": "seconds since 2000-01-01 00:00:00.0"
                 },
@@ -8098,7 +8098,7 @@
                     ]
                 },
                 "attributes": {
-                    "dtype": "<f8",
+                    "dtype": "<M8[ns]",
                     "long_name": "UTC of the 1Hz measurement, in gregorian calendar",
                     "units": "seconds since 2000-01-01 00:00:00.0"
                 },
@@ -8119,7 +8119,7 @@
                     ]
                 },
                 "attributes": {
-                    "dtype": "<f8",
+                    "dtype": "<M8[ns]",
                     "long_name": "UTC of the 1Hz measurement, in gregorian calendar",
                     "units": "seconds since 2000-01-01 00:00:00.0"
                 },
@@ -8140,7 +8140,7 @@
                     ]
                 },
                 "attributes": {
-                    "dtype": "<f8",
+                    "dtype": "<M8[ns]",
                     "long_name": "UTC of the 1Hz measurement, in gregorian calendar",
                     "units": "seconds since 2000-01-01 00:00:00.0"
                 },
@@ -8161,7 +8161,7 @@
                     ]
                 },
                 "attributes": {
-                    "dtype": "<f8",
+                    "dtype": "<M8[ns]",
                     "long_name": "UTC of the 1Hz measurement, in gregorian calendar",
                     "units": "seconds since 2000-01-01 00:00:00.0"
                 },
@@ -8182,7 +8182,7 @@
                     ]
                 },
                 "attributes": {
-                    "dtype": "<f8",
+                    "dtype": "<M8[ns]",
                     "long_name": "UTC of the 1Hz measurement, in gregorian calendar",
                     "units": "seconds since 2000-01-01 00:00:00.0"
                 },
@@ -8203,7 +8203,7 @@
                     ]
                 },
                 "attributes": {
-                    "dtype": "<f8",
+                    "dtype": "<M8[ns]",
                     "long_name": "UTC of the 1Hz measurement, in gregorian calendar",
                     "units": "seconds since 2000-01-01 00:00:00.0"
                 },
@@ -8224,7 +8224,7 @@
                     ]
                 },
                 "attributes": {
-                    "dtype": "<f8",
+                    "dtype": "<M8[ns]",
                     "long_name": "UTC of the 1Hz measurement, in gregorian calendar",
                     "units": "seconds since 2000-01-01 00:00:00.0"
                 },
@@ -8245,7 +8245,7 @@
                     ]
                 },
                 "attributes": {
-                    "dtype": "<f8",
+                    "dtype": "<M8[ns]",
                     "long_name": "UTC of the 1Hz measurement, in gregorian calendar",
                     "units": "seconds since 2000-01-01 00:00:00.0"
                 },

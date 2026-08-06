@@ -73,7 +73,7 @@
                     "time_cal_dnb"
                 ],
                 "attributes": {
-                    "dtype": "<f8",
+                    "dtype": "<M8[ns]",
                     "long_name": "gps time in dnb calibration mode",
                     "units": "seconds since 1980-01-06 00:00:00.0",
                     "fill_value": 1.84467440737096e+19
@@ -92,7 +92,7 @@
                     "time_cal_nir"
                 ],
                 "attributes": {
-                    "dtype": "<f8",
+                    "dtype": "<M8[ns]",
                     "long_name": "gps time in nir calibration mode",
                     "units": "seconds since 1980-01-06 00:00:00.0",
                     "fill_value": 1.84467440737096e+19
@@ -112,7 +112,7 @@
                     "time_mon"
                 ],
                 "attributes": {
-                    "dtype": "<f8",
+                    "dtype": "<M8[ns]",
                     "long_name": "gps time in monitoring mode",
                     "units": "seconds since 1980-01-06 00:00:00.0",
                     "fill_value": 1.84467440737096e+19
@@ -427,7 +427,7 @@
                     "time_cal_dnb"
                 ],
                 "attributes": {
-                    "dtype": "<f8",
+                    "dtype": "<M8[ns]",
                     "long_name": "utc in dnb calibration mode",
                     "standard_name": "time",
                     "units": "seconds since 2000-01-01 00:00:00.0"
@@ -444,7 +444,7 @@
                     "time_cal_nir"
                 ],
                 "attributes": {
-                    "dtype": "<f8",
+                    "dtype": "<M8[ns]",
                     "long_name": "utc in nir calibration mode",
                     "standard_name": "time",
                     "units": "seconds since 2000-01-01 00:00:00.0"
@@ -462,7 +462,7 @@
                     "time_mon"
                 ],
                 "attributes": {
-                    "dtype": "<f8",
+                    "dtype": "<M8[ns]",
                     "long_name": "utc in monitoring mode mode",
                     "standard_name": "time",
                     "units": "seconds since 2000-01-01 00:00:00.0"
@@ -538,7 +538,7 @@
                     "time_cal_dnb"
                 ],
                 "attributes": {
-                    "dtype": "<f8",
+                    "dtype": "<M8[ns]",
                     "long_name": "seconds in the utc day in dnb calibration mode",
                     "units": "s",
                     "fill_value": 1.84467440737096e+19
@@ -557,7 +557,7 @@
                     "time_cal_nir"
                 ],
                 "attributes": {
-                    "dtype": "<f8",
+                    "dtype": "<M8[ns]",
                     "long_name": "seconds in the utc day in nir calibration mode",
                     "units": "s",
                     "fill_value": 1.84467440737096e+19
@@ -577,7 +577,7 @@
                     "time_mon"
                 ],
                 "attributes": {
-                    "dtype": "<f8",
+                    "dtype": "<M8[ns]",
                     "long_name": "seconds in the utc day in monitoring mode",
                     "units": "s",
                     "fill_value": 1.84467440737096e+19

@@ -1589,7 +1589,7 @@
                     ]
                 },
                 "attributes": {
-                    "dtype": "<f8",
+                    "dtype": "<M8[ns]",
                     "long_name": "utc : l1a_echo_PLRM mode",
                     "units": "seconds since 2000-01-01 00:00:00.0"
                 },
@@ -1610,7 +1610,7 @@
                     ]
                 },
                 "attributes": {
-                    "dtype": "<f8",
+                    "dtype": "<M8[ns]",
                     "long_name": "utc : l1a_echo_sar_ku mode",
                     "units": "seconds since 2000-01-01 00:00:00.0"
                 },
@@ -1631,7 +1631,7 @@
                     ]
                 },
                 "attributes": {
-                    "dtype": "<f8",
+                    "dtype": "<M8[ns]",
                     "long_name": "utc : l1a_echo_sar_ku mode",
                     "units": "seconds since 2000-01-01 00:00:00.0"
                 },
@@ -1652,7 +1652,7 @@
                     ]
                 },
                 "attributes": {
-                    "dtype": "<f8",
+                    "dtype": "<M8[ns]",
                     "long_name": "utc : l1a_echo_sar_ku mode",
                     "units": "seconds since 2000-01-01 00:00:00.0"
                 },
@@ -1673,7 +1673,7 @@
                     ]
                 },
                 "attributes": {
-                    "dtype": "<f8",
+                    "dtype": "<M8[ns]",
                     "long_name": "utc : l1a_echo_sar_ku mode",
                     "units": "seconds since 2000-01-01 00:00:00.0"
                 },
@@ -1786,7 +1786,7 @@
                     ]
                 },
                 "attributes": {
-                    "dtype": "<f8",
+                    "dtype": "<M8[ns]",
                     "long_name": "seconds in the day UTC : l1a_echo_sar_ku mode",
                     "units": "s",
                     "fill_value": 1.8446744073709552e+19
@@ -1808,7 +1808,7 @@
                     ]
                 },
                 "attributes": {
-                    "dtype": "<f8",
+                    "dtype": "<M8[ns]",
                     "long_name": "seconds in the day UTC : l1a_echo_sar_ku mode",
                     "units": "s",
                     "fill_value": 1.8446744073709552e+19
@@ -1830,7 +1830,7 @@
                     ]
                 },
                 "attributes": {
-                    "dtype": "<f8",
+                    "dtype": "<M8[ns]",
                     "long_name": "seconds in the day UTC : l1a_echo_sar_ku mode",
                     "units": "s",
                     "fill_value": 1.8446744073709552e+19
@@ -1852,7 +1852,7 @@
                     ]
                 },
                 "attributes": {
-                    "dtype": "<f8",
+                    "dtype": "<M8[ns]",
                     "long_name": "utc of the 20 Hz measurement",
                     "units": "seconds since 2000-01-01 00:00:00.0"
                 },
@@ -1873,7 +1873,7 @@
                     ]
                 },
                 "attributes": {
-                    "dtype": "<f8",
+                    "dtype": "<M8[ns]",
                     "long_name": "utc of the 20 Hz measurement",
                     "units": "seconds since 2000-01-01 00:00:00.0"
                 },
@@ -1894,7 +1894,7 @@
                     ]
                 },
                 "attributes": {
-                    "dtype": "<f8",
+                    "dtype": "<M8[ns]",
                     "long_name": "utc of the 20 Hz measurement",
                     "units": "seconds since 2000-01-01 00:00:00.0"
                 },

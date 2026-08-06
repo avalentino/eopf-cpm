@@ -39,8 +39,9 @@ EXCEPTED_MAPPINGS = [
     "S02MSIRAW_pv1.0.0_mv1.0.0.json",
     "S02SADRAW_pv1.0.0_mv1.0.0.json",
     "S02HKMRAW_pv1.0.0_mv1.0.0.json",
-    # TMP: ignore mappings that take too long:
-    "S01SEWSLC_pv1.0.0_mv1.0.0.json",
+    # TMP: ignore mappings as the ci-cache is not working properly
+    "S01SEWOCN_pv1.0.0_mv1.0.0.json",
+    "S01SSMOCN_pv1.0.0_mv1.0.0.json",
 ]
 
 # not supported

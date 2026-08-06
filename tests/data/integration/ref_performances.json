@@ -140,9 +140,9 @@
         "conversion_time": 225.39555740356445
     },
     "S03SRAL1R": {
-        "zarr_size": 37065539,
-        "nb_files": 1787,
-        "conversion_time": 491.2096679210663
+        "zarr_size": 46576755,
+        "nb_files": 933,
+        "conversion_time": 6
     },
     "S03ALTL2L": {
         "zarr_size": 3312013,
@@ -283,5 +283,15 @@
         "zarr_size": 3717370,
         "nb_files": 34,
         "conversion_time": 1.2037253379821777
+    },
+    "S03MWRCAL": {
+        "zarr_size": 61531,
+        "nb_files": 38,
+        "conversion_time": 0.1754441261291504
+    },
+    "S03SRACAL": {
+        "zarr_size": 480162,
+        "nb_files": 325,
+        "conversion_time": 2.267194986343385
     }
 }

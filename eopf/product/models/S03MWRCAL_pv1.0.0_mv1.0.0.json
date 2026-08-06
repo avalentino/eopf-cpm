@@ -1,0 +1,438 @@
+{
+    "product_type": "S03MWRCAL",
+    "processing_version": "1.0.0",
+    "model_version": "1.0.0",
+    "variables": {
+        "/measurements/error_voltage_dnb_cold": {
+            "dtype": "int32",
+            "dims": [
+                "time_cal_dnb",
+                "mwr_channel"
+            ],
+            "attrs": {
+                "long_name": {
+                    "required": false,
+                    "dont_look_under": false
+                },
+                "units": {
+                    "required": false,
+                    "dont_look_under": false
+                },
+                "scale_factor": {
+                    "required": false,
+                    "dont_look_under": false
+                },
+                "add_offset": {
+                    "required": false,
+                    "dont_look_under": false
+                },
+                "fill_value": {
+                    "required": false,
+                    "dont_look_under": false
+                },
+                "short_name": {
+                    "required": false,
+                    "dont_look_under": false
+                },
+                "dtype": {
+                    "required": false,
+                    "dont_look_under": false
+                }
+            }
+        },
+        "/measurements/error_voltage_dnb_hot": {
+            "dtype": "int32",
+            "dims": [
+                "time_cal_dnb",
+                "mwr_channel"
+            ],
+            "attrs": {
+                "long_name": {
+                    "required": false,
+                    "dont_look_under": false
+                },
+                "units": {
+                    "required": false,
+                    "dont_look_under": false
+                },
+                "scale_factor": {
+                    "required": false,
+                    "dont_look_under": false
+                },
+                "add_offset": {
+                    "required": false,
+                    "dont_look_under": false
+                },
+                "fill_value": {
+                    "required": false,
+                    "dont_look_under": false
+                },
+                "short_name": {
+                    "required": false,
+                    "dont_look_under": false
+                },
+                "dtype": {
+                    "required": false,
+                    "dont_look_under": false
+                }
+            }
+        },
+        "/measurements/gps_time_cal_dnb": {
+            "dtype": "datetime64[ns]",
+            "dims": [
+                "time_cal_dnb"
+            ],
+            "attrs": {
+                "long_name": {
+                    "required": false,
+                    "dont_look_under": false
+                },
+                "fill_value": {
+                    "required": false,
+                    "dont_look_under": false
+                },
+                "short_name": {
+                    "required": false,
+                    "dont_look_under": false
+                }
+            }
+        },
+        "/measurements/gps_time_cal_nir": {
+            "dtype": "datetime64[ns]",
+            "dims": [
+                "time_cal_nir"
+            ],
+            "attrs": {
+                "long_name": {
+                    "required": false,
+                    "dont_look_under": false
+                },
+                "fill_value": {
+                    "required": false,
+                    "dont_look_under": false
+                },
+                "short_name": {
+                    "required": false,
+                    "dont_look_under": false
+                }
+            }
+        },
+        "/measurements/nir_noise_inj_temp": {
+            "dtype": "int32",
+            "dims": [
+                "time_cal_nir",
+                "mwr_channel"
+            ],
+            "attrs": {
+                "long_name": {
+                    "required": false,
+                    "dont_look_under": false
+                },
+                "units": {
+                    "required": false,
+                    "dont_look_under": false
+                },
+                "scale_factor": {
+                    "required": false,
+                    "dont_look_under": false
+                },
+                "add_offset": {
+                    "required": false,
+                    "dont_look_under": false
+                },
+                "fill_value": {
+                    "required": false,
+                    "dont_look_under": false
+                },
+                "short_name": {
+                    "required": false,
+                    "dont_look_under": false
+                },
+                "dtype": {
+                    "required": false,
+                    "dont_look_under": false
+                }
+            }
+        },
+        "/measurements/nir_ns_phys_temp": {
+            "dtype": "int32",
+            "dims": [
+                "time_cal_nir",
+                "mwr_channel"
+            ],
+            "attrs": {
+                "long_name": {
+                    "required": false,
+                    "dont_look_under": false
+                },
+                "units": {
+                    "required": false,
+                    "dont_look_under": false
+                },
+                "scale_factor": {
+                    "required": false,
+                    "dont_look_under": false
+                },
+                "add_offset": {
+                    "required": false,
+                    "dont_look_under": false
+                },
+                "fill_value": {
+                    "required": false,
+                    "dont_look_under": false
+                },
+                "short_name": {
+                    "required": false,
+                    "dont_look_under": false
+                },
+                "dtype": {
+                    "required": false,
+                    "dont_look_under": false
+                }
+            }
+        },
+        "/measurements/receiver_gain": {
+            "dtype": "int32",
+            "dims": [
+                "time_cal_dnb",
+                "mwr_channel"
+            ],
+            "attrs": {
+                "long_name": {
+                    "required": false,
+                    "dont_look_under": false
+                },
+                "units": {
+                    "required": false,
+                    "dont_look_under": false
+                },
+                "scale_factor": {
+                    "required": false,
+                    "dont_look_under": false
+                },
+                "add_offset": {
+                    "required": false,
+                    "dont_look_under": false
+                },
+                "fill_value": {
+                    "required": false,
+                    "dont_look_under": false
+                },
+                "short_name": {
+                    "required": false,
+                    "dont_look_under": false
+                },
+                "dtype": {
+                    "required": false,
+                    "dont_look_under": false
+                }
+            }
+        },
+        "/measurements/utc_day_cal_dnb": {
+            "dtype": "int16",
+            "dims": [
+                "time_cal_dnb"
+            ],
+            "attrs": {
+                "long_name": {
+                    "required": false,
+                    "dont_look_under": false
+                },
+                "units": {
+                    "required": false,
+                    "dont_look_under": false
+                },
+                "fill_value": {
+                    "required": false,
+                    "dont_look_under": false
+                },
+                "short_name": {
+                    "required": false,
+                    "dont_look_under": false
+                },
+                "dtype": {
+                    "required": false,
+                    "dont_look_under": false
+                }
+            }
+        },
+        "/measurements/utc_day_cal_nir": {
+            "dtype": "int16",
+            "dims": [
+                "time_cal_nir"
+            ],
+            "attrs": {
+                "long_name": {
+                    "required": false,
+                    "dont_look_under": false
+                },
+                "units": {
+                    "required": false,
+                    "dont_look_under": false
+                },
+                "fill_value": {
+                    "required": false,
+                    "dont_look_under": false
+                },
+                "short_name": {
+                    "required": false,
+                    "dont_look_under": false
+                },
+                "dtype": {
+                    "required": false,
+                    "dont_look_under": false
+                }
+            }
+        },
+        "/measurements/utc_sec_cal_dnb": {
+            "dtype": "float64",
+            "dims": [
+                "time_cal_dnb"
+            ],
+            "attrs": {
+                "long_name": {
+                    "required": false,
+                    "dont_look_under": false
+                },
+                "units": {
+                    "required": false,
+                    "dont_look_under": false
+                },
+                "fill_value": {
+                    "required": false,
+                    "dont_look_under": false
+                },
+                "short_name": {
+                    "required": false,
+                    "dont_look_under": false
+                }
+            }
+        },
+        "/measurements/utc_sec_cal_nir": {
+            "dtype": "float64",
+            "dims": [
+                "time_cal_nir"
+            ],
+            "attrs": {
+                "long_name": {
+                    "required": false,
+                    "dont_look_under": false
+                },
+                "units": {
+                    "required": false,
+                    "dont_look_under": false
+                },
+                "fill_value": {
+                    "required": false,
+                    "dont_look_under": false
+                },
+                "short_name": {
+                    "required": false,
+                    "dont_look_under": false
+                }
+            }
+        }
+    },
+    "attrs": {
+        "stac_discovery/type": {},
+        "stac_discovery/stac_version": {},
+        "stac_discovery/stac_extensions": {},
+        "stac_discovery/id": {},
+        "stac_discovery/collection": {},
+        "stac_discovery/geometry/type": {},
+        "stac_discovery/geometry/coordinates": {},
+        "stac_discovery/properties/datetime": {},
+        "stac_discovery/properties/start_datetime": {},
+        "stac_discovery/properties/end_datetime": {},
+        "stac_discovery/properties/created": {},
+        "stac_discovery/properties/platform": {},
+        "stac_discovery/properties/constellation": {},
+        "stac_discovery/properties/product:type": {},
+        "stac_discovery/properties/product:timeliness_category": {},
+        "stac_discovery/properties/product:timeliness": {},
+        "stac_discovery/properties/sat:absolute_orbit": {},
+        "stac_discovery/properties/sat:relative_orbit": {},
+        "stac_discovery/properties/sat:orbit_cycle": {},
+        "stac_discovery/properties/sat:orbit_state": {},
+        "stac_discovery/properties/sat:platform_international_designator": {},
+        "stac_discovery/properties/processing:facility": {},
+        "stac_discovery/properties/processing:level": {},
+        "stac_discovery/properties/processing:lineage": {},
+        "stac_discovery/properties/processing:version": {},
+        "stac_discovery/properties/processing:datetime": {},
+        "stac_discovery/properties/instruments": {},
+        "stac_discovery/links": {},
+        "stac_discovery/assets/error_voltage_dnb_cold/href": {},
+        "stac_discovery/assets/error_voltage_dnb_cold/title": {},
+        "stac_discovery/assets/error_voltage_dnb_hot/href": {},
+        "stac_discovery/assets/error_voltage_dnb_hot/title": {},
+        "stac_discovery/assets/gps_time_cal_dnb/href": {},
+        "stac_discovery/assets/gps_time_cal_dnb/title": {},
+        "stac_discovery/assets/gps_time_cal_nir/href": {},
+        "stac_discovery/assets/gps_time_cal_nir/title": {},
+        "stac_discovery/assets/gps_time_cal_mon/href": {},
+        "stac_discovery/assets/gps_time_cal_mon/title": {},
+        "stac_discovery/assets/mon_noise_inj_temp/href": {},
+        "stac_discovery/assets/mon_noise_inj_temp/title": {},
+        "stac_discovery/assets/nir_noise_inj_temp/href": {},
+        "stac_discovery/assets/nir_noise_inj_temp/title": {},
+        "stac_discovery/assets/nir_ns_phys_temp/href": {},
+        "stac_discovery/assets/nir_ns_phys_temp/title": {},
+        "stac_discovery/assets/receiver_gain/href": {},
+        "stac_discovery/assets/receiver_gain/title": {},
+        "stac_discovery/assets/utc_day_cal_dnb/href": {},
+        "stac_discovery/assets/utc_day_cal_dnb/title": {},
+        "stac_discovery/assets/utc_day_cal_nir/href": {},
+        "stac_discovery/assets/utc_day_cal_nir/title": {},
+        "stac_discovery/assets/utc_day_mon/href": {},
+        "stac_discovery/assets/utc_day_mon/title": {},
+        "stac_discovery/assets/utc_sec_cal_dnb/href": {},
+        "stac_discovery/assets/utc_sec_cal_dnb/title": {},
+        "stac_discovery/assets/utc_sec_cal_nir/href": {},
+        "stac_discovery/assets/utc_sec_cal_nir/title": {},
+        "stac_discovery/assets/utc_sec_mon/href": {},
+        "stac_discovery/assets/utc_sec_mon/title": {},
+        "other_metadata/eopf_category": {
+            "value_regex": "eocontainer|eoproduct"
+        },
+        "other_metadata/data_information/online_quality_check": {},
+        "other_metadata/disposition_mode": {},
+        "other_metadata/orbit_ephemeris_start/TAI": {},
+        "other_metadata/orbit_ephemeris_start/UTC": {},
+        "other_metadata/orbit_ephemeris_start/UT1": {},
+        "other_metadata/orbit_ephemeris_start/position/x": {},
+        "other_metadata/orbit_ephemeris_start/position/y": {},
+        "other_metadata/orbit_ephemeris_start/position/z": {},
+        "other_metadata/orbit_ephemeris_start/velocity/x": {},
+        "other_metadata/orbit_ephemeris_start/velocity/y": {},
+        "other_metadata/orbit_ephemeris_start/velocity/z": {},
+        "other_metadata/orbit_ephemeris_stop/TAI": {},
+        "other_metadata/orbit_ephemeris_stop/UTC": {},
+        "other_metadata/orbit_ephemeris_stop/UT1": {},
+        "other_metadata/orbit_ephemeris_stop/position/x": {},
+        "other_metadata/orbit_ephemeris_stop/position/y": {},
+        "other_metadata/orbit_ephemeris_stop/position/z": {},
+        "other_metadata/orbit_ephemeris_stop/velocity/x": {},
+        "other_metadata/orbit_ephemeris_stop/velocity/y": {},
+        "other_metadata/orbit_ephemeris_stop/velocity/z": {},
+        "other_metadata/product_unit/type": {},
+        "other_metadata/product_unit/duration": {},
+        "other_metadata/absolute_pass_number": {},
+        "other_metadata/relative_pass_number": {},
+        "other_metadata/phase_identifier": {},
+        "other_metadata/band_description/band_1/unit": {},
+        "other_metadata/band_description/band_1/central_frequency": {},
+        "other_metadata/band_description/band_1/bandwidth": {},
+        "other_metadata/band_description/band_2/unit": {},
+        "other_metadata/band_description/band_2/central_frequency": {},
+        "other_metadata/band_description/band_2/bandwidth": {},
+        "processing_history": {
+            "required": false,
+            "dont_look_under": true
+        },
+        "stac_discovery/properties/processing:software": {
+            "required": false,
+            "dont_look_under": true
+        }
+    }
+}

@@ -1,6 +1,7 @@
 {
     "product_type": "S01SSMOCN",
     "model_version": "1.0.0",
+    "processing_version": "1.0.0",
     "sub_products": {},
     "sub_containers": {
         "osw": {

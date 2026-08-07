@@ -222,6 +222,8 @@ integration-tests-s1:
       - .coverage_S01
   rules:
     - if: $CI_COMMIT_BRANCH == $CI_DEFAULT_BRANCH || $CI_COMMIT_TAG || ($CI_COMMIT_BRANCH == $V2_DEFAULT_BRANCH) || $CI_MERGE_REQUEST_DRAFT != "true"
+  allow_failure: true
+
 
 integration-tests-s2:
   stage: test

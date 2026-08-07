@@ -1,14 +1,13 @@
 {
     "product_type": "S01SSMOCN",
     "model_version": "1.0.0",
-    "processing_version": "1.0.0",
     "sub_products": {},
     "sub_containers": {
         "osw": {
             "product_type": "S01SSMOCN",
             "model_version": "1.0.0",
             "sub_products": {
-                "S01SS3OCN_20220708T000110_0019_A252_D34C_05409A_HH": {
+                "S01SS4OCN_20240923T062924_0019_A319_E201_06D0EE_VV": {
                     "product_type": "S01SSMOCN",
                     "processing_version": "1.0.0",
                     "model_version": "1.0.0",
@@ -434,6 +433,39 @@
                                 }
                             }
                         },
+                        "/conditions/azimuth_size_slc": {
+                            "dtype": "float32",
+                            "dims": [
+                                "azimuth",
+                                "range"
+                            ],
+                            "attrs": {
+                                "units": {
+                                    "required": false,
+                                    "dont_look_under": false
+                                },
+                                "long_name": {
+                                    "required": false,
+                                    "dont_look_under": false
+                                },
+                                "short_name": {
+                                    "required": false,
+                                    "dont_look_under": false
+                                },
+                                "coordinates": {
+                                    "required": false,
+                                    "dont_look_under": false
+                                },
+                                "dtype": {
+                                    "required": false,
+                                    "dont_look_under": false
+                                },
+                                "_FillValue": {
+                                    "required": false,
+                                    "dont_look_under": false
+                                }
+                            }
+                        },
                         "/conditions/cartesian_spectra_imaginary": {
                             "dtype": "float32",
                             "dims": [
@@ -485,6 +517,74 @@
                                     "dont_look_under": false
                                 },
                                 "short_name": {
+                                    "required": false,
+                                    "dont_look_under": false
+                                },
+                                "dtype": {
+                                    "required": false,
+                                    "dont_look_under": false
+                                },
+                                "_FillValue": {
+                                    "required": false,
+                                    "dont_look_under": false
+                                }
+                            }
+                        },
+                        "/conditions/clutter_noise_cross_covariance_spectra": {
+                            "dtype": "float32",
+                            "dims": [
+                                "azimuth",
+                                "range",
+                                "lag"
+                            ],
+                            "attrs": {
+                                "units": {
+                                    "required": false,
+                                    "dont_look_under": false
+                                },
+                                "long_name": {
+                                    "required": false,
+                                    "dont_look_under": false
+                                },
+                                "short_name": {
+                                    "required": false,
+                                    "dont_look_under": false
+                                },
+                                "coordinates": {
+                                    "required": false,
+                                    "dont_look_under": false
+                                },
+                                "dtype": {
+                                    "required": false,
+                                    "dont_look_under": false
+                                },
+                                "_FillValue": {
+                                    "required": false,
+                                    "dont_look_under": false
+                                }
+                            }
+                        },
+                        "/conditions/clutter_noise_cross_spectra": {
+                            "dtype": "float32",
+                            "dims": [
+                                "azimuth",
+                                "range",
+                                "lag"
+                            ],
+                            "attrs": {
+                                "units": {
+                                    "required": false,
+                                    "dont_look_under": false
+                                },
+                                "long_name": {
+                                    "required": false,
+                                    "dont_look_under": false
+                                },
+                                "short_name": {
+                                    "required": false,
+                                    "dont_look_under": false
+                                },
+                                "coordinates": {
                                     "required": false,
                                     "dont_look_under": false
                                 },
@@ -974,6 +1074,35 @@
                                 }
                             }
                         },
+                        "/conditions/range_size_slc": {
+                            "dtype": "float32",
+                            "dims": [
+                                "azimuth",
+                                "range"
+                            ],
+                            "attrs": {
+                                "units": {
+                                    "required": false,
+                                    "dont_look_under": false
+                                },
+                                "long_name": {
+                                    "required": false,
+                                    "dont_look_under": false
+                                },
+                                "short_name": {
+                                    "required": false,
+                                    "dont_look_under": false
+                                },
+                                "coordinates": {
+                                    "required": false,
+                                    "dont_look_under": false
+                                },
+                                "dtype": {
+                                    "required": false,
+                                    "dont_look_under": false
+                                }
+                            }
+                        },
                         "/conditions/skewness": {
                             "dtype": "float32",
                             "dims": [
@@ -1340,9 +1469,14 @@
                         "other_metadata/statevector_pos": {},
                         "other_metadata/statevector_vel": {},
                         "other_metadata/statevector_acc": {},
+                        "other_metadata/ground_velocity": {},
                         "other_metadata/prf": {},
+                        "other_metadata/radar_frequency": {},
+                        "other_metadata/radar_sampling_freq": {},
+                        "other_metadata/azimuth_sampling_freq": {},
                         "other_metadata/noise_correction": {},
                         "other_metadata/l2rp_version": {},
+                        "other_metadata/osw_status": {},
                         "processing_history": {
                             "required": false,
                             "dont_look_under": true
@@ -1375,7 +1509,7 @@
             "product_type": "S01SSMOCN",
             "model_version": "1.0.0",
             "sub_products": {
-                "S01SS3OCN_20220708T000110_0019_A252_D34C_05409A_HH": {
+                "S01SS4OCN_20240923T062924_0019_A319_E201_06D0EE_VV": {
                     "product_type": "S01SSMOCN",
                     "processing_version": "1.0.0",
                     "model_version": "1.0.0",
@@ -1967,9 +2101,14 @@
                         "other_metadata/statevector_pos": {},
                         "other_metadata/statevector_vel": {},
                         "other_metadata/statevector_acc": {},
+                        "other_metadata/ground_velocity": {},
                         "other_metadata/prf": {},
+                        "other_metadata/radar_frequency": {},
+                        "other_metadata/radar_sampling_freq": {},
+                        "other_metadata/azimuth_sampling_freq": {},
                         "other_metadata/noise_correction": {},
                         "other_metadata/l2rp_version": {},
+                        "other_metadata/owi_status": {},
                         "processing_history": {
                             "required": false,
                             "dont_look_under": true
@@ -2002,7 +2141,7 @@
             "product_type": "S01SSMOCN",
             "model_version": "1.0.0",
             "sub_products": {
-                "S01SS3OCN_20220708T000110_0019_A252_D34C_05409A_HH": {
+                "S01SS4OCN_20240923T062924_0019_A319_E201_06D0EE_VV": {
                     "product_type": "S01SSMOCN",
                     "processing_version": "1.0.0",
                     "model_version": "1.0.0",
@@ -2804,7 +2943,12 @@
                         "other_metadata/statevector_pos": {},
                         "other_metadata/statevector_vel": {},
                         "other_metadata/statevector_acc": {},
+                        "other_metadata/ground_velocity": {},
                         "other_metadata/prf": {},
+                        "other_metadata/radar_frequency": {},
+                        "other_metadata/radar_sampling_freq": {},
+                        "other_metadata/azimuth_sampling_freq": {},
+                        "other_metadata/rvl_status": {},
                         "processing_history": {
                             "required": false,
                             "dont_look_under": true
@@ -2892,10 +3036,16 @@
         "stac_discovery/assets/osw_azimuth_cutoff/title": {},
         "stac_discovery/assets/osw_azimuth_size/href": {},
         "stac_discovery/assets/osw_azimuth_size/title": {},
+        "stac_discovery/assets/osw_azimuth_size_slc/href": {},
+        "stac_discovery/assets/osw_azimuth_size_slc/title": {},
         "stac_discovery/assets/cartesian_spectra_imaginary/href": {},
         "stac_discovery/assets/cartesian_spectra_imaginary/title": {},
         "stac_discovery/assets/cartesian_spectra_real/href": {},
         "stac_discovery/assets/cartesian_spectra_real/title": {},
+        "stac_discovery/assets/osw_clutter_noise_cross_covariance_spectra/href": {},
+        "stac_discovery/assets/osw_clutter_noise_cross_covariance_spectra/title": {},
+        "stac_discovery/assets/osw_clutter_noise_cross_spectra/href": {},
+        "stac_discovery/assets/osw_clutter_noise_cross_spectra/title": {},
         "stac_discovery/assets/osw_depth/href": {},
         "stac_discovery/assets/osw_depth/title": {},
         "stac_discovery/assets/osw_ground_range_size/href": {},
@@ -2928,6 +3078,8 @@
         "stac_discovery/assets/osw_polar_spectrum_nv/title": {},
         "stac_discovery/assets/osw_range_cutoff/href": {},
         "stac_discovery/assets/osw_range_cutoff/title": {},
+        "stac_discovery/assets/osw_range_size_slc/href": {},
+        "stac_discovery/assets/osw_range_size_slc/title": {},
         "stac_discovery/assets/osw_skewness/href": {},
         "stac_discovery/assets/osw_skewness/title": {},
         "stac_discovery/assets/osw_spec_res/href": {},

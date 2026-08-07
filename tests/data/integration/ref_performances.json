@@ -2,7 +2,7 @@
     "S03SLSRBT": {
         "zarr_size": 526910597,
         "nb_files": 2922,
-        "conversion_time": 49.829625606536865
+        "conversion_time": 70
     },
     "S03DORDOP": {
         "zarr_size": 266292,

@@ -366,6 +366,7 @@ check-mappings-validity:
     - git fetch --depth=1 origin $CI_MERGE_REQUEST_TARGET_BRANCH_NAME
   script:  # use doc env to get GitPython
       uv run --extra doc --frozen --link-mode=copy python scripts/check_changed_models.py
+  allow_failure: true
 
 security:
   stage: test

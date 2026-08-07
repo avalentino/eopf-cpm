@@ -22,7 +22,7 @@ Supported Operating Systems
 eopf-cpm was developed and tested on the "Debian 11 bullseye" Operating System.
 Hence, you can install eopf-cpm on any Debian (e.g., Ubuntu) based Operating System that can install Python and pip packages.
 Moreover, we are aware that eopf-cpm works on multiple UNIX-like operating systems, e.g., MacOs, Fedora; however, we do not ensure compatibility in any formal way.
-Starting with version 2.2 we also support Windows based installations; Windows 10 and 11.
+Starting with version 2.2 we also support (not-guaranteed) Windows based installations; Windows 10 and 11.
 
 
 .. note::
@@ -48,14 +48,6 @@ If you are using Debian type OS, type the necessary commands on a shell if neede
 
 To install eopf-cpm, you can use a virtual environment or create a Docker container: if you want to use a Docker image, please follow
 the section below. However, if you want to install eopf-cpm with a virtual environment, use the next section.
-
-In case you are planning to use eopf-cpm with Graphviz, you have to install the Graphviz
-on the machine. If you are using Debian type OS, type the necessary commands on a shell if needed:
-
-.. code-block:: bash
-
-   $ apt-get update
-   $ apt-get -y install graphviz
 
 
 Get Docker image
@@ -95,8 +87,40 @@ with the following steps:
 Create a virtual environment
 ----------------------------
 
-Let's now create a virtual environment using venv.
+**Create a virtual environment with uv/Venv/Conda:**
 
+.. tab:: uv
+
+    **Create a virtual environment with uv**
+
+    If uv is not already installed, please install it.
+
+      .. code-block:: bash
+
+           $ pip install uv
+
+   #. Go to the folder where you want to save your environment:
+
+      .. code-block:: bash
+
+         $ cd path/to/folder
+
+   #. Create a virtual environment:
+
+      .. code-block:: bash
+
+         $ uv venv --clear
+
+   #. Once created, activate your environment:
+
+      .. code-block:: bash
+
+        $ source .venv/bin/activate
+
+      (if you want to deactivate your environment, type 'deactivate')
+
+
+Let's now create a virtual environment using venv.
 
 **Create a virtual environment with Venv/Conda:**
 
@@ -114,13 +138,13 @@ Let's now create a virtual environment using venv.
 
       .. parsed-literal::
 
-         $ python3.11 -m venv cpm_env
+         $ python -m venv cpm_env
 
    #. Once created, activate your environment:
 
       .. code-block:: bash
 
-	      $ source cpm_env/bin/activate
+        $ source cpm_env/bin/activate
 
       (if you want to deactivate your environment, type 'deactivate')
 
@@ -159,30 +183,43 @@ You can proceed with one of the following installations.
 Installation with the pip package
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
-Once your virtual environment is created and activated, you can now install the eopf-cpm library with all required dependencies using pip.
+Once your virtual environment is created and activated, you can now install the eopf-cpm library with all required
+dependencies using you package manager. We recommend using uv (starting from version 3), nevertheless pip or other package managers will work.
 
 .. note::
 
-   eopf if publicly available on pypi : https://pypi.org/project/eopf/
+   eopf-cpm if publicly available on pypi as eopf : https://pypi.org/project/eopf/
 
 
-To install the last version of eopf-cpm, type the following command:
+.. tab:: uv
 
-.. code-block:: bash
+    To install the last version of eopf-cpm via pip, type the following command:
 
-   $ pip install eopf --no-cache-dir
+    .. code-block:: bash
 
-If you want to install a specific version of eopf-cpm, first use ``eopf==`` syntax to read all available versions of eopf-cpm:
+       $ uv pip install eopf
 
-.. code-block:: bash
+.. tab:: pip
 
-   pip install eopf== --no-cache-dir
+    To install the last version of eopf-cpm via pip, type the following command:
 
-You can then select the version that you want to use (for example with version 1.5.2):
+    .. code-block:: bash
 
-.. code-block:: bash
+       $ pip install eopf --no-cache-dir
 
-   pip install eopf==1.5.2 --no-cache-dir
+You select the version that you want to use (for example with version 1.5.2):
+
+.. tab:: uv
+
+    .. code-block:: bash
+
+       uv pip install eopf==3.0.0
+
+.. tab:: pip
+
+    .. code-block:: bash
+
+       pip install eopf==1.5.2 --no-cache-dir
 
 .. warning::
 
@@ -208,7 +245,7 @@ Installation by cloning the eopf-cpm GitLab repository
 
   .. code-block:: bash
 
-      $ cd path/to/the/cloned/eopf-cpm/repo
+      $ cd path/to/the/cloned/eopf-cpm
 
 - Activate your previously created virtual environment:
 
@@ -218,65 +255,92 @@ Installation by cloning the eopf-cpm GitLab repository
 
 - To install eopf-cpm with the minimum dependencies, use the following command :
 
-  .. code-block:: bash
+  .. tab:: uv
 
-      $ pip install -e . --no-cache-dir
+      .. code-block:: bash
+
+          $ uv sync
+
+  .. tab:: pip
+
+      .. code-block:: bash
+
+          $ pip install -e . --no-cache-dir
 
   Depending on your use of eopf-cpm, you can select a given tag (that are available in pyproject.toml file in the
   ``[project.optional-dependencies]`` section) in order to install additional libraries :
 
-  .. code-block:: bash
+  .. tab:: uv
 
-     $ pip install -e ".[YOUR_TAG]" --no-cache-dir
+      .. code-block:: bash
 
-  For example:
+         $ uv sync --extra [YOUR_TAG]
 
-  - If you are a contributor to eopf-cpm , use:
+      For example:
 
-    .. code-block:: bash
+      - If you are a contributor to eopf-cpm , use:
 
-       $ pip install -e ".[dev]" --no-cache-dir
+        .. code-block:: bash
 
-    .. note::
+           $ uv sync --extra [dev]
 
-       If you are a standard eopf-cpm user, don't use any tags.
+  .. tab:: pip
 
-       Use the ``[dev]`` tag only if  you want to contribute to eopf-cpm project: the latter will install a bunch of additional
-       dependencies that you only need if you want to contribute to eopf-cpm project.
+      .. code-block:: bash
 
-  - If you want to use the notebooks to discover eopf-cpm:
+         $ pip install -e ".[YOUR_TAG]" --no-cache-dir
 
-    .. code-block:: bash
+      For example:
 
-       $ pip install -e ".[notebook]" --no-cache-dir
+      - If you are a contributor to eopf-cpm , use:
 
-  - If you want Dask arrays, Dask dataframe transformations, or
-    distributed execution:
+        .. code-block:: bash
 
-    .. code-block:: bash
+           $ pip install -e ".[dev]" --no-cache-dir
 
-       $ pip install -e ".[parallel]" --no-cache-dir
+  .. note::
+
+    If you are a standard eopf-cpm user, don't use any tags.
+
+    Use the ``[dev]`` tag only if  you want to contribute to eopf-cpm project: the latter will install a bunch of additional
+    dependencies that you only need if you want to contribute to eopf-cpm project.
+
+    If you want to use the notebooks to discover eopf-cpm use "notebook".
+    If you want Dask arrays, Dask dataframe transformations, or distributed execution use "parallel".
 
   Others tags are used for development environment:
 
   * **parallel**: install optional Dask and distributed dependencies
+  * **telemetry**: install packages for telemetry reporting
+  * **cluster-plugin**: install packages for managed Dask Gateway clusters
   * **tests**: install test dependencies to run pytest test
+  * **tests-parallel**: install test dependencies to run pytest distributed/parallel tests
   * **linter**: install linter to check code style
   * **typing**: install typing tool and library to check code typing
   * **formatter**: install formatter tool to be check code formatting
   * **security**: install tool to analyse security issue
+  * **visualize**: install packages for visualization purposes
   * **doc**: install library to build the documentation
-  * **complexity**: install tool to analyse cyclomatic complexity
-  * **doc-cov**: install tool to analyse documentation coverage
-  * **cluster-plugin**: install packages for managed Dask Gateway clusters
+  * **complexity**: install packages to check code complexity
+  * **doc-cov**: install packages to check documentation coverage
+  * **doc-check**: install packages to check documentation sources
   * **dev**: install all optional tags listed above
 
 
   You can combine several tags, as in the example below:
 
-  .. code-block:: bash
+  .. tab:: uv
 
-     $ pip install eopf[doc,notebook] --extra-index-url --no-cache-dir
+      .. code-block:: bash
+
+         $ uv sync --extra doc --extra notebook
+
+
+  .. tab:: pip
+
+      .. code-block:: bash
+
+         $ pip install eopf[doc,notebook] --extra-index-url --no-cache-dir
 
 
   |br| You can find all the other tags in the ``pyproject.toml`` file (at the root folder of eopf-cpm).
@@ -306,9 +370,17 @@ Uninstall
 
 To uninstall, type the following:
 
-.. code-block:: bash
+.. tab:: uv
 
-    $ pip uninstall eopf
+    .. code-block:: bash
+
+        $ uv pip uninstall eopf
+
+.. tab:: pip
+
+    .. code-block:: bash
+
+        $ pip uninstall eopf
 
 
 Update version
@@ -316,9 +388,17 @@ Update version
 
 To update eopf-cpm, type the following:
 
-.. code-block:: bash
+.. tab:: uv
 
-   $ pip install -U eopf
+    .. code-block:: bash
+
+        $ uv sync --upgrade-package eopf
+
+.. tab:: pip
+
+    .. code-block:: bash
+
+        $ pip install -U eopf
 
 
 Dependencies management

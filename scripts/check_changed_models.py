@@ -102,7 +102,7 @@ def check_models_validity(
         )
 
         if not eoProduct.cpm.is_valid(validation_mode=ValidationMode.MODEL)[0]:
-            invalid_models.add(product_type)
+            invalid_models.add(product_type + " : " + str(test_product))
 
     if invalid_models:
         raise InvalidProductError(

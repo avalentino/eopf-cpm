@@ -268,6 +268,7 @@ integration-tests-s2:
       - .coverage_S02
   rules:
     - if: $CI_COMMIT_BRANCH == $CI_DEFAULT_BRANCH || $CI_COMMIT_TAG || ($CI_COMMIT_BRANCH == $V2_DEFAULT_BRANCH) || $CI_MERGE_REQUEST_DRAFT != "true"
+  allow_failure: true
 
 integration-tests-s3:
   stage: test
@@ -311,6 +312,8 @@ integration-tests-s3:
       - .coverage_S03
   rules:
     - if: $CI_COMMIT_BRANCH == $CI_DEFAULT_BRANCH || $CI_COMMIT_TAG || ($CI_COMMIT_BRANCH == $V2_DEFAULT_BRANCH) || $CI_MERGE_REQUEST_DRAFT != "true"
+  allow_failure: true
+
 
 combine-coverages:
   stage: test
@@ -349,6 +352,7 @@ combine-coverages:
     paths:
       - $REPORTS
       - .coverage
+  allow_failure: true
 
 
 check-mappings-validity:

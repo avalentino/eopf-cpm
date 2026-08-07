@@ -115,8 +115,10 @@ h11==0.16.0
     # via
     #   httpcore
     #   uvicorn
-h2==4.4.0
-    # via httpx
+h2==4.4.1
+    # via
+    #   eopf
+    #   httpx
 h5py==3.16.0
     # via eopf
 hpack==4.2.0

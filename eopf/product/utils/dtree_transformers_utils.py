@@ -73,6 +73,10 @@ def transformation_astype_datetime64(da_in: DataArray | Dataset, parameter: str)
     if not isinstance(da_in, DataArray):
         return da_in
 
+    if len(da_in.data) == 0:
+        # when there is no data, there is no point in appyling astype
+        return da_in
+
     if isinstance(da_in.data[0], np.datetime64):
         # in some cases, the data might have been already converted to datetime64 by the reader
         return da_in

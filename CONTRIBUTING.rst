@@ -147,6 +147,7 @@ The CI/CD executes a list of tools to ensure that the code is clean. If the CI c
 
 See https://sde.pages.eopf.copernicus.eu/sde/main/user-manual/integration-testing.html
 
+Please keep your merge request in draft until it is fully implemented and ready for review. Integration tests are only triggered when a merge request is marked as ready. Since these tests are resource-intensive, we should avoid running multiple test pipelines in parallel.
 
 Testing
 ========

@@ -24,6 +24,7 @@ dependencies = [
     "starlette >=1.3.0", # deps-sec CVE-2026-54282
     "deepdiff >=8.6.1", # deps-sec
     "msgpack >=1.2.1", # deps-sec GHSA-6v7p-g79w-8964
+    "h2 >=4.4.1", # deps-sec CVE-2026-7155
     "setuptools >=78.1.1",
     "python-dotenv >=1, <2",
     "pydantic >=2, <3",

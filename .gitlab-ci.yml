@@ -139,6 +139,7 @@ unit-tests:
       -m unit
       --durations=0
       --error-for-skips
+    - mv .coverage .coverage_ut
   artifacts:
     expire_in: 1h
     reports:
@@ -149,7 +150,7 @@ unit-tests:
         - $REPORTS/TEST-*.xml
     paths:
       - $REPORTS
-      - .coverage
+      - .coverage_ut
 
 unit-tests-gateway:
   stage: test
@@ -181,87 +182,191 @@ unit-tests-gateway:
 
 integration-tests-s1:
   stage: test
-  only:
-    - schedules
   before_script:
     - pip install uv
-    - uv pip install l0 --index-url https://eopf:"${ASGARD_TOKEN}"@gitlab.eopf.copernicus.eu/api/v4/projects/102/packages/pypi/simple
+    - uv sync
+    - uv pip install s3cmd
+    - >-
+      uv run s3cmd sync --access_key=$S3_COMMON_READONLY_ACCESS_KEY
+      --secret_key=$S3_COMMON_READONLY_SECRET_KEY
+      --host "s3.sbg.perf.cloud.ovh.net"
+      --host-bucket="s3.sbg.perf.cloud.ovh.net/%(bucket)s"
+      --signature-v2
+      "s3://dpr-common/cpm-test-data/ci_test_data/s01/" /data/cache-ci/ci_test_data/s01/
   needs:
     - unit-tests
   dependencies:
     - unit-tests
   script:
-    #- >-
-    #  uv run --extra tests --extra notebook --frozen --link-mode=copy
-    #  python tests/data_retrieval.py S1
     - >-
       uv run --extra tests-parallel --extra notebook --frozen --link-mode=copy
       python -m pytest
       --cov=${SOURCES}
-      --cov-report=term-missing
-      --cov-append
+      --junit-xml=${REPORTS}/TEST-pytests_S01.xml
+      --cov-report=xml:${REPORTS}/coverage_S01.xml
       --s3
-      --ci
-      -v tests/integration/test_load_eop.py
+      -v tests/it/test_load_eop.py
       -m "integration and S01"
-      --integration
       --error-for-skips
   coverage: '/(?i)total.*? (100(?:\.0+)?\%|[1-9]?\d(?:\.\d+)?\%)$/'
+  artifacts:
+    expire_in: 1h
+    reports:
+      coverage_report:
+        coverage_format: cobertura
+        path: $REPORTS/coverage_S01.xml
+      junit:
+        - $REPORTS/TEST-*.xml
+    paths:
+      - $REPORTS
+      - .coverage_S01
+  rules:
+    - if: $CI_COMMIT_BRANCH == $CI_DEFAULT_BRANCH || $CI_COMMIT_TAG || ($CI_COMMIT_BRANCH == $V2_DEFAULT_BRANCH) || $CI_MERGE_REQUEST_DRAFT != "true"
+  allow_failure: true
+
 
 integration-tests-s2:
   stage: test
-  only:
-    - schedules
   before_script:
     - pip install uv
-    - uv pip install l0 --index-url https://eopf:"${ASGARD_TOKEN}"@gitlab.eopf.copernicus.eu/api/v4/projects/102/packages/pypi/simple
+    - uv sync
+    - uv pip install s3cmd
+    - >-
+      uv run s3cmd sync --access_key=$S3_COMMON_READONLY_ACCESS_KEY
+      --secret_key=$S3_COMMON_READONLY_SECRET_KEY
+      --host "s3.sbg.perf.cloud.ovh.net"
+      --host-bucket="s3.sbg.perf.cloud.ovh.net/%(bucket)s"
+      --signature-v2
+      "s3://dpr-common/cpm-test-data/ci_test_data/s02/" /data/cache-ci/ci_test_data/s02/
   needs:
     - unit-tests
   dependencies:
     - unit-tests
   script:
-    #- >-
-    #  uv run --extra tests --extra notebook --frozen --link-mode=copy
-    #  python tests/data_retrieval.py S2
     - >-
       uv run --extra tests-parallel --extra notebook --frozen --link-mode=copy
       python -m pytest
       --cov=${SOURCES}
-      --cov-report=term-missing
-      --cov-append
+      --junit-xml=${REPORTS}/TEST-pytests_S02.xml
+      --cov-report=xml:${REPORTS}/coverage_S02.xml
       --s3
-      --ci
-      -v tests/integration/test_load_eop.py
+      -v tests/it/test_load_eop.py
       -m "integration and S02"
       --error-for-skips
+    - mv .coverage .coverage_S02  # to not overwrite the .coverage produced by unit tests
   coverage: '/(?i)total.*? (100(?:\.0+)?\%|[1-9]?\d(?:\.\d+)?\%)$/'
+  artifacts:
+    expire_in: 1h
+    reports:
+      coverage_report:
+        coverage_format: cobertura
+        path: $REPORTS/coverage_S02.xml
+      junit:
+        - $REPORTS/TEST-*.xml
+    paths:
+      - $REPORTS
+      - .coverage_S02
+  rules:
+    - if: $CI_COMMIT_BRANCH == $CI_DEFAULT_BRANCH || $CI_COMMIT_TAG || ($CI_COMMIT_BRANCH == $V2_DEFAULT_BRANCH) || $CI_MERGE_REQUEST_DRAFT != "true"
+  allow_failure: true
 
 integration-tests-s3:
   stage: test
-  only:
-    - schedules
   before_script:
     - pip install uv
+    - uv sync
+    - uv pip install s3cmd
+    - >-
+      uv run s3cmd sync --access_key=$S3_COMMON_READONLY_ACCESS_KEY
+      --secret_key=$S3_COMMON_READONLY_SECRET_KEY
+      --host "s3.sbg.perf.cloud.ovh.net"
+      --host-bucket="s3.sbg.perf.cloud.ovh.net/%(bucket)s"
+      --signature-v2
+      "s3://dpr-common/cpm-test-data/ci_test_data/s03/" /data/cache-ci/ci_test_data/s03/
   needs:
     - unit-tests
   dependencies:
     - unit-tests
   script:
-    #- >-
-    #  uv run --extra tests --extra notebook --frozen --link-mode=copy
-    #  python tests/data_retrieval.py S3
     - >-
       uv run --extra tests-parallel --extra notebook --frozen --link-mode=copy
       python -m pytest
       --cov=${SOURCES}
-      --cov-report=term-missing
-      --cov-append
+      --junit-xml=${REPORTS}/TEST-pytests_S03.xml
+      --cov-report=xml:${REPORTS}/coverage_S03.xml
       --s3
-      --ci
-      -v tests/integration/test_load_eop.py
+      -v tests/it/test_load_eop.py
       -m "integration and S03"
       --error-for-skips
   coverage: '/(?i)total.*? (100(?:\.0+)?\%|[1-9]?\d(?:\.\d+)?\%)$/'
+  artifacts:
+    expire_in: 1h
+    reports:
+      coverage_report:
+        coverage_format: cobertura
+        path: $REPORTS/coverage_S03.xml
+      junit:
+        - $REPORTS/TEST-*.xml
+    paths:
+      - $REPORTS
+      - .coverage_S03
+  rules:
+    - if: $CI_COMMIT_BRANCH == $CI_DEFAULT_BRANCH || $CI_COMMIT_TAG || ($CI_COMMIT_BRANCH == $V2_DEFAULT_BRANCH) || $CI_MERGE_REQUEST_DRAFT != "true"
+  allow_failure: true
+
+
+combine-coverages:
+  stage: test
+  needs:
+    - unit-tests
+    - integration-tests-s1
+    - integration-tests-s2
+    - integration-tests-s3
+  dependencies:
+    - unit-tests
+    - integration-tests-s1
+    - integration-tests-s2
+    - integration-tests-s3
+  before_script:
+    - pip install uv
+  script:
+    - mkdir -p ${REPORTS}
+    - >-
+      uv run --extra tests --frozen --link-mode=copy
+      python -m coverage combine .coverage_ut .coverage_S01 .coverage_S02 .coverage_S03
+    - >-
+      uv run --extra tests --frozen --link-mode=copy
+      python -m coverage xml -o ${REPORTS}/coverage.xml
+    - >-
+      uv run --extra tests --frozen --link-mode=copy
+      python -m coverage report
+  coverage: '/(?i)total.*? (100(?:\.0+)?\%|[1-9]?\d(?:\.\d+)?\%)$/'
+  artifacts:
+    expire_in: 1h
+    reports:
+      coverage_report:
+        coverage_format: cobertura
+        path: $REPORTS/coverage.xml
+      junit:
+        - $REPORTS/TEST-*.xml
+    paths:
+      - $REPORTS
+      - .coverage
+  allow_failure: true
+
+
+check-mappings-validity:
+  stage: test
+  before_script:
+    - pip install uv
+    # configure the CPM directory as safe to deal with "dubious ownership" when fetching
+    # https://gitlab.eopf.copernicus.eu/cpm/eopf-cpm/-/jobs/392784#L29
+    - git config --global --add safe.directory /builds/cpm/eopf-cpm
+    # fetch the latest commit from the target branch to diff it
+    - git fetch --depth=1 origin $CI_MERGE_REQUEST_TARGET_BRANCH_NAME
+  script:  # use doc env to get GitPython
+      uv run --extra doc --frozen --link-mode=copy python scripts/check_changed_models.py
+  allow_failure: true
 
 security:
   stage: test
@@ -746,11 +851,11 @@ sonar-job:
   stage: sonarqube-runner
   image: sonarsource/sonar-scanner-cli
   needs:
-    - unit-tests
+    - combine-coverages
     - linter
     - security
   dependencies:
-    - unit-tests
+    - combine-coverages
     - linter
     - security
   variables:
@@ -783,7 +888,7 @@ sonar-job:
       - .scannerwork/report-task.txt
     expire_in: 1 hour
   rules:
-    - if: $CI_COMMIT_BRANCH == $CI_DEFAULT_BRANCH || $CI_COMMIT_TAG  || ($CI_COMMIT_BRANCH == $V2_DEFAULT_BRANCH)
+    - if: $CI_COMMIT_BRANCH == $CI_DEFAULT_BRANCH || $CI_COMMIT_TAG || ($CI_COMMIT_BRANCH == $V2_DEFAULT_BRANCH) || $CI_MERGE_REQUEST_DRAFT != "true"
   allow_failure: true
 
 sonar-quality-gate:
@@ -829,7 +934,7 @@ sonar-quality-gate:
         exit 1
       fi
   rules:
-    - if: $CI_COMMIT_BRANCH == $CI_DEFAULT_BRANCH || $CI_COMMIT_TAG || ($CI_COMMIT_BRANCH == $V2_DEFAULT_BRANCH)
+    - if: $CI_COMMIT_BRANCH == $CI_DEFAULT_BRANCH || $CI_COMMIT_TAG || ($CI_COMMIT_BRANCH == $V2_DEFAULT_BRANCH) || $CI_MERGE_REQUEST_DRAFT != "true"
   allow_failure: true
 
 

@@ -3,25 +3,21 @@
     "processing_version": "1.0.0",
     "model_version": "1.0.0",
     "variables": {
-        "/conditions/echo_sar_ku/orbit/alt_l1a": {
-            "dtype": "float64",
+        "/conditions/echo_sar_ku/acq_stat_l1a": {
+            "dtype": "int8",
             "dims": [
                 "time_l1a"
             ],
             "attrs": {
-                "dtype": {
-                    "required": false,
-                    "dont_look_under": false
-                },
                 "long_name": {
                     "required": false,
                     "dont_look_under": false
                 },
-                "units": {
+                "flag_values": {
                     "required": false,
                     "dont_look_under": false
                 },
-                "short_name": {
+                "flag_meanings": {
                     "required": false,
                     "dont_look_under": false
                 },
@@ -29,7 +25,27 @@
                     "required": false,
                     "dont_look_under": false
                 },
-                "eopf_is_masked": {
+                "short_name": {
+                    "required": false,
+                    "dont_look_under": false
+                },
+                "dtype": {
+                    "required": false,
+                    "dont_look_under": false
+                }
+            }
+        },
+        "/conditions/echo_sar_ku/agc_c_l1a": {
+            "dtype": "int32",
+            "dims": [
+                "time_l1a"
+            ],
+            "attrs": {
+                "long_name": {
+                    "required": false,
+                    "dont_look_under": false
+                },
+                "units": {
                     "required": false,
                     "dont_look_under": false
                 },
@@ -41,51 +57,1425 @@
                     "required": false,
                     "dont_look_under": false
                 },
-                "eopf_target_dtype": {
+                "fill_value": {
                     "required": false,
                     "dont_look_under": false
                 },
-                "eopf_is_scaled": {
+                "short_name": {
                     "required": false,
                     "dont_look_under": false
                 },
-                "dimensions": {
+                "dtype": {
+                    "required": false,
+                    "dont_look_under": false
+                }
+            }
+        },
+        "/conditions/echo_sar_ku/agc_ku_l1a": {
+            "dtype": "int32",
+            "dims": [
+                "time_l1a"
+            ],
+            "attrs": {
+                "long_name": {
                     "required": false,
                     "dont_look_under": false
                 },
-                "coordinates": {
+                "units": {
+                    "required": false,
+                    "dont_look_under": false
+                },
+                "scale_factor": {
+                    "required": false,
+                    "dont_look_under": false
+                },
+                "add_offset": {
+                    "required": false,
+                    "dont_look_under": false
+                },
+                "fill_value": {
+                    "required": false,
+                    "dont_look_under": false
+                },
+                "short_name": {
+                    "required": false,
+                    "dont_look_under": false
+                },
+                "dtype": {
+                    "required": false,
+                    "dont_look_under": false
+                }
+            }
+        },
+        "/conditions/echo_sar_ku/agccode_c_l1a": {
+            "dtype": "int8",
+            "dims": [
+                "time_l1a"
+            ],
+            "attrs": {
+                "long_name": {
+                    "required": false,
+                    "dont_look_under": false
+                },
+                "fill_value": {
+                    "required": false,
+                    "dont_look_under": false
+                },
+                "short_name": {
+                    "required": false,
+                    "dont_look_under": false
+                },
+                "dtype": {
+                    "required": false,
+                    "dont_look_under": false
+                }
+            }
+        },
+        "/conditions/echo_sar_ku/agccode_ku_l1a": {
+            "dtype": "int8",
+            "dims": [
+                "time_l1a"
+            ],
+            "attrs": {
+                "long_name": {
+                    "required": false,
+                    "dont_look_under": false
+                },
+                "units": {
+                    "required": false,
+                    "dont_look_under": false
+                },
+                "fill_value": {
+                    "required": false,
+                    "dont_look_under": false
+                },
+                "short_name": {
+                    "required": false,
+                    "dont_look_under": false
+                },
+                "dtype": {
+                    "required": false,
+                    "dont_look_under": false
+                }
+            }
+        },
+        "/conditions/echo_sar_ku/burst_phase_cor_ku_l1a": {
+            "dtype": "int32",
+            "dims": [
+                "sar_ku_pulse_burst_ind"
+            ],
+            "attrs": {
+                "long_name": {
+                    "required": false,
+                    "dont_look_under": false
+                },
+                "units": {
+                    "required": false,
+                    "dont_look_under": false
+                },
+                "scale_factor": {
+                    "required": false,
+                    "dont_look_under": false
+                },
+                "add_offset": {
+                    "required": false,
+                    "dont_look_under": false
+                },
+                "fill_value": {
+                    "required": false,
+                    "dont_look_under": false
+                },
+                "short_name": {
+                    "required": false,
+                    "dont_look_under": false
+                },
+                "dtype": {
+                    "required": false,
+                    "dont_look_under": false
+                }
+            }
+        },
+        "/conditions/echo_sar_ku/burst_power_cor_ku_l1a": {
+            "dtype": "uint32",
+            "dims": [
+                "sar_ku_pulse_burst_ind"
+            ],
+            "attrs": {
+                "long_name": {
+                    "required": false,
+                    "dont_look_under": false
+                },
+                "units": {
+                    "required": false,
+                    "dont_look_under": false
+                },
+                "scale_factor": {
+                    "required": false,
+                    "dont_look_under": false
+                },
+                "add_offset": {
+                    "required": false,
+                    "dont_look_under": false
+                },
+                "fill_value": {
+                    "required": false,
+                    "dont_look_under": false
+                },
+                "short_name": {
+                    "required": false,
+                    "dont_look_under": false
+                },
+                "dtype": {
+                    "required": false,
+                    "dont_look_under": false
+                }
+            }
+        },
+        "/conditions/echo_sar_ku/cl_gain_l1a": {
+            "dtype": "int8",
+            "dims": [
+                "time_l1a"
+            ],
+            "attrs": {
+                "long_name": {
+                    "required": false,
+                    "dont_look_under": false
+                },
+                "flag_values": {
+                    "required": false,
+                    "dont_look_under": false
+                },
+                "flag_meanings": {
+                    "required": false,
+                    "dont_look_under": false
+                },
+                "fill_value": {
+                    "required": false,
+                    "dont_look_under": false
+                },
+                "short_name": {
+                    "required": false,
+                    "dont_look_under": false
+                },
+                "dtype": {
+                    "required": false,
+                    "dont_look_under": false
+                }
+            }
+        },
+        "/conditions/echo_sar_ku/cog_cor_l1a": {
+            "dtype": "int16",
+            "dims": [
+                "time_l1a"
+            ],
+            "attrs": {
+                "long_name": {
+                    "required": false,
+                    "dont_look_under": false
+                },
+                "units": {
+                    "required": false,
+                    "dont_look_under": false
+                },
+                "scale_factor": {
+                    "required": false,
+                    "dont_look_under": false
+                },
+                "add_offset": {
+                    "required": false,
+                    "dont_look_under": false
+                },
+                "fill_value": {
+                    "required": false,
+                    "dont_look_under": false
+                },
+                "short_name": {
+                    "required": false,
+                    "dont_look_under": false
+                },
+                "dtype": {
+                    "required": false,
+                    "dont_look_under": false
+                }
+            }
+        },
+        "/conditions/echo_sar_ku/cor2_applied_l1a": {
+            "dtype": "int16",
+            "dims": [
+                "time_l1a"
+            ],
+            "attrs": {
+                "long_name": {
+                    "required": false,
+                    "dont_look_under": false
+                },
+                "units": {
+                    "required": false,
+                    "dont_look_under": false
+                },
+                "fill_value": {
+                    "required": false,
+                    "dont_look_under": false
+                },
+                "short_name": {
+                    "required": false,
+                    "dont_look_under": false
+                },
+                "dtype": {
+                    "required": false,
+                    "dont_look_under": false
+                }
+            }
+        },
+        "/conditions/echo_sar_ku/cor2_nav_dem_l1a": {
+            "dtype": "int16",
+            "dims": [
+                "time_l1a"
+            ],
+            "attrs": {
+                "long_name": {
+                    "required": false,
+                    "dont_look_under": false
+                },
+                "units": {
+                    "required": false,
+                    "dont_look_under": false
+                },
+                "fill_value": {
+                    "required": false,
+                    "dont_look_under": false
+                },
+                "short_name": {
+                    "required": false,
+                    "dont_look_under": false
+                },
+                "dtype": {
+                    "required": false,
+                    "dont_look_under": false
+                }
+            }
+        },
+        "/conditions/echo_sar_ku/dem_eeprom_l1a": {
+            "dtype": "int8",
+            "dims": [
+                "time_l1a"
+            ],
+            "attrs": {
+                "long_name": {
+                    "required": false,
+                    "dont_look_under": false
+                },
+                "flag_values": {
+                    "required": false,
+                    "dont_look_under": false
+                },
+                "flag_meanings": {
+                    "required": false,
+                    "dont_look_under": false
+                },
+                "fill_value": {
+                    "required": false,
+                    "dont_look_under": false
+                },
+                "short_name": {
+                    "required": false,
+                    "dont_look_under": false
+                },
+                "dtype": {
+                    "required": false,
+                    "dont_look_under": false
+                }
+            }
+        },
+        "/conditions/echo_sar_ku/dh0_l1a": {
+            "dtype": "int32",
+            "dims": [
+                "time_l1a"
+            ],
+            "attrs": {
+                "long_name": {
+                    "required": false,
+                    "dont_look_under": false
+                },
+                "units": {
+                    "required": false,
+                    "dont_look_under": false
+                },
+                "fill_value": {
+                    "required": false,
+                    "dont_look_under": false
+                },
+                "short_name": {
+                    "required": false,
+                    "dont_look_under": false
+                },
+                "dtype": {
+                    "required": false,
+                    "dont_look_under": false
+                }
+            }
+        },
+        "/conditions/echo_sar_ku/flag_time_status_l1a": {
+            "dtype": "int8",
+            "dims": [
+                "time_l1a"
+            ],
+            "attrs": {
+                "long_name": {
+                    "required": false,
+                    "dont_look_under": false
+                },
+                "flag_values": {
+                    "required": false,
+                    "dont_look_under": false
+                },
+                "flag_meanings": {
+                    "required": false,
+                    "dont_look_under": false
+                },
+                "fill_value": {
+                    "required": false,
+                    "dont_look_under": false
+                },
+                "short_name": {
+                    "required": false,
+                    "dont_look_under": false
+                },
+                "dtype": {
+                    "required": false,
+                    "dont_look_under": false
+                }
+            }
+        },
+        "/conditions/echo_sar_ku/h0_applied_l1a": {
+            "dtype": "uint32",
+            "dims": [
+                "time_l1a"
+            ],
+            "attrs": {
+                "long_name": {
+                    "required": false,
+                    "dont_look_under": false
+                },
+                "units": {
+                    "required": false,
+                    "dont_look_under": false
+                },
+                "fill_value": {
+                    "required": false,
+                    "dont_look_under": false
+                },
+                "short_name": {
+                    "required": false,
+                    "dont_look_under": false
+                },
+                "dtype": {
+                    "required": false,
+                    "dont_look_under": false
+                }
+            }
+        },
+        "/conditions/echo_sar_ku/h0_nav_dem_l1a": {
+            "dtype": "uint32",
+            "dims": [
+                "time_l1a"
+            ],
+            "attrs": {
+                "long_name": {
+                    "required": false,
+                    "dont_look_under": false
+                },
+                "units": {
+                    "required": false,
+                    "dont_look_under": false
+                },
+                "fill_value": {
+                    "required": false,
+                    "dont_look_under": false
+                },
+                "short_name": {
+                    "required": false,
+                    "dont_look_under": false
+                },
+                "dtype": {
+                    "required": false,
+                    "dont_look_under": false
+                }
+            }
+        },
+        "/conditions/echo_sar_ku/int_path_cor_ku_l1a": {
+            "dtype": "int32",
+            "dims": [
+                "time_l1a"
+            ],
+            "attrs": {
+                "long_name": {
+                    "required": false,
+                    "dont_look_under": false
+                },
+                "units": {
+                    "required": false,
+                    "dont_look_under": false
+                },
+                "scale_factor": {
+                    "required": false,
+                    "dont_look_under": false
+                },
+                "add_offset": {
+                    "required": false,
+                    "dont_look_under": false
+                },
+                "fill_value": {
+                    "required": false,
+                    "dont_look_under": false
+                },
+                "short_name": {
+                    "required": false,
+                    "dont_look_under": false
+                },
+                "dtype": {
+                    "required": false,
+                    "dont_look_under": false
+                }
+            }
+        },
+        "/conditions/echo_sar_ku/latitude": {
+            "dtype": "int32",
+            "dims": [
+                "time_l1a"
+            ],
+            "attrs": {
+                "long_name": {
+                    "required": false,
+                    "dont_look_under": false
+                },
+                "units": {
+                    "required": false,
+                    "dont_look_under": false
+                },
+                "scale_factor": {
+                    "required": false,
+                    "dont_look_under": false
+                },
+                "add_offset": {
+                    "required": false,
+                    "dont_look_under": false
+                },
+                "fill_value": {
+                    "required": false,
+                    "dont_look_under": false
+                },
+                "short_name": {
+                    "required": false,
+                    "dont_look_under": false
+                },
+                "dtype": {
+                    "required": false,
+                    "dont_look_under": false
+                }
+            }
+        },
+        "/conditions/echo_sar_ku/longitude": {
+            "dtype": "int32",
+            "dims": [
+                "time_l1a"
+            ],
+            "attrs": {
+                "long_name": {
+                    "required": false,
+                    "dont_look_under": false
+                },
+                "units": {
+                    "required": false,
+                    "dont_look_under": false
+                },
+                "scale_factor": {
+                    "required": false,
+                    "dont_look_under": false
+                },
+                "add_offset": {
+                    "required": false,
+                    "dont_look_under": false
+                },
+                "fill_value": {
+                    "required": false,
+                    "dont_look_under": false
+                },
+                "short_name": {
+                    "required": false,
+                    "dont_look_under": false
+                },
+                "dtype": {
+                    "required": false,
+                    "dont_look_under": false
+                }
+            }
+        },
+        "/conditions/echo_sar_ku/loss_track_l1a": {
+            "dtype": "int8",
+            "dims": [
+                "time_l1a"
+            ],
+            "attrs": {
+                "long_name": {
+                    "required": false,
+                    "dont_look_under": false
+                },
+                "flag_values": {
+                    "required": false,
+                    "dont_look_under": false
+                },
+                "flag_meanings": {
+                    "required": false,
+                    "dont_look_under": false
+                },
+                "fill_value": {
+                    "required": false,
+                    "dont_look_under": false
+                },
+                "short_name": {
+                    "required": false,
+                    "dont_look_under": false
+                },
+                "dtype": {
+                    "required": false,
+                    "dont_look_under": false
+                }
+            }
+        },
+        "/conditions/echo_sar_ku/nav_bul_source_l1a": {
+            "dtype": "int8",
+            "dims": [
+                "time_l1a"
+            ],
+            "attrs": {
+                "long_name": {
+                    "required": false,
+                    "dont_look_under": false
+                },
+                "flag_values": {
+                    "required": false,
+                    "dont_look_under": false
+                },
+                "flag_meanings": {
+                    "required": false,
+                    "dont_look_under": false
+                },
+                "fill_value": {
+                    "required": false,
+                    "dont_look_under": false
+                },
+                "short_name": {
+                    "required": false,
+                    "dont_look_under": false
+                },
+                "dtype": {
+                    "required": false,
+                    "dont_look_under": false
+                }
+            }
+        },
+        "/conditions/echo_sar_ku/nav_bul_status_l1a": {
+            "dtype": "int8",
+            "dims": [
+                "time_l1a"
+            ],
+            "attrs": {
+                "long_name": {
+                    "required": false,
+                    "dont_look_under": false
+                },
+                "flag_values": {
+                    "required": false,
+                    "dont_look_under": false
+                },
+                "flag_meanings": {
+                    "required": false,
+                    "dont_look_under": false
+                },
+                "fill_value": {
+                    "required": false,
+                    "dont_look_under": false
+                },
+                "short_name": {
+                    "required": false,
+                    "dont_look_under": false
+                },
+                "dtype": {
+                    "required": false,
+                    "dont_look_under": false
+                }
+            }
+        },
+        "/conditions/echo_sar_ku/oper_instr_l1a": {
+            "dtype": "int8",
+            "dims": [
+                "time_l1a"
+            ],
+            "attrs": {
+                "long_name": {
+                    "required": false,
+                    "dont_look_under": false
+                },
+                "flag_values": {
+                    "required": false,
+                    "dont_look_under": false
+                },
+                "flag_meanings": {
+                    "required": false,
+                    "dont_look_under": false
+                },
+                "fill_value": {
+                    "required": false,
+                    "dont_look_under": false
+                },
+                "short_name": {
+                    "required": false,
+                    "dont_look_under": false
+                },
+                "dtype": {
+                    "required": false,
+                    "dont_look_under": false
+                }
+            }
+        },
+        "/conditions/echo_sar_ku/sar_mode_l1a": {
+            "dtype": "int8",
+            "dims": [
+                "time_l1a"
+            ],
+            "attrs": {
+                "long_name": {
+                    "required": false,
+                    "dont_look_under": false
+                },
+                "flag_values": {
+                    "required": false,
+                    "dont_look_under": false
+                },
+                "flag_meanings": {
+                    "required": false,
+                    "dont_look_under": false
+                },
+                "fill_value": {
+                    "required": false,
+                    "dont_look_under": false
+                },
+                "short_name": {
+                    "required": false,
+                    "dont_look_under": false
+                },
+                "dtype": {
+                    "required": false,
+                    "dont_look_under": false
+                }
+            }
+        },
+        "/conditions/echo_sar_ku/sig0_cal_c_l1a": {
+            "dtype": "int32",
+            "dims": [
+                "time_l1a"
+            ],
+            "attrs": {
+                "long_name": {
+                    "required": false,
+                    "dont_look_under": false
+                },
+                "units": {
+                    "required": false,
+                    "dont_look_under": false
+                },
+                "scale_factor": {
+                    "required": false,
+                    "dont_look_under": false
+                },
+                "add_offset": {
+                    "required": false,
+                    "dont_look_under": false
+                },
+                "fill_value": {
+                    "required": false,
+                    "dont_look_under": false
+                },
+                "short_name": {
+                    "required": false,
+                    "dont_look_under": false
+                },
+                "dtype": {
+                    "required": false,
+                    "dont_look_under": false
+                }
+            }
+        },
+        "/conditions/echo_sar_ku/sig0_cal_ku_l1a": {
+            "dtype": "int32",
+            "dims": [
+                "time_l1a"
+            ],
+            "attrs": {
+                "long_name": {
+                    "required": false,
+                    "dont_look_under": false
+                },
+                "units": {
+                    "required": false,
+                    "dont_look_under": false
+                },
+                "scale_factor": {
+                    "required": false,
+                    "dont_look_under": false
+                },
+                "add_offset": {
+                    "required": false,
+                    "dont_look_under": false
+                },
+                "fill_value": {
+                    "required": false,
+                    "dont_look_under": false
+                },
+                "short_name": {
+                    "required": false,
+                    "dont_look_under": false
+                },
+                "dtype": {
+                    "required": false,
+                    "dont_look_under": false
+                }
+            }
+        },
+        "/conditions/echo_sar_ku/surf_type_l1a": {
+            "dtype": "int8",
+            "dims": [
+                "time_l1a"
+            ],
+            "attrs": {
+                "long_name": {
+                    "required": false,
+                    "dont_look_under": false
+                },
+                "flag_values": {
+                    "required": false,
+                    "dont_look_under": false
+                },
+                "flag_meanings": {
+                    "required": false,
+                    "dont_look_under": false
+                },
+                "fill_value": {
+                    "required": false,
+                    "dont_look_under": false
+                },
+                "short_name": {
+                    "required": false,
+                    "dont_look_under": false
+                },
+                "dtype": {
+                    "required": false,
+                    "dont_look_under": false
+                }
+            }
+        },
+        "/conditions/echo_sar_ku/uso_cor_l1a": {
+            "dtype": "int32",
+            "dims": [
+                "time_l1a"
+            ],
+            "attrs": {
+                "long_name": {
+                    "required": false,
+                    "dont_look_under": false
+                },
+                "units": {
+                    "required": false,
+                    "dont_look_under": false
+                },
+                "scale_factor": {
+                    "required": false,
+                    "dont_look_under": false
+                },
+                "add_offset": {
+                    "required": false,
+                    "dont_look_under": false
+                },
+                "fill_value": {
+                    "required": false,
+                    "dont_look_under": false
+                },
+                "short_name": {
+                    "required": false,
+                    "dont_look_under": false
+                },
+                "dtype": {
+                    "required": false,
+                    "dont_look_under": false
+                }
+            }
+        },
+        "/conditions/echo_sar_ku/weighting_l1a": {
+            "dtype": "int8",
+            "dims": [
+                "time_l1a"
+            ],
+            "attrs": {
+                "long_name": {
+                    "required": false,
+                    "dont_look_under": false
+                },
+                "flag_values": {
+                    "required": false,
+                    "dont_look_under": false
+                },
+                "flag_meanings": {
+                    "required": false,
+                    "dont_look_under": false
+                },
+                "fill_value": {
+                    "required": false,
+                    "dont_look_under": false
+                },
+                "short_name": {
+                    "required": false,
+                    "dont_look_under": false
+                },
+                "dtype": {
+                    "required": false,
+                    "dont_look_under": false
+                }
+            }
+        },
+        "/measurements/echo_sar_ku/burst_count_cycle_l1a": {
+            "dtype": "int8",
+            "dims": [
+                "time_l1a"
+            ],
+            "attrs": {
+                "long_name": {
+                    "required": false,
+                    "dont_look_under": false
+                },
+                "units": {
+                    "required": false,
+                    "dont_look_under": false
+                },
+                "fill_value": {
+                    "required": false,
+                    "dont_look_under": false
+                },
+                "short_name": {
+                    "required": false,
+                    "dont_look_under": false
+                },
+                "dtype": {
+                    "required": false,
+                    "dont_look_under": false
+                }
+            }
+        },
+        "/measurements/echo_sar_ku/burst_count_prod_l1a": {
+            "dtype": "int32",
+            "dims": [
+                "time_l1a"
+            ],
+            "attrs": {
+                "long_name": {
+                    "required": false,
+                    "dont_look_under": false
+                },
+                "units": {
+                    "required": false,
+                    "dont_look_under": false
+                },
+                "fill_value": {
+                    "required": false,
+                    "dont_look_under": false
+                },
+                "short_name": {
+                    "required": false,
+                    "dont_look_under": false
+                },
+                "dtype": {
+                    "required": false,
+                    "dont_look_under": false
+                }
+            }
+        },
+        "/measurements/echo_sar_ku/gprw_meas_c_l1a": {
+            "dtype": "uint32",
+            "dims": [
+                "echo_sample_ind"
+            ],
+            "attrs": {
+                "long_name": {
+                    "required": false,
+                    "dont_look_under": false
+                },
+                "units": {
+                    "required": false,
+                    "dont_look_under": false
+                },
+                "scale_factor": {
+                    "required": false,
+                    "dont_look_under": false
+                },
+                "add_offset": {
+                    "required": false,
+                    "dont_look_under": false
+                },
+                "fill_value": {
+                    "required": false,
+                    "dont_look_under": false
+                },
+                "short_name": {
+                    "required": false,
+                    "dont_look_under": false
+                },
+                "dtype": {
+                    "required": false,
+                    "dont_look_under": false
+                }
+            }
+        },
+        "/measurements/echo_sar_ku/gprw_meas_ku_l1a": {
+            "dtype": "uint32",
+            "dims": [
+                "echo_sample_ind"
+            ],
+            "attrs": {
+                "long_name": {
+                    "required": false,
+                    "dont_look_under": false
+                },
+                "units": {
+                    "required": false,
+                    "dont_look_under": false
+                },
+                "scale_factor": {
+                    "required": false,
+                    "dont_look_under": false
+                },
+                "add_offset": {
+                    "required": false,
+                    "dont_look_under": false
+                },
+                "fill_value": {
+                    "required": false,
+                    "dont_look_under": false
+                },
+                "short_name": {
+                    "required": false,
+                    "dont_look_under": false
+                },
+                "dtype": {
+                    "required": false,
+                    "dont_look_under": false
+                }
+            }
+        },
+        "/measurements/echo_sar_ku/i_meas_c_l1a": {
+            "dtype": "int8",
+            "dims": [
+                "time_l1a",
+                "sar_c_pulse_burst_ind",
+                "echo_sample_ind"
+            ],
+            "attrs": {
+                "long_name": {
+                    "required": false,
+                    "dont_look_under": false
+                },
+                "units": {
+                    "required": false,
+                    "dont_look_under": false
+                },
+                "fill_value": {
+                    "required": false,
+                    "dont_look_under": false
+                },
+                "short_name": {
+                    "required": false,
+                    "dont_look_under": false
+                },
+                "dtype": {
+                    "required": false,
+                    "dont_look_under": false
+                }
+            }
+        },
+        "/measurements/echo_sar_ku/i_meas_ku_l1a": {
+            "dtype": "int8",
+            "dims": [
+                "time_l1a",
+                "sar_ku_pulse_burst_ind",
+                "echo_sample_ind"
+            ],
+            "attrs": {
+                "long_name": {
+                    "required": false,
+                    "dont_look_under": false
+                },
+                "units": {
+                    "required": false,
+                    "dont_look_under": false
+                },
+                "fill_value": {
+                    "required": false,
+                    "dont_look_under": false
+                },
+                "short_name": {
+                    "required": false,
+                    "dont_look_under": false
+                },
+                "dtype": {
+                    "required": false,
+                    "dont_look_under": false
+                }
+            }
+        },
+        "/measurements/echo_sar_ku/q_meas_c_l1a": {
+            "dtype": "int8",
+            "dims": [
+                "time_l1a",
+                "sar_c_pulse_burst_ind",
+                "echo_sample_ind"
+            ],
+            "attrs": {
+                "long_name": {
+                    "required": false,
+                    "dont_look_under": false
+                },
+                "units": {
+                    "required": false,
+                    "dont_look_under": false
+                },
+                "fill_value": {
+                    "required": false,
+                    "dont_look_under": false
+                },
+                "short_name": {
+                    "required": false,
+                    "dont_look_under": false
+                },
+                "dtype": {
+                    "required": false,
+                    "dont_look_under": false
+                }
+            }
+        },
+        "/measurements/echo_sar_ku/q_meas_ku_l1a": {
+            "dtype": "int8",
+            "dims": [
+                "time_l1a",
+                "sar_ku_pulse_burst_ind",
+                "echo_sample_ind"
+            ],
+            "attrs": {
+                "long_name": {
+                    "required": false,
+                    "dont_look_under": false
+                },
+                "units": {
+                    "required": false,
+                    "dont_look_under": false
+                },
+                "fill_value": {
+                    "required": false,
+                    "dont_look_under": false
+                },
+                "short_name": {
+                    "required": false,
+                    "dont_look_under": false
+                },
+                "dtype": {
+                    "required": false,
+                    "dont_look_under": false
+                }
+            }
+        },
+        "/measurements/echo_sar_ku/range_ku_l1a": {
+            "dtype": "int32",
+            "dims": [
+                "time_l1a"
+            ],
+            "attrs": {
+                "long_name": {
+                    "required": false,
+                    "dont_look_under": false
+                },
+                "units": {
+                    "required": false,
+                    "dont_look_under": false
+                },
+                "scale_factor": {
+                    "required": false,
+                    "dont_look_under": false
+                },
+                "add_offset": {
+                    "required": false,
+                    "dont_look_under": false
+                },
+                "fill_value": {
+                    "required": false,
+                    "dont_look_under": false
+                },
+                "short_name": {
+                    "required": false,
+                    "dont_look_under": false
+                },
+                "dtype": {
+                    "required": false,
+                    "dont_look_under": false
+                }
+            }
+        },
+        "/measurements/echo_sar_ku/scale_factor_c_l1a": {
+            "dtype": "int32",
+            "dims": [
+                "time_l1a"
+            ],
+            "attrs": {
+                "long_name": {
+                    "required": false,
+                    "dont_look_under": false
+                },
+                "units": {
+                    "required": false,
+                    "dont_look_under": false
+                },
+                "scale_factor": {
+                    "required": false,
+                    "dont_look_under": false
+                },
+                "add_offset": {
+                    "required": false,
+                    "dont_look_under": false
+                },
+                "fill_value": {
+                    "required": false,
+                    "dont_look_under": false
+                },
+                "short_name": {
+                    "required": false,
+                    "dont_look_under": false
+                },
+                "dtype": {
+                    "required": false,
+                    "dont_look_under": false
+                }
+            }
+        },
+        "/measurements/echo_sar_ku/scale_factor_ku_l1a": {
+            "dtype": "int32",
+            "dims": [
+                "time_l1a"
+            ],
+            "attrs": {
+                "long_name": {
+                    "required": false,
+                    "dont_look_under": false
+                },
+                "units": {
+                    "required": false,
+                    "dont_look_under": false
+                },
+                "scale_factor": {
+                    "required": false,
+                    "dont_look_under": false
+                },
+                "add_offset": {
+                    "required": false,
+                    "dont_look_under": false
+                },
+                "fill_value": {
+                    "required": false,
+                    "dont_look_under": false
+                },
+                "short_name": {
+                    "required": false,
+                    "dont_look_under": false
+                },
+                "dtype": {
+                    "required": false,
+                    "dont_look_under": false
+                }
+            }
+        },
+        "/measurements/echo_sar_ku/seq_count_l1a": {
+            "dtype": "uint16",
+            "dims": [
+                "time_l1a"
+            ],
+            "attrs": {
+                "long_name": {
+                    "required": false,
+                    "dont_look_under": false
+                },
+                "units": {
+                    "required": false,
+                    "dont_look_under": false
+                },
+                "fill_value": {
+                    "required": false,
+                    "dont_look_under": false
+                },
+                "short_name": {
+                    "required": false,
+                    "dont_look_under": false
+                },
+                "dtype": {
+                    "required": false,
+                    "dont_look_under": false
+                }
+            }
+        },
+        "/measurements/echo_sar_ku/sral_fine_time_l1a": {
+            "dtype": "uint32",
+            "dims": [
+                "time_l1a"
+            ],
+            "attrs": {
+                "long_name": {
+                    "required": false,
+                    "dont_look_under": false
+                },
+                "units": {
+                    "required": false,
+                    "dont_look_under": false
+                },
+                "fill_value": {
+                    "required": false,
+                    "dont_look_under": false
+                },
+                "short_name": {
+                    "required": false,
+                    "dont_look_under": false
+                },
+                "dtype": {
+                    "required": false,
+                    "dont_look_under": false
+                }
+            }
+        },
+        "/measurements/echo_plrm/i2q2_meas_c_l1a": {
+            "dtype": "uint32",
+            "dims": [
+                "time_l1a",
+                "echo_sample_ind"
+            ],
+            "attrs": {
+                "long_name": {
+                    "required": false,
+                    "dont_look_under": false
+                },
+                "units": {
+                    "required": false,
+                    "dont_look_under": false
+                },
+                "scale_factor": {
+                    "required": false,
+                    "dont_look_under": false
+                },
+                "add_offset": {
+                    "required": false,
+                    "dont_look_under": false
+                },
+                "fill_value": {
+                    "required": false,
+                    "dont_look_under": false
+                },
+                "short_name": {
+                    "required": false,
+                    "dont_look_under": false
+                },
+                "dtype": {
+                    "required": false,
+                    "dont_look_under": false
+                }
+            }
+        },
+        "/measurements/echo_plrm/i2q2_meas_ku_l1a": {
+            "dtype": "uint32",
+            "dims": [
+                "time_l1a",
+                "echo_sample_ind"
+            ],
+            "attrs": {
+                "long_name": {
+                    "required": false,
+                    "dont_look_under": false
+                },
+                "units": {
+                    "required": false,
+                    "dont_look_under": false
+                },
+                "scale_factor": {
+                    "required": false,
+                    "dont_look_under": false
+                },
+                "add_offset": {
+                    "required": false,
+                    "dont_look_under": false
+                },
+                "fill_value": {
+                    "required": false,
+                    "dont_look_under": false
+                },
+                "short_name": {
+                    "required": false,
+                    "dont_look_under": false
+                },
+                "dtype": {
+                    "required": false,
+                    "dont_look_under": false
+                }
+            }
+        },
+        "/conditions/echo_sar_ku/orbit/alt_l1a": {
+            "dtype": "int32",
+            "dims": [
+                "time_l1a"
+            ],
+            "attrs": {
+                "long_name": {
+                    "required": false,
+                    "dont_look_under": false
+                },
+                "units": {
+                    "required": false,
+                    "dont_look_under": false
+                },
+                "scale_factor": {
+                    "required": false,
+                    "dont_look_under": false
+                },
+                "add_offset": {
+                    "required": false,
+                    "dont_look_under": false
+                },
+                "fill_value": {
+                    "required": false,
+                    "dont_look_under": false
+                },
+                "short_name": {
+                    "required": false,
+                    "dont_look_under": false
+                },
+                "dtype": {
                     "required": false,
                     "dont_look_under": false
                 }
             }
         },
         "/conditions/echo_sar_ku/orbit/orb_alt_rate_l1a": {
-            "dtype": "float64",
+            "dtype": "int16",
             "dims": [
                 "time_l1a"
             ],
             "attrs": {
-                "dtype": {
-                    "required": false,
-                    "dont_look_under": false
-                },
                 "long_name": {
                     "required": false,
                     "dont_look_under": false
                 },
                 "units": {
-                    "required": false,
-                    "dont_look_under": false
-                },
-                "short_name": {
-                    "required": false,
-                    "dont_look_under": false
-                },
-                "fill_value": {
-                    "required": false,
-                    "dont_look_under": false
-                },
-                "eopf_is_masked": {
                     "required": false,
                     "dont_look_under": false
                 },
@@ -97,19 +1487,15 @@
                     "required": false,
                     "dont_look_under": false
                 },
-                "eopf_target_dtype": {
+                "fill_value": {
                     "required": false,
                     "dont_look_under": false
                 },
-                "eopf_is_scaled": {
+                "short_name": {
                     "required": false,
                     "dont_look_under": false
                 },
-                "dimensions": {
-                    "required": false,
-                    "dont_look_under": false
-                },
-                "coordinates": {
+                "dtype": {
                     "required": false,
                     "dont_look_under": false
                 }
@@ -121,10 +1507,6 @@
                 "time_l1a"
             ],
             "attrs": {
-                "dtype": {
-                    "required": false,
-                    "dont_look_under": false
-                },
                 "long_name": {
                     "required": false,
                     "dont_look_under": false
@@ -133,27 +1515,15 @@
                     "required": false,
                     "dont_look_under": false
                 },
-                "short_name": {
-                    "required": false,
-                    "dont_look_under": false
-                },
                 "fill_value": {
                     "required": false,
                     "dont_look_under": false
                 },
-                "eopf_is_masked": {
+                "short_name": {
                     "required": false,
                     "dont_look_under": false
                 },
-                "dimensions": {
-                    "required": false,
-                    "dont_look_under": false
-                },
-                "coordinates": {
-                    "required": false,
-                    "dont_look_under": false
-                },
-                "eopf_is_scaled": {
+                "dtype": {
                     "required": false,
                     "dont_look_under": false
                 }
@@ -165,10 +1535,6 @@
                 "time_l1a"
             ],
             "attrs": {
-                "dtype": {
-                    "required": false,
-                    "dont_look_under": false
-                },
                 "long_name": {
                     "required": false,
                     "dont_look_under": false
@@ -177,27 +1543,15 @@
                     "required": false,
                     "dont_look_under": false
                 },
-                "short_name": {
-                    "required": false,
-                    "dont_look_under": false
-                },
                 "fill_value": {
                     "required": false,
                     "dont_look_under": false
                 },
-                "eopf_is_masked": {
+                "short_name": {
                     "required": false,
                     "dont_look_under": false
                 },
-                "dimensions": {
-                    "required": false,
-                    "dont_look_under": false
-                },
-                "coordinates": {
-                    "required": false,
-                    "dont_look_under": false
-                },
-                "eopf_is_scaled": {
+                "dtype": {
                     "required": false,
                     "dont_look_under": false
                 }
@@ -209,10 +1563,6 @@
                 "time_l1a"
             ],
             "attrs": {
-                "dtype": {
-                    "required": false,
-                    "dont_look_under": false
-                },
                 "long_name": {
                     "required": false,
                     "dont_look_under": false
@@ -221,27 +1571,15 @@
                     "required": false,
                     "dont_look_under": false
                 },
-                "short_name": {
-                    "required": false,
-                    "dont_look_under": false
-                },
                 "fill_value": {
                     "required": false,
                     "dont_look_under": false
                 },
-                "eopf_is_masked": {
+                "short_name": {
                     "required": false,
                     "dont_look_under": false
                 },
-                "dimensions": {
-                    "required": false,
-                    "dont_look_under": false
-                },
-                "coordinates": {
-                    "required": false,
-                    "dont_look_under": false
-                },
-                "eopf_is_scaled": {
+                "dtype": {
                     "required": false,
                     "dont_look_under": false
                 }
@@ -253,10 +1591,6 @@
                 "time_l1a"
             ],
             "attrs": {
-                "dtype": {
-                    "required": false,
-                    "dont_look_under": false
-                },
                 "long_name": {
                     "required": false,
                     "dont_look_under": false
@@ -265,27 +1599,15 @@
                     "required": false,
                     "dont_look_under": false
                 },
-                "short_name": {
-                    "required": false,
-                    "dont_look_under": false
-                },
                 "fill_value": {
                     "required": false,
                     "dont_look_under": false
                 },
-                "eopf_is_masked": {
+                "short_name": {
                     "required": false,
                     "dont_look_under": false
                 },
-                "dimensions": {
-                    "required": false,
-                    "dont_look_under": false
-                },
-                "coordinates": {
-                    "required": false,
-                    "dont_look_under": false
-                },
-                "eopf_is_scaled": {
+                "dtype": {
                     "required": false,
                     "dont_look_under": false
                 }
@@ -297,10 +1619,6 @@
                 "time_l1a"
             ],
             "attrs": {
-                "dtype": {
-                    "required": false,
-                    "dont_look_under": false
-                },
                 "long_name": {
                     "required": false,
                     "dont_look_under": false
@@ -309,27 +1627,15 @@
                     "required": false,
                     "dont_look_under": false
                 },
-                "short_name": {
-                    "required": false,
-                    "dont_look_under": false
-                },
                 "fill_value": {
                     "required": false,
                     "dont_look_under": false
                 },
-                "eopf_is_masked": {
+                "short_name": {
                     "required": false,
                     "dont_look_under": false
                 },
-                "dimensions": {
-                    "required": false,
-                    "dont_look_under": false
-                },
-                "coordinates": {
-                    "required": false,
-                    "dont_look_under": false
-                },
-                "eopf_is_scaled": {
+                "dtype": {
                     "required": false,
                     "dont_look_under": false
                 }
@@ -341,10 +1647,6 @@
                 "time_l1a"
             ],
             "attrs": {
-                "dtype": {
-                    "required": false,
-                    "dont_look_under": false
-                },
                 "long_name": {
                     "required": false,
                     "dont_look_under": false
@@ -353,59 +1655,31 @@
                     "required": false,
                     "dont_look_under": false
                 },
-                "short_name": {
-                    "required": false,
-                    "dont_look_under": false
-                },
                 "fill_value": {
                     "required": false,
                     "dont_look_under": false
                 },
-                "eopf_is_masked": {
+                "short_name": {
                     "required": false,
                     "dont_look_under": false
                 },
-                "dimensions": {
-                    "required": false,
-                    "dont_look_under": false
-                },
-                "coordinates": {
-                    "required": false,
-                    "dont_look_under": false
-                },
-                "eopf_is_scaled": {
+                "dtype": {
                     "required": false,
                     "dont_look_under": false
                 }
             }
         },
         "/conditions/echo_sar_ku/attitude/pitch_sat_pointing_l1a": {
-            "dtype": "float64",
+            "dtype": "int32",
             "dims": [
                 "time_l1a"
             ],
             "attrs": {
-                "dtype": {
-                    "required": false,
-                    "dont_look_under": false
-                },
                 "long_name": {
                     "required": false,
                     "dont_look_under": false
                 },
                 "units": {
-                    "required": false,
-                    "dont_look_under": false
-                },
-                "short_name": {
-                    "required": false,
-                    "dont_look_under": false
-                },
-                "fill_value": {
-                    "required": false,
-                    "dont_look_under": false
-                },
-                "eopf_is_masked": {
                     "required": false,
                     "dont_look_under": false
                 },
@@ -417,51 +1691,31 @@
                     "required": false,
                     "dont_look_under": false
                 },
-                "eopf_target_dtype": {
+                "fill_value": {
                     "required": false,
                     "dont_look_under": false
                 },
-                "eopf_is_scaled": {
+                "short_name": {
                     "required": false,
                     "dont_look_under": false
                 },
-                "dimensions": {
-                    "required": false,
-                    "dont_look_under": false
-                },
-                "coordinates": {
+                "dtype": {
                     "required": false,
                     "dont_look_under": false
                 }
             }
         },
         "/conditions/echo_sar_ku/attitude/pitch_sral_mispointing_l1a": {
-            "dtype": "float64",
+            "dtype": "int32",
             "dims": [
                 "time_l1a"
             ],
             "attrs": {
-                "dtype": {
-                    "required": false,
-                    "dont_look_under": false
-                },
                 "long_name": {
                     "required": false,
                     "dont_look_under": false
                 },
                 "units": {
-                    "required": false,
-                    "dont_look_under": false
-                },
-                "short_name": {
-                    "required": false,
-                    "dont_look_under": false
-                },
-                "fill_value": {
-                    "required": false,
-                    "dont_look_under": false
-                },
-                "eopf_is_masked": {
                     "required": false,
                     "dont_look_under": false
                 },
@@ -473,51 +1727,31 @@
                     "required": false,
                     "dont_look_under": false
                 },
-                "eopf_target_dtype": {
+                "fill_value": {
                     "required": false,
                     "dont_look_under": false
                 },
-                "eopf_is_scaled": {
+                "short_name": {
                     "required": false,
                     "dont_look_under": false
                 },
-                "dimensions": {
-                    "required": false,
-                    "dont_look_under": false
-                },
-                "coordinates": {
+                "dtype": {
                     "required": false,
                     "dont_look_under": false
                 }
             }
         },
         "/conditions/echo_sar_ku/attitude/roll_sat_pointing_l1a": {
-            "dtype": "float64",
+            "dtype": "int32",
             "dims": [
                 "time_l1a"
             ],
             "attrs": {
-                "dtype": {
-                    "required": false,
-                    "dont_look_under": false
-                },
                 "long_name": {
                     "required": false,
                     "dont_look_under": false
                 },
                 "units": {
-                    "required": false,
-                    "dont_look_under": false
-                },
-                "short_name": {
-                    "required": false,
-                    "dont_look_under": false
-                },
-                "fill_value": {
-                    "required": false,
-                    "dont_look_under": false
-                },
-                "eopf_is_masked": {
                     "required": false,
                     "dont_look_under": false
                 },
@@ -529,51 +1763,31 @@
                     "required": false,
                     "dont_look_under": false
                 },
-                "eopf_target_dtype": {
+                "fill_value": {
                     "required": false,
                     "dont_look_under": false
                 },
-                "eopf_is_scaled": {
+                "short_name": {
                     "required": false,
                     "dont_look_under": false
                 },
-                "dimensions": {
-                    "required": false,
-                    "dont_look_under": false
-                },
-                "coordinates": {
+                "dtype": {
                     "required": false,
                     "dont_look_under": false
                 }
             }
         },
         "/conditions/echo_sar_ku/attitude/roll_sral_mispointing_l1a": {
-            "dtype": "float64",
+            "dtype": "int32",
             "dims": [
                 "time_l1a"
             ],
             "attrs": {
-                "dtype": {
-                    "required": false,
-                    "dont_look_under": false
-                },
                 "long_name": {
                     "required": false,
                     "dont_look_under": false
                 },
                 "units": {
-                    "required": false,
-                    "dont_look_under": false
-                },
-                "short_name": {
-                    "required": false,
-                    "dont_look_under": false
-                },
-                "fill_value": {
-                    "required": false,
-                    "dont_look_under": false
-                },
-                "eopf_is_masked": {
                     "required": false,
                     "dont_look_under": false
                 },
@@ -585,51 +1799,31 @@
                     "required": false,
                     "dont_look_under": false
                 },
-                "eopf_target_dtype": {
+                "fill_value": {
                     "required": false,
                     "dont_look_under": false
                 },
-                "eopf_is_scaled": {
+                "short_name": {
                     "required": false,
                     "dont_look_under": false
                 },
-                "dimensions": {
-                    "required": false,
-                    "dont_look_under": false
-                },
-                "coordinates": {
+                "dtype": {
                     "required": false,
                     "dont_look_under": false
                 }
             }
         },
         "/conditions/echo_sar_ku/attitude/yaw_sat_pointing_l1a": {
-            "dtype": "float64",
+            "dtype": "int32",
             "dims": [
                 "time_l1a"
             ],
             "attrs": {
-                "dtype": {
-                    "required": false,
-                    "dont_look_under": false
-                },
                 "long_name": {
                     "required": false,
                     "dont_look_under": false
                 },
                 "units": {
-                    "required": false,
-                    "dont_look_under": false
-                },
-                "short_name": {
-                    "required": false,
-                    "dont_look_under": false
-                },
-                "fill_value": {
-                    "required": false,
-                    "dont_look_under": false
-                },
-                "eopf_is_masked": {
                     "required": false,
                     "dont_look_under": false
                 },
@@ -641,51 +1835,31 @@
                     "required": false,
                     "dont_look_under": false
                 },
-                "eopf_target_dtype": {
+                "fill_value": {
                     "required": false,
                     "dont_look_under": false
                 },
-                "eopf_is_scaled": {
+                "short_name": {
                     "required": false,
                     "dont_look_under": false
                 },
-                "dimensions": {
-                    "required": false,
-                    "dont_look_under": false
-                },
-                "coordinates": {
+                "dtype": {
                     "required": false,
                     "dont_look_under": false
                 }
             }
         },
         "/conditions/echo_sar_ku/attitude/yaw_sral_mispointing_l1a": {
-            "dtype": "float64",
+            "dtype": "int32",
             "dims": [
                 "time_l1a"
             ],
             "attrs": {
-                "dtype": {
-                    "required": false,
-                    "dont_look_under": false
-                },
                 "long_name": {
                     "required": false,
                     "dont_look_under": false
                 },
                 "units": {
-                    "required": false,
-                    "dont_look_under": false
-                },
-                "short_name": {
-                    "required": false,
-                    "dont_look_under": false
-                },
-                "fill_value": {
-                    "required": false,
-                    "dont_look_under": false
-                },
-                "eopf_is_masked": {
                     "required": false,
                     "dont_look_under": false
                 },
@@ -697,43 +1871,7 @@
                     "required": false,
                     "dont_look_under": false
                 },
-                "eopf_target_dtype": {
-                    "required": false,
-                    "dont_look_under": false
-                },
-                "eopf_is_scaled": {
-                    "required": false,
-                    "dont_look_under": false
-                },
-                "dimensions": {
-                    "required": false,
-                    "dont_look_under": false
-                },
-                "coordinates": {
-                    "required": false,
-                    "dont_look_under": false
-                }
-            }
-        },
-        "/conditions/echo_sar_ku/acq_stat_l1a": {
-            "dtype": "float64",
-            "dims": [
-                "time_l1a"
-            ],
-            "attrs": {
-                "dtype": {
-                    "required": false,
-                    "dont_look_under": false
-                },
-                "long_name": {
-                    "required": false,
-                    "dont_look_under": false
-                },
-                "flag_values": {
-                    "required": false,
-                    "dont_look_under": false
-                },
-                "flag_meanings": {
+                "fill_value": {
                     "required": false,
                     "dont_look_under": false
                 },
@@ -741,2105 +1879,7 @@
                     "required": false,
                     "dont_look_under": false
                 },
-                "fill_value": {
-                    "required": false,
-                    "dont_look_under": false
-                },
-                "eopf_is_masked": {
-                    "required": false,
-                    "dont_look_under": false
-                },
-                "dimensions": {
-                    "required": false,
-                    "dont_look_under": false
-                },
-                "coordinates": {
-                    "required": false,
-                    "dont_look_under": false
-                }
-            }
-        },
-        "/conditions/echo_sar_ku/agc_c_l1a": {
-            "dtype": "float64",
-            "dims": [
-                "time_l1a"
-            ],
-            "attrs": {
                 "dtype": {
-                    "required": false,
-                    "dont_look_under": false
-                },
-                "long_name": {
-                    "required": false,
-                    "dont_look_under": false
-                },
-                "units": {
-                    "required": false,
-                    "dont_look_under": false
-                },
-                "short_name": {
-                    "required": false,
-                    "dont_look_under": false
-                },
-                "fill_value": {
-                    "required": false,
-                    "dont_look_under": false
-                },
-                "eopf_is_masked": {
-                    "required": false,
-                    "dont_look_under": false
-                },
-                "scale_factor": {
-                    "required": false,
-                    "dont_look_under": false
-                },
-                "add_offset": {
-                    "required": false,
-                    "dont_look_under": false
-                },
-                "eopf_target_dtype": {
-                    "required": false,
-                    "dont_look_under": false
-                },
-                "eopf_is_scaled": {
-                    "required": false,
-                    "dont_look_under": false
-                },
-                "dimensions": {
-                    "required": false,
-                    "dont_look_under": false
-                },
-                "coordinates": {
-                    "required": false,
-                    "dont_look_under": false
-                }
-            }
-        },
-        "/conditions/echo_sar_ku/agc_ku_l1a": {
-            "dtype": "float64",
-            "dims": [
-                "time_l1a"
-            ],
-            "attrs": {
-                "dtype": {
-                    "required": false,
-                    "dont_look_under": false
-                },
-                "long_name": {
-                    "required": false,
-                    "dont_look_under": false
-                },
-                "units": {
-                    "required": false,
-                    "dont_look_under": false
-                },
-                "short_name": {
-                    "required": false,
-                    "dont_look_under": false
-                },
-                "fill_value": {
-                    "required": false,
-                    "dont_look_under": false
-                },
-                "eopf_is_masked": {
-                    "required": false,
-                    "dont_look_under": false
-                },
-                "scale_factor": {
-                    "required": false,
-                    "dont_look_under": false
-                },
-                "add_offset": {
-                    "required": false,
-                    "dont_look_under": false
-                },
-                "eopf_target_dtype": {
-                    "required": false,
-                    "dont_look_under": false
-                },
-                "eopf_is_scaled": {
-                    "required": false,
-                    "dont_look_under": false
-                },
-                "dimensions": {
-                    "required": false,
-                    "dont_look_under": false
-                },
-                "coordinates": {
-                    "required": false,
-                    "dont_look_under": false
-                }
-            }
-        },
-        "/conditions/echo_sar_ku/agccode_c_l1a": {
-            "dtype": "float64",
-            "dims": [
-                "time_l1a"
-            ],
-            "attrs": {
-                "dtype": {
-                    "required": false,
-                    "dont_look_under": false
-                },
-                "long_name": {
-                    "required": false,
-                    "dont_look_under": false
-                },
-                "short_name": {
-                    "required": false,
-                    "dont_look_under": false
-                },
-                "fill_value": {
-                    "required": false,
-                    "dont_look_under": false
-                },
-                "eopf_is_masked": {
-                    "required": false,
-                    "dont_look_under": false
-                },
-                "dimensions": {
-                    "required": false,
-                    "dont_look_under": false
-                },
-                "coordinates": {
-                    "required": false,
-                    "dont_look_under": false
-                }
-            }
-        },
-        "/conditions/echo_sar_ku/agccode_ku_l1a": {
-            "dtype": "float64",
-            "dims": [
-                "time_l1a"
-            ],
-            "attrs": {
-                "dtype": {
-                    "required": false,
-                    "dont_look_under": false
-                },
-                "long_name": {
-                    "required": false,
-                    "dont_look_under": false
-                },
-                "units": {
-                    "required": false,
-                    "dont_look_under": false
-                },
-                "short_name": {
-                    "required": false,
-                    "dont_look_under": false
-                },
-                "fill_value": {
-                    "required": false,
-                    "dont_look_under": false
-                },
-                "eopf_is_masked": {
-                    "required": false,
-                    "dont_look_under": false
-                },
-                "dimensions": {
-                    "required": false,
-                    "dont_look_under": false
-                },
-                "coordinates": {
-                    "required": false,
-                    "dont_look_under": false
-                }
-            }
-        },
-        "/conditions/echo_sar_ku/burst_phase_cor_ku_l1a": {
-            "dtype": "float64",
-            "dims": [
-                "sar_ku_pulse_burst_ind"
-            ],
-            "attrs": {
-                "dtype": {
-                    "required": false,
-                    "dont_look_under": false
-                },
-                "long_name": {
-                    "required": false,
-                    "dont_look_under": false
-                },
-                "units": {
-                    "required": false,
-                    "dont_look_under": false
-                },
-                "short_name": {
-                    "required": false,
-                    "dont_look_under": false
-                },
-                "fill_value": {
-                    "required": false,
-                    "dont_look_under": false
-                },
-                "eopf_is_masked": {
-                    "required": false,
-                    "dont_look_under": false
-                },
-                "scale_factor": {
-                    "required": false,
-                    "dont_look_under": false
-                },
-                "add_offset": {
-                    "required": false,
-                    "dont_look_under": false
-                },
-                "eopf_target_dtype": {
-                    "required": false,
-                    "dont_look_under": false
-                },
-                "eopf_is_scaled": {
-                    "required": false,
-                    "dont_look_under": false
-                },
-                "dimensions": {
-                    "required": false,
-                    "dont_look_under": false
-                },
-                "coordinates": {
-                    "required": false,
-                    "dont_look_under": false
-                }
-            }
-        },
-        "/conditions/echo_sar_ku/burst_power_cor_ku_l1a": {
-            "dtype": "float64",
-            "dims": [
-                "sar_ku_pulse_burst_ind"
-            ],
-            "attrs": {
-                "dtype": {
-                    "required": false,
-                    "dont_look_under": false
-                },
-                "long_name": {
-                    "required": false,
-                    "dont_look_under": false
-                },
-                "units": {
-                    "required": false,
-                    "dont_look_under": false
-                },
-                "short_name": {
-                    "required": false,
-                    "dont_look_under": false
-                },
-                "fill_value": {
-                    "required": false,
-                    "dont_look_under": false
-                },
-                "eopf_is_masked": {
-                    "required": false,
-                    "dont_look_under": false
-                },
-                "scale_factor": {
-                    "required": false,
-                    "dont_look_under": false
-                },
-                "add_offset": {
-                    "required": false,
-                    "dont_look_under": false
-                },
-                "eopf_target_dtype": {
-                    "required": false,
-                    "dont_look_under": false
-                },
-                "eopf_is_scaled": {
-                    "required": false,
-                    "dont_look_under": false
-                },
-                "dimensions": {
-                    "required": false,
-                    "dont_look_under": false
-                },
-                "coordinates": {
-                    "required": false,
-                    "dont_look_under": false
-                }
-            }
-        },
-        "/conditions/echo_sar_ku/cl_gain_l1a": {
-            "dtype": "float64",
-            "dims": [
-                "time_l1a"
-            ],
-            "attrs": {
-                "dtype": {
-                    "required": false,
-                    "dont_look_under": false
-                },
-                "long_name": {
-                    "required": false,
-                    "dont_look_under": false
-                },
-                "flag_values": {
-                    "required": false,
-                    "dont_look_under": false
-                },
-                "flag_meanings": {
-                    "required": false,
-                    "dont_look_under": false
-                },
-                "short_name": {
-                    "required": false,
-                    "dont_look_under": false
-                },
-                "fill_value": {
-                    "required": false,
-                    "dont_look_under": false
-                },
-                "eopf_is_masked": {
-                    "required": false,
-                    "dont_look_under": false
-                },
-                "dimensions": {
-                    "required": false,
-                    "dont_look_under": false
-                },
-                "coordinates": {
-                    "required": false,
-                    "dont_look_under": false
-                }
-            }
-        },
-        "/conditions/echo_sar_ku/cog_cor_l1a": {
-            "dtype": "float64",
-            "dims": [
-                "time_l1a"
-            ],
-            "attrs": {
-                "dtype": {
-                    "required": false,
-                    "dont_look_under": false
-                },
-                "long_name": {
-                    "required": false,
-                    "dont_look_under": false
-                },
-                "units": {
-                    "required": false,
-                    "dont_look_under": false
-                },
-                "short_name": {
-                    "required": false,
-                    "dont_look_under": false
-                },
-                "fill_value": {
-                    "required": false,
-                    "dont_look_under": false
-                },
-                "eopf_is_masked": {
-                    "required": false,
-                    "dont_look_under": false
-                },
-                "scale_factor": {
-                    "required": false,
-                    "dont_look_under": false
-                },
-                "add_offset": {
-                    "required": false,
-                    "dont_look_under": false
-                },
-                "eopf_target_dtype": {
-                    "required": false,
-                    "dont_look_under": false
-                },
-                "eopf_is_scaled": {
-                    "required": false,
-                    "dont_look_under": false
-                },
-                "dimensions": {
-                    "required": false,
-                    "dont_look_under": false
-                },
-                "coordinates": {
-                    "required": false,
-                    "dont_look_under": false
-                }
-            }
-        },
-        "/conditions/echo_sar_ku/cor2_applied_l1a": {
-            "dtype": "float64",
-            "dims": [
-                "time_l1a"
-            ],
-            "attrs": {
-                "dtype": {
-                    "required": false,
-                    "dont_look_under": false
-                },
-                "long_name": {
-                    "required": false,
-                    "dont_look_under": false
-                },
-                "units": {
-                    "required": false,
-                    "dont_look_under": false
-                },
-                "short_name": {
-                    "required": false,
-                    "dont_look_under": false
-                },
-                "fill_value": {
-                    "required": false,
-                    "dont_look_under": false
-                },
-                "eopf_is_masked": {
-                    "required": false,
-                    "dont_look_under": false
-                },
-                "dimensions": {
-                    "required": false,
-                    "dont_look_under": false
-                },
-                "coordinates": {
-                    "required": false,
-                    "dont_look_under": false
-                }
-            }
-        },
-        "/conditions/echo_sar_ku/cor2_nav_dem_l1a": {
-            "dtype": "float64",
-            "dims": [
-                "time_l1a"
-            ],
-            "attrs": {
-                "dtype": {
-                    "required": false,
-                    "dont_look_under": false
-                },
-                "long_name": {
-                    "required": false,
-                    "dont_look_under": false
-                },
-                "units": {
-                    "required": false,
-                    "dont_look_under": false
-                },
-                "short_name": {
-                    "required": false,
-                    "dont_look_under": false
-                },
-                "fill_value": {
-                    "required": false,
-                    "dont_look_under": false
-                },
-                "eopf_is_masked": {
-                    "required": false,
-                    "dont_look_under": false
-                },
-                "dimensions": {
-                    "required": false,
-                    "dont_look_under": false
-                },
-                "coordinates": {
-                    "required": false,
-                    "dont_look_under": false
-                }
-            }
-        },
-        "/conditions/echo_sar_ku/dem_eeprom_l1a": {
-            "dtype": "float64",
-            "dims": [
-                "time_l1a"
-            ],
-            "attrs": {
-                "dtype": {
-                    "required": false,
-                    "dont_look_under": false
-                },
-                "long_name": {
-                    "required": false,
-                    "dont_look_under": false
-                },
-                "flag_values": {
-                    "required": false,
-                    "dont_look_under": false
-                },
-                "flag_meanings": {
-                    "required": false,
-                    "dont_look_under": false
-                },
-                "short_name": {
-                    "required": false,
-                    "dont_look_under": false
-                },
-                "fill_value": {
-                    "required": false,
-                    "dont_look_under": false
-                },
-                "eopf_is_masked": {
-                    "required": false,
-                    "dont_look_under": false
-                },
-                "dimensions": {
-                    "required": false,
-                    "dont_look_under": false
-                },
-                "coordinates": {
-                    "required": false,
-                    "dont_look_under": false
-                }
-            }
-        },
-        "/conditions/echo_sar_ku/dh0_l1a": {
-            "dtype": "float64",
-            "dims": [
-                "time_l1a"
-            ],
-            "attrs": {
-                "dtype": {
-                    "required": false,
-                    "dont_look_under": false
-                },
-                "long_name": {
-                    "required": false,
-                    "dont_look_under": false
-                },
-                "units": {
-                    "required": false,
-                    "dont_look_under": false
-                },
-                "short_name": {
-                    "required": false,
-                    "dont_look_under": false
-                },
-                "fill_value": {
-                    "required": false,
-                    "dont_look_under": false
-                },
-                "eopf_is_masked": {
-                    "required": false,
-                    "dont_look_under": false
-                },
-                "dimensions": {
-                    "required": false,
-                    "dont_look_under": false
-                },
-                "coordinates": {
-                    "required": false,
-                    "dont_look_under": false
-                }
-            }
-        },
-        "/conditions/echo_sar_ku/flag_time_status_l1a": {
-            "dtype": "float64",
-            "dims": [
-                "time_l1a"
-            ],
-            "attrs": {
-                "dtype": {
-                    "required": false,
-                    "dont_look_under": false
-                },
-                "long_name": {
-                    "required": false,
-                    "dont_look_under": false
-                },
-                "flag_values": {
-                    "required": false,
-                    "dont_look_under": false
-                },
-                "flag_meanings": {
-                    "required": false,
-                    "dont_look_under": false
-                },
-                "short_name": {
-                    "required": false,
-                    "dont_look_under": false
-                },
-                "fill_value": {
-                    "required": false,
-                    "dont_look_under": false
-                },
-                "eopf_is_masked": {
-                    "required": false,
-                    "dont_look_under": false
-                },
-                "dimensions": {
-                    "required": false,
-                    "dont_look_under": false
-                },
-                "coordinates": {
-                    "required": false,
-                    "dont_look_under": false
-                }
-            }
-        },
-        "/conditions/echo_sar_ku/h0_applied_l1a": {
-            "dtype": "float64",
-            "dims": [
-                "time_l1a"
-            ],
-            "attrs": {
-                "dtype": {
-                    "required": false,
-                    "dont_look_under": false
-                },
-                "long_name": {
-                    "required": false,
-                    "dont_look_under": false
-                },
-                "units": {
-                    "required": false,
-                    "dont_look_under": false
-                },
-                "short_name": {
-                    "required": false,
-                    "dont_look_under": false
-                },
-                "fill_value": {
-                    "required": false,
-                    "dont_look_under": false
-                },
-                "eopf_is_masked": {
-                    "required": false,
-                    "dont_look_under": false
-                },
-                "dimensions": {
-                    "required": false,
-                    "dont_look_under": false
-                },
-                "coordinates": {
-                    "required": false,
-                    "dont_look_under": false
-                }
-            }
-        },
-        "/conditions/echo_sar_ku/h0_nav_dem_l1a": {
-            "dtype": "float64",
-            "dims": [
-                "time_l1a"
-            ],
-            "attrs": {
-                "dtype": {
-                    "required": false,
-                    "dont_look_under": false
-                },
-                "long_name": {
-                    "required": false,
-                    "dont_look_under": false
-                },
-                "units": {
-                    "required": false,
-                    "dont_look_under": false
-                },
-                "short_name": {
-                    "required": false,
-                    "dont_look_under": false
-                },
-                "fill_value": {
-                    "required": false,
-                    "dont_look_under": false
-                },
-                "eopf_is_masked": {
-                    "required": false,
-                    "dont_look_under": false
-                },
-                "dimensions": {
-                    "required": false,
-                    "dont_look_under": false
-                },
-                "coordinates": {
-                    "required": false,
-                    "dont_look_under": false
-                }
-            }
-        },
-        "/conditions/echo_sar_ku/int_path_cor_ku_l1a": {
-            "dtype": "float64",
-            "dims": [
-                "time_l1a"
-            ],
-            "attrs": {
-                "dtype": {
-                    "required": false,
-                    "dont_look_under": false
-                },
-                "long_name": {
-                    "required": false,
-                    "dont_look_under": false
-                },
-                "units": {
-                    "required": false,
-                    "dont_look_under": false
-                },
-                "short_name": {
-                    "required": false,
-                    "dont_look_under": false
-                },
-                "fill_value": {
-                    "required": false,
-                    "dont_look_under": false
-                },
-                "eopf_is_masked": {
-                    "required": false,
-                    "dont_look_under": false
-                },
-                "scale_factor": {
-                    "required": false,
-                    "dont_look_under": false
-                },
-                "add_offset": {
-                    "required": false,
-                    "dont_look_under": false
-                },
-                "eopf_target_dtype": {
-                    "required": false,
-                    "dont_look_under": false
-                },
-                "eopf_is_scaled": {
-                    "required": false,
-                    "dont_look_under": false
-                },
-                "dimensions": {
-                    "required": false,
-                    "dont_look_under": false
-                },
-                "coordinates": {
-                    "required": false,
-                    "dont_look_under": false
-                }
-            }
-        },
-        "/conditions/echo_sar_ku/latitude": {
-            "dtype": "float64",
-            "dims": [
-                "time_l1a"
-            ],
-            "attrs": {
-                "dtype": {
-                    "required": false,
-                    "dont_look_under": false
-                },
-                "long_name": {
-                    "required": false,
-                    "dont_look_under": false
-                },
-                "units": {
-                    "required": false,
-                    "dont_look_under": false
-                },
-                "short_name": {
-                    "required": false,
-                    "dont_look_under": false
-                },
-                "fill_value": {
-                    "required": false,
-                    "dont_look_under": false
-                },
-                "eopf_is_masked": {
-                    "required": false,
-                    "dont_look_under": false
-                },
-                "scale_factor": {
-                    "required": false,
-                    "dont_look_under": false
-                },
-                "add_offset": {
-                    "required": false,
-                    "dont_look_under": false
-                },
-                "eopf_target_dtype": {
-                    "required": false,
-                    "dont_look_under": false
-                },
-                "eopf_is_scaled": {
-                    "required": false,
-                    "dont_look_under": false
-                },
-                "dimensions": {
-                    "required": false,
-                    "dont_look_under": false
-                },
-                "coordinates": {
-                    "required": false,
-                    "dont_look_under": false
-                }
-            }
-        },
-        "/conditions/echo_sar_ku/longitude": {
-            "dtype": "float64",
-            "dims": [
-                "time_l1a"
-            ],
-            "attrs": {
-                "dtype": {
-                    "required": false,
-                    "dont_look_under": false
-                },
-                "long_name": {
-                    "required": false,
-                    "dont_look_under": false
-                },
-                "units": {
-                    "required": false,
-                    "dont_look_under": false
-                },
-                "short_name": {
-                    "required": false,
-                    "dont_look_under": false
-                },
-                "fill_value": {
-                    "required": false,
-                    "dont_look_under": false
-                },
-                "eopf_is_masked": {
-                    "required": false,
-                    "dont_look_under": false
-                },
-                "scale_factor": {
-                    "required": false,
-                    "dont_look_under": false
-                },
-                "add_offset": {
-                    "required": false,
-                    "dont_look_under": false
-                },
-                "eopf_target_dtype": {
-                    "required": false,
-                    "dont_look_under": false
-                },
-                "eopf_is_scaled": {
-                    "required": false,
-                    "dont_look_under": false
-                },
-                "dimensions": {
-                    "required": false,
-                    "dont_look_under": false
-                },
-                "coordinates": {
-                    "required": false,
-                    "dont_look_under": false
-                }
-            }
-        },
-        "/conditions/echo_sar_ku/loss_track_l1a": {
-            "dtype": "float64",
-            "dims": [
-                "time_l1a"
-            ],
-            "attrs": {
-                "dtype": {
-                    "required": false,
-                    "dont_look_under": false
-                },
-                "long_name": {
-                    "required": false,
-                    "dont_look_under": false
-                },
-                "flag_values": {
-                    "required": false,
-                    "dont_look_under": false
-                },
-                "flag_meanings": {
-                    "required": false,
-                    "dont_look_under": false
-                },
-                "short_name": {
-                    "required": false,
-                    "dont_look_under": false
-                },
-                "fill_value": {
-                    "required": false,
-                    "dont_look_under": false
-                },
-                "eopf_is_masked": {
-                    "required": false,
-                    "dont_look_under": false
-                },
-                "dimensions": {
-                    "required": false,
-                    "dont_look_under": false
-                },
-                "coordinates": {
-                    "required": false,
-                    "dont_look_under": false
-                }
-            }
-        },
-        "/conditions/echo_sar_ku/nav_bul_source_l1a": {
-            "dtype": "float64",
-            "dims": [
-                "time_l1a"
-            ],
-            "attrs": {
-                "dtype": {
-                    "required": false,
-                    "dont_look_under": false
-                },
-                "long_name": {
-                    "required": false,
-                    "dont_look_under": false
-                },
-                "flag_values": {
-                    "required": false,
-                    "dont_look_under": false
-                },
-                "flag_meanings": {
-                    "required": false,
-                    "dont_look_under": false
-                },
-                "short_name": {
-                    "required": false,
-                    "dont_look_under": false
-                },
-                "fill_value": {
-                    "required": false,
-                    "dont_look_under": false
-                },
-                "eopf_is_masked": {
-                    "required": false,
-                    "dont_look_under": false
-                },
-                "dimensions": {
-                    "required": false,
-                    "dont_look_under": false
-                },
-                "coordinates": {
-                    "required": false,
-                    "dont_look_under": false
-                }
-            }
-        },
-        "/conditions/echo_sar_ku/nav_bul_status_l1a": {
-            "dtype": "float64",
-            "dims": [
-                "time_l1a"
-            ],
-            "attrs": {
-                "dtype": {
-                    "required": false,
-                    "dont_look_under": false
-                },
-                "long_name": {
-                    "required": false,
-                    "dont_look_under": false
-                },
-                "flag_values": {
-                    "required": false,
-                    "dont_look_under": false
-                },
-                "flag_meanings": {
-                    "required": false,
-                    "dont_look_under": false
-                },
-                "short_name": {
-                    "required": false,
-                    "dont_look_under": false
-                },
-                "fill_value": {
-                    "required": false,
-                    "dont_look_under": false
-                },
-                "eopf_is_masked": {
-                    "required": false,
-                    "dont_look_under": false
-                },
-                "dimensions": {
-                    "required": false,
-                    "dont_look_under": false
-                },
-                "coordinates": {
-                    "required": false,
-                    "dont_look_under": false
-                }
-            }
-        },
-        "/conditions/echo_sar_ku/oper_instr_l1a": {
-            "dtype": "float64",
-            "dims": [
-                "time_l1a"
-            ],
-            "attrs": {
-                "dtype": {
-                    "required": false,
-                    "dont_look_under": false
-                },
-                "long_name": {
-                    "required": false,
-                    "dont_look_under": false
-                },
-                "flag_values": {
-                    "required": false,
-                    "dont_look_under": false
-                },
-                "flag_meanings": {
-                    "required": false,
-                    "dont_look_under": false
-                },
-                "short_name": {
-                    "required": false,
-                    "dont_look_under": false
-                },
-                "fill_value": {
-                    "required": false,
-                    "dont_look_under": false
-                },
-                "eopf_is_masked": {
-                    "required": false,
-                    "dont_look_under": false
-                },
-                "dimensions": {
-                    "required": false,
-                    "dont_look_under": false
-                },
-                "coordinates": {
-                    "required": false,
-                    "dont_look_under": false
-                }
-            }
-        },
-        "/conditions/echo_sar_ku/sar_mode_l1a": {
-            "dtype": "float64",
-            "dims": [
-                "time_l1a"
-            ],
-            "attrs": {
-                "dtype": {
-                    "required": false,
-                    "dont_look_under": false
-                },
-                "long_name": {
-                    "required": false,
-                    "dont_look_under": false
-                },
-                "flag_values": {
-                    "required": false,
-                    "dont_look_under": false
-                },
-                "flag_meanings": {
-                    "required": false,
-                    "dont_look_under": false
-                },
-                "short_name": {
-                    "required": false,
-                    "dont_look_under": false
-                },
-                "fill_value": {
-                    "required": false,
-                    "dont_look_under": false
-                },
-                "eopf_is_masked": {
-                    "required": false,
-                    "dont_look_under": false
-                },
-                "dimensions": {
-                    "required": false,
-                    "dont_look_under": false
-                },
-                "coordinates": {
-                    "required": false,
-                    "dont_look_under": false
-                }
-            }
-        },
-        "/conditions/echo_sar_ku/sig0_cal_c_l1a": {
-            "dtype": "float64",
-            "dims": [
-                "time_l1a"
-            ],
-            "attrs": {
-                "dtype": {
-                    "required": false,
-                    "dont_look_under": false
-                },
-                "long_name": {
-                    "required": false,
-                    "dont_look_under": false
-                },
-                "units": {
-                    "required": false,
-                    "dont_look_under": false
-                },
-                "short_name": {
-                    "required": false,
-                    "dont_look_under": false
-                },
-                "fill_value": {
-                    "required": false,
-                    "dont_look_under": false
-                },
-                "eopf_is_masked": {
-                    "required": false,
-                    "dont_look_under": false
-                },
-                "scale_factor": {
-                    "required": false,
-                    "dont_look_under": false
-                },
-                "add_offset": {
-                    "required": false,
-                    "dont_look_under": false
-                },
-                "eopf_target_dtype": {
-                    "required": false,
-                    "dont_look_under": false
-                },
-                "eopf_is_scaled": {
-                    "required": false,
-                    "dont_look_under": false
-                },
-                "dimensions": {
-                    "required": false,
-                    "dont_look_under": false
-                },
-                "coordinates": {
-                    "required": false,
-                    "dont_look_under": false
-                }
-            }
-        },
-        "/conditions/echo_sar_ku/sig0_cal_ku_l1a": {
-            "dtype": "float64",
-            "dims": [
-                "time_l1a"
-            ],
-            "attrs": {
-                "dtype": {
-                    "required": false,
-                    "dont_look_under": false
-                },
-                "long_name": {
-                    "required": false,
-                    "dont_look_under": false
-                },
-                "units": {
-                    "required": false,
-                    "dont_look_under": false
-                },
-                "short_name": {
-                    "required": false,
-                    "dont_look_under": false
-                },
-                "fill_value": {
-                    "required": false,
-                    "dont_look_under": false
-                },
-                "eopf_is_masked": {
-                    "required": false,
-                    "dont_look_under": false
-                },
-                "scale_factor": {
-                    "required": false,
-                    "dont_look_under": false
-                },
-                "add_offset": {
-                    "required": false,
-                    "dont_look_under": false
-                },
-                "eopf_target_dtype": {
-                    "required": false,
-                    "dont_look_under": false
-                },
-                "eopf_is_scaled": {
-                    "required": false,
-                    "dont_look_under": false
-                },
-                "dimensions": {
-                    "required": false,
-                    "dont_look_under": false
-                },
-                "coordinates": {
-                    "required": false,
-                    "dont_look_under": false
-                }
-            }
-        },
-        "/conditions/echo_sar_ku/surf_type_l1a": {
-            "dtype": "float64",
-            "dims": [
-                "time_l1a"
-            ],
-            "attrs": {
-                "dtype": {
-                    "required": false,
-                    "dont_look_under": false
-                },
-                "long_name": {
-                    "required": false,
-                    "dont_look_under": false
-                },
-                "flag_values": {
-                    "required": false,
-                    "dont_look_under": false
-                },
-                "flag_meanings": {
-                    "required": false,
-                    "dont_look_under": false
-                },
-                "short_name": {
-                    "required": false,
-                    "dont_look_under": false
-                },
-                "fill_value": {
-                    "required": false,
-                    "dont_look_under": false
-                },
-                "eopf_is_masked": {
-                    "required": false,
-                    "dont_look_under": false
-                },
-                "dimensions": {
-                    "required": false,
-                    "dont_look_under": false
-                },
-                "coordinates": {
-                    "required": false,
-                    "dont_look_under": false
-                }
-            }
-        },
-        "/conditions/echo_sar_ku/uso_cor_l1a": {
-            "dtype": "float64",
-            "dims": [
-                "time_l1a"
-            ],
-            "attrs": {
-                "dtype": {
-                    "required": false,
-                    "dont_look_under": false
-                },
-                "long_name": {
-                    "required": false,
-                    "dont_look_under": false
-                },
-                "units": {
-                    "required": false,
-                    "dont_look_under": false
-                },
-                "short_name": {
-                    "required": false,
-                    "dont_look_under": false
-                },
-                "fill_value": {
-                    "required": false,
-                    "dont_look_under": false
-                },
-                "eopf_is_masked": {
-                    "required": false,
-                    "dont_look_under": false
-                },
-                "scale_factor": {
-                    "required": false,
-                    "dont_look_under": false
-                },
-                "add_offset": {
-                    "required": false,
-                    "dont_look_under": false
-                },
-                "eopf_target_dtype": {
-                    "required": false,
-                    "dont_look_under": false
-                },
-                "eopf_is_scaled": {
-                    "required": false,
-                    "dont_look_under": false
-                },
-                "dimensions": {
-                    "required": false,
-                    "dont_look_under": false
-                },
-                "coordinates": {
-                    "required": false,
-                    "dont_look_under": false
-                }
-            }
-        },
-        "/conditions/echo_sar_ku/weighting_l1a": {
-            "dtype": "float64",
-            "dims": [
-                "time_l1a"
-            ],
-            "attrs": {
-                "dtype": {
-                    "required": false,
-                    "dont_look_under": false
-                },
-                "long_name": {
-                    "required": false,
-                    "dont_look_under": false
-                },
-                "flag_values": {
-                    "required": false,
-                    "dont_look_under": false
-                },
-                "flag_meanings": {
-                    "required": false,
-                    "dont_look_under": false
-                },
-                "short_name": {
-                    "required": false,
-                    "dont_look_under": false
-                },
-                "fill_value": {
-                    "required": false,
-                    "dont_look_under": false
-                },
-                "eopf_is_masked": {
-                    "required": false,
-                    "dont_look_under": false
-                },
-                "dimensions": {
-                    "required": false,
-                    "dont_look_under": false
-                },
-                "coordinates": {
-                    "required": false,
-                    "dont_look_under": false
-                }
-            }
-        },
-        "/measurements/echo_sar_ku/burst_count_cycle_l1a": {
-            "dtype": "float64",
-            "dims": [
-                "time_l1a"
-            ],
-            "attrs": {
-                "dtype": {
-                    "required": false,
-                    "dont_look_under": false
-                },
-                "long_name": {
-                    "required": false,
-                    "dont_look_under": false
-                },
-                "units": {
-                    "required": false,
-                    "dont_look_under": false
-                },
-                "short_name": {
-                    "required": false,
-                    "dont_look_under": false
-                },
-                "fill_value": {
-                    "required": false,
-                    "dont_look_under": false
-                },
-                "eopf_is_masked": {
-                    "required": false,
-                    "dont_look_under": false
-                },
-                "dimensions": {
-                    "required": false,
-                    "dont_look_under": false
-                },
-                "coordinates": {
-                    "required": false,
-                    "dont_look_under": false
-                },
-                "eopf_is_scaled": {
-                    "required": false,
-                    "dont_look_under": false
-                }
-            }
-        },
-        "/measurements/echo_sar_ku/burst_count_prod_l1a": {
-            "dtype": "float64",
-            "dims": [
-                "time_l1a"
-            ],
-            "attrs": {
-                "dtype": {
-                    "required": false,
-                    "dont_look_under": false
-                },
-                "long_name": {
-                    "required": false,
-                    "dont_look_under": false
-                },
-                "units": {
-                    "required": false,
-                    "dont_look_under": false
-                },
-                "short_name": {
-                    "required": false,
-                    "dont_look_under": false
-                },
-                "fill_value": {
-                    "required": false,
-                    "dont_look_under": false
-                },
-                "eopf_is_masked": {
-                    "required": false,
-                    "dont_look_under": false
-                },
-                "dimensions": {
-                    "required": false,
-                    "dont_look_under": false
-                },
-                "coordinates": {
-                    "required": false,
-                    "dont_look_under": false
-                },
-                "eopf_is_scaled": {
-                    "required": false,
-                    "dont_look_under": false
-                }
-            }
-        },
-        "/measurements/echo_sar_ku/gprw_meas_c_l1a": {
-            "dtype": "float64",
-            "dims": [
-                "echo_sample_ind"
-            ],
-            "attrs": {
-                "dtype": {
-                    "required": false,
-                    "dont_look_under": false
-                },
-                "long_name": {
-                    "required": false,
-                    "dont_look_under": false
-                },
-                "units": {
-                    "required": false,
-                    "dont_look_under": false
-                },
-                "short_name": {
-                    "required": false,
-                    "dont_look_under": false
-                },
-                "fill_value": {
-                    "required": false,
-                    "dont_look_under": false
-                },
-                "eopf_is_masked": {
-                    "required": false,
-                    "dont_look_under": false
-                },
-                "scale_factor": {
-                    "required": false,
-                    "dont_look_under": false
-                },
-                "add_offset": {
-                    "required": false,
-                    "dont_look_under": false
-                },
-                "eopf_target_dtype": {
-                    "required": false,
-                    "dont_look_under": false
-                },
-                "eopf_is_scaled": {
-                    "required": false,
-                    "dont_look_under": false
-                },
-                "dimensions": {
-                    "required": false,
-                    "dont_look_under": false
-                },
-                "coordinates": {
-                    "required": false,
-                    "dont_look_under": false
-                }
-            }
-        },
-        "/measurements/echo_sar_ku/gprw_meas_ku_l1a": {
-            "dtype": "float64",
-            "dims": [
-                "echo_sample_ind"
-            ],
-            "attrs": {
-                "dtype": {
-                    "required": false,
-                    "dont_look_under": false
-                },
-                "long_name": {
-                    "required": false,
-                    "dont_look_under": false
-                },
-                "units": {
-                    "required": false,
-                    "dont_look_under": false
-                },
-                "short_name": {
-                    "required": false,
-                    "dont_look_under": false
-                },
-                "fill_value": {
-                    "required": false,
-                    "dont_look_under": false
-                },
-                "eopf_is_masked": {
-                    "required": false,
-                    "dont_look_under": false
-                },
-                "scale_factor": {
-                    "required": false,
-                    "dont_look_under": false
-                },
-                "add_offset": {
-                    "required": false,
-                    "dont_look_under": false
-                },
-                "eopf_target_dtype": {
-                    "required": false,
-                    "dont_look_under": false
-                },
-                "eopf_is_scaled": {
-                    "required": false,
-                    "dont_look_under": false
-                },
-                "dimensions": {
-                    "required": false,
-                    "dont_look_under": false
-                },
-                "coordinates": {
-                    "required": false,
-                    "dont_look_under": false
-                }
-            }
-        },
-        "/measurements/echo_sar_ku/i_meas_c_l1a": {
-            "dtype": "float64",
-            "dims": [
-                "time_l1a",
-                "sar_c_pulse_burst_ind",
-                "echo_sample_ind"
-            ],
-            "attrs": {
-                "dtype": {
-                    "required": false,
-                    "dont_look_under": false
-                },
-                "long_name": {
-                    "required": false,
-                    "dont_look_under": false
-                },
-                "units": {
-                    "required": false,
-                    "dont_look_under": false
-                },
-                "short_name": {
-                    "required": false,
-                    "dont_look_under": false
-                },
-                "fill_value": {
-                    "required": false,
-                    "dont_look_under": false
-                },
-                "eopf_is_masked": {
-                    "required": false,
-                    "dont_look_under": false
-                },
-                "dimensions": {
-                    "required": false,
-                    "dont_look_under": false
-                },
-                "coordinates": {
-                    "required": false,
-                    "dont_look_under": false
-                },
-                "eopf_is_scaled": {
-                    "required": false,
-                    "dont_look_under": false
-                }
-            }
-        },
-        "/measurements/echo_sar_ku/i_meas_ku_l1a": {
-            "dtype": "float64",
-            "dims": [
-                "time_l1a",
-                "sar_ku_pulse_burst_ind",
-                "echo_sample_ind"
-            ],
-            "attrs": {
-                "dtype": {
-                    "required": false,
-                    "dont_look_under": false
-                },
-                "long_name": {
-                    "required": false,
-                    "dont_look_under": false
-                },
-                "units": {
-                    "required": false,
-                    "dont_look_under": false
-                },
-                "short_name": {
-                    "required": false,
-                    "dont_look_under": false
-                },
-                "fill_value": {
-                    "required": false,
-                    "dont_look_under": false
-                },
-                "eopf_is_masked": {
-                    "required": false,
-                    "dont_look_under": false
-                },
-                "dimensions": {
-                    "required": false,
-                    "dont_look_under": false
-                },
-                "coordinates": {
-                    "required": false,
-                    "dont_look_under": false
-                },
-                "eopf_is_scaled": {
-                    "required": false,
-                    "dont_look_under": false
-                }
-            }
-        },
-        "/measurements/echo_sar_ku/q_meas_c_l1a": {
-            "dtype": "float64",
-            "dims": [
-                "time_l1a",
-                "sar_c_pulse_burst_ind",
-                "echo_sample_ind"
-            ],
-            "attrs": {
-                "dtype": {
-                    "required": false,
-                    "dont_look_under": false
-                },
-                "long_name": {
-                    "required": false,
-                    "dont_look_under": false
-                },
-                "units": {
-                    "required": false,
-                    "dont_look_under": false
-                },
-                "short_name": {
-                    "required": false,
-                    "dont_look_under": false
-                },
-                "fill_value": {
-                    "required": false,
-                    "dont_look_under": false
-                },
-                "eopf_is_masked": {
-                    "required": false,
-                    "dont_look_under": false
-                },
-                "dimensions": {
-                    "required": false,
-                    "dont_look_under": false
-                },
-                "coordinates": {
-                    "required": false,
-                    "dont_look_under": false
-                },
-                "eopf_is_scaled": {
-                    "required": false,
-                    "dont_look_under": false
-                }
-            }
-        },
-        "/measurements/echo_sar_ku/q_meas_ku_l1a": {
-            "dtype": "float64",
-            "dims": [
-                "time_l1a",
-                "sar_ku_pulse_burst_ind",
-                "echo_sample_ind"
-            ],
-            "attrs": {
-                "dtype": {
-                    "required": false,
-                    "dont_look_under": false
-                },
-                "long_name": {
-                    "required": false,
-                    "dont_look_under": false
-                },
-                "units": {
-                    "required": false,
-                    "dont_look_under": false
-                },
-                "short_name": {
-                    "required": false,
-                    "dont_look_under": false
-                },
-                "fill_value": {
-                    "required": false,
-                    "dont_look_under": false
-                },
-                "eopf_is_masked": {
-                    "required": false,
-                    "dont_look_under": false
-                },
-                "dimensions": {
-                    "required": false,
-                    "dont_look_under": false
-                },
-                "coordinates": {
-                    "required": false,
-                    "dont_look_under": false
-                },
-                "eopf_is_scaled": {
-                    "required": false,
-                    "dont_look_under": false
-                }
-            }
-        },
-        "/measurements/echo_sar_ku/range_ku_l1a": {
-            "dtype": "float64",
-            "dims": [
-                "time_l1a"
-            ],
-            "attrs": {
-                "dtype": {
-                    "required": false,
-                    "dont_look_under": false
-                },
-                "long_name": {
-                    "required": false,
-                    "dont_look_under": false
-                },
-                "units": {
-                    "required": false,
-                    "dont_look_under": false
-                },
-                "short_name": {
-                    "required": false,
-                    "dont_look_under": false
-                },
-                "fill_value": {
-                    "required": false,
-                    "dont_look_under": false
-                },
-                "eopf_is_masked": {
-                    "required": false,
-                    "dont_look_under": false
-                },
-                "scale_factor": {
-                    "required": false,
-                    "dont_look_under": false
-                },
-                "add_offset": {
-                    "required": false,
-                    "dont_look_under": false
-                },
-                "eopf_target_dtype": {
-                    "required": false,
-                    "dont_look_under": false
-                },
-                "eopf_is_scaled": {
-                    "required": false,
-                    "dont_look_under": false
-                },
-                "dimensions": {
-                    "required": false,
-                    "dont_look_under": false
-                },
-                "coordinates": {
-                    "required": false,
-                    "dont_look_under": false
-                }
-            }
-        },
-        "/measurements/echo_sar_ku/scale_factor_c_l1a": {
-            "dtype": "float64",
-            "dims": [
-                "time_l1a"
-            ],
-            "attrs": {
-                "dtype": {
-                    "required": false,
-                    "dont_look_under": false
-                },
-                "long_name": {
-                    "required": false,
-                    "dont_look_under": false
-                },
-                "units": {
-                    "required": false,
-                    "dont_look_under": false
-                },
-                "short_name": {
-                    "required": false,
-                    "dont_look_under": false
-                },
-                "fill_value": {
-                    "required": false,
-                    "dont_look_under": false
-                },
-                "eopf_is_masked": {
-                    "required": false,
-                    "dont_look_under": false
-                },
-                "scale_factor": {
-                    "required": false,
-                    "dont_look_under": false
-                },
-                "add_offset": {
-                    "required": false,
-                    "dont_look_under": false
-                },
-                "eopf_target_dtype": {
-                    "required": false,
-                    "dont_look_under": false
-                },
-                "eopf_is_scaled": {
-                    "required": false,
-                    "dont_look_under": false
-                },
-                "dimensions": {
-                    "required": false,
-                    "dont_look_under": false
-                },
-                "coordinates": {
-                    "required": false,
-                    "dont_look_under": false
-                }
-            }
-        },
-        "/measurements/echo_sar_ku/scale_factor_ku_l1a": {
-            "dtype": "float64",
-            "dims": [
-                "time_l1a"
-            ],
-            "attrs": {
-                "dtype": {
-                    "required": false,
-                    "dont_look_under": false
-                },
-                "long_name": {
-                    "required": false,
-                    "dont_look_under": false
-                },
-                "units": {
-                    "required": false,
-                    "dont_look_under": false
-                },
-                "short_name": {
-                    "required": false,
-                    "dont_look_under": false
-                },
-                "fill_value": {
-                    "required": false,
-                    "dont_look_under": false
-                },
-                "eopf_is_masked": {
-                    "required": false,
-                    "dont_look_under": false
-                },
-                "scale_factor": {
-                    "required": false,
-                    "dont_look_under": false
-                },
-                "add_offset": {
-                    "required": false,
-                    "dont_look_under": false
-                },
-                "eopf_target_dtype": {
-                    "required": false,
-                    "dont_look_under": false
-                },
-                "eopf_is_scaled": {
-                    "required": false,
-                    "dont_look_under": false
-                },
-                "dimensions": {
-                    "required": false,
-                    "dont_look_under": false
-                },
-                "coordinates": {
-                    "required": false,
-                    "dont_look_under": false
-                }
-            }
-        },
-        "/measurements/echo_sar_ku/seq_count_l1a": {
-            "dtype": "float64",
-            "dims": [
-                "time_l1a"
-            ],
-            "attrs": {
-                "dtype": {
-                    "required": false,
-                    "dont_look_under": false
-                },
-                "long_name": {
-                    "required": false,
-                    "dont_look_under": false
-                },
-                "units": {
-                    "required": false,
-                    "dont_look_under": false
-                },
-                "short_name": {
-                    "required": false,
-                    "dont_look_under": false
-                },
-                "fill_value": {
-                    "required": false,
-                    "dont_look_under": false
-                },
-                "eopf_is_masked": {
-                    "required": false,
-                    "dont_look_under": false
-                },
-                "dimensions": {
-                    "required": false,
-                    "dont_look_under": false
-                },
-                "coordinates": {
-                    "required": false,
-                    "dont_look_under": false
-                },
-                "eopf_is_scaled": {
-                    "required": false,
-                    "dont_look_under": false
-                }
-            }
-        },
-        "/measurements/echo_sar_ku/sral_fine_time_l1a": {
-            "dtype": "float64",
-            "dims": [
-                "time_l1a"
-            ],
-            "attrs": {
-                "dtype": {
-                    "required": false,
-                    "dont_look_under": false
-                },
-                "long_name": {
-                    "required": false,
-                    "dont_look_under": false
-                },
-                "units": {
-                    "required": false,
-                    "dont_look_under": false
-                },
-                "short_name": {
-                    "required": false,
-                    "dont_look_under": false
-                },
-                "fill_value": {
-                    "required": false,
-                    "dont_look_under": false
-                },
-                "eopf_is_masked": {
-                    "required": false,
-                    "dont_look_under": false
-                },
-                "dimensions": {
-                    "required": false,
-                    "dont_look_under": false
-                },
-                "coordinates": {
-                    "required": false,
-                    "dont_look_under": false
-                },
-                "eopf_is_scaled": {
-                    "required": false,
-                    "dont_look_under": false
-                }
-            }
-        },
-        "/measurements/echo_plrm/i2q2_meas_c_l1a": {
-            "dtype": "float64",
-            "dims": [
-                "time_l1a",
-                "echo_sample_ind"
-            ],
-            "attrs": {
-                "dtype": {
-                    "required": false,
-                    "dont_look_under": false
-                },
-                "long_name": {
-                    "required": false,
-                    "dont_look_under": false
-                },
-                "units": {
-                    "required": false,
-                    "dont_look_under": false
-                },
-                "short_name": {
-                    "required": false,
-                    "dont_look_under": false
-                },
-                "fill_value": {
-                    "required": false,
-                    "dont_look_under": false
-                },
-                "eopf_is_masked": {
-                    "required": false,
-                    "dont_look_under": false
-                },
-                "scale_factor": {
-                    "required": false,
-                    "dont_look_under": false
-                },
-                "add_offset": {
-                    "required": false,
-                    "dont_look_under": false
-                },
-                "eopf_target_dtype": {
-                    "required": false,
-                    "dont_look_under": false
-                },
-                "eopf_is_scaled": {
-                    "required": false,
-                    "dont_look_under": false
-                },
-                "dimensions": {
-                    "required": false,
-                    "dont_look_under": false
-                },
-                "coordinates": {
-                    "required": false,
-                    "dont_look_under": false
-                }
-            }
-        },
-        "/measurements/echo_plrm/i2q2_meas_ku_l1a": {
-            "dtype": "float64",
-            "dims": [
-                "time_l1a",
-                "echo_sample_ind"
-            ],
-            "attrs": {
-                "dtype": {
-                    "required": false,
-                    "dont_look_under": false
-                },
-                "long_name": {
-                    "required": false,
-                    "dont_look_under": false
-                },
-                "units": {
-                    "required": false,
-                    "dont_look_under": false
-                },
-                "short_name": {
-                    "required": false,
-                    "dont_look_under": false
-                },
-                "fill_value": {
-                    "required": false,
-                    "dont_look_under": false
-                },
-                "eopf_is_masked": {
-                    "required": false,
-                    "dont_look_under": false
-                },
-                "scale_factor": {
-                    "required": false,
-                    "dont_look_under": false
-                },
-                "add_offset": {
-                    "required": false,
-                    "dont_look_under": false
-                },
-                "eopf_target_dtype": {
-                    "required": false,
-                    "dont_look_under": false
-                },
-                "eopf_is_scaled": {
-                    "required": false,
-                    "dont_look_under": false
-                },
-                "dimensions": {
-                    "required": false,
-                    "dont_look_under": false
-                },
-                "coordinates": {
                     "required": false,
                     "dont_look_under": false
                 }
@@ -2887,12 +1927,6 @@
         "stac_discovery/assets/agccode_c_l1a/title": {},
         "stac_discovery/assets/agccode_ku_l1a/href": {},
         "stac_discovery/assets/agccode_ku_l1a/title": {},
-        "stac_discovery/assets/alt_l1a/href": {},
-        "stac_discovery/assets/alt_l1a/title": {},
-        "stac_discovery/assets/burst_count_cycle_l1a/href": {},
-        "stac_discovery/assets/burst_count_cycle_l1a/title": {},
-        "stac_discovery/assets/burst_count_prod_l1a/href": {},
-        "stac_discovery/assets/burst_count_prod_l1a/title": {},
         "stac_discovery/assets/burst_phase_cor_ku_l1a/href": {},
         "stac_discovery/assets/burst_phase_cor_ku_l1a/title": {},
         "stac_discovery/assets/burst_power_cor_ku_l1a/href": {},
@@ -2911,22 +1945,10 @@
         "stac_discovery/assets/dh0_l1a/title": {},
         "stac_discovery/assets/flag_time_status_l1a/href": {},
         "stac_discovery/assets/flag_time_status_l1a/title": {},
-        "stac_discovery/assets/gprw_meas_c_l1a/href": {},
-        "stac_discovery/assets/gprw_meas_c_l1a/title": {},
-        "stac_discovery/assets/gprw_meas_ku_l1a/href": {},
-        "stac_discovery/assets/gprw_meas_ku_l1a/title": {},
         "stac_discovery/assets/h0_applied_l1a/href": {},
         "stac_discovery/assets/h0_applied_l1a/title": {},
         "stac_discovery/assets/h0_nav_dem_l1a/href": {},
         "stac_discovery/assets/h0_nav_dem_l1a/title": {},
-        "stac_discovery/assets/i2q2_meas_c_l1a/href": {},
-        "stac_discovery/assets/i2q2_meas_c_l1a/title": {},
-        "stac_discovery/assets/i2q2_meas_ku_l1a/href": {},
-        "stac_discovery/assets/i2q2_meas_ku_l1a/title": {},
-        "stac_discovery/assets/i_meas_c_l1a/href": {},
-        "stac_discovery/assets/i_meas_c_l1a/title": {},
-        "stac_discovery/assets/i_meas_ku_l1a/href": {},
-        "stac_discovery/assets/i_meas_ku_l1a/title": {},
         "stac_discovery/assets/int_path_cor_ku_l1a/href": {},
         "stac_discovery/assets/int_path_cor_ku_l1a/title": {},
         "stac_discovery/assets/latitude/href": {},
@@ -2941,42 +1963,52 @@
         "stac_discovery/assets/nav_bul_status_l1a/title": {},
         "stac_discovery/assets/oper_instr_l1a/href": {},
         "stac_discovery/assets/oper_instr_l1a/title": {},
-        "stac_discovery/assets/orb_alt_rate_l1a/href": {},
-        "stac_discovery/assets/orb_alt_rate_l1a/title": {},
-        "stac_discovery/assets/pitch_sat_pointing_l1a/href": {},
-        "stac_discovery/assets/pitch_sat_pointing_l1a/title": {},
-        "stac_discovery/assets/pitch_sral_mispointing_l1a/href": {},
-        "stac_discovery/assets/pitch_sral_mispointing_l1a/title": {},
-        "stac_discovery/assets/q_meas_c_l1a/href": {},
-        "stac_discovery/assets/q_meas_c_l1a/title": {},
-        "stac_discovery/assets/q_meas_ku_l1a/href": {},
-        "stac_discovery/assets/q_meas_ku_l1a/title": {},
-        "stac_discovery/assets/range_ku_l1a/href": {},
-        "stac_discovery/assets/range_ku_l1a/title": {},
-        "stac_discovery/assets/roll_sat_pointing_l1a/href": {},
-        "stac_discovery/assets/roll_sat_pointing_l1a/title": {},
-        "stac_discovery/assets/roll_sral_mispointing_l1a/href": {},
-        "stac_discovery/assets/roll_sral_mispointing_l1a/title": {},
         "stac_discovery/assets/sar_mode_l1a/href": {},
         "stac_discovery/assets/sar_mode_l1a/title": {},
-        "stac_discovery/assets/scale_factor_c_l1a/href": {},
-        "stac_discovery/assets/scale_factor_c_l1a/title": {},
-        "stac_discovery/assets/scale_factor_ku_l1a/href": {},
-        "stac_discovery/assets/scale_factor_ku_l1a/title": {},
-        "stac_discovery/assets/seq_count_l1a/href": {},
-        "stac_discovery/assets/seq_count_l1a/title": {},
         "stac_discovery/assets/sig0_cal_c_l1a/href": {},
         "stac_discovery/assets/sig0_cal_c_l1a/title": {},
         "stac_discovery/assets/sig0_cal_ku_l1a/href": {},
         "stac_discovery/assets/sig0_cal_ku_l1a/title": {},
-        "stac_discovery/assets/sral_fine_time_l1a/href": {},
-        "stac_discovery/assets/sral_fine_time_l1a/title": {},
         "stac_discovery/assets/surf_type_l1a/href": {},
         "stac_discovery/assets/surf_type_l1a/title": {},
         "stac_discovery/assets/uso_cor_l1a/href": {},
         "stac_discovery/assets/uso_cor_l1a/title": {},
         "stac_discovery/assets/weighting_l1a/href": {},
         "stac_discovery/assets/weighting_l1a/title": {},
+        "stac_discovery/assets/burst_count_cycle_l1a/href": {},
+        "stac_discovery/assets/burst_count_cycle_l1a/title": {},
+        "stac_discovery/assets/burst_count_prod_l1a/href": {},
+        "stac_discovery/assets/burst_count_prod_l1a/title": {},
+        "stac_discovery/assets/gprw_meas_c_l1a/href": {},
+        "stac_discovery/assets/gprw_meas_c_l1a/title": {},
+        "stac_discovery/assets/gprw_meas_ku_l1a/href": {},
+        "stac_discovery/assets/gprw_meas_ku_l1a/title": {},
+        "stac_discovery/assets/i_meas_c_l1a/href": {},
+        "stac_discovery/assets/i_meas_c_l1a/title": {},
+        "stac_discovery/assets/i_meas_ku_l1a/href": {},
+        "stac_discovery/assets/i_meas_ku_l1a/title": {},
+        "stac_discovery/assets/q_meas_c_l1a/href": {},
+        "stac_discovery/assets/q_meas_c_l1a/title": {},
+        "stac_discovery/assets/q_meas_ku_l1a/href": {},
+        "stac_discovery/assets/q_meas_ku_l1a/title": {},
+        "stac_discovery/assets/range_ku_l1a/href": {},
+        "stac_discovery/assets/range_ku_l1a/title": {},
+        "stac_discovery/assets/scale_factor_c_l1a/href": {},
+        "stac_discovery/assets/scale_factor_c_l1a/title": {},
+        "stac_discovery/assets/scale_factor_ku_l1a/href": {},
+        "stac_discovery/assets/scale_factor_ku_l1a/title": {},
+        "stac_discovery/assets/seq_count_l1a/href": {},
+        "stac_discovery/assets/seq_count_l1a/title": {},
+        "stac_discovery/assets/sral_fine_time_l1a/href": {},
+        "stac_discovery/assets/sral_fine_time_l1a/title": {},
+        "stac_discovery/assets/i2q2_meas_c_l1a/href": {},
+        "stac_discovery/assets/i2q2_meas_c_l1a/title": {},
+        "stac_discovery/assets/i2q2_meas_ku_l1a/href": {},
+        "stac_discovery/assets/i2q2_meas_ku_l1a/title": {},
+        "stac_discovery/assets/alt_l1a/href": {},
+        "stac_discovery/assets/alt_l1a/title": {},
+        "stac_discovery/assets/orb_alt_rate_l1a/href": {},
+        "stac_discovery/assets/orb_alt_rate_l1a/title": {},
         "stac_discovery/assets/x_pos_l1a/href": {},
         "stac_discovery/assets/x_pos_l1a/title": {},
         "stac_discovery/assets/x_vel_l1a/href": {},
@@ -2985,15 +2017,25 @@
         "stac_discovery/assets/y_pos_l1a/title": {},
         "stac_discovery/assets/y_vel_l1a/href": {},
         "stac_discovery/assets/y_vel_l1a/title": {},
-        "stac_discovery/assets/yaw_sat_pointing_l1a/href": {},
-        "stac_discovery/assets/yaw_sat_pointing_l1a/title": {},
-        "stac_discovery/assets/yaw_sral_mispointing_l1a/href": {},
-        "stac_discovery/assets/yaw_sral_mispointing_l1a/title": {},
         "stac_discovery/assets/z_pos_l1a/href": {},
         "stac_discovery/assets/z_pos_l1a/title": {},
         "stac_discovery/assets/z_vel_l1a/href": {},
         "stac_discovery/assets/z_vel_l1a/title": {},
-        "other_metadata/eopf_category": {},
+        "stac_discovery/assets/pitch_sat_pointing_l1a/href": {},
+        "stac_discovery/assets/pitch_sat_pointing_l1a/title": {},
+        "stac_discovery/assets/pitch_sral_mispointing_l1a/href": {},
+        "stac_discovery/assets/pitch_sral_mispointing_l1a/title": {},
+        "stac_discovery/assets/roll_sat_pointing_l1a/href": {},
+        "stac_discovery/assets/roll_sat_pointing_l1a/title": {},
+        "stac_discovery/assets/roll_sral_mispointing_l1a/href": {},
+        "stac_discovery/assets/roll_sral_mispointing_l1a/title": {},
+        "stac_discovery/assets/yaw_sat_pointing_l1a/href": {},
+        "stac_discovery/assets/yaw_sat_pointing_l1a/title": {},
+        "stac_discovery/assets/yaw_sral_mispointing_l1a/href": {},
+        "stac_discovery/assets/yaw_sral_mispointing_l1a/title": {},
+        "other_metadata/eopf_category": {
+            "value_regex": "eocontainer|eoproduct"
+        },
         "other_metadata/data_information/online_quality_check": {},
         "other_metadata/data_information/degradation_flags": {},
         "other_metadata/data_information/ellipsoid_semimajor_axis": {},

@@ -5858,7 +5858,7 @@
                     ]
                 },
                 "attributes": {
-                    "dtype": "<f8",
+                    "dtype": "<M8[ns]",
                     "long_name": "utc for 1Hz",
                     "units": "seconds since 2000-01-01 00:00:00.0",
                     "standard_name": "time"
@@ -5880,7 +5880,7 @@
                     ]
                 },
                 "attributes": {
-                    "dtype": "<f8",
+                    "dtype": "<M8[ns]",
                     "long_name": "utc for 1Hz",
                     "units": "seconds since 2000-01-01 00:00:00.0",
                     "standard_name": "time"
@@ -5902,7 +5902,7 @@
                     ]
                 },
                 "attributes": {
-                    "dtype": "<f8",
+                    "dtype": "<M8[ns]",
                     "long_name": "utc for 1Hz",
                     "units": "seconds since 2000-01-01 00:00:00.0",
                     "standard_name": "time"
@@ -5924,7 +5924,7 @@
                     ]
                 },
                 "attributes": {
-                    "dtype": "<f8",
+                    "dtype": "<M8[ns]",
                     "long_name": "utc for 20Hz C band; datation of C-band and Pseudo-LRM measurements",
                     "units": "seconds since 2000-01-01 00:00:00.0",
                     "standard_name": "time"
@@ -5946,7 +5946,7 @@
                     ]
                 },
                 "attributes": {
-                    "dtype": "<f8",
+                    "dtype": "<M8[ns]",
                     "long_name": "utc for 20Hz C band; datation of C-band and Pseudo-LRM measurements",
                     "units": "seconds since 2000-01-01 00:00:00.0",
                     "standard_name": "time"
@@ -5968,7 +5968,7 @@
                     ]
                 },
                 "attributes": {
-                    "dtype": "<f8",
+                    "dtype": "<M8[ns]",
                     "long_name": "utc for 20Hz C band; datation of C-band and Pseudo-LRM measurements",
                     "units": "seconds since 2000-01-01 00:00:00.0",
                     "standard_name": "time"
@@ -5990,7 +5990,7 @@
                     ]
                 },
                 "attributes": {
-                    "dtype": "<f8",
+                    "dtype": "<M8[ns]",
                     "long_name": "utc for 20Hz C band; datation of C-band and Pseudo-LRM measurements",
                     "units": "seconds since 2000-01-01 00:00:00.0",
                     "standard_name": "time"
@@ -6012,7 +6012,7 @@
                     ]
                 },
                 "attributes": {
-                    "dtype": "<f8",
+                    "dtype": "<M8[ns]",
                     "long_name": "utc for 20Hz C band; datation of C-band and Pseudo-LRM measurements",
                     "units": "seconds since 2000-01-01 00:00:00.0",
                     "standard_name": "time"
@@ -6034,7 +6034,7 @@
                     ]
                 },
                 "attributes": {
-                    "dtype": "<f8",
+                    "dtype": "<M8[ns]",
                     "long_name": "utc for 20Hz C band; datation of C-band and Pseudo-LRM measurements",
                     "units": "seconds since 2000-01-01 00:00:00.0",
                     "standard_name": "time"
@@ -6056,7 +6056,7 @@
                     ]
                 },
                 "attributes": {
-                    "dtype": "<f8",
+                    "dtype": "<M8[ns]",
                     "long_name": "utc for 20Hz Ku band; datation of SAR mode measurements (or LRM measurements acquired during early commissioning phase)",
                     "units": "seconds since 2000-01-01 00:00:00.0",
                     "standard_name": "time"
@@ -6078,7 +6078,7 @@
                     ]
                 },
                 "attributes": {
-                    "dtype": "<f8",
+                    "dtype": "<M8[ns]",
                     "long_name": "utc for 20Hz Ku band; datation of SAR mode measurements (or LRM measurements acquired during early commissioning phase)",
                     "units": "seconds since 2000-01-01 00:00:00.0",
                     "standard_name": "time"
@@ -6100,7 +6100,7 @@
                     ]
                 },
                 "attributes": {
-                    "dtype": "<f8",
+                    "dtype": "<M8[ns]",
                     "long_name": "utc for 20Hz Ku band; datation of SAR mode measurements (or LRM measurements acquired during early commissioning phase)",
                     "units": "seconds since 2000-01-01 00:00:00.0",
                     "standard_name": "time"
@@ -6756,7 +6756,7 @@
                     ]
                 },
                 "attributes": {
-                    "dtype": "<f8",
+                    "dtype": "<M8[ns]",
                     "long_name": "utc of the 1 Hz measurement",
                     "units": "seconds since 2000-01-01 00:00:00.0"
                 },
@@ -6777,7 +6777,7 @@
                     ]
                 },
                 "attributes": {
-                    "dtype": "<f8",
+                    "dtype": "<M8[ns]",
                     "long_name": "utc of the 1 Hz measurement",
                     "units": "seconds since 2000-01-01 00:00:00.0"
                 },
@@ -6798,7 +6798,7 @@
                     ]
                 },
                 "attributes": {
-                    "dtype": "<f8",
+                    "dtype": "<M8[ns]",
                     "long_name": "utc of the 1 Hz measurement",
                     "units": "seconds since 2000-01-01 00:00:00.0"
                 },
@@ -6819,7 +6819,7 @@
                     ]
                 },
                 "attributes": {
-                    "dtype": "<f8",
+                    "dtype": "<M8[ns]",
                     "long_name": "utc of the 1 Hz measurement",
                     "units": "seconds since 2000-01-01 00:00:00.0"
                 },
@@ -6840,7 +6840,7 @@
                     ]
                 },
                 "attributes": {
-                    "dtype": "<f8",
+                    "dtype": "<M8[ns]",
                     "long_name": "utc of the 1 Hz measurement",
                     "units": "seconds since 2000-01-01 00:00:00.0"
                 },
@@ -6861,7 +6861,7 @@
                     ]
                 },
                 "attributes": {
-                    "dtype": "<f8",
+                    "dtype": "<M8[ns]",
                     "long_name": "utc of the 1 Hz measurement",
                     "units": "seconds since 2000-01-01 00:00:00.0"
                 },
@@ -6882,7 +6882,7 @@
                     ]
                 },
                 "attributes": {
-                    "dtype": "<f8",
+                    "dtype": "<M8[ns]",
                     "long_name": "utc of the 1 Hz measurement",
                     "units": "seconds since 2000-01-01 00:00:00.0"
                 },
@@ -6903,7 +6903,7 @@
                     ]
                 },
                 "attributes": {
-                    "dtype": "<f8",
+                    "dtype": "<M8[ns]",
                     "long_name": "utc of the 1 Hz measurement",
                     "units": "seconds since 2000-01-01 00:00:00.0"
                 },
@@ -6924,7 +6924,7 @@
                     ]
                 },
                 "attributes": {
-                    "dtype": "<f8",
+                    "dtype": "<M8[ns]",
                     "long_name": "utc of the 1 Hz measurement",
                     "units": "seconds since 2000-01-01 00:00:00.0"
                 },

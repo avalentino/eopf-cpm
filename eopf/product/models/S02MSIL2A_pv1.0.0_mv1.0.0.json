@@ -15,10 +15,6 @@
                     "required": false,
                     "dont_look_under": false
                 },
-                "dtype": {
-                    "required": false,
-                    "dont_look_under": false
-                },
                 "units": {
                     "required": false,
                     "dont_look_under": false
@@ -27,11 +23,7 @@
                     "required": false,
                     "dont_look_under": false
                 },
-                "dimensions": {
-                    "required": false,
-                    "dont_look_under": false
-                },
-                "coordinates": {
+                "dtype": {
                     "required": false,
                     "dont_look_under": false
                 }
@@ -47,10 +39,6 @@
                     "required": false,
                     "dont_look_under": false
                 },
-                "dtype": {
-                    "required": false,
-                    "dont_look_under": false
-                },
                 "units": {
                     "required": false,
                     "dont_look_under": false
@@ -59,11 +47,7 @@
                     "required": false,
                     "dont_look_under": false
                 },
-                "dimensions": {
-                    "required": false,
-                    "dont_look_under": false
-                },
-                "coordinates": {
+                "dtype": {
                     "required": false,
                     "dont_look_under": false
                 }
@@ -83,10 +67,6 @@
                     "required": false,
                     "dont_look_under": false
                 },
-                "dtype": {
-                    "required": false,
-                    "dont_look_under": false
-                },
                 "units": {
                     "required": false,
                     "dont_look_under": false
@@ -95,11 +75,7 @@
                     "required": false,
                     "dont_look_under": false
                 },
-                "dimensions": {
-                    "required": false,
-                    "dont_look_under": false
-                },
-                "coordinates": {
+                "dtype": {
                     "required": false,
                     "dont_look_under": false
                 }
@@ -116,10 +92,6 @@
                     "required": false,
                     "dont_look_under": false
                 },
-                "dtype": {
-                    "required": false,
-                    "dont_look_under": false
-                },
                 "units": {
                     "required": false,
                     "dont_look_under": false
@@ -128,619 +100,7 @@
                     "required": false,
                     "dont_look_under": false
                 },
-                "dimensions": {
-                    "required": false,
-                    "dont_look_under": false
-                },
-                "coordinates": {
-                    "required": false,
-                    "dont_look_under": false
-                }
-            }
-        },
-        "/conditions/mask/l2a_classification/r60m/scl": {
-            "dtype": "uint8",
-            "dims": [
-                "y",
-                "x"
-            ],
-            "attrs": {
-                "long_name": {
-                    "required": false,
-                    "dont_look_under": false
-                },
                 "dtype": {
-                    "required": false,
-                    "dont_look_under": false
-                },
-                "short_name": {
-                    "required": false,
-                    "dont_look_under": false
-                },
-                "dimensions": {
-                    "required": false,
-                    "dont_look_under": false
-                },
-                "coordinates": {
-                    "required": false,
-                    "dont_look_under": false
-                }
-            }
-        },
-        "/conditions/mask/l2a_classification/r20m/scl": {
-            "dtype": "int64",
-            "dims": [
-                "y",
-                "x"
-            ],
-            "attrs": {
-                "long_name": {
-                    "required": false,
-                    "dont_look_under": false
-                },
-                "dtype": {
-                    "required": false,
-                    "dont_look_under": false
-                },
-                "short_name": {
-                    "required": false,
-                    "dont_look_under": false
-                },
-                "fill_value": {
-                    "required": false,
-                    "dont_look_under": false
-                },
-                "valid_min": {
-                    "required": false,
-                    "dont_look_under": false
-                },
-                "valid_max": {
-                    "required": false,
-                    "dont_look_under": false
-                },
-                "eopf_is_masked": {
-                    "required": false,
-                    "dont_look_under": false
-                },
-                "scale_factor": {
-                    "required": false,
-                    "dont_look_under": false
-                },
-                "add_offset": {
-                    "required": false,
-                    "dont_look_under": false
-                },
-                "eopf_target_dtype": {
-                    "required": false,
-                    "dont_look_under": false
-                },
-                "eopf_is_scaled": {
-                    "required": false,
-                    "dont_look_under": false
-                },
-                "dimensions": {
-                    "required": false,
-                    "dont_look_under": false
-                },
-                "coordinates": {
-                    "required": false,
-                    "dont_look_under": false
-                }
-            }
-        },
-        "/conditions/mask/l1c_classification/r60m/b00": {
-            "dtype": "uint8",
-            "dims": [
-                "y",
-                "x"
-            ],
-            "attrs": {
-                "flag_masks": {
-                    "required": false,
-                    "dont_look_under": false
-                },
-                "flag_meanings": {
-                    "required": false,
-                    "dont_look_under": false
-                },
-                "long_name": {
-                    "required": false,
-                    "dont_look_under": false
-                },
-                "dtype": {
-                    "required": false,
-                    "dont_look_under": false
-                },
-                "short_name": {
-                    "required": false,
-                    "dont_look_under": false
-                },
-                "dimensions": {
-                    "required": false,
-                    "dont_look_under": false
-                },
-                "coordinates": {
-                    "required": false,
-                    "dont_look_under": false
-                }
-            }
-        },
-        "/conditions/mask/detector_footprint/r60m/b01": {
-            "dtype": "uint8",
-            "dims": [
-                "y",
-                "x"
-            ],
-            "attrs": {
-                "flag_values": {
-                    "required": false,
-                    "dont_look_under": false
-                },
-                "flag_meanings": {
-                    "required": false,
-                    "dont_look_under": false
-                },
-                "long_name": {
-                    "required": false,
-                    "dont_look_under": false
-                },
-                "dtype": {
-                    "required": false,
-                    "dont_look_under": false
-                },
-                "short_name": {
-                    "required": false,
-                    "dont_look_under": false
-                },
-                "dimensions": {
-                    "required": false,
-                    "dont_look_under": false
-                },
-                "coordinates": {
-                    "required": false,
-                    "dont_look_under": false
-                }
-            }
-        },
-        "/conditions/mask/detector_footprint/r60m/b09": {
-            "dtype": "uint8",
-            "dims": [
-                "y",
-                "x"
-            ],
-            "attrs": {
-                "flag_values": {
-                    "required": false,
-                    "dont_look_under": false
-                },
-                "flag_meanings": {
-                    "required": false,
-                    "dont_look_under": false
-                },
-                "long_name": {
-                    "required": false,
-                    "dont_look_under": false
-                },
-                "dtype": {
-                    "required": false,
-                    "dont_look_under": false
-                },
-                "short_name": {
-                    "required": false,
-                    "dont_look_under": false
-                },
-                "dimensions": {
-                    "required": false,
-                    "dont_look_under": false
-                },
-                "coordinates": {
-                    "required": false,
-                    "dont_look_under": false
-                }
-            }
-        },
-        "/conditions/mask/detector_footprint/r60m/b10": {
-            "dtype": "uint8",
-            "dims": [
-                "y",
-                "x"
-            ],
-            "attrs": {
-                "flag_values": {
-                    "required": false,
-                    "dont_look_under": false
-                },
-                "flag_meanings": {
-                    "required": false,
-                    "dont_look_under": false
-                },
-                "long_name": {
-                    "required": false,
-                    "dont_look_under": false
-                },
-                "dtype": {
-                    "required": false,
-                    "dont_look_under": false
-                },
-                "short_name": {
-                    "required": false,
-                    "dont_look_under": false
-                },
-                "dimensions": {
-                    "required": false,
-                    "dont_look_under": false
-                },
-                "coordinates": {
-                    "required": false,
-                    "dont_look_under": false
-                }
-            }
-        },
-        "/conditions/mask/detector_footprint/r10m/b02": {
-            "dtype": "uint8",
-            "dims": [
-                "y",
-                "x"
-            ],
-            "attrs": {
-                "flag_values": {
-                    "required": false,
-                    "dont_look_under": false
-                },
-                "flag_meanings": {
-                    "required": false,
-                    "dont_look_under": false
-                },
-                "long_name": {
-                    "required": false,
-                    "dont_look_under": false
-                },
-                "dtype": {
-                    "required": false,
-                    "dont_look_under": false
-                },
-                "short_name": {
-                    "required": false,
-                    "dont_look_under": false
-                },
-                "dimensions": {
-                    "required": false,
-                    "dont_look_under": false
-                },
-                "coordinates": {
-                    "required": false,
-                    "dont_look_under": false
-                }
-            }
-        },
-        "/conditions/mask/detector_footprint/r10m/b03": {
-            "dtype": "uint8",
-            "dims": [
-                "y",
-                "x"
-            ],
-            "attrs": {
-                "flag_values": {
-                    "required": false,
-                    "dont_look_under": false
-                },
-                "flag_meanings": {
-                    "required": false,
-                    "dont_look_under": false
-                },
-                "long_name": {
-                    "required": false,
-                    "dont_look_under": false
-                },
-                "dtype": {
-                    "required": false,
-                    "dont_look_under": false
-                },
-                "short_name": {
-                    "required": false,
-                    "dont_look_under": false
-                },
-                "dimensions": {
-                    "required": false,
-                    "dont_look_under": false
-                },
-                "coordinates": {
-                    "required": false,
-                    "dont_look_under": false
-                }
-            }
-        },
-        "/conditions/mask/detector_footprint/r10m/b04": {
-            "dtype": "uint8",
-            "dims": [
-                "y",
-                "x"
-            ],
-            "attrs": {
-                "flag_values": {
-                    "required": false,
-                    "dont_look_under": false
-                },
-                "flag_meanings": {
-                    "required": false,
-                    "dont_look_under": false
-                },
-                "long_name": {
-                    "required": false,
-                    "dont_look_under": false
-                },
-                "dtype": {
-                    "required": false,
-                    "dont_look_under": false
-                },
-                "short_name": {
-                    "required": false,
-                    "dont_look_under": false
-                },
-                "dimensions": {
-                    "required": false,
-                    "dont_look_under": false
-                },
-                "coordinates": {
-                    "required": false,
-                    "dont_look_under": false
-                }
-            }
-        },
-        "/conditions/mask/detector_footprint/r10m/b08": {
-            "dtype": "uint8",
-            "dims": [
-                "y",
-                "x"
-            ],
-            "attrs": {
-                "flag_values": {
-                    "required": false,
-                    "dont_look_under": false
-                },
-                "flag_meanings": {
-                    "required": false,
-                    "dont_look_under": false
-                },
-                "long_name": {
-                    "required": false,
-                    "dont_look_under": false
-                },
-                "dtype": {
-                    "required": false,
-                    "dont_look_under": false
-                },
-                "short_name": {
-                    "required": false,
-                    "dont_look_under": false
-                },
-                "dimensions": {
-                    "required": false,
-                    "dont_look_under": false
-                },
-                "coordinates": {
-                    "required": false,
-                    "dont_look_under": false
-                }
-            }
-        },
-        "/conditions/mask/detector_footprint/r20m/b05": {
-            "dtype": "uint8",
-            "dims": [
-                "y",
-                "x"
-            ],
-            "attrs": {
-                "flag_values": {
-                    "required": false,
-                    "dont_look_under": false
-                },
-                "flag_meanings": {
-                    "required": false,
-                    "dont_look_under": false
-                },
-                "long_name": {
-                    "required": false,
-                    "dont_look_under": false
-                },
-                "dtype": {
-                    "required": false,
-                    "dont_look_under": false
-                },
-                "short_name": {
-                    "required": false,
-                    "dont_look_under": false
-                },
-                "dimensions": {
-                    "required": false,
-                    "dont_look_under": false
-                },
-                "coordinates": {
-                    "required": false,
-                    "dont_look_under": false
-                }
-            }
-        },
-        "/conditions/mask/detector_footprint/r20m/b06": {
-            "dtype": "uint8",
-            "dims": [
-                "y",
-                "x"
-            ],
-            "attrs": {
-                "flag_values": {
-                    "required": false,
-                    "dont_look_under": false
-                },
-                "flag_meanings": {
-                    "required": false,
-                    "dont_look_under": false
-                },
-                "long_name": {
-                    "required": false,
-                    "dont_look_under": false
-                },
-                "dtype": {
-                    "required": false,
-                    "dont_look_under": false
-                },
-                "short_name": {
-                    "required": false,
-                    "dont_look_under": false
-                },
-                "dimensions": {
-                    "required": false,
-                    "dont_look_under": false
-                },
-                "coordinates": {
-                    "required": false,
-                    "dont_look_under": false
-                }
-            }
-        },
-        "/conditions/mask/detector_footprint/r20m/b07": {
-            "dtype": "uint8",
-            "dims": [
-                "y",
-                "x"
-            ],
-            "attrs": {
-                "flag_values": {
-                    "required": false,
-                    "dont_look_under": false
-                },
-                "flag_meanings": {
-                    "required": false,
-                    "dont_look_under": false
-                },
-                "long_name": {
-                    "required": false,
-                    "dont_look_under": false
-                },
-                "dtype": {
-                    "required": false,
-                    "dont_look_under": false
-                },
-                "short_name": {
-                    "required": false,
-                    "dont_look_under": false
-                },
-                "dimensions": {
-                    "required": false,
-                    "dont_look_under": false
-                },
-                "coordinates": {
-                    "required": false,
-                    "dont_look_under": false
-                }
-            }
-        },
-        "/conditions/mask/detector_footprint/r20m/b8a": {
-            "dtype": "uint8",
-            "dims": [
-                "y",
-                "x"
-            ],
-            "attrs": {
-                "flag_values": {
-                    "required": false,
-                    "dont_look_under": false
-                },
-                "flag_meanings": {
-                    "required": false,
-                    "dont_look_under": false
-                },
-                "long_name": {
-                    "required": false,
-                    "dont_look_under": false
-                },
-                "dtype": {
-                    "required": false,
-                    "dont_look_under": false
-                },
-                "short_name": {
-                    "required": false,
-                    "dont_look_under": false
-                },
-                "dimensions": {
-                    "required": false,
-                    "dont_look_under": false
-                },
-                "coordinates": {
-                    "required": false,
-                    "dont_look_under": false
-                }
-            }
-        },
-        "/conditions/mask/detector_footprint/r20m/b11": {
-            "dtype": "uint8",
-            "dims": [
-                "y",
-                "x"
-            ],
-            "attrs": {
-                "flag_values": {
-                    "required": false,
-                    "dont_look_under": false
-                },
-                "flag_meanings": {
-                    "required": false,
-                    "dont_look_under": false
-                },
-                "long_name": {
-                    "required": false,
-                    "dont_look_under": false
-                },
-                "dtype": {
-                    "required": false,
-                    "dont_look_under": false
-                },
-                "short_name": {
-                    "required": false,
-                    "dont_look_under": false
-                },
-                "dimensions": {
-                    "required": false,
-                    "dont_look_under": false
-                },
-                "coordinates": {
-                    "required": false,
-                    "dont_look_under": false
-                }
-            }
-        },
-        "/conditions/mask/detector_footprint/r20m/b12": {
-            "dtype": "uint8",
-            "dims": [
-                "y",
-                "x"
-            ],
-            "attrs": {
-                "flag_values": {
-                    "required": false,
-                    "dont_look_under": false
-                },
-                "flag_meanings": {
-                    "required": false,
-                    "dont_look_under": false
-                },
-                "long_name": {
-                    "required": false,
-                    "dont_look_under": false
-                },
-                "dtype": {
-                    "required": false,
-                    "dont_look_under": false
-                },
-                "short_name": {
-                    "required": false,
-                    "dont_look_under": false
-                },
-                "dimensions": {
-                    "required": false,
-                    "dont_look_under": false
-                },
-                "coordinates": {
                     "required": false,
                     "dont_look_under": false
                 }
@@ -757,10 +117,6 @@
                     "required": false,
                     "dont_look_under": false
                 },
-                "dtype": {
-                    "required": false,
-                    "dont_look_under": false
-                },
                 "units": {
                     "required": false,
                     "dont_look_under": false
@@ -769,11 +125,7 @@
                     "required": false,
                     "dont_look_under": false
                 },
-                "dimensions": {
-                    "required": false,
-                    "dont_look_under": false
-                },
-                "coordinates": {
+                "dtype": {
                     "required": false,
                     "dont_look_under": false
                 }
@@ -790,10 +142,6 @@
                     "required": false,
                     "dont_look_under": false
                 },
-                "dtype": {
-                    "required": false,
-                    "dont_look_under": false
-                },
                 "units": {
                     "required": false,
                     "dont_look_under": false
@@ -802,11 +150,7 @@
                     "required": false,
                     "dont_look_under": false
                 },
-                "dimensions": {
-                    "required": false,
-                    "dont_look_under": false
-                },
-                "coordinates": {
+                "dtype": {
                     "required": false,
                     "dont_look_under": false
                 }
@@ -823,10 +167,6 @@
                     "required": false,
                     "dont_look_under": false
                 },
-                "dtype": {
-                    "required": false,
-                    "dont_look_under": false
-                },
                 "units": {
                     "required": false,
                     "dont_look_under": false
@@ -835,11 +175,7 @@
                     "required": false,
                     "dont_look_under": false
                 },
-                "dimensions": {
-                    "required": false,
-                    "dont_look_under": false
-                },
-                "coordinates": {
+                "dtype": {
                     "required": false,
                     "dont_look_under": false
                 }
@@ -856,10 +192,6 @@
                     "required": false,
                     "dont_look_under": false
                 },
-                "dtype": {
-                    "required": false,
-                    "dont_look_under": false
-                },
                 "long_name": {
                     "required": false,
                     "dont_look_under": false
@@ -868,11 +200,7 @@
                     "required": false,
                     "dont_look_under": false
                 },
-                "dimensions": {
-                    "required": false,
-                    "dont_look_under": false
-                },
-                "coordinates": {
+                "dtype": {
                     "required": false,
                     "dont_look_under": false
                 }
@@ -889,10 +217,6 @@
                     "required": false,
                     "dont_look_under": false
                 },
-                "dtype": {
-                    "required": false,
-                    "dont_look_under": false
-                },
                 "units": {
                     "required": false,
                     "dont_look_under": false
@@ -901,11 +225,7 @@
                     "required": false,
                     "dont_look_under": false
                 },
-                "dimensions": {
-                    "required": false,
-                    "dont_look_under": false
-                },
-                "coordinates": {
+                "dtype": {
                     "required": false,
                     "dont_look_under": false
                 }
@@ -922,10 +242,6 @@
                     "required": false,
                     "dont_look_under": false
                 },
-                "dtype": {
-                    "required": false,
-                    "dont_look_under": false
-                },
                 "units": {
                     "required": false,
                     "dont_look_under": false
@@ -934,11 +250,7 @@
                     "required": false,
                     "dont_look_under": false
                 },
-                "dimensions": {
-                    "required": false,
-                    "dont_look_under": false
-                },
-                "coordinates": {
+                "dtype": {
                     "required": false,
                     "dont_look_under": false
                 }
@@ -955,10 +267,6 @@
                     "required": false,
                     "dont_look_under": false
                 },
-                "dtype": {
-                    "required": false,
-                    "dont_look_under": false
-                },
                 "units": {
                     "required": false,
                     "dont_look_under": false
@@ -967,11 +275,7 @@
                     "required": false,
                     "dont_look_under": false
                 },
-                "dimensions": {
-                    "required": false,
-                    "dont_look_under": false
-                },
-                "coordinates": {
+                "dtype": {
                     "required": false,
                     "dont_look_under": false
                 }
@@ -988,19 +292,11 @@
                     "required": false,
                     "dont_look_under": false
                 },
-                "dtype": {
-                    "required": false,
-                    "dont_look_under": false
-                },
                 "short_name": {
                     "required": false,
                     "dont_look_under": false
                 },
-                "dimensions": {
-                    "required": false,
-                    "dont_look_under": false
-                },
-                "coordinates": {
+                "dtype": {
                     "required": false,
                     "dont_look_under": false
                 }
@@ -1017,19 +313,11 @@
                     "required": false,
                     "dont_look_under": false
                 },
-                "dtype": {
-                    "required": false,
-                    "dont_look_under": false
-                },
                 "short_name": {
                     "required": false,
                     "dont_look_under": false
                 },
-                "dimensions": {
-                    "required": false,
-                    "dont_look_under": false
-                },
-                "coordinates": {
+                "dtype": {
                     "required": false,
                     "dont_look_under": false
                 }
@@ -1046,19 +334,11 @@
                     "required": false,
                     "dont_look_under": false
                 },
-                "dtype": {
-                    "required": false,
-                    "dont_look_under": false
-                },
                 "short_name": {
                     "required": false,
                     "dont_look_under": false
                 },
-                "dimensions": {
-                    "required": false,
-                    "dont_look_under": false
-                },
-                "coordinates": {
+                "dtype": {
                     "required": false,
                     "dont_look_under": false
                 }
@@ -1075,19 +355,11 @@
                     "required": false,
                     "dont_look_under": false
                 },
-                "dtype": {
-                    "required": false,
-                    "dont_look_under": false
-                },
                 "short_name": {
                     "required": false,
                     "dont_look_under": false
                 },
-                "dimensions": {
-                    "required": false,
-                    "dont_look_under": false
-                },
-                "coordinates": {
+                "dtype": {
                     "required": false,
                     "dont_look_under": false
                 }
@@ -1104,19 +376,11 @@
                     "required": false,
                     "dont_look_under": false
                 },
-                "dtype": {
-                    "required": false,
-                    "dont_look_under": false
-                },
                 "short_name": {
                     "required": false,
                     "dont_look_under": false
                 },
-                "dimensions": {
-                    "required": false,
-                    "dont_look_under": false
-                },
-                "coordinates": {
+                "dtype": {
                     "required": false,
                     "dont_look_under": false
                 }
@@ -1133,19 +397,11 @@
                     "required": false,
                     "dont_look_under": false
                 },
-                "dtype": {
-                    "required": false,
-                    "dont_look_under": false
-                },
                 "short_name": {
                     "required": false,
                     "dont_look_under": false
                 },
-                "dimensions": {
-                    "required": false,
-                    "dont_look_under": false
-                },
-                "coordinates": {
+                "dtype": {
                     "required": false,
                     "dont_look_under": false
                 }
@@ -1162,19 +418,11 @@
                     "required": false,
                     "dont_look_under": false
                 },
-                "dtype": {
-                    "required": false,
-                    "dont_look_under": false
-                },
                 "short_name": {
                     "required": false,
                     "dont_look_under": false
                 },
-                "dimensions": {
-                    "required": false,
-                    "dont_look_under": false
-                },
-                "coordinates": {
+                "dtype": {
                     "required": false,
                     "dont_look_under": false
                 }
@@ -1191,19 +439,11 @@
                     "required": false,
                     "dont_look_under": false
                 },
-                "dtype": {
-                    "required": false,
-                    "dont_look_under": false
-                },
                 "short_name": {
                     "required": false,
                     "dont_look_under": false
                 },
-                "dimensions": {
-                    "required": false,
-                    "dont_look_under": false
-                },
-                "coordinates": {
+                "dtype": {
                     "required": false,
                     "dont_look_under": false
                 }
@@ -1220,19 +460,11 @@
                     "required": false,
                     "dont_look_under": false
                 },
-                "dtype": {
-                    "required": false,
-                    "dont_look_under": false
-                },
                 "short_name": {
                     "required": false,
                     "dont_look_under": false
                 },
-                "dimensions": {
-                    "required": false,
-                    "dont_look_under": false
-                },
-                "coordinates": {
+                "dtype": {
                     "required": false,
                     "dont_look_under": false
                 }
@@ -1249,36 +481,24 @@
                     "required": false,
                     "dont_look_under": false
                 },
-                "dtype": {
-                    "required": false,
-                    "dont_look_under": false
-                },
                 "short_name": {
                     "required": false,
                     "dont_look_under": false
                 },
-                "dimensions": {
-                    "required": false,
-                    "dont_look_under": false
-                },
-                "coordinates": {
+                "dtype": {
                     "required": false,
                     "dont_look_under": false
                 }
             }
         },
         "/measurements/reflectance/r60m/b01": {
-            "dtype": "float64",
+            "dtype": "uint16",
             "dims": [
                 "y",
                 "x"
             ],
             "attrs": {
                 "long_name": {
-                    "required": false,
-                    "dont_look_under": false
-                },
-                "dtype": {
                     "required": false,
                     "dont_look_under": false
                 },
@@ -1290,7 +510,7 @@
                     "required": false,
                     "dont_look_under": false
                 },
-                "fill_value": {
+                "dtype": {
                     "required": false,
                     "dont_look_under": false
                 },
@@ -1302,7 +522,7 @@
                     "required": false,
                     "dont_look_under": false
                 },
-                "eopf_is_masked": {
+                "_FillValue": {
                     "required": false,
                     "dont_look_under": false
                 },
@@ -1311,39 +531,19 @@
                     "dont_look_under": false
                 },
                 "add_offset": {
-                    "required": false,
-                    "dont_look_under": false
-                },
-                "eopf_target_dtype": {
-                    "required": false,
-                    "dont_look_under": false
-                },
-                "eopf_is_scaled": {
-                    "required": false,
-                    "dont_look_under": false
-                },
-                "dimensions": {
-                    "required": false,
-                    "dont_look_under": false
-                },
-                "coordinates": {
                     "required": false,
                     "dont_look_under": false
                 }
             }
         },
         "/measurements/reflectance/r60m/b02": {
-            "dtype": "float64",
+            "dtype": "uint16",
             "dims": [
                 "y",
                 "x"
             ],
             "attrs": {
                 "long_name": {
-                    "required": false,
-                    "dont_look_under": false
-                },
-                "dtype": {
                     "required": false,
                     "dont_look_under": false
                 },
@@ -1355,7 +555,7 @@
                     "required": false,
                     "dont_look_under": false
                 },
-                "fill_value": {
+                "dtype": {
                     "required": false,
                     "dont_look_under": false
                 },
@@ -1367,7 +567,7 @@
                     "required": false,
                     "dont_look_under": false
                 },
-                "eopf_is_masked": {
+                "_FillValue": {
                     "required": false,
                     "dont_look_under": false
                 },
@@ -1376,39 +576,19 @@
                     "dont_look_under": false
                 },
                 "add_offset": {
-                    "required": false,
-                    "dont_look_under": false
-                },
-                "eopf_target_dtype": {
-                    "required": false,
-                    "dont_look_under": false
-                },
-                "eopf_is_scaled": {
-                    "required": false,
-                    "dont_look_under": false
-                },
-                "dimensions": {
-                    "required": false,
-                    "dont_look_under": false
-                },
-                "coordinates": {
                     "required": false,
                     "dont_look_under": false
                 }
             }
         },
         "/measurements/reflectance/r60m/b03": {
-            "dtype": "float64",
+            "dtype": "uint16",
             "dims": [
                 "y",
                 "x"
             ],
             "attrs": {
                 "long_name": {
-                    "required": false,
-                    "dont_look_under": false
-                },
-                "dtype": {
                     "required": false,
                     "dont_look_under": false
                 },
@@ -1420,7 +600,7 @@
                     "required": false,
                     "dont_look_under": false
                 },
-                "fill_value": {
+                "dtype": {
                     "required": false,
                     "dont_look_under": false
                 },
@@ -1432,7 +612,7 @@
                     "required": false,
                     "dont_look_under": false
                 },
-                "eopf_is_masked": {
+                "_FillValue": {
                     "required": false,
                     "dont_look_under": false
                 },
@@ -1441,39 +621,19 @@
                     "dont_look_under": false
                 },
                 "add_offset": {
-                    "required": false,
-                    "dont_look_under": false
-                },
-                "eopf_target_dtype": {
-                    "required": false,
-                    "dont_look_under": false
-                },
-                "eopf_is_scaled": {
-                    "required": false,
-                    "dont_look_under": false
-                },
-                "dimensions": {
-                    "required": false,
-                    "dont_look_under": false
-                },
-                "coordinates": {
                     "required": false,
                     "dont_look_under": false
                 }
             }
         },
         "/measurements/reflectance/r60m/b04": {
-            "dtype": "float64",
+            "dtype": "uint16",
             "dims": [
                 "y",
                 "x"
             ],
             "attrs": {
                 "long_name": {
-                    "required": false,
-                    "dont_look_under": false
-                },
-                "dtype": {
                     "required": false,
                     "dont_look_under": false
                 },
@@ -1485,7 +645,7 @@
                     "required": false,
                     "dont_look_under": false
                 },
-                "fill_value": {
+                "dtype": {
                     "required": false,
                     "dont_look_under": false
                 },
@@ -1497,7 +657,7 @@
                     "required": false,
                     "dont_look_under": false
                 },
-                "eopf_is_masked": {
+                "_FillValue": {
                     "required": false,
                     "dont_look_under": false
                 },
@@ -1506,39 +666,19 @@
                     "dont_look_under": false
                 },
                 "add_offset": {
-                    "required": false,
-                    "dont_look_under": false
-                },
-                "eopf_target_dtype": {
-                    "required": false,
-                    "dont_look_under": false
-                },
-                "eopf_is_scaled": {
-                    "required": false,
-                    "dont_look_under": false
-                },
-                "dimensions": {
-                    "required": false,
-                    "dont_look_under": false
-                },
-                "coordinates": {
                     "required": false,
                     "dont_look_under": false
                 }
             }
         },
         "/measurements/reflectance/r60m/b05": {
-            "dtype": "float64",
+            "dtype": "uint16",
             "dims": [
                 "y",
                 "x"
             ],
             "attrs": {
                 "long_name": {
-                    "required": false,
-                    "dont_look_under": false
-                },
-                "dtype": {
                     "required": false,
                     "dont_look_under": false
                 },
@@ -1550,7 +690,7 @@
                     "required": false,
                     "dont_look_under": false
                 },
-                "fill_value": {
+                "dtype": {
                     "required": false,
                     "dont_look_under": false
                 },
@@ -1562,7 +702,7 @@
                     "required": false,
                     "dont_look_under": false
                 },
-                "eopf_is_masked": {
+                "_FillValue": {
                     "required": false,
                     "dont_look_under": false
                 },
@@ -1571,39 +711,19 @@
                     "dont_look_under": false
                 },
                 "add_offset": {
-                    "required": false,
-                    "dont_look_under": false
-                },
-                "eopf_target_dtype": {
-                    "required": false,
-                    "dont_look_under": false
-                },
-                "eopf_is_scaled": {
-                    "required": false,
-                    "dont_look_under": false
-                },
-                "dimensions": {
-                    "required": false,
-                    "dont_look_under": false
-                },
-                "coordinates": {
                     "required": false,
                     "dont_look_under": false
                 }
             }
         },
         "/measurements/reflectance/r60m/b06": {
-            "dtype": "float64",
+            "dtype": "uint16",
             "dims": [
                 "y",
                 "x"
             ],
             "attrs": {
                 "long_name": {
-                    "required": false,
-                    "dont_look_under": false
-                },
-                "dtype": {
                     "required": false,
                     "dont_look_under": false
                 },
@@ -1615,7 +735,7 @@
                     "required": false,
                     "dont_look_under": false
                 },
-                "fill_value": {
+                "dtype": {
                     "required": false,
                     "dont_look_under": false
                 },
@@ -1627,7 +747,7 @@
                     "required": false,
                     "dont_look_under": false
                 },
-                "eopf_is_masked": {
+                "_FillValue": {
                     "required": false,
                     "dont_look_under": false
                 },
@@ -1636,39 +756,19 @@
                     "dont_look_under": false
                 },
                 "add_offset": {
-                    "required": false,
-                    "dont_look_under": false
-                },
-                "eopf_target_dtype": {
-                    "required": false,
-                    "dont_look_under": false
-                },
-                "eopf_is_scaled": {
-                    "required": false,
-                    "dont_look_under": false
-                },
-                "dimensions": {
-                    "required": false,
-                    "dont_look_under": false
-                },
-                "coordinates": {
                     "required": false,
                     "dont_look_under": false
                 }
             }
         },
         "/measurements/reflectance/r60m/b07": {
-            "dtype": "float64",
+            "dtype": "uint16",
             "dims": [
                 "y",
                 "x"
             ],
             "attrs": {
                 "long_name": {
-                    "required": false,
-                    "dont_look_under": false
-                },
-                "dtype": {
                     "required": false,
                     "dont_look_under": false
                 },
@@ -1680,7 +780,7 @@
                     "required": false,
                     "dont_look_under": false
                 },
-                "fill_value": {
+                "dtype": {
                     "required": false,
                     "dont_look_under": false
                 },
@@ -1692,7 +792,7 @@
                     "required": false,
                     "dont_look_under": false
                 },
-                "eopf_is_masked": {
+                "_FillValue": {
                     "required": false,
                     "dont_look_under": false
                 },
@@ -1701,39 +801,19 @@
                     "dont_look_under": false
                 },
                 "add_offset": {
-                    "required": false,
-                    "dont_look_under": false
-                },
-                "eopf_target_dtype": {
-                    "required": false,
-                    "dont_look_under": false
-                },
-                "eopf_is_scaled": {
-                    "required": false,
-                    "dont_look_under": false
-                },
-                "dimensions": {
-                    "required": false,
-                    "dont_look_under": false
-                },
-                "coordinates": {
                     "required": false,
                     "dont_look_under": false
                 }
             }
         },
         "/measurements/reflectance/r60m/b8a": {
-            "dtype": "float64",
+            "dtype": "uint16",
             "dims": [
                 "y",
                 "x"
             ],
             "attrs": {
                 "long_name": {
-                    "required": false,
-                    "dont_look_under": false
-                },
-                "dtype": {
                     "required": false,
                     "dont_look_under": false
                 },
@@ -1745,7 +825,7 @@
                     "required": false,
                     "dont_look_under": false
                 },
-                "fill_value": {
+                "dtype": {
                     "required": false,
                     "dont_look_under": false
                 },
@@ -1757,7 +837,7 @@
                     "required": false,
                     "dont_look_under": false
                 },
-                "eopf_is_masked": {
+                "_FillValue": {
                     "required": false,
                     "dont_look_under": false
                 },
@@ -1766,39 +846,19 @@
                     "dont_look_under": false
                 },
                 "add_offset": {
-                    "required": false,
-                    "dont_look_under": false
-                },
-                "eopf_target_dtype": {
-                    "required": false,
-                    "dont_look_under": false
-                },
-                "eopf_is_scaled": {
-                    "required": false,
-                    "dont_look_under": false
-                },
-                "dimensions": {
-                    "required": false,
-                    "dont_look_under": false
-                },
-                "coordinates": {
                     "required": false,
                     "dont_look_under": false
                 }
             }
         },
         "/measurements/reflectance/r60m/b09": {
-            "dtype": "float64",
+            "dtype": "uint16",
             "dims": [
                 "y",
                 "x"
             ],
             "attrs": {
                 "long_name": {
-                    "required": false,
-                    "dont_look_under": false
-                },
-                "dtype": {
                     "required": false,
                     "dont_look_under": false
                 },
@@ -1810,7 +870,7 @@
                     "required": false,
                     "dont_look_under": false
                 },
-                "fill_value": {
+                "dtype": {
                     "required": false,
                     "dont_look_under": false
                 },
@@ -1822,7 +882,7 @@
                     "required": false,
                     "dont_look_under": false
                 },
-                "eopf_is_masked": {
+                "_FillValue": {
                     "required": false,
                     "dont_look_under": false
                 },
@@ -1831,39 +891,19 @@
                     "dont_look_under": false
                 },
                 "add_offset": {
-                    "required": false,
-                    "dont_look_under": false
-                },
-                "eopf_target_dtype": {
-                    "required": false,
-                    "dont_look_under": false
-                },
-                "eopf_is_scaled": {
-                    "required": false,
-                    "dont_look_under": false
-                },
-                "dimensions": {
-                    "required": false,
-                    "dont_look_under": false
-                },
-                "coordinates": {
                     "required": false,
                     "dont_look_under": false
                 }
             }
         },
         "/measurements/reflectance/r60m/b11": {
-            "dtype": "float64",
+            "dtype": "uint16",
             "dims": [
                 "y",
                 "x"
             ],
             "attrs": {
                 "long_name": {
-                    "required": false,
-                    "dont_look_under": false
-                },
-                "dtype": {
                     "required": false,
                     "dont_look_under": false
                 },
@@ -1875,7 +915,7 @@
                     "required": false,
                     "dont_look_under": false
                 },
-                "fill_value": {
+                "dtype": {
                     "required": false,
                     "dont_look_under": false
                 },
@@ -1887,7 +927,7 @@
                     "required": false,
                     "dont_look_under": false
                 },
-                "eopf_is_masked": {
+                "_FillValue": {
                     "required": false,
                     "dont_look_under": false
                 },
@@ -1896,39 +936,19 @@
                     "dont_look_under": false
                 },
                 "add_offset": {
-                    "required": false,
-                    "dont_look_under": false
-                },
-                "eopf_target_dtype": {
-                    "required": false,
-                    "dont_look_under": false
-                },
-                "eopf_is_scaled": {
-                    "required": false,
-                    "dont_look_under": false
-                },
-                "dimensions": {
-                    "required": false,
-                    "dont_look_under": false
-                },
-                "coordinates": {
                     "required": false,
                     "dont_look_under": false
                 }
             }
         },
         "/measurements/reflectance/r60m/b12": {
-            "dtype": "float64",
+            "dtype": "uint16",
             "dims": [
                 "y",
                 "x"
             ],
             "attrs": {
                 "long_name": {
-                    "required": false,
-                    "dont_look_under": false
-                },
-                "dtype": {
                     "required": false,
                     "dont_look_under": false
                 },
@@ -1940,7 +960,7 @@
                     "required": false,
                     "dont_look_under": false
                 },
-                "fill_value": {
+                "dtype": {
                     "required": false,
                     "dont_look_under": false
                 },
@@ -1952,7 +972,7 @@
                     "required": false,
                     "dont_look_under": false
                 },
-                "eopf_is_masked": {
+                "_FillValue": {
                     "required": false,
                     "dont_look_under": false
                 },
@@ -1961,39 +981,19 @@
                     "dont_look_under": false
                 },
                 "add_offset": {
-                    "required": false,
-                    "dont_look_under": false
-                },
-                "eopf_target_dtype": {
-                    "required": false,
-                    "dont_look_under": false
-                },
-                "eopf_is_scaled": {
-                    "required": false,
-                    "dont_look_under": false
-                },
-                "dimensions": {
-                    "required": false,
-                    "dont_look_under": false
-                },
-                "coordinates": {
                     "required": false,
                     "dont_look_under": false
                 }
             }
         },
         "/measurements/reflectance/r20m/b01": {
-            "dtype": "float64",
+            "dtype": "uint16",
             "dims": [
                 "y",
                 "x"
             ],
             "attrs": {
                 "long_name": {
-                    "required": false,
-                    "dont_look_under": false
-                },
-                "dtype": {
                     "required": false,
                     "dont_look_under": false
                 },
@@ -2005,7 +1005,7 @@
                     "required": false,
                     "dont_look_under": false
                 },
-                "fill_value": {
+                "dtype": {
                     "required": false,
                     "dont_look_under": false
                 },
@@ -2017,7 +1017,7 @@
                     "required": false,
                     "dont_look_under": false
                 },
-                "eopf_is_masked": {
+                "_FillValue": {
                     "required": false,
                     "dont_look_under": false
                 },
@@ -2026,39 +1026,19 @@
                     "dont_look_under": false
                 },
                 "add_offset": {
-                    "required": false,
-                    "dont_look_under": false
-                },
-                "eopf_target_dtype": {
-                    "required": false,
-                    "dont_look_under": false
-                },
-                "eopf_is_scaled": {
-                    "required": false,
-                    "dont_look_under": false
-                },
-                "dimensions": {
-                    "required": false,
-                    "dont_look_under": false
-                },
-                "coordinates": {
                     "required": false,
                     "dont_look_under": false
                 }
             }
         },
         "/measurements/reflectance/r20m/b02": {
-            "dtype": "float64",
+            "dtype": "uint16",
             "dims": [
                 "y",
                 "x"
             ],
             "attrs": {
                 "long_name": {
-                    "required": false,
-                    "dont_look_under": false
-                },
-                "dtype": {
                     "required": false,
                     "dont_look_under": false
                 },
@@ -2070,7 +1050,7 @@
                     "required": false,
                     "dont_look_under": false
                 },
-                "fill_value": {
+                "dtype": {
                     "required": false,
                     "dont_look_under": false
                 },
@@ -2082,7 +1062,7 @@
                     "required": false,
                     "dont_look_under": false
                 },
-                "eopf_is_masked": {
+                "_FillValue": {
                     "required": false,
                     "dont_look_under": false
                 },
@@ -2091,39 +1071,19 @@
                     "dont_look_under": false
                 },
                 "add_offset": {
-                    "required": false,
-                    "dont_look_under": false
-                },
-                "eopf_target_dtype": {
-                    "required": false,
-                    "dont_look_under": false
-                },
-                "eopf_is_scaled": {
-                    "required": false,
-                    "dont_look_under": false
-                },
-                "dimensions": {
-                    "required": false,
-                    "dont_look_under": false
-                },
-                "coordinates": {
                     "required": false,
                     "dont_look_under": false
                 }
             }
         },
         "/measurements/reflectance/r20m/b03": {
-            "dtype": "float64",
+            "dtype": "uint16",
             "dims": [
                 "y",
                 "x"
             ],
             "attrs": {
                 "long_name": {
-                    "required": false,
-                    "dont_look_under": false
-                },
-                "dtype": {
                     "required": false,
                     "dont_look_under": false
                 },
@@ -2135,7 +1095,7 @@
                     "required": false,
                     "dont_look_under": false
                 },
-                "fill_value": {
+                "dtype": {
                     "required": false,
                     "dont_look_under": false
                 },
@@ -2147,7 +1107,7 @@
                     "required": false,
                     "dont_look_under": false
                 },
-                "eopf_is_masked": {
+                "_FillValue": {
                     "required": false,
                     "dont_look_under": false
                 },
@@ -2156,39 +1116,19 @@
                     "dont_look_under": false
                 },
                 "add_offset": {
-                    "required": false,
-                    "dont_look_under": false
-                },
-                "eopf_target_dtype": {
-                    "required": false,
-                    "dont_look_under": false
-                },
-                "eopf_is_scaled": {
-                    "required": false,
-                    "dont_look_under": false
-                },
-                "dimensions": {
-                    "required": false,
-                    "dont_look_under": false
-                },
-                "coordinates": {
                     "required": false,
                     "dont_look_under": false
                 }
             }
         },
         "/measurements/reflectance/r20m/b04": {
-            "dtype": "float64",
+            "dtype": "uint16",
             "dims": [
                 "y",
                 "x"
             ],
             "attrs": {
                 "long_name": {
-                    "required": false,
-                    "dont_look_under": false
-                },
-                "dtype": {
                     "required": false,
                     "dont_look_under": false
                 },
@@ -2200,7 +1140,7 @@
                     "required": false,
                     "dont_look_under": false
                 },
-                "fill_value": {
+                "dtype": {
                     "required": false,
                     "dont_look_under": false
                 },
@@ -2212,7 +1152,7 @@
                     "required": false,
                     "dont_look_under": false
                 },
-                "eopf_is_masked": {
+                "_FillValue": {
                     "required": false,
                     "dont_look_under": false
                 },
@@ -2221,39 +1161,19 @@
                     "dont_look_under": false
                 },
                 "add_offset": {
-                    "required": false,
-                    "dont_look_under": false
-                },
-                "eopf_target_dtype": {
-                    "required": false,
-                    "dont_look_under": false
-                },
-                "eopf_is_scaled": {
-                    "required": false,
-                    "dont_look_under": false
-                },
-                "dimensions": {
-                    "required": false,
-                    "dont_look_under": false
-                },
-                "coordinates": {
                     "required": false,
                     "dont_look_under": false
                 }
             }
         },
         "/measurements/reflectance/r20m/b05": {
-            "dtype": "float64",
+            "dtype": "uint16",
             "dims": [
                 "y",
                 "x"
             ],
             "attrs": {
                 "long_name": {
-                    "required": false,
-                    "dont_look_under": false
-                },
-                "dtype": {
                     "required": false,
                     "dont_look_under": false
                 },
@@ -2265,7 +1185,7 @@
                     "required": false,
                     "dont_look_under": false
                 },
-                "fill_value": {
+                "dtype": {
                     "required": false,
                     "dont_look_under": false
                 },
@@ -2277,7 +1197,7 @@
                     "required": false,
                     "dont_look_under": false
                 },
-                "eopf_is_masked": {
+                "_FillValue": {
                     "required": false,
                     "dont_look_under": false
                 },
@@ -2286,39 +1206,19 @@
                     "dont_look_under": false
                 },
                 "add_offset": {
-                    "required": false,
-                    "dont_look_under": false
-                },
-                "eopf_target_dtype": {
-                    "required": false,
-                    "dont_look_under": false
-                },
-                "eopf_is_scaled": {
-                    "required": false,
-                    "dont_look_under": false
-                },
-                "dimensions": {
-                    "required": false,
-                    "dont_look_under": false
-                },
-                "coordinates": {
                     "required": false,
                     "dont_look_under": false
                 }
             }
         },
         "/measurements/reflectance/r20m/b06": {
-            "dtype": "float64",
+            "dtype": "uint16",
             "dims": [
                 "y",
                 "x"
             ],
             "attrs": {
                 "long_name": {
-                    "required": false,
-                    "dont_look_under": false
-                },
-                "dtype": {
                     "required": false,
                     "dont_look_under": false
                 },
@@ -2330,7 +1230,7 @@
                     "required": false,
                     "dont_look_under": false
                 },
-                "fill_value": {
+                "dtype": {
                     "required": false,
                     "dont_look_under": false
                 },
@@ -2342,7 +1242,7 @@
                     "required": false,
                     "dont_look_under": false
                 },
-                "eopf_is_masked": {
+                "_FillValue": {
                     "required": false,
                     "dont_look_under": false
                 },
@@ -2351,39 +1251,19 @@
                     "dont_look_under": false
                 },
                 "add_offset": {
-                    "required": false,
-                    "dont_look_under": false
-                },
-                "eopf_target_dtype": {
-                    "required": false,
-                    "dont_look_under": false
-                },
-                "eopf_is_scaled": {
-                    "required": false,
-                    "dont_look_under": false
-                },
-                "dimensions": {
-                    "required": false,
-                    "dont_look_under": false
-                },
-                "coordinates": {
                     "required": false,
                     "dont_look_under": false
                 }
             }
         },
         "/measurements/reflectance/r20m/b07": {
-            "dtype": "float64",
+            "dtype": "uint16",
             "dims": [
                 "y",
                 "x"
             ],
             "attrs": {
                 "long_name": {
-                    "required": false,
-                    "dont_look_under": false
-                },
-                "dtype": {
                     "required": false,
                     "dont_look_under": false
                 },
@@ -2395,7 +1275,7 @@
                     "required": false,
                     "dont_look_under": false
                 },
-                "fill_value": {
+                "dtype": {
                     "required": false,
                     "dont_look_under": false
                 },
@@ -2407,7 +1287,7 @@
                     "required": false,
                     "dont_look_under": false
                 },
-                "eopf_is_masked": {
+                "_FillValue": {
                     "required": false,
                     "dont_look_under": false
                 },
@@ -2416,39 +1296,19 @@
                     "dont_look_under": false
                 },
                 "add_offset": {
-                    "required": false,
-                    "dont_look_under": false
-                },
-                "eopf_target_dtype": {
-                    "required": false,
-                    "dont_look_under": false
-                },
-                "eopf_is_scaled": {
-                    "required": false,
-                    "dont_look_under": false
-                },
-                "dimensions": {
-                    "required": false,
-                    "dont_look_under": false
-                },
-                "coordinates": {
                     "required": false,
                     "dont_look_under": false
                 }
             }
         },
         "/measurements/reflectance/r20m/b8a": {
-            "dtype": "float64",
+            "dtype": "uint16",
             "dims": [
                 "y",
                 "x"
             ],
             "attrs": {
                 "long_name": {
-                    "required": false,
-                    "dont_look_under": false
-                },
-                "dtype": {
                     "required": false,
                     "dont_look_under": false
                 },
@@ -2460,7 +1320,7 @@
                     "required": false,
                     "dont_look_under": false
                 },
-                "fill_value": {
+                "dtype": {
                     "required": false,
                     "dont_look_under": false
                 },
@@ -2472,7 +1332,7 @@
                     "required": false,
                     "dont_look_under": false
                 },
-                "eopf_is_masked": {
+                "_FillValue": {
                     "required": false,
                     "dont_look_under": false
                 },
@@ -2481,39 +1341,19 @@
                     "dont_look_under": false
                 },
                 "add_offset": {
-                    "required": false,
-                    "dont_look_under": false
-                },
-                "eopf_target_dtype": {
-                    "required": false,
-                    "dont_look_under": false
-                },
-                "eopf_is_scaled": {
-                    "required": false,
-                    "dont_look_under": false
-                },
-                "dimensions": {
-                    "required": false,
-                    "dont_look_under": false
-                },
-                "coordinates": {
                     "required": false,
                     "dont_look_under": false
                 }
             }
         },
         "/measurements/reflectance/r20m/b11": {
-            "dtype": "float64",
+            "dtype": "uint16",
             "dims": [
                 "y",
                 "x"
             ],
             "attrs": {
                 "long_name": {
-                    "required": false,
-                    "dont_look_under": false
-                },
-                "dtype": {
                     "required": false,
                     "dont_look_under": false
                 },
@@ -2525,7 +1365,7 @@
                     "required": false,
                     "dont_look_under": false
                 },
-                "fill_value": {
+                "dtype": {
                     "required": false,
                     "dont_look_under": false
                 },
@@ -2537,7 +1377,7 @@
                     "required": false,
                     "dont_look_under": false
                 },
-                "eopf_is_masked": {
+                "_FillValue": {
                     "required": false,
                     "dont_look_under": false
                 },
@@ -2546,39 +1386,19 @@
                     "dont_look_under": false
                 },
                 "add_offset": {
-                    "required": false,
-                    "dont_look_under": false
-                },
-                "eopf_target_dtype": {
-                    "required": false,
-                    "dont_look_under": false
-                },
-                "eopf_is_scaled": {
-                    "required": false,
-                    "dont_look_under": false
-                },
-                "dimensions": {
-                    "required": false,
-                    "dont_look_under": false
-                },
-                "coordinates": {
                     "required": false,
                     "dont_look_under": false
                 }
             }
         },
         "/measurements/reflectance/r20m/b12": {
-            "dtype": "float64",
+            "dtype": "uint16",
             "dims": [
                 "y",
                 "x"
             ],
             "attrs": {
                 "long_name": {
-                    "required": false,
-                    "dont_look_under": false
-                },
-                "dtype": {
                     "required": false,
                     "dont_look_under": false
                 },
@@ -2590,7 +1410,7 @@
                     "required": false,
                     "dont_look_under": false
                 },
-                "fill_value": {
+                "dtype": {
                     "required": false,
                     "dont_look_under": false
                 },
@@ -2602,7 +1422,7 @@
                     "required": false,
                     "dont_look_under": false
                 },
-                "eopf_is_masked": {
+                "_FillValue": {
                     "required": false,
                     "dont_look_under": false
                 },
@@ -2611,39 +1431,19 @@
                     "dont_look_under": false
                 },
                 "add_offset": {
-                    "required": false,
-                    "dont_look_under": false
-                },
-                "eopf_target_dtype": {
-                    "required": false,
-                    "dont_look_under": false
-                },
-                "eopf_is_scaled": {
-                    "required": false,
-                    "dont_look_under": false
-                },
-                "dimensions": {
-                    "required": false,
-                    "dont_look_under": false
-                },
-                "coordinates": {
                     "required": false,
                     "dont_look_under": false
                 }
             }
         },
         "/measurements/reflectance/r10m/b03": {
-            "dtype": "float64",
+            "dtype": "uint16",
             "dims": [
                 "y",
                 "x"
             ],
             "attrs": {
                 "long_name": {
-                    "required": false,
-                    "dont_look_under": false
-                },
-                "dtype": {
                     "required": false,
                     "dont_look_under": false
                 },
@@ -2655,7 +1455,7 @@
                     "required": false,
                     "dont_look_under": false
                 },
-                "fill_value": {
+                "dtype": {
                     "required": false,
                     "dont_look_under": false
                 },
@@ -2667,7 +1467,7 @@
                     "required": false,
                     "dont_look_under": false
                 },
-                "eopf_is_masked": {
+                "_FillValue": {
                     "required": false,
                     "dont_look_under": false
                 },
@@ -2676,39 +1476,19 @@
                     "dont_look_under": false
                 },
                 "add_offset": {
-                    "required": false,
-                    "dont_look_under": false
-                },
-                "eopf_target_dtype": {
-                    "required": false,
-                    "dont_look_under": false
-                },
-                "eopf_is_scaled": {
-                    "required": false,
-                    "dont_look_under": false
-                },
-                "dimensions": {
-                    "required": false,
-                    "dont_look_under": false
-                },
-                "coordinates": {
                     "required": false,
                     "dont_look_under": false
                 }
             }
         },
         "/measurements/reflectance/r10m/b08": {
-            "dtype": "float64",
+            "dtype": "uint16",
             "dims": [
                 "y",
                 "x"
             ],
             "attrs": {
                 "long_name": {
-                    "required": false,
-                    "dont_look_under": false
-                },
-                "dtype": {
                     "required": false,
                     "dont_look_under": false
                 },
@@ -2720,7 +1500,7 @@
                     "required": false,
                     "dont_look_under": false
                 },
-                "fill_value": {
+                "dtype": {
                     "required": false,
                     "dont_look_under": false
                 },
@@ -2732,7 +1512,7 @@
                     "required": false,
                     "dont_look_under": false
                 },
-                "eopf_is_masked": {
+                "_FillValue": {
                     "required": false,
                     "dont_look_under": false
                 },
@@ -2741,39 +1521,19 @@
                     "dont_look_under": false
                 },
                 "add_offset": {
-                    "required": false,
-                    "dont_look_under": false
-                },
-                "eopf_target_dtype": {
-                    "required": false,
-                    "dont_look_under": false
-                },
-                "eopf_is_scaled": {
-                    "required": false,
-                    "dont_look_under": false
-                },
-                "dimensions": {
-                    "required": false,
-                    "dont_look_under": false
-                },
-                "coordinates": {
                     "required": false,
                     "dont_look_under": false
                 }
             }
         },
         "/measurements/reflectance/r10m/b04": {
-            "dtype": "float64",
+            "dtype": "uint16",
             "dims": [
                 "y",
                 "x"
             ],
             "attrs": {
                 "long_name": {
-                    "required": false,
-                    "dont_look_under": false
-                },
-                "dtype": {
                     "required": false,
                     "dont_look_under": false
                 },
@@ -2785,7 +1545,7 @@
                     "required": false,
                     "dont_look_under": false
                 },
-                "fill_value": {
+                "dtype": {
                     "required": false,
                     "dont_look_under": false
                 },
@@ -2797,7 +1557,7 @@
                     "required": false,
                     "dont_look_under": false
                 },
-                "eopf_is_masked": {
+                "_FillValue": {
                     "required": false,
                     "dont_look_under": false
                 },
@@ -2806,39 +1566,19 @@
                     "dont_look_under": false
                 },
                 "add_offset": {
-                    "required": false,
-                    "dont_look_under": false
-                },
-                "eopf_target_dtype": {
-                    "required": false,
-                    "dont_look_under": false
-                },
-                "eopf_is_scaled": {
-                    "required": false,
-                    "dont_look_under": false
-                },
-                "dimensions": {
-                    "required": false,
-                    "dont_look_under": false
-                },
-                "coordinates": {
                     "required": false,
                     "dont_look_under": false
                 }
             }
         },
         "/measurements/reflectance/r10m/b02": {
-            "dtype": "float64",
+            "dtype": "uint16",
             "dims": [
                 "y",
                 "x"
             ],
             "attrs": {
                 "long_name": {
-                    "required": false,
-                    "dont_look_under": false
-                },
-                "dtype": {
                     "required": false,
                     "dont_look_under": false
                 },
@@ -2850,7 +1590,7 @@
                     "required": false,
                     "dont_look_under": false
                 },
-                "fill_value": {
+                "dtype": {
                     "required": false,
                     "dont_look_under": false
                 },
@@ -2862,7 +1602,7 @@
                     "required": false,
                     "dont_look_under": false
                 },
-                "eopf_is_masked": {
+                "_FillValue": {
                     "required": false,
                     "dont_look_under": false
                 },
@@ -2871,29 +1611,13 @@
                     "dont_look_under": false
                 },
                 "add_offset": {
-                    "required": false,
-                    "dont_look_under": false
-                },
-                "eopf_target_dtype": {
-                    "required": false,
-                    "dont_look_under": false
-                },
-                "eopf_is_scaled": {
-                    "required": false,
-                    "dont_look_under": false
-                },
-                "dimensions": {
-                    "required": false,
-                    "dont_look_under": false
-                },
-                "coordinates": {
                     "required": false,
                     "dont_look_under": false
                 }
             }
         },
         "/quality/atmosphere/r60m/aot": {
-            "dtype": "float64",
+            "dtype": "uint16",
             "dims": [
                 "y",
                 "x"
@@ -2903,15 +1627,11 @@
                     "required": false,
                     "dont_look_under": false
                 },
-                "dtype": {
-                    "required": false,
-                    "dont_look_under": false
-                },
                 "short_name": {
                     "required": false,
                     "dont_look_under": false
                 },
-                "fill_value": {
+                "dtype": {
                     "required": false,
                     "dont_look_under": false
                 },
@@ -2923,7 +1643,7 @@
                     "required": false,
                     "dont_look_under": false
                 },
-                "eopf_is_masked": {
+                "_FillValue": {
                     "required": false,
                     "dont_look_under": false
                 },
@@ -2932,39 +1652,19 @@
                     "dont_look_under": false
                 },
                 "add_offset": {
-                    "required": false,
-                    "dont_look_under": false
-                },
-                "eopf_target_dtype": {
-                    "required": false,
-                    "dont_look_under": false
-                },
-                "eopf_is_scaled": {
-                    "required": false,
-                    "dont_look_under": false
-                },
-                "dimensions": {
-                    "required": false,
-                    "dont_look_under": false
-                },
-                "coordinates": {
                     "required": false,
                     "dont_look_under": false
                 }
             }
         },
         "/quality/atmosphere/r60m/wvp": {
-            "dtype": "float64",
+            "dtype": "uint16",
             "dims": [
                 "y",
                 "x"
             ],
             "attrs": {
                 "long_name": {
-                    "required": false,
-                    "dont_look_under": false
-                },
-                "dtype": {
                     "required": false,
                     "dont_look_under": false
                 },
@@ -2976,7 +1676,7 @@
                     "required": false,
                     "dont_look_under": false
                 },
-                "fill_value": {
+                "dtype": {
                     "required": false,
                     "dont_look_under": false
                 },
@@ -2988,7 +1688,7 @@
                     "required": false,
                     "dont_look_under": false
                 },
-                "eopf_is_masked": {
+                "_FillValue": {
                     "required": false,
                     "dont_look_under": false
                 },
@@ -2997,29 +1697,13 @@
                     "dont_look_under": false
                 },
                 "add_offset": {
-                    "required": false,
-                    "dont_look_under": false
-                },
-                "eopf_target_dtype": {
-                    "required": false,
-                    "dont_look_under": false
-                },
-                "eopf_is_scaled": {
-                    "required": false,
-                    "dont_look_under": false
-                },
-                "dimensions": {
-                    "required": false,
-                    "dont_look_under": false
-                },
-                "coordinates": {
                     "required": false,
                     "dont_look_under": false
                 }
             }
         },
         "/quality/atmosphere/r20m/aot": {
-            "dtype": "float64",
+            "dtype": "uint16",
             "dims": [
                 "y",
                 "x"
@@ -3029,15 +1713,11 @@
                     "required": false,
                     "dont_look_under": false
                 },
-                "dtype": {
-                    "required": false,
-                    "dont_look_under": false
-                },
                 "short_name": {
                     "required": false,
                     "dont_look_under": false
                 },
-                "fill_value": {
+                "dtype": {
                     "required": false,
                     "dont_look_under": false
                 },
@@ -3049,7 +1729,7 @@
                     "required": false,
                     "dont_look_under": false
                 },
-                "eopf_is_masked": {
+                "_FillValue": {
                     "required": false,
                     "dont_look_under": false
                 },
@@ -3058,39 +1738,19 @@
                     "dont_look_under": false
                 },
                 "add_offset": {
-                    "required": false,
-                    "dont_look_under": false
-                },
-                "eopf_target_dtype": {
-                    "required": false,
-                    "dont_look_under": false
-                },
-                "eopf_is_scaled": {
-                    "required": false,
-                    "dont_look_under": false
-                },
-                "dimensions": {
-                    "required": false,
-                    "dont_look_under": false
-                },
-                "coordinates": {
                     "required": false,
                     "dont_look_under": false
                 }
             }
         },
         "/quality/atmosphere/r20m/wvp": {
-            "dtype": "float64",
+            "dtype": "uint16",
             "dims": [
                 "y",
                 "x"
             ],
             "attrs": {
                 "long_name": {
-                    "required": false,
-                    "dont_look_under": false
-                },
-                "dtype": {
                     "required": false,
                     "dont_look_under": false
                 },
@@ -3102,7 +1762,7 @@
                     "required": false,
                     "dont_look_under": false
                 },
-                "fill_value": {
+                "dtype": {
                     "required": false,
                     "dont_look_under": false
                 },
@@ -3114,7 +1774,7 @@
                     "required": false,
                     "dont_look_under": false
                 },
-                "eopf_is_masked": {
+                "_FillValue": {
                     "required": false,
                     "dont_look_under": false
                 },
@@ -3123,29 +1783,13 @@
                     "dont_look_under": false
                 },
                 "add_offset": {
-                    "required": false,
-                    "dont_look_under": false
-                },
-                "eopf_target_dtype": {
-                    "required": false,
-                    "dont_look_under": false
-                },
-                "eopf_is_scaled": {
-                    "required": false,
-                    "dont_look_under": false
-                },
-                "dimensions": {
-                    "required": false,
-                    "dont_look_under": false
-                },
-                "coordinates": {
                     "required": false,
                     "dont_look_under": false
                 }
             }
         },
         "/quality/atmosphere/r10m/aot": {
-            "dtype": "float64",
+            "dtype": "uint16",
             "dims": [
                 "y",
                 "x"
@@ -3155,15 +1799,11 @@
                     "required": false,
                     "dont_look_under": false
                 },
-                "dtype": {
-                    "required": false,
-                    "dont_look_under": false
-                },
                 "short_name": {
                     "required": false,
                     "dont_look_under": false
                 },
-                "fill_value": {
+                "dtype": {
                     "required": false,
                     "dont_look_under": false
                 },
@@ -3175,7 +1815,7 @@
                     "required": false,
                     "dont_look_under": false
                 },
-                "eopf_is_masked": {
+                "_FillValue": {
                     "required": false,
                     "dont_look_under": false
                 },
@@ -3186,37 +1826,17 @@
                 "add_offset": {
                     "required": false,
                     "dont_look_under": false
-                },
-                "eopf_target_dtype": {
-                    "required": false,
-                    "dont_look_under": false
-                },
-                "eopf_is_scaled": {
-                    "required": false,
-                    "dont_look_under": false
-                },
-                "dimensions": {
-                    "required": false,
-                    "dont_look_under": false
-                },
-                "coordinates": {
-                    "required": false,
-                    "dont_look_under": false
                 }
             }
         },
         "/quality/atmosphere/r10m/wvp": {
-            "dtype": "float64",
+            "dtype": "uint16",
             "dims": [
                 "y",
                 "x"
             ],
             "attrs": {
                 "long_name": {
-                    "required": false,
-                    "dont_look_under": false
-                },
-                "dtype": {
                     "required": false,
                     "dont_look_under": false
                 },
@@ -3228,7 +1848,7 @@
                     "required": false,
                     "dont_look_under": false
                 },
-                "fill_value": {
+                "dtype": {
                     "required": false,
                     "dont_look_under": false
                 },
@@ -3240,7 +1860,7 @@
                     "required": false,
                     "dont_look_under": false
                 },
-                "eopf_is_masked": {
+                "_FillValue": {
                     "required": false,
                     "dont_look_under": false
                 },
@@ -3249,22 +1869,6 @@
                     "dont_look_under": false
                 },
                 "add_offset": {
-                    "required": false,
-                    "dont_look_under": false
-                },
-                "eopf_target_dtype": {
-                    "required": false,
-                    "dont_look_under": false
-                },
-                "eopf_is_scaled": {
-                    "required": false,
-                    "dont_look_under": false
-                },
-                "dimensions": {
-                    "required": false,
-                    "dont_look_under": false
-                },
-                "coordinates": {
                     "required": false,
                     "dont_look_under": false
                 }
@@ -3281,10 +1885,6 @@
                     "required": false,
                     "dont_look_under": false
                 },
-                "dtype": {
-                    "required": false,
-                    "dont_look_under": false
-                },
                 "units": {
                     "required": false,
                     "dont_look_under": false
@@ -3293,7 +1893,7 @@
                     "required": false,
                     "dont_look_under": false
                 },
-                "fill_value": {
+                "dtype": {
                     "required": false,
                     "dont_look_under": false
                 },
@@ -3305,15 +1905,7 @@
                     "required": false,
                     "dont_look_under": false
                 },
-                "eopf_is_masked": {
-                    "required": false,
-                    "dont_look_under": false
-                },
-                "dimensions": {
-                    "required": false,
-                    "dont_look_under": false
-                },
-                "coordinates": {
+                "_FillValue": {
                     "required": false,
                     "dont_look_under": false
                 }
@@ -3330,10 +1922,6 @@
                     "required": false,
                     "dont_look_under": false
                 },
-                "dtype": {
-                    "required": false,
-                    "dont_look_under": false
-                },
                 "units": {
                     "required": false,
                     "dont_look_under": false
@@ -3342,7 +1930,7 @@
                     "required": false,
                     "dont_look_under": false
                 },
-                "fill_value": {
+                "dtype": {
                     "required": false,
                     "dont_look_under": false
                 },
@@ -3354,15 +1942,7 @@
                     "required": false,
                     "dont_look_under": false
                 },
-                "eopf_is_masked": {
-                    "required": false,
-                    "dont_look_under": false
-                },
-                "dimensions": {
-                    "required": false,
-                    "dont_look_under": false
-                },
-                "coordinates": {
+                "_FillValue": {
                     "required": false,
                     "dont_look_under": false
                 }
@@ -3387,19 +1967,11 @@
                     "required": false,
                     "dont_look_under": false
                 },
-                "dtype": {
-                    "required": false,
-                    "dont_look_under": false
-                },
                 "short_name": {
                     "required": false,
                     "dont_look_under": false
                 },
-                "dimensions": {
-                    "required": false,
-                    "dont_look_under": false
-                },
-                "coordinates": {
+                "dtype": {
                     "required": false,
                     "dont_look_under": false
                 }
@@ -3424,19 +1996,11 @@
                     "required": false,
                     "dont_look_under": false
                 },
-                "dtype": {
-                    "required": false,
-                    "dont_look_under": false
-                },
                 "short_name": {
                     "required": false,
                     "dont_look_under": false
                 },
-                "dimensions": {
-                    "required": false,
-                    "dont_look_under": false
-                },
-                "coordinates": {
+                "dtype": {
                     "required": false,
                     "dont_look_under": false
                 }
@@ -3461,19 +2025,11 @@
                     "required": false,
                     "dont_look_under": false
                 },
-                "dtype": {
-                    "required": false,
-                    "dont_look_under": false
-                },
                 "short_name": {
                     "required": false,
                     "dont_look_under": false
                 },
-                "dimensions": {
-                    "required": false,
-                    "dont_look_under": false
-                },
-                "coordinates": {
+                "dtype": {
                     "required": false,
                     "dont_look_under": false
                 }
@@ -3498,19 +2054,11 @@
                     "required": false,
                     "dont_look_under": false
                 },
-                "dtype": {
-                    "required": false,
-                    "dont_look_under": false
-                },
                 "short_name": {
                     "required": false,
                     "dont_look_under": false
                 },
-                "dimensions": {
-                    "required": false,
-                    "dont_look_under": false
-                },
-                "coordinates": {
+                "dtype": {
                     "required": false,
                     "dont_look_under": false
                 }
@@ -3535,19 +2083,11 @@
                     "required": false,
                     "dont_look_under": false
                 },
-                "dtype": {
-                    "required": false,
-                    "dont_look_under": false
-                },
                 "short_name": {
                     "required": false,
                     "dont_look_under": false
                 },
-                "dimensions": {
-                    "required": false,
-                    "dont_look_under": false
-                },
-                "coordinates": {
+                "dtype": {
                     "required": false,
                     "dont_look_under": false
                 }
@@ -3572,19 +2112,11 @@
                     "required": false,
                     "dont_look_under": false
                 },
-                "dtype": {
-                    "required": false,
-                    "dont_look_under": false
-                },
                 "short_name": {
                     "required": false,
                     "dont_look_under": false
                 },
-                "dimensions": {
-                    "required": false,
-                    "dont_look_under": false
-                },
-                "coordinates": {
+                "dtype": {
                     "required": false,
                     "dont_look_under": false
                 }
@@ -3609,19 +2141,11 @@
                     "required": false,
                     "dont_look_under": false
                 },
-                "dtype": {
-                    "required": false,
-                    "dont_look_under": false
-                },
                 "short_name": {
                     "required": false,
                     "dont_look_under": false
                 },
-                "dimensions": {
-                    "required": false,
-                    "dont_look_under": false
-                },
-                "coordinates": {
+                "dtype": {
                     "required": false,
                     "dont_look_under": false
                 }
@@ -3646,19 +2170,11 @@
                     "required": false,
                     "dont_look_under": false
                 },
-                "dtype": {
-                    "required": false,
-                    "dont_look_under": false
-                },
                 "short_name": {
                     "required": false,
                     "dont_look_under": false
                 },
-                "dimensions": {
-                    "required": false,
-                    "dont_look_under": false
-                },
-                "coordinates": {
+                "dtype": {
                     "required": false,
                     "dont_look_under": false
                 }
@@ -3683,19 +2199,11 @@
                     "required": false,
                     "dont_look_under": false
                 },
-                "dtype": {
-                    "required": false,
-                    "dont_look_under": false
-                },
                 "short_name": {
                     "required": false,
                     "dont_look_under": false
                 },
-                "dimensions": {
-                    "required": false,
-                    "dont_look_under": false
-                },
-                "coordinates": {
+                "dtype": {
                     "required": false,
                     "dont_look_under": false
                 }
@@ -3720,19 +2228,11 @@
                     "required": false,
                     "dont_look_under": false
                 },
-                "dtype": {
-                    "required": false,
-                    "dont_look_under": false
-                },
                 "short_name": {
                     "required": false,
                     "dont_look_under": false
                 },
-                "dimensions": {
-                    "required": false,
-                    "dont_look_under": false
-                },
-                "coordinates": {
+                "dtype": {
                     "required": false,
                     "dont_look_under": false
                 }
@@ -3757,19 +2257,11 @@
                     "required": false,
                     "dont_look_under": false
                 },
-                "dtype": {
-                    "required": false,
-                    "dont_look_under": false
-                },
                 "short_name": {
                     "required": false,
                     "dont_look_under": false
                 },
-                "dimensions": {
-                    "required": false,
-                    "dont_look_under": false
-                },
-                "coordinates": {
+                "dtype": {
                     "required": false,
                     "dont_look_under": false
                 }
@@ -3794,19 +2286,11 @@
                     "required": false,
                     "dont_look_under": false
                 },
-                "dtype": {
-                    "required": false,
-                    "dont_look_under": false
-                },
                 "short_name": {
                     "required": false,
                     "dont_look_under": false
                 },
-                "dimensions": {
-                    "required": false,
-                    "dont_look_under": false
-                },
-                "coordinates": {
+                "dtype": {
                     "required": false,
                     "dont_look_under": false
                 }
@@ -3831,7 +2315,24 @@
                     "required": false,
                     "dont_look_under": false
                 },
+                "short_name": {
+                    "required": false,
+                    "dont_look_under": false
+                },
                 "dtype": {
+                    "required": false,
+                    "dont_look_under": false
+                }
+            }
+        },
+        "/conditions/mask/l2a_classification/r60m/scl": {
+            "dtype": "uint8",
+            "dims": [
+                "y",
+                "x"
+            ],
+            "attrs": {
+                "long_name": {
                     "required": false,
                     "dont_look_under": false
                 },
@@ -3839,11 +2340,454 @@
                     "required": false,
                     "dont_look_under": false
                 },
-                "dimensions": {
+                "dtype": {
+                    "required": false,
+                    "dont_look_under": false
+                }
+            }
+        },
+        "/conditions/mask/l2a_classification/r20m/scl": {
+            "dtype": "uint8",
+            "dims": [
+                "y",
+                "x"
+            ],
+            "attrs": {
+                "long_name": {
                     "required": false,
                     "dont_look_under": false
                 },
-                "coordinates": {
+                "short_name": {
+                    "required": false,
+                    "dont_look_under": false
+                },
+                "dtype": {
+                    "required": false,
+                    "dont_look_under": false
+                },
+                "valid_min": {
+                    "required": false,
+                    "dont_look_under": false
+                },
+                "valid_max": {
+                    "required": false,
+                    "dont_look_under": false
+                },
+                "_FillValue": {
+                    "required": false,
+                    "dont_look_under": false
+                },
+                "scale_factor": {
+                    "required": false,
+                    "dont_look_under": false
+                },
+                "add_offset": {
+                    "required": false,
+                    "dont_look_under": false
+                }
+            }
+        },
+        "/conditions/mask/l1c_classification/r60m/b00": {
+            "dtype": "uint8",
+            "dims": [
+                "y",
+                "x"
+            ],
+            "attrs": {
+                "flag_masks": {
+                    "required": false,
+                    "dont_look_under": false
+                },
+                "flag_meanings": {
+                    "required": false,
+                    "dont_look_under": false
+                },
+                "long_name": {
+                    "required": false,
+                    "dont_look_under": false
+                },
+                "short_name": {
+                    "required": false,
+                    "dont_look_under": false
+                },
+                "dtype": {
+                    "required": false,
+                    "dont_look_under": false
+                }
+            }
+        },
+        "/conditions/mask/detector_footprint/r60m/b01": {
+            "dtype": "uint8",
+            "dims": [
+                "y",
+                "x"
+            ],
+            "attrs": {
+                "flag_values": {
+                    "required": false,
+                    "dont_look_under": false
+                },
+                "flag_meanings": {
+                    "required": false,
+                    "dont_look_under": false
+                },
+                "long_name": {
+                    "required": false,
+                    "dont_look_under": false
+                },
+                "short_name": {
+                    "required": false,
+                    "dont_look_under": false
+                },
+                "dtype": {
+                    "required": false,
+                    "dont_look_under": false
+                }
+            }
+        },
+        "/conditions/mask/detector_footprint/r60m/b09": {
+            "dtype": "uint8",
+            "dims": [
+                "y",
+                "x"
+            ],
+            "attrs": {
+                "flag_values": {
+                    "required": false,
+                    "dont_look_under": false
+                },
+                "flag_meanings": {
+                    "required": false,
+                    "dont_look_under": false
+                },
+                "long_name": {
+                    "required": false,
+                    "dont_look_under": false
+                },
+                "short_name": {
+                    "required": false,
+                    "dont_look_under": false
+                },
+                "dtype": {
+                    "required": false,
+                    "dont_look_under": false
+                }
+            }
+        },
+        "/conditions/mask/detector_footprint/r60m/b10": {
+            "dtype": "uint8",
+            "dims": [
+                "y",
+                "x"
+            ],
+            "attrs": {
+                "flag_values": {
+                    "required": false,
+                    "dont_look_under": false
+                },
+                "flag_meanings": {
+                    "required": false,
+                    "dont_look_under": false
+                },
+                "long_name": {
+                    "required": false,
+                    "dont_look_under": false
+                },
+                "short_name": {
+                    "required": false,
+                    "dont_look_under": false
+                },
+                "dtype": {
+                    "required": false,
+                    "dont_look_under": false
+                }
+            }
+        },
+        "/conditions/mask/detector_footprint/r10m/b02": {
+            "dtype": "uint8",
+            "dims": [
+                "y",
+                "x"
+            ],
+            "attrs": {
+                "flag_values": {
+                    "required": false,
+                    "dont_look_under": false
+                },
+                "flag_meanings": {
+                    "required": false,
+                    "dont_look_under": false
+                },
+                "long_name": {
+                    "required": false,
+                    "dont_look_under": false
+                },
+                "short_name": {
+                    "required": false,
+                    "dont_look_under": false
+                },
+                "dtype": {
+                    "required": false,
+                    "dont_look_under": false
+                }
+            }
+        },
+        "/conditions/mask/detector_footprint/r10m/b03": {
+            "dtype": "uint8",
+            "dims": [
+                "y",
+                "x"
+            ],
+            "attrs": {
+                "flag_values": {
+                    "required": false,
+                    "dont_look_under": false
+                },
+                "flag_meanings": {
+                    "required": false,
+                    "dont_look_under": false
+                },
+                "long_name": {
+                    "required": false,
+                    "dont_look_under": false
+                },
+                "short_name": {
+                    "required": false,
+                    "dont_look_under": false
+                },
+                "dtype": {
+                    "required": false,
+                    "dont_look_under": false
+                }
+            }
+        },
+        "/conditions/mask/detector_footprint/r10m/b04": {
+            "dtype": "uint8",
+            "dims": [
+                "y",
+                "x"
+            ],
+            "attrs": {
+                "flag_values": {
+                    "required": false,
+                    "dont_look_under": false
+                },
+                "flag_meanings": {
+                    "required": false,
+                    "dont_look_under": false
+                },
+                "long_name": {
+                    "required": false,
+                    "dont_look_under": false
+                },
+                "short_name": {
+                    "required": false,
+                    "dont_look_under": false
+                },
+                "dtype": {
+                    "required": false,
+                    "dont_look_under": false
+                }
+            }
+        },
+        "/conditions/mask/detector_footprint/r10m/b08": {
+            "dtype": "uint8",
+            "dims": [
+                "y",
+                "x"
+            ],
+            "attrs": {
+                "flag_values": {
+                    "required": false,
+                    "dont_look_under": false
+                },
+                "flag_meanings": {
+                    "required": false,
+                    "dont_look_under": false
+                },
+                "long_name": {
+                    "required": false,
+                    "dont_look_under": false
+                },
+                "short_name": {
+                    "required": false,
+                    "dont_look_under": false
+                },
+                "dtype": {
+                    "required": false,
+                    "dont_look_under": false
+                }
+            }
+        },
+        "/conditions/mask/detector_footprint/r20m/b05": {
+            "dtype": "uint8",
+            "dims": [
+                "y",
+                "x"
+            ],
+            "attrs": {
+                "flag_values": {
+                    "required": false,
+                    "dont_look_under": false
+                },
+                "flag_meanings": {
+                    "required": false,
+                    "dont_look_under": false
+                },
+                "long_name": {
+                    "required": false,
+                    "dont_look_under": false
+                },
+                "short_name": {
+                    "required": false,
+                    "dont_look_under": false
+                },
+                "dtype": {
+                    "required": false,
+                    "dont_look_under": false
+                }
+            }
+        },
+        "/conditions/mask/detector_footprint/r20m/b06": {
+            "dtype": "uint8",
+            "dims": [
+                "y",
+                "x"
+            ],
+            "attrs": {
+                "flag_values": {
+                    "required": false,
+                    "dont_look_under": false
+                },
+                "flag_meanings": {
+                    "required": false,
+                    "dont_look_under": false
+                },
+                "long_name": {
+                    "required": false,
+                    "dont_look_under": false
+                },
+                "short_name": {
+                    "required": false,
+                    "dont_look_under": false
+                },
+                "dtype": {
+                    "required": false,
+                    "dont_look_under": false
+                }
+            }
+        },
+        "/conditions/mask/detector_footprint/r20m/b07": {
+            "dtype": "uint8",
+            "dims": [
+                "y",
+                "x"
+            ],
+            "attrs": {
+                "flag_values": {
+                    "required": false,
+                    "dont_look_under": false
+                },
+                "flag_meanings": {
+                    "required": false,
+                    "dont_look_under": false
+                },
+                "long_name": {
+                    "required": false,
+                    "dont_look_under": false
+                },
+                "short_name": {
+                    "required": false,
+                    "dont_look_under": false
+                },
+                "dtype": {
+                    "required": false,
+                    "dont_look_under": false
+                }
+            }
+        },
+        "/conditions/mask/detector_footprint/r20m/b8a": {
+            "dtype": "uint8",
+            "dims": [
+                "y",
+                "x"
+            ],
+            "attrs": {
+                "flag_values": {
+                    "required": false,
+                    "dont_look_under": false
+                },
+                "flag_meanings": {
+                    "required": false,
+                    "dont_look_under": false
+                },
+                "long_name": {
+                    "required": false,
+                    "dont_look_under": false
+                },
+                "short_name": {
+                    "required": false,
+                    "dont_look_under": false
+                },
+                "dtype": {
+                    "required": false,
+                    "dont_look_under": false
+                }
+            }
+        },
+        "/conditions/mask/detector_footprint/r20m/b11": {
+            "dtype": "uint8",
+            "dims": [
+                "y",
+                "x"
+            ],
+            "attrs": {
+                "flag_values": {
+                    "required": false,
+                    "dont_look_under": false
+                },
+                "flag_meanings": {
+                    "required": false,
+                    "dont_look_under": false
+                },
+                "long_name": {
+                    "required": false,
+                    "dont_look_under": false
+                },
+                "short_name": {
+                    "required": false,
+                    "dont_look_under": false
+                },
+                "dtype": {
+                    "required": false,
+                    "dont_look_under": false
+                }
+            }
+        },
+        "/conditions/mask/detector_footprint/r20m/b12": {
+            "dtype": "uint8",
+            "dims": [
+                "y",
+                "x"
+            ],
+            "attrs": {
+                "flag_values": {
+                    "required": false,
+                    "dont_look_under": false
+                },
+                "flag_meanings": {
+                    "required": false,
+                    "dont_look_under": false
+                },
+                "long_name": {
+                    "required": false,
+                    "dont_look_under": false
+                },
+                "short_name": {
+                    "required": false,
+                    "dont_look_under": false
+                },
+                "dtype": {
                     "required": false,
                     "dont_look_under": false
                 }
@@ -3885,130 +2829,6 @@
         "stac_discovery/assets/sun_angles/title": {},
         "stac_discovery/assets/mean_sun_angles/href": {},
         "stac_discovery/assets/mean_sun_angles/title": {},
-        "stac_discovery/assets/b01_60m/href": {},
-        "stac_discovery/assets/b01_60m/title": {},
-        "stac_discovery/assets/b02_60m/href": {},
-        "stac_discovery/assets/b02_60m/title": {},
-        "stac_discovery/assets/b03_60m/href": {},
-        "stac_discovery/assets/b03_60m/title": {},
-        "stac_discovery/assets/b04_60m/href": {},
-        "stac_discovery/assets/b04_60m/title": {},
-        "stac_discovery/assets/b05_60m/href": {},
-        "stac_discovery/assets/b05_60m/title": {},
-        "stac_discovery/assets/b06_60m/href": {},
-        "stac_discovery/assets/b06_60m/title": {},
-        "stac_discovery/assets/b07_60m/href": {},
-        "stac_discovery/assets/b07_60m/title": {},
-        "stac_discovery/assets/b8a_r60m/href": {},
-        "stac_discovery/assets/b8a_r60m/title": {},
-        "stac_discovery/assets/b09_r60m/href": {},
-        "stac_discovery/assets/b09_r60m/title": {},
-        "stac_discovery/assets/b11_60m/href": {},
-        "stac_discovery/assets/b11_60m/title": {},
-        "stac_discovery/assets/b12_r60m/href": {},
-        "stac_discovery/assets/b12_r60m/title": {},
-        "stac_discovery/assets/aot_r60m/href": {},
-        "stac_discovery/assets/aot_r60m/title": {},
-        "stac_discovery/assets/wvp_r60m/href": {},
-        "stac_discovery/assets/wvp_r60m/title": {},
-        "stac_discovery/assets/scl_r60m/href": {},
-        "stac_discovery/assets/scl_r60m/title": {},
-        "stac_discovery/assets/b01_r20m/href": {},
-        "stac_discovery/assets/b01_r20m/title": {},
-        "stac_discovery/assets/b02_r20m/href": {},
-        "stac_discovery/assets/b02_r20m/title": {},
-        "stac_discovery/assets/b03_r10m/href": {},
-        "stac_discovery/assets/b03_r10m/title": {},
-        "stac_discovery/assets/b03_r20m/href": {},
-        "stac_discovery/assets/b03_r20m/title": {},
-        "stac_discovery/assets/b04_r20m/href": {},
-        "stac_discovery/assets/b04_r20m/title": {},
-        "stac_discovery/assets/b05_r20m/href": {},
-        "stac_discovery/assets/b05_r20m/title": {},
-        "stac_discovery/assets/b06_r20m/href": {},
-        "stac_discovery/assets/b06_r20m/title": {},
-        "stac_discovery/assets/b07_r20m/href": {},
-        "stac_discovery/assets/b07_r20m/title": {},
-        "stac_discovery/assets/b8a_r20m/href": {},
-        "stac_discovery/assets/b8a_r20m/title": {},
-        "stac_discovery/assets/b11_r20m/href": {},
-        "stac_discovery/assets/b11_r20m/title": {},
-        "stac_discovery/assets/b12_r20m/href": {},
-        "stac_discovery/assets/b12_r20m/title": {},
-        "stac_discovery/assets/aot_r20m/href": {},
-        "stac_discovery/assets/aot_r20m/title": {},
-        "stac_discovery/assets/wvp_r20m/href": {},
-        "stac_discovery/assets/wvp_r20m/title": {},
-        "stac_discovery/assets/scl_r20m/href": {},
-        "stac_discovery/assets/scl_r20m/title": {},
-        "stac_discovery/assets/aot/href": {},
-        "stac_discovery/assets/aot/title": {},
-        "stac_discovery/assets/wvc/href": {},
-        "stac_discovery/assets/wvc/title": {},
-        "stac_discovery/assets/b08_r10m/href": {},
-        "stac_discovery/assets/b08_r10m/title": {},
-        "stac_discovery/assets/b04_r10m/href": {},
-        "stac_discovery/assets/b04_r10m/title": {},
-        "stac_discovery/assets/b02_10m/href": {},
-        "stac_discovery/assets/b02_10m/title": {},
-        "stac_discovery/assets/snw/href": {},
-        "stac_discovery/assets/snw/title": {},
-        "stac_discovery/assets/cld/href": {},
-        "stac_discovery/assets/cld/title": {},
-        "stac_discovery/assets/msk_cls_b00/href": {},
-        "stac_discovery/assets/msk_cls_b00/title": {},
-        "stac_discovery/assets/msk_quality_b01/href": {},
-        "stac_discovery/assets/msk_quality_b01/title": {},
-        "stac_discovery/assets/msk_quality_b02/href": {},
-        "stac_discovery/assets/msk_quality_b02/title": {},
-        "stac_discovery/assets/msk_quality_b03/href": {},
-        "stac_discovery/assets/msk_quality_b03/title": {},
-        "stac_discovery/assets/msk_quality_b04/href": {},
-        "stac_discovery/assets/msk_quality_b04/title": {},
-        "stac_discovery/assets/msk_quality_b05/href": {},
-        "stac_discovery/assets/msk_quality_b05/title": {},
-        "stac_discovery/assets/msk_quality_b06/href": {},
-        "stac_discovery/assets/msk_quality_b06/title": {},
-        "stac_discovery/assets/msk_quality_b07/href": {},
-        "stac_discovery/assets/msk_quality_b07/title": {},
-        "stac_discovery/assets/msk_quality_b08/href": {},
-        "stac_discovery/assets/msk_quality_b08/title": {},
-        "stac_discovery/assets/msk_quality_b8a/href": {},
-        "stac_discovery/assets/msk_quality_b8a/title": {},
-        "stac_discovery/assets/msk_quality_b09/href": {},
-        "stac_discovery/assets/msk_quality_b09/title": {},
-        "stac_discovery/assets/msk_quality_b10/href": {},
-        "stac_discovery/assets/msk_quality_b10/title": {},
-        "stac_discovery/assets/msk_quality_b11/href": {},
-        "stac_discovery/assets/msk_quality_b11/title": {},
-        "stac_discovery/assets/msk_quality_b12/href": {},
-        "stac_discovery/assets/msk_quality_b12/title": {},
-        "stac_discovery/assets/msk_detfoo_b01/href": {},
-        "stac_discovery/assets/msk_detfoo_b01/title": {},
-        "stac_discovery/assets/msk_detfoo_b02/href": {},
-        "stac_discovery/assets/msk_detfoo_b02/title": {},
-        "stac_discovery/assets/msk_detfoo_b03/href": {},
-        "stac_discovery/assets/msk_detfoo_b03/title": {},
-        "stac_discovery/assets/msk_detfoo_b04/href": {},
-        "stac_discovery/assets/msk_detfoo_b04/title": {},
-        "stac_discovery/assets/msk_detfoo_b05/href": {},
-        "stac_discovery/assets/msk_detfoo_b05/title": {},
-        "stac_discovery/assets/msk_detfoo_b06/href": {},
-        "stac_discovery/assets/msk_detfoo_b06/title": {},
-        "stac_discovery/assets/msk_detfoo_b07/href": {},
-        "stac_discovery/assets/msk_detfoo_b07/title": {},
-        "stac_discovery/assets/msk_detfoo_b08/href": {},
-        "stac_discovery/assets/msk_detfoo_b08/title": {},
-        "stac_discovery/assets/msk_detfoo_b8a/href": {},
-        "stac_discovery/assets/msk_detfoo_b8a/title": {},
-        "stac_discovery/assets/msk_detfoo_b09/href": {},
-        "stac_discovery/assets/msk_detfoo_b09/title": {},
-        "stac_discovery/assets/msk_detfoo_b10/href": {},
-        "stac_discovery/assets/msk_detfoo_b10/title": {},
-        "stac_discovery/assets/msk_detfoo_b11/href": {},
-        "stac_discovery/assets/msk_detfoo_b11/title": {},
-        "stac_discovery/assets/msk_detfoo_b12/href": {},
-        "stac_discovery/assets/msk_detfoo_b12/title": {},
         "stac_discovery/assets/viewing_incidence_angles/href": {},
         "stac_discovery/assets/viewing_incidence_angles/title": {},
         "stac_discovery/assets/mean_viewing_incidence_angles/href": {},
@@ -4047,6 +2867,130 @@
         "stac_discovery/assets/ssaod550/title": {},
         "stac_discovery/assets/suaod550/href": {},
         "stac_discovery/assets/suaod550/title": {},
+        "stac_discovery/assets/b01_60m/href": {},
+        "stac_discovery/assets/b01_60m/title": {},
+        "stac_discovery/assets/b02_60m/href": {},
+        "stac_discovery/assets/b02_60m/title": {},
+        "stac_discovery/assets/b03_60m/href": {},
+        "stac_discovery/assets/b03_60m/title": {},
+        "stac_discovery/assets/b04_60m/href": {},
+        "stac_discovery/assets/b04_60m/title": {},
+        "stac_discovery/assets/b05_60m/href": {},
+        "stac_discovery/assets/b05_60m/title": {},
+        "stac_discovery/assets/b06_60m/href": {},
+        "stac_discovery/assets/b06_60m/title": {},
+        "stac_discovery/assets/b07_60m/href": {},
+        "stac_discovery/assets/b07_60m/title": {},
+        "stac_discovery/assets/b8a_r60m/href": {},
+        "stac_discovery/assets/b8a_r60m/title": {},
+        "stac_discovery/assets/b09_r60m/href": {},
+        "stac_discovery/assets/b09_r60m/title": {},
+        "stac_discovery/assets/b11_60m/href": {},
+        "stac_discovery/assets/b11_60m/title": {},
+        "stac_discovery/assets/b12_r60m/href": {},
+        "stac_discovery/assets/b12_r60m/title": {},
+        "stac_discovery/assets/b01_r20m/href": {},
+        "stac_discovery/assets/b01_r20m/title": {},
+        "stac_discovery/assets/b02_r20m/href": {},
+        "stac_discovery/assets/b02_r20m/title": {},
+        "stac_discovery/assets/b03_r20m/href": {},
+        "stac_discovery/assets/b03_r20m/title": {},
+        "stac_discovery/assets/b04_r20m/href": {},
+        "stac_discovery/assets/b04_r20m/title": {},
+        "stac_discovery/assets/b05_r20m/href": {},
+        "stac_discovery/assets/b05_r20m/title": {},
+        "stac_discovery/assets/b06_r20m/href": {},
+        "stac_discovery/assets/b06_r20m/title": {},
+        "stac_discovery/assets/b07_r20m/href": {},
+        "stac_discovery/assets/b07_r20m/title": {},
+        "stac_discovery/assets/b8a_r20m/href": {},
+        "stac_discovery/assets/b8a_r20m/title": {},
+        "stac_discovery/assets/b11_r20m/href": {},
+        "stac_discovery/assets/b11_r20m/title": {},
+        "stac_discovery/assets/b12_r20m/href": {},
+        "stac_discovery/assets/b12_r20m/title": {},
+        "stac_discovery/assets/b03_r10m/href": {},
+        "stac_discovery/assets/b03_r10m/title": {},
+        "stac_discovery/assets/b08_r10m/href": {},
+        "stac_discovery/assets/b08_r10m/title": {},
+        "stac_discovery/assets/b04_r10m/href": {},
+        "stac_discovery/assets/b04_r10m/title": {},
+        "stac_discovery/assets/b02_10m/href": {},
+        "stac_discovery/assets/b02_10m/title": {},
+        "stac_discovery/assets/aot_r60m/href": {},
+        "stac_discovery/assets/aot_r60m/title": {},
+        "stac_discovery/assets/wvp_r60m/href": {},
+        "stac_discovery/assets/wvp_r60m/title": {},
+        "stac_discovery/assets/aot_r20m/href": {},
+        "stac_discovery/assets/aot_r20m/title": {},
+        "stac_discovery/assets/wvp_r20m/href": {},
+        "stac_discovery/assets/wvp_r20m/title": {},
+        "stac_discovery/assets/aot/href": {},
+        "stac_discovery/assets/aot/title": {},
+        "stac_discovery/assets/wvc/href": {},
+        "stac_discovery/assets/wvc/title": {},
+        "stac_discovery/assets/snw/href": {},
+        "stac_discovery/assets/snw/title": {},
+        "stac_discovery/assets/cld/href": {},
+        "stac_discovery/assets/cld/title": {},
+        "stac_discovery/assets/msk_quality_b01/href": {},
+        "stac_discovery/assets/msk_quality_b01/title": {},
+        "stac_discovery/assets/msk_quality_b09/href": {},
+        "stac_discovery/assets/msk_quality_b09/title": {},
+        "stac_discovery/assets/msk_quality_b10/href": {},
+        "stac_discovery/assets/msk_quality_b10/title": {},
+        "stac_discovery/assets/msk_quality_b02/href": {},
+        "stac_discovery/assets/msk_quality_b02/title": {},
+        "stac_discovery/assets/msk_quality_b03/href": {},
+        "stac_discovery/assets/msk_quality_b03/title": {},
+        "stac_discovery/assets/msk_quality_b04/href": {},
+        "stac_discovery/assets/msk_quality_b04/title": {},
+        "stac_discovery/assets/msk_quality_b08/href": {},
+        "stac_discovery/assets/msk_quality_b08/title": {},
+        "stac_discovery/assets/msk_quality_b05/href": {},
+        "stac_discovery/assets/msk_quality_b05/title": {},
+        "stac_discovery/assets/msk_quality_b06/href": {},
+        "stac_discovery/assets/msk_quality_b06/title": {},
+        "stac_discovery/assets/msk_quality_b07/href": {},
+        "stac_discovery/assets/msk_quality_b07/title": {},
+        "stac_discovery/assets/msk_quality_b8a/href": {},
+        "stac_discovery/assets/msk_quality_b8a/title": {},
+        "stac_discovery/assets/msk_quality_b11/href": {},
+        "stac_discovery/assets/msk_quality_b11/title": {},
+        "stac_discovery/assets/msk_quality_b12/href": {},
+        "stac_discovery/assets/msk_quality_b12/title": {},
+        "stac_discovery/assets/scl_r60m/href": {},
+        "stac_discovery/assets/scl_r60m/title": {},
+        "stac_discovery/assets/scl_r20m/href": {},
+        "stac_discovery/assets/scl_r20m/title": {},
+        "stac_discovery/assets/msk_cls_b00/href": {},
+        "stac_discovery/assets/msk_cls_b00/title": {},
+        "stac_discovery/assets/msk_detfoo_b01/href": {},
+        "stac_discovery/assets/msk_detfoo_b01/title": {},
+        "stac_discovery/assets/msk_detfoo_b09/href": {},
+        "stac_discovery/assets/msk_detfoo_b09/title": {},
+        "stac_discovery/assets/msk_detfoo_b10/href": {},
+        "stac_discovery/assets/msk_detfoo_b10/title": {},
+        "stac_discovery/assets/msk_detfoo_b02/href": {},
+        "stac_discovery/assets/msk_detfoo_b02/title": {},
+        "stac_discovery/assets/msk_detfoo_b03/href": {},
+        "stac_discovery/assets/msk_detfoo_b03/title": {},
+        "stac_discovery/assets/msk_detfoo_b04/href": {},
+        "stac_discovery/assets/msk_detfoo_b04/title": {},
+        "stac_discovery/assets/msk_detfoo_b08/href": {},
+        "stac_discovery/assets/msk_detfoo_b08/title": {},
+        "stac_discovery/assets/msk_detfoo_b05/href": {},
+        "stac_discovery/assets/msk_detfoo_b05/title": {},
+        "stac_discovery/assets/msk_detfoo_b06/href": {},
+        "stac_discovery/assets/msk_detfoo_b06/title": {},
+        "stac_discovery/assets/msk_detfoo_b07/href": {},
+        "stac_discovery/assets/msk_detfoo_b07/title": {},
+        "stac_discovery/assets/msk_detfoo_b8a/href": {},
+        "stac_discovery/assets/msk_detfoo_b8a/title": {},
+        "stac_discovery/assets/msk_detfoo_b11/href": {},
+        "stac_discovery/assets/msk_detfoo_b11/title": {},
+        "stac_discovery/assets/msk_detfoo_b12/href": {},
+        "stac_discovery/assets/msk_detfoo_b12/title": {},
         "stac_discovery/type": {},
         "stac_discovery/stac_version": {},
         "stac_discovery/stac_extensions": {},
@@ -4055,7 +2999,9 @@
         "stac_discovery/geometry/coordinates": {},
         "stac_discovery/bbox": {},
         "stac_discovery/id": {},
-        "other_metadata/eopf_category": {},
+        "other_metadata/eopf_category": {
+            "value_regex": "eocontainer|eoproduct"
+        },
         "other_metadata/utm_zone_identification": {},
         "other_metadata/horizontal_crs_name": {},
         "other_metadata/horizontal_crs_code": {},

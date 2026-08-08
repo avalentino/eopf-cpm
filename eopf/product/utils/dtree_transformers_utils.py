@@ -73,6 +73,14 @@ def transformation_astype_datetime64(da_in: DataArray | Dataset, parameter: str)
     if not isinstance(da_in, DataArray):
         return da_in
 
+    if len(da_in.data) == 0:
+        # when there is no data, there is no point in appyling astype
+        return da_in
+
+    if isinstance(da_in.data[0], np.datetime64):
+        # in some cases, the data might have been already converted to datetime64 by the reader
+        return da_in
+
     if "units" not in da_in.attrs:
         msg = f"Can not convert to datetime {parameter} type, as units attrs is missing"
         LOGGER.warning(msg)
@@ -212,7 +220,12 @@ def transformation_dopplerTime(da_in: DataArray | Dataset, parameter: list[int] 
     if not isinstance(da_in, DataArray):
         raise TypeError("Only DataArray accepted")
     dd = _dask_dataframe_module("doppler time transformation")
+    da = dask_array_module("doppler time transformation")
+
     input_data = da_in.data
+    if not isinstance(input_data, da.Array):
+        input_data = da.from_array(input_data)
+
     if len(input_data.shape) == 4:
         input_data = input_data.transpose(0, 1, 3, 2)
 

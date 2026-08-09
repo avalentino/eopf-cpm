@@ -28,69 +28,76 @@ Product support status:
 
 .. note::
 
-   Functionalities that are not implemented but planned for the near future are marked with the sign ``(+)``
+   For now, we do not support "backwards" conversions, i.e., from Zarr to SAFE/SEN3, see Safe column writing capabilities indicator (W)
+   Nevertheless, some backwards conversion capabilities are available for Sentinel-3 L0 products; however they were not tested extensively.
 
-========================  ===================  =================  ===============  ============  ============
-Product type              Safe                  DataTree           EONetCDFStore    EOCogStore     Status
-========================  ===================  =================  ===============  ============  ============
-S01SEWRAW                  R                     R W                                              1
-S01SIWRAW                  R                     R W                                              1
-S01SSxRAW                  R                     R W                                              1
-S01SNxRAW                  R                     R W                                              1
-S01SWVRAW                  R                     R W                                              1
-S01SEWSLC                  R                     R W                                              2
-S01SIWSLC                  R                     R W                                              2
-S01SSMSLC                  R                     R W                                              2
-S01SWVSLC                  R                     R W                                              2
-S01SEWGRH                  R                     R W                                              2
-S01SIWGRH                  R                     R W                                              2
-S01SSMGRH                  R                     R W                                              2
-S01SWVOCN                  R                     R W                                              2
-S01SIWOCN                  R                     R W                                              2
-S01SEWOCN                  R                     R W                                              2
-S01SSMOCN                  R                     R W                                              1
-S02SADRAW                  R                     R W                                              1
-S02MSIRAW                  R                     R W                                              1
-S02MSIL0+                  R                     R W                                              0
-S02MSIL1A                  R                     R W                                              0
-S02MSIL1B                  R                     R W                                              0
-S02MSIL1C                  R                     R W                                              2
-S02MSIL2A                  R                     R W                                              2
-S03ALTL0\_                 R                     R W                                              2
-S03SRAL1A                  R                     R W                                              2
-S03SRAL1R                  R                     R W                                              2
-S03ALTL2H                  R                     R W                                              2
-S03ALTL2L                  R                     R W                                              2
-S03ALTL2S                  R                     R W                                              2
-S03DORDOP                  R                     R W                                              2
-S03DORNAV                  R                     R W                                              2
-S03GNSL0\_                 R                     R W                                              2
-S03HKM2L0                  R                     R W                                              2
-S03HKML0\_                 R                     R W                                              2
-S03MWRL0\_                 R                     R W                                              2
-S03MWRL1\_                 R                     R W                                              1
-S03NATL0\_                 R                     R W                                              2
-S03OLCCR0                  R                     R W                                              2
-S03OLCCR1                  R                     R W                                              2
-S03OLCEFR                  R                     R W                                              2
-S03OLCERR                  R                     R W                                              2
-S03OLCLRR                  R                     R W                                              2
-S03OLCRAC                  R                     R W                                              1
-S03OLCSPC                  R                     R W                                              1
-S03SLSRBT                  R                     R W                                              2
-S03SLSFRP                  R                     R W                                              2
-S03OLCLFR                  R                     R W                                              2
-S03OLCL0\_                 R                     R W                                              2
-S03SLSL0\_                 R                     R W                                              2
-S03SLSLST                  R                     R W                                              2
-S03SRCRL0                  R                     R W                                              2
-S03SYNAOD                  R                     R W                                              2
-S03SYNSDR                  R                     R W                                              2
-S03SYNV10                  R                     R W                                              2
-S03SYNVG1                  R                     R W                                              2
-S03SYNVGK                  R                     R W                                              2
-S03SYNVGP                  R                     R W                                              2
-========================  ===================  =================  ===============  ============  ============
+========================  ===================  =================  ============
+Product type              Safe                  DataTree            Status
+========================  ===================  =================  ============
+S01AISRAW                  R                     R W               1
+S01GPSRAW                  R                     R W               1
+S01HKMRAW                  R                     R W               1
+S01SENRAW                  R                     R W               1
+S01SRFANC                  R                     R W               1
+S01SEWRAW                  R                     R W               1
+S01SIWRAW                  R                     R W               1
+S01SSxRAW                  R                     R W               1
+S01SNxRAW                  R                     R W               1
+S01SWVRAW                  R                     R W               1
+S01SEWSLC                  R                     R W               2
+S01SIWSLC                  R                     R W               2
+S01SSMSLC                  R                     R W               2
+S01SWVSLC                  R                     R W               2
+S01SEWGRH                  R                     R W               2
+S01SIWGRH                  R                     R W               2
+S01SSMGRH                  R                     R W               2
+S01SWVOCN                  R                     R W               2
+S01SIWOCN                  R                     R W               2
+S01SEWOCN                  R                     R W               2
+S01SSMOCN                  R                     R W               1
+S02HKMRAW                  R                     R W               1
+S02SADRAW                  R                     R W               1
+S02MSIRAW                  R                     R W               1
+S02MSIL0+                  R                     R W               0
+S02MSIL1A                  R                     R W               0
+S02MSIL1B                  R                     R W               0
+S02MSIL1C                  R                     R W               2
+S02MSIL2A                  R                     R W               2
+S03ALTL0\_                 R W                   R W               2
+S03SRAL1A                  R                     R W               2
+S03SRAL1R                  R                     R W               2
+S03ALTL2H                  R                     R W               2
+S03ALTL2L                  R                     R W               2
+S03ALTL2S                  R                     R W               2
+S03DORDOP                  R                     R W               2
+S03DORNAV                  R                     R W               2
+S03GNSL0\_                 R W                   R W               2
+S03HKM2L0                  R                     R W               2
+S03HKML0\_                 R W                   R W               2
+S03MWRL0\_                 R W                   R W               2
+S03MWRL1\_                 R                     R W               1
+S03NATL0\_                 R W                   R W               2
+S03OLCCR0                  R W                   R W               2
+S03OLCCR1                  R                     R W               2
+S03OLCEFR                  R                     R W               2
+S03OLCERR                  R                     R W               2
+S03OLCLRR                  R                     R W               2
+S03OLCRAC                  R                     R W               1
+S03OLCSPC                  R                     R W               1
+S03SLSRBT                  R                     R W               2
+S03SLSFRP                  R                     R W               2
+S03OLCLFR                  R                     R W               2
+S03OLCL0\_                 R W                   R W               2
+S03SLSL0\_                 R W                   R W               2
+S03SLSLST                  R                     R W               2
+S03SRCRL0                  R W                   R W               2
+S03SYNAOD                  R                     R W               2
+S03SYNSDR                  R                     R W               2
+S03SYNV10                  R                     R W               2
+S03SYNVG1                  R                     R W               2
+S03SYNVGK                  R                     R W               2
+S03SYNVGP                  R                     R W               2
+========================  ===================  =================  ============
 
 Here is a comparison of disk size between SAFE/SEN3 (not zipped) and EOPFZarr by product-type computed by linux <du -sh> command; these products are some of the CPM test products. Units are bytes.
 

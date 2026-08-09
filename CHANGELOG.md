@@ -8,11 +8,9 @@ All notable changes to the EOPF-CPM are documented in this file.
 
 # Current release
 
-## Release 3.0.0rc4 - Due date: 17/06/2026
+## Release 3.0.0 - Due date: 07/08/2026
 
 ### Description
-
-- Include the secret name or S3 path context in S3 secret resolution validation errors.
 
 
 
@@ -21,13 +19,47 @@ All notable changes to the EOPF-CPM are documented in this file.
 
 | id | state | title |
 |-----|-----|-----|
-| 1100 | closed | CRISTAL : timeliness_category: New Tag FTD |
-| 1053 | closed | Modify and simplify mappings for CPM V3.0 |
-| 1025 | opened | Implement an xarray datatree analyzer/optimizer |
-| 1018 | opened | S03ALTL1R mapping corrections |
-| 880 | opened | Check and correct the products using the Pydantic models |
+| 1155 | closed | [CPM V3 RC4] Fast Zarr Store serializes nested group attributes as JSON strings instead of structured objects |
+| 1071 | closed | Investigate zarr v3 type incompatibility |
+| 1060 | closed | Add support for Sentinel-1 L2 products with IPF v4.0 in October 2025 |
+| 1059 | closed | Sentinel-1 L1 mappings are missing "units" attribute for M8[ns] variables |
+| 1058 | closed | Verify products compatibility with xarray |
+| 1035 | closed | Issue with S02 RAW mappings |
+| 1032 | closed | Missing key errors in some s1 l0 conversions |
+| 980 | closed | L0 very long conversion time |
+| 924 | closed | Converting product with eopf convert outputs invalid NRT FRP products |
+| 881 | closed | Update pydantic validation code to fit the need of #880 |
+| 880 | closed | Check and correct the products using the Pydantic models |
+| 823 | closed | Huge amount of warnings in tests |
+| 550 | closed | Status of backward conversion for all product types |
+| 1152 | closed | Product model is missing the model_version at creation |
+| 1151 | closed | EOProduct empty group validation is wrong |
+| 1131 | closed | Incorrect validation range for `relative_orbit` in `COMMON_inspections.json` |
+| 1129 | closed | CPM 3.0.0rc4 converter to zarr fails for some altimetry products |
+| 1115 | closed | Tests data precision |
+| 1114 | closed | Copyright ESA on source files |
+| 1113 | closed | Improve license declaration in pyproject.toml |
+| 1105 | closed | Conversion of input from S3 bucket |
+| 1101 | closed | CRISTAL: error in number of characters by orbit number (naming) |
+| 1011 | closed | Function `check_for_subtring` fails when dealing with remote files |
+
+
+# Past releases
+
+## Release 3.0.0rc4 - Release date: 17/06/2026
+
+### Description
+
+
+
+### Issues
+
+
+| id | state | title |
+|-----|-----|-----|
 | 1106 | closed | Set exit code for non exception cases |
 | 1103 | closed | Second step of a pipeline called without inputs from the first step |
+| 1100 | closed | CRISTAL : timeliness_category: New Tag FTD |
 | 1098 | closed | EORunner : Retrieve the output products after running a processor. |
 | 1089 | closed | Invalid S3 paths generated when using regex input products (3.0.0rc2) |
 | 1086 | closed | Reduce strictness on optional attributes, and semantic versioning |
@@ -38,6 +70,8 @@ All notable changes to the EOPF-CPM are documented in this file.
 | 1080 | closed | Regexes in triggering are not handled as regex but as glob |
 | 1065 | closed | Archive CPM build project |
 | 1064 | closed | Clean old branches |
+| 1053 | closed | Modify and simplify mappings for CPM V3.0 |
+| 1025 | closed | Implement an xarray datatree analyzer/optimizer |
 | 1022 | closed | Write local then push to S3 in triggering |
 | 982 | closed | Separate secrets from EOConfiguration |
 | 940 | closed | How to provide Basic Auth credentials through trigerring? |
@@ -45,248 +79,6 @@ All notable changes to the EOPF-CPM are documented in this file.
 | 821 | closed | Refactor triggering |
 
 
-
-# Future/unreleased milestones
-
-## Milestone 2.8.1 - Due date: Unknown
-
-### Description
-
-
-2.8.0 Corrections and Sentinel 1/2 L0 corrections
-### Issues
-
-
-| id | state | title |
-|-----|-----|-----|
-| 1091 | closed | mapping for SR_1_CAL and MW_1_CAL products |
-| 1088 | closed | OLCI L1 EO and L2 mappings: inconsistencies and issues |
-| 1072 | closed | Update STAC extensions |
-| 1066 | closed | Help for S1 & S3-Alt Task-tables |
-| 1050 | closed | Improve product search in integration tests |
-| 1038 | closed | Add the task table ICD to the documentation |
-| 894 | closed | AccessorRetrieveError: 'owiWindSpeed' for S1A_EW_OCN__2SSH Product |
-| 815 | closed | Additional guidance required for accessing test data |
-
-
-
-## Milestone 2.8.0 - Due date: Unknown
-
-### Description
-
-
-
-### Issues
-
-
-| id | state | title |
-|-----|-----|-----|
-| 1056 | closed | rename S03ALTL1A and S03ALTL1R products |
-| 1054 | closed | Update pydantic models |
-| 1052 | closed | correct units in S03SLSFRP |
-| 1044 | closed | Missleading representation of SCL array as float64 in Sentinel-2 Level-2A products |
-| 1036 | closed | Issue with S03 SYN mappings |
-| 1021 | closed | Product types discrepancies between CPM and L0 |
-| 1002 | closed | S03OLCLFR mapping corrections |
-| 993 | closed | S03OLCEFR mapping corrections |
-| 964 | closed | Multiple MR CI conflicting |
-| 948 | closed | Converting an SLSTR SAFE to Zarr |
-| 936 | closed | STAC metadata at product level |
-| 887 | closed | S1 L1 mapping quality, noise group |
-| 861 | closed | Fix raw_data_analysis dictionary |
-| 845 | closed | Re activate integration tests |
-| 816 | closed | Sentinel-1 SLC missing burst geometry polygon |
-| 423 | closed | Replace pytest-lazyfixture in future releases |
-
-
-
-## Milestone 3.0.0rc2 - Due date: Unknown
-
-### Description
-
-
-
-### Issues
-
-
-| id | state | title |
-|-----|-----|-----|
-| 1031 | closed | Remove AnyPath by default |
-| 994 | closed | Add per array compression setting |
-| 973 | closed | Deactivate delayed computing in Zarr if target folder is not worker reachable |
-| 942 | closed | Refactor stores |
-| 614 | closed | Zarr V3 switch |
-
-
-
-## Milestone 2.5.7 - Due date: Unknown
-
-### Description
-
-
-
-### Issues
-
-
-| id | state | title |
-|-----|-----|-----|
-| 724 | closed | define mandatory STAC metadata |
-| 721 | closed | Triggering : handle exit codes + error handling strategy |
-| 720 | closed | Add license header in all files |
-| 709 | closed | Error of missing RFI annotation data  in S-1 IW GRDH scene |
-| 702 | closed | Move back merging tools to CPM |
-| 700 | closed | Misconceptions Regarding Cloud Optimized GeoTIFF (COG) |
-| 688 | closed | Insert verifications with official STAC schemas in EOQC |
-| 674 | closed | Investigate why flit doesn't find the version from git |
-
-
-
-## Milestone 2.5.2 - Due date: Unknown
-
-### Description
-
-
-Templates mechanism for mappings
-### Issues
-
-
-| id | state | title |
-|-----|-----|-----|
-| 624 | closed | STAC definition in metadata (stac_discovery) |
-| 623 | closed | Issues with Product Structure and Coordinate Format in EOZarrStore for Version eopf 2.5.1 |
-| 621 | closed | Conversion Error only with pytest and only with S1 OCN products |
-| 618 | closed | Missing dependencies : BS4 + IPython ... |
-| 617 | closed | Update https://cpm.pages.eopf.copernicus.eu/eopf-cpm/main/srn.html |
-| 616 | closed | Add Version of CPM in the pyproject file ? |
-| 612 | closed | converting to zarr format bug |
-| 611 | closed | How to decode read data to datetime? |
-| 608 | closed | Error with `EOProduct.to_datatree()` upon writing to Zarr: ValueError: 'coordinates' found in both attrs and encoding for variable 'aod1240'. |
-| 604 | closed | Container structure distorted when stored in zarr |
-| 523 | closed | Triggering for EOQC |
-
-
-
-## Milestone 2.5.1 - Due date: Unknown
-
-### Description
-
-
-Templates mechanism for mappings
-### Issues
-
-
-| id | state | title |
-|-----|-----|-----|
-| 599 | closed | Add legacy mappings in version 2.5.1 |
-| 598 | closed | Integrate S02 MSI L1A/L1B in eopf from sentineltoolbox |
-| 596 | closed | overrides package missing in pyproject |
-| 581 | closed | Upgrade xarray to latest version when upgrading the EOPF. |
-
-
-
-## Milestone 2.5.0 - Due date: Unknown
-
-### Description
-
-
-Templates mechanism for mappings
-### Issues
-
-
-| id | state | title |
-|-----|-----|-----|
-| 593 | closed | Failure during Conversion of S1A_IW_OCN__2S Products: "eopf.exceptions.errors.StoreLoadFailure: Url is requested with this mapping to apply formatters : S01SIWOCN" |
-| 575 | closed | Sentinel-1 L12 Mapping |
-
-
-
-## Milestone 2.4.1 - Due date: Unknown
-
-### Description
-
-
-Corrective updates to 2.4.1
-### Issues
-
-
-| id | state | title |
-|-----|-----|-----|
-| 577 | closed | eopf-cpm formatter raises exception when data value is NaN |
-| 572 | closed | Sentinel2 L1C and L2A Zarr naming incorrect |
-
-
-
-## Milestone 2.3.2 - Due date: Unknown
-
-### Description
-
-
-Corrective updates to 2.3.1  and DataTree implementation
-### Issues
-
-
-| id | state | title |
-|-----|-----|-----|
-| 548 | closed | Some metadata are not extracted correctly |
-| 546 | closed | EOVariables retrieving grib data persist legacy coordinates |
-| 545 | closed | Issue using ZarrStore in mode=OpeningMode.CREATE |
-| 542 | closed | Move out `ADF` class from `eopf.computing.abstract` to `eopf` |
-| 540 | closed | Typing: use Mapping instead of dict for typing the `ProcessingUnit.run` method. |
-| 538 | closed | Update in signature of ProcessingUnit breaks all interfaces (typing-wise) when upgrading from 2.2.1 to 2.3.0 |
-| 535 | closed | Migrate from `datatree` to `xarray.core.datatree` |
-| 504 | closed | Support: assign coordinates on group dimensions |
-| 387 | closed | Bad exception raised when missing coordinates group in mapping |
-
-
-
-## Milestone 2.3.1 - Due date: Unknown
-
-### Description
-
-
-Fix 2.3.0 issues
-### Issues
-
-
-| id | state | title |
-|-----|-----|-----|
-| 543 | closed | Coordinates attributes are lost during creation of EOProduct |
-| 539 | closed | Migration from 2.2.1 to 2.3.0 -> `TypeError: 'EOProduct' object does not support the context manager protocol` |
-
-
-
-## Milestone 2.0.2 - Due date: Unknown
-
-### Description
-
-
-
-### Issues
-
-
-| id | state | title |
-|-----|-----|-----|
-| 455 | closed | test.zarr file inside output.zarr directory |
-
-
-
-## Milestone 1.5.3 - Due date: Unknown
-
-### Description
-
-
-
-### Issues
-
-
-| id | state | title |
-|-----|-----|-----|
-| 405 | closed | On main branch the zarr conversion produces zarrs with no data into variables |
-| 404 | closed | CI gitlab : deps-sec failed |
-
-
-
-# Past releases
 
 ## Release 2.8.1 - Release date: 03/06/2026
 
@@ -374,6 +166,7 @@ Fix 2.3.0 issues
 
 | id | state | title |
 |-----|-----|-----|
+| 828 | opened | Test obstore instead of s3fs |
 | 1081 | closed | CPM V3: output writer engine is ignored |
 | 1077 | closed | Consider replacing lxml-stubs by types-lxml |
 | 1063 | closed | Make the Product Interface interchangeable |
@@ -393,7 +186,6 @@ Fix 2.3.0 issues
 | 966 | closed | Numpy 2.4.0 breaks the HDF kerchunk compatibilty |
 | 962 | closed | NetCDF 1.7.3 and beyond compatiblity issue |
 | 867 | closed | Refactor click command |
-| 828 | closed | Test obstore instead of s3fs |
 | 471 | closed | NETCDF EOProduct format definition |
 | 252 | closed | Refactor netcdfaccessor |
 

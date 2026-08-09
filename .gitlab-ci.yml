@@ -951,3 +951,4 @@ update-eopf-public-zarr:
     - uv run --frozen python -m scripts/update_eopf_public.py zarr
   rules:
     - if: $CI_PIPELINE_SOURCE == "schedule"
+  allow_failure: true

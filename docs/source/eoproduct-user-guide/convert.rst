@@ -232,8 +232,8 @@ We provide below an example of a S3B_OL_2_LFR product conversion from safe to za
 
    With the exception of Sentinel 1 and Sentinel 2 L0 products, the conversion is done entirely via EOPF-CPM; no need for
    external dependencies. Nevertheless, for the aforementioned product types one needs to install the L0 Processor
-   `L0 Processor <https://gitlab.eopf.copernicus.eu/L0/l0>`__ together with EOPF-CPM. The version L0 Processor should
-   be greater than 1.4.2 or at least commit a2ca54c5755de61fe401a09f112a69c1c2f98fde.
+   `L0 Processor <https://gitlab.eopf.copernicus.eu/L0/l0>`__ together with EOPF-CPM. For the moment please use commit
+   a6e08df74874029149e4290ce5c97ce5917a7b4 of the L0 processor; till an official release supporting CPM 3.0.0 is done.
 
 .. jupyter-execute::
 

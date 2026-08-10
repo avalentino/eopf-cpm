@@ -136,6 +136,9 @@ def get_product_id_stac_based(
     # get the product type
     if product_type is None or product_type == "":
         raise InvalidProductError("Missing product type and product:type attributes")
+    if len(product_type) > 9:
+        raise InvalidProductError("Product type must not exceed 9 characters")
+    product_type = product_type.ljust(9, "_")
 
     start_datetime_str = date_utils.get_date_yyyymmddthhmmss_from_tm(
         date_utils.get_datetime_from_utc(properties.start_datetime),

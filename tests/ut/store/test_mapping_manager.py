@@ -23,8 +23,8 @@ from eopf.store.mapping_manager import EOPFMappingManager, IsOptionalFormater
 @pytest.mark.parametrize(
     "product_path, product_type",
     [
-        ("S3_OL_1_ZIP_unit", "S03OLCEFR"),
-        ("S2_MSIL2A_unit", "S02MSIL2A"),
+        pytest.param("S3_OL_1_ZIP_unit", "S03OLCEFR", marks=pytest.mark.need_files),
+        pytest.param("S2_MSIL2A_unit", "S02MSIL2A", marks=pytest.mark.need_files),
         ("FAKE_S2_MSIL0_unit", "S02MSIRAW"),
         ("FAKE_S1_IW_SLC_unit", "S01SIWSLC"),
     ],

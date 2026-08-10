@@ -299,6 +299,7 @@ def test_file_exists(embedbed_test_data_folder_str):
     assert not path_obj.exists()
 
 
+@pytest.mark.real_s3
 @pytest.mark.parametrize(
     "suffix, result",
     [

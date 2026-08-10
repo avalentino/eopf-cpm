@@ -21,6 +21,9 @@ from eopf.store.safe_reader import EODataTreeSafeReader
 pytestmark = pytest.mark.dask_only
 dask = pytest.importorskip("dask")
 pytest.importorskip("distributed")
+
+
+@pytest.mark.need_files
 @pytest.mark.unit
 def test_safe_read(S2_MSIL2A_unit):
     store = EODataTreeSafeReader().open_datatree(filename_or_obj=S2_MSIL2A_unit)

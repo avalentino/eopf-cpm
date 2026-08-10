@@ -152,7 +152,7 @@ visualize = [
 # (https://gitlab.eopf.copernicus.eu/sde/python-build-environment/)
 # Please insert new dependencies respecting the order.
 doc = [
-    "GitPython >= 3, <4", # deps-sec
+    "GitPython >= 3.1.58, <4", # deps-sec GHSA-4gmw-gg2m-w46p
     "urllib3 >= 2.6.3", # deps-sec
     "breathe >=4, <5",
     "eopf[cluster-plugin]",

@@ -35,6 +35,7 @@ from tests.conftest import TEST_DATA_PATH
 from tests.test_utils import assert_contain
 
 
+@pytest.mark.need_files
 @pytest.mark.unit
 def test_zarr_read():
     input_file = Path(TEST_DATA_PATH) / "olci_zarr_test.zarr"

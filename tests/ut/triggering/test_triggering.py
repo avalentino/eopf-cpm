@@ -1279,6 +1279,7 @@ def test_non_clean_runner_keeps_configuration_and_logging():
     reset_logging()
 
 
+@pytest.mark.need_files
 @pytest.mark.unit
 @pytest.mark.dask_only
 def test_extract_payload_template(TRIGGER_YAML_TEMPLATE, TEST_DATA_FAKE_SECRET, monkeypatch):
@@ -1367,6 +1368,7 @@ def test_extract_payload_template(TRIGGER_YAML_TEMPLATE, TEST_DATA_FAKE_SECRET, 
     assert isinstance(parser_results.context_managers[0], DaskContext)
 
 
+@pytest.mark.need_files
 @pytest.mark.unit
 @pytest.mark.dask_only
 def test_trigger_regex(TRIGGER_YAML_REGEX_FILE_FILLED):
@@ -1427,6 +1429,7 @@ def test_triggering_regex_input_uses_regex_matching_on_s3(
     assert all(result.endswith(".nc") for result in results)
 
 
+@pytest.mark.need_files
 @pytest.mark.unit
 @pytest.mark.dask_only
 def test_trigger_temporary(TRIGGER_YAML_FILE_FILLED):
@@ -1915,6 +1918,7 @@ def test_legacy_dask_context_does_not_override_explicit_dask_context():
     assert "dask_context" not in normalized_payload
 
 
+@pytest.mark.need_files
 @pytest.mark.unit
 @pytest.mark.dask_only
 def test_trigger_bad_opening_mode(TRIGGER_YAML_BAD_OPEN_FILE_FILLED):
@@ -1928,6 +1932,7 @@ def test_trigger_bad_opening_mode(TRIGGER_YAML_BAD_OPEN_FILE_FILLED):
     EOTemporaryFolder.clear(gc_collect=True)
 
 
+@pytest.mark.need_files
 @pytest.mark.unit
 @pytest.mark.dask_only
 def test_trigger_not_accepted_opening_mode(TRIGGER_YAML_NOT_ACCEPTED_OPEN_FILE_FILLED):
@@ -1942,6 +1947,7 @@ def test_trigger_not_accepted_opening_mode(TRIGGER_YAML_NOT_ACCEPTED_OPEN_FILE_F
     EOTemporaryFolder.clear(gc_collect=True)
 
 
+@pytest.mark.need_files
 @pytest.mark.unit
 @pytest.mark.dask_only
 def test_new_parser(TRIGGER_YAML_TEMPLATE, TEST_DATA_FAKE_SECRET, monkeypatch):

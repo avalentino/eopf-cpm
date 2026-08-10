@@ -25,6 +25,7 @@ pytestmark = pytest.mark.dask_only
 pytest.importorskip("dask")
 
 
+@pytest.mark.need_files
 @pytest.mark.unit
 def test_cli_model(OUTPUT_DIR, S2_MSIL2A_unit):
     runner = CliRunner()

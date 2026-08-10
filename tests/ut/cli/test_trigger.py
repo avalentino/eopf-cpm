@@ -38,6 +38,7 @@ from eopf.triggering.general_utils import resolve_storage_options
 from eopf.triggering.runner import EORunner
 
 
+@pytest.mark.need_files
 @pytest.mark.unit
 @pytest.mark.dask_only
 @pytest.mark.parametrize(
@@ -59,6 +60,7 @@ def test_cli_trigger(TRIGGER_YAML_FILE_FILLED, args, match_output):
             assert "measurements" in loaded_prod
 
 
+@pytest.mark.need_files
 @pytest.mark.unit
 @pytest.mark.dask_only
 @pytest.mark.parametrize(
@@ -85,6 +87,7 @@ def test_cli_trigger_relative(TRIGGER_YAML_RELATIVE_FILLED, args, match_output):
             assert "measurements" in loaded_prod
 
 
+@pytest.mark.need_files
 @pytest.mark.unit
 @pytest.mark.dask_only
 @pytest.mark.parametrize(
@@ -155,6 +158,7 @@ def run_cli_trigger(yaml_file, args, used_output_dir: Optional[str] = None):
     return data
 
 
+@pytest.mark.need_files
 @pytest.mark.unit
 @pytest.mark.dask_only
 @pytest.mark.parametrize(
@@ -194,6 +198,7 @@ def test_cli_trigger_exception_missing_input(
     assert r.exit_code != 0
 
 
+@pytest.mark.need_files
 @pytest.mark.unit
 @pytest.mark.dask_only
 def test_cli_trigger_exit_code(TRIGGER_YAML_ERROR_FILE_FILLED):
@@ -217,12 +222,14 @@ def cli_test_exit_code(TRIGGER_YAML_ERROR_FILE_FILLED, args, exit_code):
     assert r.exit_code == exit_code
 
 
+@pytest.mark.need_files
 @pytest.mark.unit
 @pytest.mark.dask_only
 def test_cli_trigger_best_exit_code(TRIGGER_YAML_ERROR_BEST_EFFORT_FILE_FILLED):
     cli_test_exit_code(TRIGGER_YAML_ERROR_BEST_EFFORT_FILE_FILLED, ["local"], 1796)
 
 
+@pytest.mark.need_files
 @pytest.mark.unit
 @pytest.mark.dask_only
 def test_cli_trigger_critical_exit_code(TRIGGER_YAML_ERROR_CRITICAL_FILE_FILLED):
@@ -292,6 +299,7 @@ def test_cli_s3_trigger(TRIGGER_YAML_S3_FILE_FILLED, args, match_output):
             assert "measurements" in loaded_prod
 
 
+@pytest.mark.need_files
 @pytest.mark.unit
 @pytest.mark.dask_only
 @pytest.mark.parametrize(
@@ -382,6 +390,8 @@ def fake_kafka_consumer(TRIGGER_YAML_FILE_FILLED):
 
     return FakeKafkaConsumer(1)
 
+
+@pytest.mark.need_files
 @pytest.mark.unit
 @pytest.mark.dask_only
 @pytest.mark.filterwarnings("ignore:Kafka call is deprecated.*:DeprecationWarning")
@@ -410,6 +420,7 @@ def test_kafka_send(TRIGGER_YAML_FILE_FILLED):
     assert stop.call_count == 1
 
 
+@pytest.mark.need_files
 @pytest.mark.unit
 @pytest.mark.dask_only
 @pytest.mark.filterwarnings("ignore:Kafka call is deprecated.*:DeprecationWarning")
@@ -447,6 +458,7 @@ def client():
     return TestClient(create_web_app())
 
 
+@pytest.mark.need_files
 @pytest.mark.unit
 @pytest.mark.dask_only
 def test_web_trigger(client, TRIGGER_YAML_FILE_FILLED):
@@ -488,6 +500,7 @@ def test_web_services_cli(monkeypatch):
     assert called["log_level"] == "debug"
 
 
+@pytest.mark.need_files
 @pytest.mark.unit
 @pytest.mark.parametrize("trigger_class", [EORunner])
 @pytest.mark.parametrize(

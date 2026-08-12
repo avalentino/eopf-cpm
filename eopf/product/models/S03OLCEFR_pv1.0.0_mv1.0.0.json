@@ -5173,7 +5173,10 @@
         "stac_discovery/properties/sat:orbit_state": {},
         "stac_discovery/properties/sat:platform_international_designator": {},
         "stac_discovery/properties/processing:lineage": {},
-        "stac_discovery/properties/processing:facility": {},
+        "stac_discovery/properties/processing:facility": {
+            "required": false,
+            "dont_look_under": true
+        },
         "stac_discovery/properties/processing:level": {},
         "stac_discovery/properties/bands": {},
         "stac_discovery/properties/mission": {},

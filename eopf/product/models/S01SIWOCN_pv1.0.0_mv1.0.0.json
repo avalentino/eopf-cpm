@@ -8,7 +8,7 @@
             "product_type": "S01SIWOCN",
             "model_version": "1.0.0",
             "sub_products": {
-                "S01SIWOCN_20241104T061551_0025_A322_39B6_06E91F_VV": {
+                "S01SIWOCN.*": {
                     "product_type": "S01SIWOCN",
                     "processing_version": "1.0.0",
                     "model_version": "1.0.0",
@@ -1502,7 +1502,7 @@
             "product_type": "S01SIWOCN",
             "model_version": "1.0.0",
             "sub_products": {
-                "S01SIWOCN_20241104T061551_0025_A322_39B6_06E91F_VV": {
+                "S01SIWOCN.*": {
                     "product_type": "S01SIWOCN",
                     "processing_version": "1.0.0",
                     "model_version": "1.0.0",
@@ -2134,7 +2134,7 @@
             "product_type": "S01SIWOCN",
             "model_version": "1.0.0",
             "sub_products": {
-                "S01SIWOCN_20241104T061551_0025_A322_39B6_06E91F_VV": {
+                "S01SIWOCN.*": {
                     "product_type": "S01SIWOCN",
                     "processing_version": "1.0.0",
                     "model_version": "1.0.0",

@@ -264,6 +264,7 @@ unit-tests:
   # Empty to force the start of the job at the start of the pipeline.
   needs: [ typing, linter]
   before_script:
+    - mkdir -p ${REPORTS}
     - pip install uv
   script:
     - >-
@@ -287,9 +288,9 @@ unit-tests:
       -m unit
       --durations=0
       --error-for-skips
-    - mv .coverage .coverage_ut
+    - mv .coverage ${REPORTS}/.coverage_ut
   artifacts:
-    expire_in: 1h
+    expire_in: 3h
     reports:
       coverage_report:
         coverage_format: cobertura
@@ -334,6 +335,7 @@ unit-tests-gateway:
 integration-tests-s1:
   stage: integration-tests
   before_script:
+    - mkdir -p ${REPORTS}
     - pip install uv
     - uv sync
     - uv pip install s3cmd
@@ -353,15 +355,17 @@ integration-tests-s1:
       uv run --extra tests-parallel --extra notebook --frozen --link-mode=copy
       python -m pytest
       --cov=${SOURCES}
-      --junit-xml=${REPORTS}/TEST-pytests_S01.xml
+      --junit-xml=${REPORTS}/TEST-S01.xml
       --cov-report=xml:${REPORTS}/coverage_S01.xml
       --s3
       -v tests/it/test_load_eop.py
       -m "integration and S01"
       --error-for-skips
+    - mv .coverage ${REPORTS}/.coverage_S01  # to not overwrite the .coverage produced by unit tests
+    - ls -al ${REPORTS}/
   coverage: '/(?i)total.*? (100(?:\.0+)?\%|[1-9]?\d(?:\.\d+)?\%)$/'
   artifacts:
-    expire_in: 1h
+    expire_in: 3h
     reports:
       coverage_report:
         coverage_format: cobertura
@@ -370,7 +374,6 @@ integration-tests-s1:
         - $REPORTS/TEST-*.xml
     paths:
       - $REPORTS
-      - .coverage_S01
   rules:
     - if: $CI_COMMIT_BRANCH == $CI_DEFAULT_BRANCH || $CI_COMMIT_TAG || $CI_MERGE_REQUEST_DRAFT != "true"
   allow_failure: true
@@ -378,6 +381,7 @@ integration-tests-s1:
 integration-tests-s2:
   stage: integration-tests
   before_script:
+    - mkdir -p ${REPORTS}
     - pip install uv
     - uv sync
     - uv pip install s3cmd
@@ -397,16 +401,18 @@ integration-tests-s2:
       uv run --extra tests-parallel --extra notebook --frozen --link-mode=copy
       python -m pytest
       --cov=${SOURCES}
-      --junit-xml=${REPORTS}/TEST-pytests_S02.xml
+      --junit-xml=${REPORTS}/TEST-S02.xml
       --cov-report=xml:${REPORTS}/coverage_S02.xml
       --s3
       -v tests/it/test_load_eop.py
       -m "integration and S02"
       --error-for-skips
-    - mv .coverage .coverage_S02  # to not overwrite the .coverage produced by unit tests
+    - mv .coverage ${REPORTS}/.coverage_S02  # to not overwrite the .coverage produced by unit tests
+    - ls -al ${REPORTS}/
+
   coverage: '/(?i)total.*? (100(?:\.0+)?\%|[1-9]?\d(?:\.\d+)?\%)$/'
   artifacts:
-    expire_in: 1h
+    expire_in: 3h
     reports:
       coverage_report:
         coverage_format: cobertura
@@ -415,7 +421,6 @@ integration-tests-s2:
         - $REPORTS/TEST-*.xml
     paths:
       - $REPORTS
-      - .coverage_S02
   rules:
     - if: $CI_COMMIT_BRANCH == $CI_DEFAULT_BRANCH || $CI_COMMIT_TAG || $CI_MERGE_REQUEST_DRAFT != "true"
   allow_failure: true
@@ -423,6 +428,7 @@ integration-tests-s2:
 integration-tests-s3:
   stage: integration-tests
   before_script:
+    - mkdir -p ${REPORTS}
     - pip install uv
     - uv sync
     - uv pip install s3cmd
@@ -442,15 +448,17 @@ integration-tests-s3:
       uv run --extra tests-parallel --extra notebook --frozen --link-mode=copy
       python -m pytest
       --cov=${SOURCES}
-      --junit-xml=${REPORTS}/TEST-pytests_S03.xml
+      --junit-xml=${REPORTS}/TEST-S03.xml
       --cov-report=xml:${REPORTS}/coverage_S03.xml
       --s3
       -v tests/it/test_load_eop.py
       -m "integration and S03"
       --error-for-skips
+    - mv .coverage ${REPORTS}/.coverage_S03  # to not overwrite the .coverage produced by unit tests
+    - ls -al ${REPORTS}/
   coverage: '/(?i)total.*? (100(?:\.0+)?\%|[1-9]?\d(?:\.\d+)?\%)$/'
   artifacts:
-    expire_in: 1h
+    expire_in: 3h
     reports:
       coverage_report:
         coverage_format: cobertura
@@ -459,7 +467,6 @@ integration-tests-s3:
         - $REPORTS/TEST-*.xml
     paths:
       - $REPORTS
-      - .coverage_S03
   rules:
     - if: $CI_COMMIT_BRANCH == $CI_DEFAULT_BRANCH || $CI_COMMIT_TAG || $CI_MERGE_REQUEST_DRAFT != "true"
   allow_failure: true
@@ -467,20 +474,23 @@ integration-tests-s3:
 combine-coverages:
   stage: integration-tests
   needs:
-    - unit-tests
+    - job: unit-tests
+    - job: integration-tests-s1
     - job: integration-tests-s2
     - job: integration-tests-s3
   dependencies:
     - unit-tests
+    - integration-tests-s1
     - integration-tests-s2
     - integration-tests-s3
   before_script:
     - pip install uv
+    - ls -al ${REPORTS}/
   script:
     - mkdir -p ${REPORTS}
     - >-
       uv run --extra tests --frozen --link-mode=copy
-      python -m coverage combine .coverage_ut .coverage_S02 .coverage_S03
+      python -m coverage combine $(find ${REPORTS} -maxdepth 1 -type f -regextype posix-extended -regex '.*\.coverage_.*$' -printf '%p ' | sed 's/[[:space:]]*$//')
     - >-
       uv run --extra tests --frozen --link-mode=copy
       python -m coverage xml -o ${REPORTS}/coverage.xml

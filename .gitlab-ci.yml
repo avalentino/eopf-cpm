@@ -957,11 +957,11 @@ sonar-quality-gate:
 # in NetCDF and the other one is converting products in zarr.
 # UPDATE : avoid converting in NETCDF because of recent modificatinos on conversion and new "fill_values"
 update-eopf-public-zarr:
+  stage: deploy
+  before_script:
     - pip install uv
   script:
     - uv run --frozen python -m scripts/update_eopf_public.py zarr
   rules:
     - if: $CI_PIPELINE_SOURCE == "schedule"
   allow_failure: true
-  stage: deploy
-  before_script:

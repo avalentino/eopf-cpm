@@ -289,6 +289,15 @@ def test_make_absolute_path_with_current_directory_and_reference(tmp_path: Path)
     absolute = tmp_path / "already_absolute.txt"
     assert make_absolute_path(absolute, ref_file) == absolute
 
+    # S3 URIs must remain unchanged and must not be converted by pathlib
+    s3_path = "s3://bucket/data/file.txt"
+    assert make_absolute_path(s3_path) == s3_path
+    assert make_absolute_path(s3_path, ref_dir) == s3_path
+
+    # also test s3 root
+    s3_root = "s3://bucket"
+    assert make_absolute_path(s3_root) == s3_root
+
 
 @pytest.mark.unit
 def test_file_exists(embedbed_test_data_folder_str):
@@ -299,7 +308,6 @@ def test_file_exists(embedbed_test_data_folder_str):
     assert not path_obj.exists()
 
 
-@pytest.mark.real_s3
 @pytest.mark.parametrize(
     "suffix, result",
     [

@@ -1,0 +1,271 @@
+{
+    "product_type": "S01SIWNRB",
+    "model_version": "1.0.0",
+    "processing_version": "1.0.0",
+    "sub_products": {
+        "S01SIWNRB.*": {
+            "product_type": "S01SIWNRB",
+            "processing_version": "1.0.0",
+            "model_version": "1.0.0",
+            "variables": {
+                "/conditions/anf": {
+                    "dtype": "float32",
+                    "dims": [
+                        "y",
+                        "x"
+                    ],
+                    "attrs": {
+                        "_eopf_attrs/coordinates": {},
+                        "_eopf_attrs/dimensions": {},
+                        "_eopf_attrs/long_name": {},
+                        "_eopf_attrs/units": {},
+                        "description": {},
+                        "long_name": {
+                            "required": false,
+                            "dont_look_under": false
+                        },
+                        "short_name": {
+                            "required": false,
+                            "dont_look_under": false
+                        },
+                        "units": {
+                            "required": false,
+                            "dont_look_under": false
+                        }
+                    }
+                },
+                "/conditions/burst_index": {
+                    "dtype": "int32",
+                    "dims": [
+                        "y",
+                        "x"
+                    ],
+                    "attrs": {
+                        "_eopf_attrs/coordinates": {},
+                        "_eopf_attrs/dimensions": {}
+                    }
+                },
+                "/conditions/local_incidence_angle": {
+                    "dtype": "float32",
+                    "dims": [
+                        "y",
+                        "x"
+                    ],
+                    "attrs": {
+                        "_eopf_attrs/coordinates": {},
+                        "_eopf_attrs/dimensions": {},
+                        "_eopf_attrs/long_name": {},
+                        "_eopf_attrs/units": {},
+                        "description": {},
+                        "long_name": {
+                            "required": false,
+                            "dont_look_under": false
+                        },
+                        "short_name": {
+                            "required": false,
+                            "dont_look_under": false
+                        },
+                        "units": {
+                            "required": false,
+                            "dont_look_under": false
+                        }
+                    }
+                },
+                "/measurements/gamma0": {
+                    "dtype": "float32",
+                    "dims": [
+                        "polarization",
+                        "y",
+                        "x"
+                    ],
+                    "attrs": {
+                        "_eopf_attrs/coordinates": {},
+                        "_eopf_attrs/dimensions": {},
+                        "_eopf_attrs/long_name": {},
+                        "_eopf_attrs/units": {},
+                        "description": {},
+                        "long_name": {
+                            "required": false,
+                            "dont_look_under": false
+                        },
+                        "short_name": {
+                            "required": false,
+                            "dont_look_under": false
+                        },
+                        "units": {
+                            "required": false,
+                            "dont_look_under": false
+                        }
+                    }
+                },
+                "/quality/mask": {
+                    "dtype": "int32",
+                    "dims": [
+                        "y",
+                        "x"
+                    ],
+                    "attrs": {
+                        "_eopf_attrs/coordinates": {},
+                        "_eopf_attrs/dimensions": {},
+                        "_eopf_attrs/long_name": {},
+                        "_eopf_attrs/units": {},
+                        "description": {},
+                        "long_name": {
+                            "required": false,
+                            "dont_look_under": false
+                        },
+                        "short_name": {
+                            "required": false,
+                            "dont_look_under": false
+                        },
+                        "units": {
+                            "required": false,
+                            "dont_look_under": false
+                        }
+                    }
+                },
+                "/quality/nlooks": {
+                    "dtype": "float32",
+                    "dims": [
+                        "y",
+                        "x"
+                    ],
+                    "attrs": {
+                        "_eopf_attrs/coordinates": {},
+                        "_eopf_attrs/dimensions": {},
+                        "_eopf_attrs/long_name": {},
+                        "_eopf_attrs/units": {},
+                        "description": {},
+                        "long_name": {
+                            "required": false,
+                            "dont_look_under": false
+                        },
+                        "short_name": {
+                            "required": false,
+                            "dont_look_under": false
+                        },
+                        "units": {
+                            "required": false,
+                            "dont_look_under": false
+                        }
+                    }
+                }
+            },
+            "attrs": {
+                "other_metadata": {
+                    "required": true,
+                    "dont_look_under": true
+                },
+                "stac_discovery/assets": {
+                    "required": true,
+                    "dont_look_under": true
+                },
+                "stac_discovery/bbox": {},
+                "stac_discovery/geometry/coordinates": {},
+                "stac_discovery/geometry/type": {},
+                "stac_discovery/id": {},
+                "stac_discovery/links": {},
+                "stac_discovery/properties/constellation": {},
+                "stac_discovery/properties/created": {},
+                "stac_discovery/properties/datetime": {},
+                "stac_discovery/properties/end_datetime": {},
+                "stac_discovery/properties/eopf:datatake_id": {},
+                "stac_discovery/properties/eopf:instrument_mode": {},
+                "stac_discovery/properties/gsd": {},
+                "stac_discovery/properties/instruments": {},
+                "stac_discovery/properties/platform": {},
+                "stac_discovery/properties/processing:datetime": {},
+                "stac_discovery/properties/processing:facility": {},
+                "stac_discovery/properties/processing:lineage": {},
+                "stac_discovery/properties/processing:version": {},
+                "stac_discovery/properties/product:timeliness": {},
+                "stac_discovery/properties/product:timeliness_category": {},
+                "stac_discovery/properties/product:type": {},
+                "stac_discovery/properties/proj:epsg": {},
+                "stac_discovery/properties/proj:shape": {},
+                "stac_discovery/properties/proj:transform": {},
+                "stac_discovery/properties/proj:wkt2": {},
+                "stac_discovery/properties/providers": {},
+                "stac_discovery/properties/sar:beam_ids": {},
+                "stac_discovery/properties/sar:center_frequency": {},
+                "stac_discovery/properties/sar:frequency_band": {},
+                "stac_discovery/properties/sar:instrument_mode": {},
+                "stac_discovery/properties/sar:polarizations": {},
+                "stac_discovery/properties/sat:absolute_orbit": {},
+                "stac_discovery/properties/sat:orbit_state": {},
+                "stac_discovery/properties/sat:platform_international_designator": {},
+                "stac_discovery/properties/sat:relative_orbit": {},
+                "stac_discovery/properties/sci:citation": {},
+                "stac_discovery/properties/start_datetime": {},
+                "stac_discovery/properties/title": {},
+                "stac_discovery/stac_extensions": {},
+                "stac_discovery/stac_version": {},
+                "stac_discovery/type": {},
+                "processing_history": {
+                    "required": false,
+                    "dont_look_under": true
+                },
+                "stac_discovery/properties/processing:software": {
+                    "required": false,
+                    "dont_look_under": true
+                }
+            }
+        }
+    },
+    "sub_containers": {},
+    "attrs": {
+        "other_metadata": {
+            "required": true,
+            "dont_look_under": true
+        },
+        "stac_discovery/assets": {
+            "required": true,
+            "dont_look_under": true
+        },
+        "stac_discovery/bbox": {},
+        "stac_discovery/geometry/coordinates": {},
+        "stac_discovery/geometry/type": {},
+        "stac_discovery/id": {},
+        "stac_discovery/links": {},
+        "stac_discovery/properties/constellation": {},
+        "stac_discovery/properties/created": {},
+        "stac_discovery/properties/datetime": {},
+        "stac_discovery/properties/end_datetime": {},
+        "stac_discovery/properties/eopf:datatake_id": {},
+        "stac_discovery/properties/eopf:instrument_mode": {},
+        "stac_discovery/properties/gsd": {},
+        "stac_discovery/properties/instruments": {},
+        "stac_discovery/properties/platform": {},
+        "stac_discovery/properties/processing:datetime": {},
+        "stac_discovery/properties/processing:facility": {},
+        "stac_discovery/properties/processing:lineage": {},
+        "stac_discovery/properties/processing:version": {},
+        "stac_discovery/properties/product:timeliness": {},
+        "stac_discovery/properties/product:timeliness_category": {},
+        "stac_discovery/properties/product:type": {},
+        "stac_discovery/properties/providers": {},
+        "stac_discovery/properties/sar:beam_ids": {},
+        "stac_discovery/properties/sar:center_frequency": {},
+        "stac_discovery/properties/sar:frequency_band": {},
+        "stac_discovery/properties/sar:instrument_mode": {},
+        "stac_discovery/properties/sar:polarizations": {},
+        "stac_discovery/properties/sat:absolute_orbit": {},
+        "stac_discovery/properties/sat:orbit_state": {},
+        "stac_discovery/properties/sat:platform_international_designator": {},
+        "stac_discovery/properties/sat:relative_orbit": {},
+        "stac_discovery/properties/sci:citation": {},
+        "stac_discovery/properties/start_datetime": {},
+        "stac_discovery/properties/title": {},
+        "stac_discovery/stac_extensions": {},
+        "stac_discovery/stac_version": {},
+        "stac_discovery/type": {},
+        "processing_history": {
+            "required": false,
+            "dont_look_under": true
+        },
+        "stac_discovery/properties/processing:software": {
+            "required": false,
+            "dont_look_under": true
+        }
+    }
+}

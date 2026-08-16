@@ -3,7 +3,7 @@
     "model_version": "1.0.0",
     "processing_version": "1.0.0",
     "sub_products": {
-        "S01SEWRAW_20240410T073210_00048_A0096_T000_678DF_HH.zarr": {
+        "S01SEWRAW.*": {
             "product_type": "S01SEWRAW",
             "processing_version": "1.0.0",
             "model_version": "1.0.0",

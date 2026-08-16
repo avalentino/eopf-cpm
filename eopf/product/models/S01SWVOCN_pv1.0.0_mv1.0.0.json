@@ -8,7 +8,7 @@
             "product_type": "S01SWVOCN",
             "model_version": "1.0.0",
             "sub_products": {
-                "S01SWVOCN_20240926T075723_0574_A319_2090_06D2B0_VV_WV1_001": {
+                "S01SWVOCN.*": {
                     "product_type": "S01SWVOCN",
                     "processing_version": "1.0.0",
                     "model_version": "1.0.0",
@@ -58910,7 +58910,7 @@
             "product_type": "S01SWVOCN",
             "model_version": "1.0.0",
             "sub_products": {
-                "S01SWVOCN_20240926T075723_0574_A319_2090_06D2B0_VV_WV1_001": {
+                "S01SWVOCN.*": {
                     "product_type": "S01SWVOCN",
                     "processing_version": "1.0.0",
                     "model_version": "1.0.0",
@@ -83332,7 +83332,7 @@
             "product_type": "S01SWVOCN",
             "model_version": "1.0.0",
             "sub_products": {
-                "S01SWVOCN_20240926T075723_0574_A319_2090_06D2B0_VV_WV1_001": {
+                "S01SWVOCN.*": {
                     "product_type": "S01SWVOCN",
                     "processing_version": "1.0.0",
                     "model_version": "1.0.0",

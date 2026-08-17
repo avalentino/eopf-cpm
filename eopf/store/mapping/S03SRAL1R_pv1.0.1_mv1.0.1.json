@@ -15,6 +15,7 @@
             "short_name": "alt_l1b_acquisition_conditions",
             "target_path": "/conditions/acquisition/alt_l1b",
             "source_path": "acquisition.nc:alt_l1b_acq",
+            "is_optional": true,
             "accessor_id": "netcdf",
             "transform": {
                 "attributes": {
@@ -41,6 +42,7 @@
             "short_name": "flag_locking_phase_acquisition_conditions",
             "target_path": "/conditions/acquisition/flag_locking_phase",
             "source_path": "acquisition.nc:flag_locking_phase_acq",
+            "is_optional": true,
             "accessor_id": "netcdf",
             "transform": {
                 "attributes": {
@@ -66,6 +68,7 @@
             "short_name": "flag_positioning_phase_acquisition_conditions",
             "target_path": "/conditions/acquisition/flag_positioning_phase",
             "source_path": "acquisition.nc:flag_positioning_phase_acq",
+            "is_optional": true,
             "accessor_id": "netcdf",
             "transform": {
                 "attributes": {
@@ -91,6 +94,7 @@
             "short_name": "flag_search_phase_acquisition_conditions",
             "target_path": "/conditions/acquisition/flag_search_phase",
             "source_path": "acquisition.nc:flag_search_phase_acq",
+            "is_optional": true,
             "accessor_id": "netcdf",
             "transform": {
                 "attributes": {
@@ -116,6 +120,7 @@
             "short_name": "isp_coarse_time_l1b_acquisition_conditions",
             "target_path": "/conditions/acquisition/isp_coarse_time_l1b",
             "source_path": "acquisition.nc:isp_coarse_time_l1b_acq",
+            "is_optional": true,
             "accessor_id": "netcdf",
             "transform": {
                 "attributes": {
@@ -140,6 +145,7 @@
             "short_name": "isp_fine_time_l1b_acquisition_conditions",
             "target_path": "/conditions/acquisition/isp_fine_time_l1b",
             "source_path": "acquisition.nc:isp_fine_time_l1b_acq",
+            "is_optional": true,
             "accessor_id": "netcdf",
             "transform": {
                 "attributes": {
@@ -163,6 +169,7 @@
         {
             "target_path": "coords:conditions_acquisition:lat_l1b",
             "source_path": "acquisition.nc:lat_l1b_acq",
+            "is_optional": true,
             "accessor_id": "netcdf",
             "transform": {
                 "dimensions": {
@@ -189,6 +196,7 @@
             "short_name": "locking_phase_acquisition_conditions",
             "target_path": "/conditions/acquisition/locking_phase",
             "source_path": "acquisition.nc:locking_phase_acq_valid_cyles_ind",
+            "is_optional": true,
             "accessor_id": "netcdf",
             "transform": {
                 "attributes": {
@@ -211,6 +219,7 @@
         {
             "target_path": "coords:conditions_acquisition:lon_l1b",
             "source_path": "acquisition.nc:lon_l1b_acq",
+            "is_optional": true,
             "accessor_id": "netcdf",
             "transform": {
                 "dimensions": {
@@ -237,6 +246,7 @@
             "short_name": "orb_alt_rate_l1b_acquisition_conditions",
             "target_path": "/conditions/acquisition/orb_alt_rate_l1b",
             "source_path": "acquisition.nc:orb_alt_rate_l1b_acq",
+            "is_optional": true,
             "accessor_id": "netcdf",
             "transform": {
                 "attributes": {
@@ -263,6 +273,7 @@
             "short_name": "positioning_phase_acquisition_conditions",
             "target_path": "/conditions/acquisition/positioning_phase",
             "source_path": "acquisition.nc:positioning_phase_acq_valid_cyles_ind",
+            "is_optional": true,
             "accessor_id": "netcdf",
             "transform": {
                 "attributes": {
@@ -286,6 +297,7 @@
             "short_name": "sral_fine_time_l1b_acquisition_conditions",
             "target_path": "/conditions/acquisition/sral_fine_time_l1b",
             "source_path": "acquisition.nc:sral_fine_time_l1b_acq",
+            "is_optional": true,
             "accessor_id": "netcdf",
             "transform": {
                 "attributes": {
@@ -310,6 +322,7 @@
             "short_name": "surf_type_l1b_acquisition_conditions",
             "target_path": "/conditions/acquisition/surf_type_l1b",
             "source_path": "acquisition.nc:surf_type_l1b_acq",
+            "is_optional": true,
             "accessor_id": "netcdf",
             "transform": {
                 "attributes": {

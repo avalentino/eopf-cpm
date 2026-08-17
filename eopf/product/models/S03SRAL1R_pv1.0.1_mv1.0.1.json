@@ -1,7 +1,7 @@
 {
     "product_type": "S03SRAL1R",
-    "processing_version": "1.0.0",
-    "model_version": "1.0.0",
+    "processing_version": "1.0.1",
+    "model_version": "1.0.1",
     "variables": {
         "/conditions/acquisition/alt_l1b": {
             "required": false,

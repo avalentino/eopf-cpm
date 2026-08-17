@@ -1,7 +1,7 @@
 {
     "product_type": "S03SRAL1R",
-    "processing_version": "1.0.0",
-    "mapping_version": "1.0.0",
+    "processing_version": "1.0.1",
+    "mapping_version": "1.0.1",
     "recognition": {
         "filename_pattern": "S3._SR_1_LAN_RD.*SEN3|S03SRAL1R.*"
     },

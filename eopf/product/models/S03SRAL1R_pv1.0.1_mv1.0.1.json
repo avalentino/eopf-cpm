@@ -1,9 +1,10 @@
 {
     "product_type": "S03SRAL1R",
-    "processing_version": "1.0.0",
-    "model_version": "1.0.0",
+    "processing_version": "1.0.1",
+    "model_version": "1.0.1",
     "variables": {
         "/conditions/acquisition/alt_l1b": {
+            "required": false,
             "dtype": "int32",
             "dims": [
                 "time_l1b"
@@ -40,6 +41,7 @@
             }
         },
         "/conditions/acquisition/flag_locking_phase": {
+            "required": false,
             "dtype": "int8",
             "dims": [
                 "time_l1b"
@@ -72,6 +74,7 @@
             }
         },
         "/conditions/acquisition/flag_positioning_phase": {
+            "required": false,
             "dtype": "int8",
             "dims": [
                 "time_l1b"
@@ -104,6 +107,7 @@
             }
         },
         "/conditions/acquisition/flag_search_phase": {
+            "required": false,
             "dtype": "int8",
             "dims": [
                 "time_l1b"
@@ -136,6 +140,7 @@
             }
         },
         "/conditions/acquisition/isp_coarse_time_l1b": {
+            "required": false,
             "dtype": "uint32",
             "dims": [
                 "time_l1b"
@@ -164,6 +169,7 @@
             }
         },
         "/conditions/acquisition/isp_fine_time_l1b": {
+            "required": false,
             "dtype": "int32",
             "dims": [
                 "time_l1b"
@@ -192,6 +198,7 @@
             }
         },
         "/conditions/acquisition/locking_phase": {
+            "required": false,
             "dtype": "int8",
             "dims": [
                 "time_l1b"
@@ -216,6 +223,7 @@
             }
         },
         "/conditions/acquisition/orb_alt_rate_l1b": {
+            "required": false,
             "dtype": "int16",
             "dims": [
                 "time_l1b"
@@ -252,6 +260,7 @@
             }
         },
         "/conditions/acquisition/positioning_phase": {
+            "required": false,
             "dtype": "int8",
             "dims": [
                 "time_l1b"
@@ -276,6 +285,7 @@
             }
         },
         "/conditions/acquisition/sral_fine_time_l1b": {
+            "required": false,
             "dtype": "uint32",
             "dims": [
                 "time_l1b"
@@ -304,6 +314,7 @@
             }
         },
         "/conditions/acquisition/surf_type_l1b": {
+            "required": false,
             "dtype": "int8",
             "dims": [
                 "time_l1b"
@@ -2581,28 +2592,72 @@
         "stac_discovery/properties/processing:version": {},
         "stac_discovery/properties/processing:datetime": {},
         "stac_discovery/links": {},
-        "stac_discovery/assets/alt_l1b_acquisition_conditions/href": {},
-        "stac_discovery/assets/alt_l1b_acquisition_conditions/title": {},
-        "stac_discovery/assets/flag_locking_phase_acquisition_conditions/href": {},
-        "stac_discovery/assets/flag_locking_phase_acquisition_conditions/title": {},
-        "stac_discovery/assets/flag_positioning_phase_acquisition_conditions/href": {},
-        "stac_discovery/assets/flag_positioning_phase_acquisition_conditions/title": {},
-        "stac_discovery/assets/flag_search_phase_acquisition_conditions/href": {},
-        "stac_discovery/assets/flag_search_phase_acquisition_conditions/title": {},
-        "stac_discovery/assets/isp_coarse_time_l1b_acquisition_conditions/href": {},
-        "stac_discovery/assets/isp_coarse_time_l1b_acquisition_conditions/title": {},
-        "stac_discovery/assets/isp_fine_time_l1b_acquisition_conditions/href": {},
-        "stac_discovery/assets/isp_fine_time_l1b_acquisition_conditions/title": {},
-        "stac_discovery/assets/locking_phase_acquisition_conditions/href": {},
-        "stac_discovery/assets/locking_phase_acquisition_conditions/title": {},
-        "stac_discovery/assets/orb_alt_rate_l1b_acquisition_conditions/href": {},
-        "stac_discovery/assets/orb_alt_rate_l1b_acquisition_conditions/title": {},
-        "stac_discovery/assets/positioning_phase_acquisition_conditions/href": {},
-        "stac_discovery/assets/positioning_phase_acquisition_conditions/title": {},
-        "stac_discovery/assets/sral_fine_time_l1b_acquisition_conditions/href": {},
-        "stac_discovery/assets/sral_fine_time_l1b_acquisition_conditions/title": {},
-        "stac_discovery/assets/surf_type_l1b_acquisition_conditions/href": {},
-        "stac_discovery/assets/surf_type_l1b_acquisition_conditions/title": {},
+        "stac_discovery/assets/alt_l1b_acquisition_conditions/href": {
+            "required": false
+        },
+        "stac_discovery/assets/alt_l1b_acquisition_conditions/title": {
+            "required": false
+        },
+        "stac_discovery/assets/flag_locking_phase_acquisition_conditions/href": {
+            "required": false
+        },
+        "stac_discovery/assets/flag_locking_phase_acquisition_conditions/title": {
+            "required": false
+        },
+        "stac_discovery/assets/flag_positioning_phase_acquisition_conditions/href": {
+            "required": false
+        },
+        "stac_discovery/assets/flag_positioning_phase_acquisition_conditions/title": {
+            "required": false
+        },
+        "stac_discovery/assets/flag_search_phase_acquisition_conditions/href": {
+            "required": false
+        },
+        "stac_discovery/assets/flag_search_phase_acquisition_conditions/title": {
+            "required": false
+        },
+        "stac_discovery/assets/isp_coarse_time_l1b_acquisition_conditions/href": {
+            "required": false
+        },
+        "stac_discovery/assets/isp_coarse_time_l1b_acquisition_conditions/title": {
+            "required": false
+        },
+        "stac_discovery/assets/isp_fine_time_l1b_acquisition_conditions/href": {
+            "required": false
+        },
+        "stac_discovery/assets/isp_fine_time_l1b_acquisition_conditions/title": {
+            "required": false
+        },
+        "stac_discovery/assets/locking_phase_acquisition_conditions/href": {
+            "required": false
+        },
+        "stac_discovery/assets/locking_phase_acquisition_conditions/title": {
+            "required": false
+        },
+        "stac_discovery/assets/orb_alt_rate_l1b_acquisition_conditions/href": {
+            "required": false
+        },
+        "stac_discovery/assets/orb_alt_rate_l1b_acquisition_conditions/title": {
+            "required": false
+        },
+        "stac_discovery/assets/positioning_phase_acquisition_conditions/href": {
+            "required": false
+        },
+        "stac_discovery/assets/positioning_phase_acquisition_conditions/title": {
+            "required": false
+        },
+        "stac_discovery/assets/sral_fine_time_l1b_acquisition_conditions/href": {
+            "required": false
+        },
+        "stac_discovery/assets/sral_fine_time_l1b_acquisition_conditions/title": {
+            "required": false
+        },
+        "stac_discovery/assets/surf_type_l1b_acquisition_conditions/href": {
+            "required": false
+        },
+        "stac_discovery/assets/surf_type_l1b_acquisition_conditions/title": {
+            "required": false
+        },
         "stac_discovery/assets/acq_stat_l1b_echo_lrm_conditions/href": {},
         "stac_discovery/assets/acq_stat_l1b_echo_lrm_conditions/title": {},
         "stac_discovery/assets/agc_c_l1b_echo_lrm_conditions/href": {},

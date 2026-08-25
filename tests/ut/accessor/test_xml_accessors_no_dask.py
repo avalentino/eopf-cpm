@@ -454,7 +454,7 @@ def test_xml_angles_s02(mapping, xpath, accessor_type, shape, expected, EMBEDED_
 
 
 @pytest.mark.unit
-def test_common_open_accessor_exceptions_with_existing_file(EMBEDED_TEST_DATA_FOLDER_UNIT):
+def test_common_open_accessor_exceptions_with_existing_file(EMBEDED_TEST_DATA_FOLDER_UNIT, tmp_path):
     """Covers AbstractXMLCommonOpenAccessor.open error paths using a real test xml."""
 
     class DummyAccessor(AbstractXMLCommonOpenAccessor):
@@ -468,12 +468,11 @@ def test_common_open_accessor_exceptions_with_existing_file(EMBEDED_TEST_DATA_FO
     # wrong file path
     with pytest.raises(FileNotFoundError):
         DummyAccessor(good_xml + "_missing").open(namespace={})
-    # broken xml content (copy the file then corrupt it)
-    bad_xml = f"{EMBEDED_TEST_DATA_FOLDER_UNIT}/accessor/xml/bad.xml"
-    with open(bad_xml, "w") as f:
-        f.write("<bad")
+    # broken xml content
+    bad_xml = tmp_path / "bad.xml"
+    bad_xml.write_text("<bad")
     with pytest.raises(XmlParsingError):
-        DummyAccessor(bad_xml).open(namespace={})
+        DummyAccessor(str(bad_xml)).open(namespace={})
 
 
 @pytest.mark.unit

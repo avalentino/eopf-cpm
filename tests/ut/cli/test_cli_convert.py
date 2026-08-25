@@ -35,7 +35,7 @@ def input_path(request) -> str:
 @pytest.mark.parametrize(
     "input_path, glob_pattern",
     [
-        ("S3_OL_1_unit", "S03OLCERR*"),
+        pytest.param("S3_OL_1_unit", "S03OLCERR*", marks=pytest.mark.need_files),
     ],
     indirect=["input_path"],
 )

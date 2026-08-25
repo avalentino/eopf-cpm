@@ -935,12 +935,13 @@ class AnyPath:
         return self
 
     def _normalize_path(self, path: str) -> str:
-        # Only resolve if local filesystem
         if isinstance(self.fs, fsspec.implementations.local.LocalFileSystem):
             return str(Path(path).resolve())
-        else:
-            # Keep as-is for zip, s3, etc.
-            return path.replace("\\", "/")  # normalize slashes for cross-platform
+
+        if re.match(r"^[a-zA-Z][a-zA-Z0-9+.-]*://", path):
+            return path.replace("\\", "/")
+
+        return path.replace("\\", "/")
 
     def _find_regex_base(self) -> PurePath:
         """
@@ -1292,8 +1293,21 @@ def join_uri(base: str, child: str) -> str:
     return posixpath.join(base.rstrip("/"), child)
 
 
+def _is_remote_uri(path: str) -> bool:
+    parsed = urlparse(path)
+    return bool(parsed.scheme and parsed.scheme != "file")
+
+
 def make_absolute_path(path: Path | str, reference: Path | None = None) -> Path:
-    """Resolve a path against an optional reference path."""
+    """Resolve a path against an optional reference path.
+
+    Avoid converting remote URIs (e.g. s3://...) through pathlib which would
+    collapse the '//' and break the scheme.
+    """
+    # Keep remote URIs as-is
+    if isinstance(path, str) and _is_remote_uri(path):
+        return path  # type: ignore[return-value]
+
     path = Path(path)
     if path.is_absolute():
         return path

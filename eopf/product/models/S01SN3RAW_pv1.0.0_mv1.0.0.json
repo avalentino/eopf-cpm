@@ -3,7 +3,7 @@
     "model_version": "1.0.0",
     "processing_version": "1.0.0",
     "sub_products": {
-        "S01SN3RAW_20200901T105653_00027_C2021_T000_03E80_HV.zarr": {
+        "S01SN3RAW.*": {
             "product_type": "S01SN3RAW",
             "processing_version": "1.0.0",
             "model_version": "1.0.0",

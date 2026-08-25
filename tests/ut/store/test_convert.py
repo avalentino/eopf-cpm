@@ -30,7 +30,7 @@ from eopf.common.file_utils import AnyPath
 @pytest.mark.parametrize(
     "product_path, glob_pattern",
     [
-        ("S3_OL_1_unit", "S03OLCERR"),
+        pytest.param("S3_OL_1_unit", "S03OLCERR", marks=pytest.mark.need_files),
     ],
     indirect=["product_path"],
 )

@@ -4,13 +4,8 @@ CPM 3.0.0rc4 to 3.0.0 migration guide
 Overview
 --------
 
-This guide lists the differences between tag ``3.0.0rc4`` and the current
-worktree used to build this documentation.
-
-It has two scopes:
-
-- committed changes between ``3.0.0rc4`` and ``HEAD``;
-- additional local worktree changes currently present on top of ``HEAD``.
+This guide lists the differences between releases ``3.0.0rc4`` and
+``3.0.0``.
 
 It is migration-oriented. It does not try to replace the full changelog or the
 full Git diff.
@@ -167,16 +162,10 @@ The following repo-level support files changed since ``3.0.0rc4``:
 - ``.gitlab-ci.yml``
 
 Treat this as a dependency and tooling refresh. Rebuild local environments when
-moving from ``rc4`` to the current tree.
-
-Additional local worktree changes on top of HEAD
-------------------------------------------------
-
-The current worktree also contains uncommitted changes beyond ``HEAD``. These
-are migration-relevant because they change payload keys and secrets behavior.
+moving from ``3.0.0rc4`` to ``3.0.0``.
 
 Processing contract naming
-^^^^^^^^^^^^^^^^^^^^^^^^^^
+--------------------------
 
 The processing-contract toggle and accessor were renamed to avoid the
 satellite-domain ambiguity of "processing model".
@@ -206,7 +195,7 @@ After:
    model = MyProcessor.processor_contract()
 
 Secrets and storage option handling
-^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+-----------------------------------
 
 - ``s3_secret_alias`` in triggering ``*_params`` sections was renamed to
   ``secret_alias``.
@@ -230,8 +219,7 @@ Secrets and storage option handling
   folders are now always created automatically. If creation fails, the
   underlying filesystem or object-store error is raised.
 
-Migration rules for the local worktree
-^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+Migration rules:
 
 Before:
 
@@ -282,84 +270,6 @@ Remove ``temporary__folder_create_folder`` from configuration files:
 
 CPM now creates ``temporary__folder`` and ``temporary__folder_local`` when they
 are missing.
-
-Current diff scope
-------------------
-
-Committed file set since ``3.0.0rc4`` touches these areas:
-
-- CLI and docs:
-
-  - ``docs/source/command-line-tools.rst``
-  - ``docs/source/eoproduct-user-guide/convert.rst``
-  - ``docs/source/dask/datatree_analyser.rst``
-  - ``docs/source/dask/index.rst``
-  - ``docs/source/processor-orchestration-guide/triggering-payload-reference.rst``
-  - ``docs/source/v3/rc3_to_rc4_migration.rst``
-  - ``docs/source/v3/triggering_migration.rst``
-  - ``eopf/cli/cli_analyse.py``
-  - ``eopf/cli/cli_convert.py``
-
-- Dask and computing:
-
-  - ``eopf/common/functions_utils.py``
-  - ``eopf/computing/utils.py``
-  - ``eopf/dask_utils/dask_context_manager.py``
-  - ``eopf/dask_utils/dask_helpers.py``
-  - ``eopf/dask_utils/datatree_analyser.py``
-
-- Store and conversion:
-
-  - ``eopf/store/abstract.py``
-  - ``eopf/store/convert.py``
-  - ``eopf/store/fast_zarr_writer.py``
-  - ``eopf/store/netcdf_writer.py``
-  - ``eopf/store/writer_dispatcher.py``
-  - ``eopf/store/zarr_writer.py``
-
-- Triggering:
-
-  - ``eopf/triggering/example/trigger.yaml``
-  - ``eopf/triggering/parsers.py``
-  - ``eopf/triggering/runner.py``
-  - ``eopf/triggering/workflow_types.py``
-  - ``eopf/triggering/workflow_writer.py``
-
-- Product, QC, config, and release:
-
-  - ``eopf/__init__.py``
-  - ``eopf/config/default/eopf.toml``
-  - ``eopf/logging/log.py``
-  - ``eopf/product/conveniences.py``
-  - ``eopf/qualitycontrol/config/COMMON_inspections.json``
-
-- Test and fixture coverage:
-
-  - ``tests/ut/cli/test_cli_convert_without_dask.py``
-  - ``tests/ut/dask_utils/test_dask_helpers.py``
-  - ``tests/ut/dask_utils/test_datatree_analyser.py``
-  - ``tests/ut/store/test_convert_without_dask.py``
-  - ``tests/ut/data/triggering/trigger-heavy.yaml``
-  - ``tests/ut/data/triggering/trigger-heavy-s3.yaml``
-  - plus updates in existing CLI, store, triggering, Dask, and computing
-    tests.
-
-The current local worktree additionally changes:
-
-- ``docs/source/logging.rst``
-- ``docs/source/processor-orchestration-guide/triggering-payload-reference.rst``
-- ``docs/source/secrets.rst``
-- ``docs/source/v3/secrets_migration.rst``
-- ``docs/source/v3/triggering_migration.rst``
-- ``eopf/common/file_utils.py``
-- ``eopf/common/temp_utils.py``
-- ``eopf/config/secret_providers/file_secret_store.py``
-- ``eopf/triggering/example/trigger.yaml``
-- ``eopf/triggering/general_utils.py``
-- ``eopf/triggering/parsers.py``
-- ``tests/ut/cli/test_trigger.py``
-- ``tests/ut/common/test_file_utils.py``
-- ``tests/ut/triggering/test_triggering.py``
 
 See also
 --------

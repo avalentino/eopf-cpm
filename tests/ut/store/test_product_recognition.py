@@ -28,6 +28,7 @@ def mapping_factory_data_folder(EMBEDED_TEST_DATA_FOLDER_UNIT):
     return EMBEDED_TEST_DATA_FOLDER_UNIT / "store/mapping_factory"
 
 
+@pytest.mark.need_files
 @pytest.mark.unit
 def test_recognize_s3_product_with_pr_factory(mapping_factory_data_folder, S3_OL_1_unit):
     """

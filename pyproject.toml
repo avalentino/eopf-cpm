@@ -64,7 +64,8 @@ dependencies = [
     "pandas >=2.2",
     "pyarrow",
     "PyYAML >=6",
-    "psutil >= 7"
+    "psutil >= 7",
+    "defusedxml",
 ]
 license = "Apache-2.0"
 license-files = [ "LICENSE" ]
@@ -101,7 +102,6 @@ tests = [
     "pytest-error-for-skips >=2",
     "kerchunk >=0",
     "scipy",
-    "defusedxml"
 ]
 tests-parallel = [
     "eopf[parallel]",

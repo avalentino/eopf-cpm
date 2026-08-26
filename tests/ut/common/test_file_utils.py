@@ -307,7 +307,7 @@ def test_file_exists(embedbed_test_data_folder_str):
     path_obj = AnyPath(os.path.join(embedbed_test_data_folder_str, "trigger_not.json"))
     assert not path_obj.exists()
 
-
+@pytest.mark.real_s3
 @pytest.mark.parametrize(
     "suffix, result",
     [

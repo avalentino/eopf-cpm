@@ -176,20 +176,20 @@ def get_blosc_codec(
         ensure_blosc2_available()
         from zarr.codecs import BloscCodec, BloscShuffle
 
-        shuffle_map = {
-            0: BloscShuffle.noshuffle,
-            1: BloscShuffle.shuffle,
-            2: BloscShuffle.bitshuffle,
+        shuffle_map: dict[int, BloscShuffle] = {
+            0: cast(BloscShuffle, BloscShuffle.noshuffle),
+            1: cast(BloscShuffle, BloscShuffle.shuffle),
+            2: cast(BloscShuffle, BloscShuffle.bitshuffle),
         }
         from zarr.codecs import BloscCname
 
-        cname_map = {
-            "blosclz": BloscCname.blosclz,
-            "lz4": BloscCname.lz4,
-            "lz4hc": BloscCname.lz4hc,
-            "snappy": BloscCname.snappy,
-            "zlib": BloscCname.zlib,
-            "zstd": BloscCname.zstd,
+        cname_map: dict[BloscCnameLiteral, BloscCname] = {
+            "blosclz": cast(BloscCname, BloscCname.blosclz),
+            "lz4": cast(BloscCname, BloscCname.lz4),
+            "lz4hc": cast(BloscCname, BloscCname.lz4hc),
+            "snappy": cast(BloscCname, BloscCname.snappy),
+            "zlib": cast(BloscCname, BloscCname.zlib),
+            "zstd": cast(BloscCname, BloscCname.zstd),
         }
 
         if shuffle == -1:

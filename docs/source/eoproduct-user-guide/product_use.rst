@@ -78,6 +78,10 @@ format such as Zarr:
     input_product = open_datatree(path_to_product)
     input_product
 
+SAFE products are read into an in-memory ``DataTree``. The returned tree is
+not backed by a Zarr group, so code processing SAFE reader results must not
+assume that Zarr-backed accessors such as ``get_zarr_group()`` are available.
+
 
 Create an OLCI L1 EFR DataTree DataTree from scratch
 ------------------------------------------------------

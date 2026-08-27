@@ -90,6 +90,12 @@ The memory decision uses ``store__convert__stage_target_memory_fit_safety_ratio`
 may use before convert switches staged remote-Dask Zarr output to the
 sub-DataTree writer.
 
+For custom writers, CPM does not add the ``compute`` keyword automatically.
+Writers that support asynchronous writes and can return a lazy write result
+must declare ``SUPPORTS_ASYNC_WRITE = True``. CPM then forces their staged
+local write to complete. Other custom writers must complete the local staged
+write before returning, as required by the writer contract.
+
 In Python:
 
 .. code-block:: python

@@ -249,7 +249,10 @@ class EODataTreeSafeReader(EOReader):
         Returns
         -------
         DataTree
-            The loaded product as a DataTree enriched with CPM metadata.
+            The loaded product as an in-memory DataTree enriched with CPM
+            metadata. The tree is not backed by a Zarr group. Code consuming
+            a SAFE reader result must therefore not assume that Zarr-backed
+            accessors, such as ``get_zarr_group()``, are available.
 
         Raises
         ------

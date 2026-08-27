@@ -95,6 +95,7 @@ class EODataTreeFastZarrWriter(EOWriter):
     ``engine="cpm_zarr"`` for the full xarray API.
     """
 
+    SUPPORTS_ASYNC_WRITE = True
     EXTENSIONS = ZARR_EXTENSIONS
     DEFAULT_EXTENSION = ".zarr"
     ALLOWED_MODE = ZARR_XARRAY_ALLOWED_MODES

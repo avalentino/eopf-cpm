@@ -33,6 +33,8 @@ class EOWriter(ABC):
     EXTENSIONS: ClassVar[tuple[str, ...]] = ()
     DEFAULT_EXTENSION: ClassVar[str | None] = None
     ALLOWED_MODE: ClassVar[tuple[str, ...]] = ()
+    # Set to true when the writer can return a lazy/asynchronous write result.
+    SUPPORTS_ASYNC_WRITE: ClassVar[bool] = False
 
     @abstractmethod
     def write(
@@ -47,7 +49,8 @@ class EOWriter(ABC):
         Parameters
         ----------
         dtree
-            DataTree to write.
+            DataTree to write. It may be an in-memory tree without a backing
+            Zarr store, for example when it comes from the SAFE reader.
         filename_or_obj
             Output path, URL, store, or file-like object accepted by the
             concrete writer backend.

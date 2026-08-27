@@ -58,6 +58,7 @@ class EODataTreeZarrWriter(EOWriter):
     Xarray datatree to_zarr wrapper to provide default parameters value
     """
 
+    SUPPORTS_ASYNC_WRITE = True
     EXTENSIONS = ZARR_EXTENSIONS
     DEFAULT_EXTENSION = ".zarr"
     ALLOWED_MODE = ZARR_XARRAY_ALLOWED_MODES
@@ -128,6 +129,7 @@ class EODataTreeZarrWriter(EOWriter):
 class EODataTreeSubDataTreeZarrWriter(EOWriter):
     """Experimental local filesystem Zarr writer that flushes one DataTree node at a time."""
 
+    SUPPORTS_ASYNC_WRITE = True
     EXTENSIONS = ZARR_EXTENSIONS
     DEFAULT_EXTENSION = ".zarr"
     ALLOWED_MODE = ZARR_XARRAY_ALLOWED_MODES

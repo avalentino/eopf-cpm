@@ -48,7 +48,8 @@ class StagedLocalWrite:
         the requested final engine when a Zarr sub-DataTree writer is selected.
     writer_kwargs
         Writer keyword arguments safe for a local path. Remote storage options
-        are removed, and remote-Dask writes force ``compute=True``.
+        are removed, and asynchronous writers are forced to complete the
+        local write.
     uses_subdatatree_writer
         Whether the selected engine is a paired sub-DataTree writer.
     """
@@ -166,7 +167,9 @@ def _prepare_remote_staged_local_write(
         fits_available_memory=fits_available_memory,
     )
 
-    writer_kwargs["compute"] = True
+    writer_cls = get_writer_by_name(engine) if engine is not None else get_writer_by_target(product_path)
+    if getattr(writer_cls, "SUPPORTS_ASYNC_WRITE", False):
+        writer_kwargs["compute"] = True
     if subdatatree_engine is not None:
         logger.info("Using %s for staged output %s", subdatatree_engine, product_path)
         return StagedLocalWrite(

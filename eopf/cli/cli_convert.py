@@ -31,7 +31,9 @@ from eopf.cli.cli import setup_cli_basic_logging
 from eopf.cli.configuration import load_default_cli_configuration
 from eopf.common.file_utils import format_s3_cloud_config
 from eopf.config.secrets_manager import SecretsManager
+from eopf.exceptions.errors import EONoRegisteredWriterError
 from eopf.store.convert import NamingStrategy, convert
+from eopf.store.writer_dispatcher import assert_writer_available
 
 
 def _configure_conversion_options(mapping_folder: str | None, use_dask_config: bool) -> None:
@@ -152,6 +154,8 @@ def convert_cli(
     target_store_kwargs = _store_kwargs(engine=target_engine, s3_alias=output_s3_alias)
 
     try:
+        if target_engine is None and resolved_naming_strategy is NamingStrategy.GIVEN:
+            assert_writer_available(path=target_path)
         _, name = convert(
             source_path=source_path,
             target_path=target_path,
@@ -163,6 +167,15 @@ def convert_cli(
         )
         logger.info(f"Converted to {name}")
 
+    except EONoRegisteredWriterError as exc:
+        logger.error("Error while converting product")
+        logger.error(f"{exc}")
+        raise click.ClickException(
+            f"{exc}. Insight: CPM 3 filename policies are explicit. Use GIVEN (Default) with a full target filename "
+            "that has a supported writer extension, or use PRODUCT_NAME/PRODUCT_ID with "
+            "--target-engine (for example, cpm_zarr). The automatic filename strategy detection "
+            "from CPM 2 is no longer available.",
+        ) from exc
     except Exception as exc:
         logger.error("Error while converting product")
         logger.error(f"{exc}")

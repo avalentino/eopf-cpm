@@ -150,6 +150,10 @@ def open_datatree(
         - Otherwise, the call is delegated to `xarray.open_datatree`.
         - If omitted, EO readers are tried first and xarray fallback is attempted.
 
+        In automatic mode, more than one EO reader may match the target because
+        ``guess_can_open`` is heuristic. Matching readers are tried in registry
+        order until one opens the product successfully.
+
     **kwargs
         Additional keyword arguments forwarded unchanged to the selected backend.
 

@@ -93,9 +93,33 @@ def test_get_by_target_raises_if_multiple_writers_match(isolated_writer_registry
 
     with pytest.raises(
         EOAmbiguousWriterError,
-        match=r"Multiple writers are compatible with 'file.common'",
+        match=r"Multiple writers with priority 0 are compatible with 'file.common'",
     ):
         EOWriterRegistry.get_by_target("file.common")
+
+
+@pytest.mark.unit
+def test_get_by_target_returns_highest_priority_writer(isolated_writer_registry):
+    EOWriterRegistry.register("writer1", priority=1)(_FakeWriterCommon1)
+    EOWriterRegistry.register("writer2", priority=2)(_FakeWriterCommon2)
+
+    assert EOWriterRegistry.get_by_target("file.common") is _FakeWriterCommon2
+
+
+@pytest.mark.unit
+def test_get_by_target_raises_if_highest_priority_is_not_unique(isolated_writer_registry):
+    EOWriterRegistry.register("writer1", priority=2)(_FakeWriterCommon1)
+    EOWriterRegistry.register("writer2", priority=2)(_FakeWriterCommon2)
+
+    with pytest.raises(EOAmbiguousWriterError, match=r"priority 2"):
+        EOWriterRegistry.get_by_target("file.common")
+
+
+@pytest.mark.unit
+def test_writer_priority_is_available(isolated_writer_registry):
+    EOWriterRegistry.register("writer_a", priority=3)(_FakeWriterA)
+
+    assert EOWriterRegistry.priority("writer_a") == 3
 
 
 @pytest.mark.unit
@@ -107,6 +131,32 @@ def test_get_by_target_ignores_non_discoverable_writer(isolated_writer_registry)
 
     assert writer is _FakeWriterCommon1
     assert EOWriterRegistry.get_by_name("writer2") is _FakeWriterCommon2
+
+
+@pytest.mark.unit
+def test_disabled_writer_is_not_available_or_discoverable(isolated_writer_registry):
+    EOWriterRegistry.register("writer_a")(_FakeWriterA)
+    EOWriterRegistry.disable("writer_a")
+
+    assert EOWriterRegistry.available() == {}
+    assert EOWriterRegistry.registered() == {"writer_a": _FakeWriterA}
+    assert EOWriterRegistry.is_enabled("writer_a") is False
+    with pytest.raises(EONoRegisteredWriterError, match=r"Writer 'writer_a' is disabled"):
+        EOWriterRegistry.get_by_name("writer_a")
+    with pytest.raises(EONoRegisteredWriterError):
+        EOWriterRegistry.get_by_target("output.a")
+
+
+@pytest.mark.unit
+def test_writer_can_be_enabled_and_disabled(isolated_writer_registry):
+    EOWriterRegistry.register("writer_a")(_FakeWriterA)
+
+    EOWriterRegistry.disable("writer_a")
+    assert EOWriterRegistry.is_enabled("writer_a") is False
+    EOWriterRegistry.enable("writer_a")
+
+    assert EOWriterRegistry.is_enabled("writer_a") is True
+    assert EOWriterRegistry.get_by_name("writer_a") is _FakeWriterA
 
 
 @pytest.mark.unit
@@ -122,7 +172,7 @@ def test_get_by_name_returns_writer(isolated_writer_registry):
 def test_get_by_name_raises_when_missing():
     with pytest.raises(
         EONoRegisteredWriterError,
-        match=r"No registered writer with format : missing_writer, available : .*",
+        match=r"No registered writer with name : missing_writer, available : .*",
     ):
         EOWriterRegistry.get_by_name("missing_writer")
 

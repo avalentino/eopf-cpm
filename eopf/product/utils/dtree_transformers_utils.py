@@ -26,7 +26,6 @@ from re import match
 from typing import Any, cast
 from warnings import warn
 
-import dask.dataframe as ddf
 import lxml
 import numpy as np
 from lxml import etree
@@ -48,7 +47,7 @@ from eopf.common.type_utils import dask_array_module, require_dask
 
 def _dask_dataframe_module(feature: str) -> Any:
     require_dask(feature)
-
+    # Dask is an optional dependency, should not ask it everytime
     import dask.dataframe as dd
 
     return dd
@@ -233,7 +232,7 @@ def transformation_dopplerTime(da_in: DataArray | Dataset, parameter: list[int] 
 
     # Flatten all dates and convert to dask dataframe
     x = input_data.ravel().reshape(-1, 26)
-    df = ddf.from_array(x.astype(str))
+    df = dd.from_array(x.astype(str))
 
     # Each row consists of 26 columns each with one character of the date => join these characters
     df = df.astype(str).map_partitions(lambda pdf: pdf.apply("".join, axis=1), meta=(None, str))

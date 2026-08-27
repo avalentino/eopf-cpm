@@ -175,6 +175,9 @@ def test_write_then_read_netcdf_datatree(fake_quality_datatree: DataTree, tmp_pa
     information as much as possible under the current restore policy.
     """
     output_file = tmp_path / "output.nc"
+    fake_quality_datatree["/measurements/radiance/oa01_radiance"].attrs["i2m"] = np.array(
+        [399959.99997816375, 50.0, 0.0, 4300020.00002677, 0.0, -50.0],
+    )
 
     write_datatree(fake_quality_datatree, output_file)
     dtree_read = open_datatree(output_file, engine="cpm_netcdf")

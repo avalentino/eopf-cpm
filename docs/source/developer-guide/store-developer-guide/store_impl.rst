@@ -161,6 +161,10 @@ used by ``eopf convert``.
     @EOWriterRegistry.register("custom")
     class EOCustomWriter(EOWriter):
 
+        # Set this to true if write() supports returning a lazy result and
+        # accepts compute=True to complete the write synchronously.
+        SUPPORTS_ASYNC_WRITE = False
+
         def write(
             self,
             dtree: "DataTree",

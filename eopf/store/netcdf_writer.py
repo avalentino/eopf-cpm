@@ -37,6 +37,7 @@ class EODataTreeNetCdfWriter(EOWriter):
     Xarray datatree to_netcdf wrapper to provide default parameters value and format datatree
     """
 
+    SUPPORTS_ASYNC_WRITE = True
     EXTENSIONS = NETCDF_EXTENSIONS
     DEFAULT_EXTENSION = ".nc"
     ALLOWED_MODE = (

@@ -34,6 +34,10 @@ class _FakeProduct:
         return self._datasize
 
 
+class _CustomWriter:
+    SUPPORTS_ASYNC_WRITE = False
+
+
 @pytest.mark.unit
 def test_prepare_staged_local_write_strips_remote_storage_options():
     product = _FakeProduct()
@@ -79,3 +83,23 @@ def test_prepare_staged_local_write_uses_subdatatree_for_large_remote_zarr(monke
     assert staged_write.writer_kwargs == {"mode": "w", "compute": True}
     assert staged_write.uses_subdatatree_writer is True
     assert not product.compute_called
+
+
+@pytest.mark.unit
+def test_prepare_staged_local_write_does_not_add_compute_for_custom_writer(monkeypatch):
+    product = _FakeProduct()
+    monkeypatch.setattr("eopf.store.staging.get_writer_by_name", lambda _: _CustomWriter)
+
+    staged_write = prepare_staged_local_write(
+        eo_data=product,
+        engine="custom",
+        product_path="/tmp/product.custom",
+        writer_kwargs={"mode": "w"},
+        has_remote_client=True,
+        memory_fit_safety_ratio_config="store__convert__stage_target_memory_fit_safety_ratio",
+        default_memory_fit_safety_ratio=0.25,
+        operation_name="test staging",
+        logger=logging.getLogger("test"),
+    )
+
+    assert staged_write.writer_kwargs == {"mode": "w"}

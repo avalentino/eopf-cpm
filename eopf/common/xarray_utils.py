@@ -619,12 +619,10 @@ def _restore_attr_from_netcdf(value: Any) -> Any:
     This is heuristic and not perfectly reversible.
     """
 
-    # Handle explicit None encoding
-    if value == "None":
-        return None
-
     # Try JSON decoding for strings
     if isinstance(value, str):
+        if value == "None":
+            return None
         return _maybe_deserialize_json(value)
 
     # numpy scalars → python scalars

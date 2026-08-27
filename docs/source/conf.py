@@ -132,6 +132,7 @@ extensions = [
     "sphinxcontrib.plantuml",
     "jupyter_sphinx",
     "nbsphinx",
+    "sphinx.ext.autosummary",
 ]
 
 extensions += [
@@ -292,7 +293,6 @@ apidoc_separate_modules = False
 
 autodoc_default_options = {
     "ignore-module-all": True,
-    "no-index": True,
     "undoc-members": False,
 }
 

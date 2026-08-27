@@ -208,7 +208,7 @@ def test_convert_generated_name_reports_available_writers_for_unknown_engine(
     monkeypatch.setattr(convert_module, "_validate_converted", lambda *args, **kwargs: None)
     monkeypatch.setattr(convert_module, "add_eopf_cpm_entry_to_history", lambda *args, **kwargs: None)
 
-    with pytest.raises(Exception, match=r"No registered writer with format : zarr, available : .*cpm_zarr"):
+    with pytest.raises(Exception, match=r"No registered writer with name : zarr, available : .*cpm_zarr"):
         convert_module.convert(
             "source.SEN3",
             str(tmp_path),

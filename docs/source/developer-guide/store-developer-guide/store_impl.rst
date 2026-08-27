@@ -15,6 +15,28 @@ They request to implement:
 
 Then by adding the EOReaderRegistry.register annotation you can enlist your reader to be available when using eopf.open_datatree function
 
+Use ``EOReaderRegistry.registered()`` to list all registered readers and
+``EOReaderRegistry.available()`` to list enabled readers. A registered reader
+can be disabled or enabled at runtime with ``EOReaderRegistry.disable(name)``
+and ``EOReaderRegistry.enable(name)``. Disabled readers are ignored during
+automatic target discovery and rejected when selected by engine name.
+
+Reader registration accepts an optional ``priority`` (default ``0``). Automatic
+discovery returns matching readers in descending priority order. Equal reader
+priorities are allowed and retain registration order.
+
+Use ``discoverable_by_target=False`` when a reader must only be selected by an
+explicit ``engine=...`` argument. Such readers remain registered and available,
+but are excluded from automatic target discovery.
+
+Automatic reader discovery may return multiple matches. This is intentional:
+``guess_can_open`` is only a heuristic, so readers are tried in registry order
+until one opens the product successfully. Writer discovery follows a stricter
+rule: multiple matching writers raise an ambiguity error instead of trying
+multiple writes, because writing has side effects and must select one output
+format deterministically. Select a writer explicitly with ``engine=...`` when
+needed.
+
 
 .. jupyter-execute::
 
@@ -85,6 +107,28 @@ discoverable writers and raises an ambiguity error if more than one writer match
 Writers registered with ``discoverable_by_target=False`` are excluded from automatic target discovery, but remain
 available by explicit engine name. This is useful for specialized or limited writers that should only be selected on
 purpose.
+
+Writer registration also accepts an optional ``priority`` (default ``0``). When
+several enabled, discoverable writers match a target, only the unique
+highest-priority writer is selected. Equal highest priorities raise an ambiguity
+error. A priority of ``0`` is therefore valid for a single matching writer, but
+multiple unprioritized matching writers are ambiguous.
+
+After registration, a writer can be disabled with ``EOWriterRegistry.disable(name)``. A disabled writer remains
+registered, but is hidden from ``available()``, ignored during target discovery, and rejected when selected by engine
+name. Use ``EOWriterRegistry.registered()`` to list all registered writers, including disabled ones. It can be
+enabled again with ``EOWriterRegistry.enable(name)``. This availability control is separate from
+``discoverable_by_target``, which only controls automatic selection from a target filename.
+
+.. code-block:: python
+
+    @EOWriterRegistry.register("custom")
+    class EOCustomWriter(EOWriter):
+        ...
+
+    EOWriterRegistry.disable("custom")
+    EOWriterRegistry.enable("custom")
+    write_datatree(dtree, "product.custom", engine="custom")
 
 The ``engine`` argument of ``write_datatree`` is an EOPF writer registry key,
 not an xarray backend engine. For example, ``engine="cpm_netcdf"`` selects the

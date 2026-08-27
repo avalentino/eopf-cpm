@@ -33,11 +33,17 @@ class EOReaderRegistry:
     """
 
     _readers: dict[str, type[EOReader]] = {}
+    _enabled: dict[str, bool] = {}
+    _priorities: dict[str, int] = {}
+    _discoverable_by_target: dict[str, bool] = {}
 
     @classmethod
     def register(
         cls,
         name: str,
+        *,
+        discoverable_by_target: bool = True,
+        priority: int = 0,
     ) -> Callable[
         [type[EOReader]],
         type[EOReader],
@@ -47,6 +53,12 @@ class EOReaderRegistry:
         Parameters
         ----------
         name
+        discoverable_by_target
+            Whether the reader participates in automatic target discovery.
+            Readers registered with ``False`` can still be retrieved by name.
+        priority
+            Priority used for automatic reader selection. Higher priorities
+            are tried first. Defaults to ``0``.
 
         Returns
         -------
@@ -61,6 +73,9 @@ class EOReaderRegistry:
                     f"Reader {name!r} already registered with a different class : {cls._readers[name]} , {writer_cls}",
                 )
             cls._readers[name] = writer_cls
+            cls._enabled[name] = True
+            cls._priorities[name] = priority
+            cls._discoverable_by_target[name] = discoverable_by_target
             return writer_cls
 
         return decorator
@@ -68,24 +83,37 @@ class EOReaderRegistry:
     @classmethod
     def get_candidates_by_target(cls, filename_or_obj: str | Path | Any) -> list[type[EOReader]]:
         """
-        Get the reader able to read this filename, this is a simple dummy test on the filename
+        Get the reader(s) able to read this filename, this is a simple dummy test on the filename
         Parameters
         ----------
         filename_or_obj
 
         Returns
         -------
-        A reader that can read this filename
+        Readers that are able to read it
 
         Raises
         ------
         EONoRegisteredReaderError is none found
         """
-        matches = [reader_cls for reader_cls in cls._readers.values() if reader_cls.guess_can_open(filename_or_obj)]
+        matches = [
+            (name, reader_cls)
+            for name, reader_cls in cls._readers.items()
+            if cls._enabled.get(name, True)
+            and cls._discoverable_by_target.get(name, True)
+            and reader_cls.guess_can_open(filename_or_obj)
+        ]
         if not matches:
             raise EONoRegisteredReaderError(f"No registered reader compatible with filename : {filename_or_obj}")
 
-        return matches
+        return [
+            reader_cls
+            for _, reader_cls in sorted(
+                matches,
+                key=lambda item: cls._priorities.get(item[0], 0),
+                reverse=True,
+            )
+        ]
 
     @classmethod
     def get_by_name(cls, name: str) -> type[EOReader]:
@@ -99,10 +127,12 @@ class EOReaderRegistry:
         -------
 
         """
-        if name in cls._readers:
+        if name in cls._readers and cls._enabled.get(name, True):
             return cls._readers[name]
+        if name in cls._readers:
+            raise EONoRegisteredReaderError(f"Reader {name!r} is disabled")
         raise EONoRegisteredWriterError(
-            f"No registered reader with format : {name}, available : {list(cls._readers.keys())}",
+            f"No registered reader with name : {name}, available : {list(cls._readers.keys())}",
         )
 
     @classmethod
@@ -115,7 +145,43 @@ class EOReaderRegistry:
         -------
 
         """
+        return {name: reader_cls for name, reader_cls in cls._readers.items() if cls._enabled.get(name, True)}
+
+    @classmethod
+    def registered(cls) -> dict[str, type[EOReader]]:
+        """Get all registered product readers, including disabled readers."""
         return dict(cls._readers)
+
+    @classmethod
+    def enable(cls, reader_name: str) -> None:
+        """Enable a registered reader engine."""
+        if reader_name not in cls._readers:
+            raise EONoRegisteredReaderError(f"No registered reader with format : {reader_name}")
+        cls._enabled[reader_name] = True
+
+    @classmethod
+    def disable(cls, reader_name: str) -> None:
+        """Disable a registered reader engine."""
+        if reader_name not in cls._readers:
+            raise EONoRegisteredReaderError(f"No registered reader with format : {reader_name}")
+        cls._enabled[reader_name] = False
+
+    @classmethod
+    def is_enabled(cls, reader_name: str) -> bool:
+        """Return whether a reader engine is enabled."""
+        return reader_name in cls._readers and cls._enabled.get(reader_name, True)
+
+    @classmethod
+    def priority(cls, reader_name: str) -> int:
+        """Return the automatic selection priority of a registered reader."""
+        if reader_name not in cls._readers:
+            raise EONoRegisteredReaderError(f"No registered reader with format : {reader_name}")
+        return cls._priorities.get(reader_name, 0)
+
+    @classmethod
+    def is_discoverable_by_target(cls, reader_name: str) -> bool:
+        """Return whether a registered reader participates in target discovery."""
+        return cls._discoverable_by_target.get(reader_name, True)
 
     @classmethod
     def contains(cls, reader_name: str) -> bool:
@@ -140,3 +206,6 @@ class EOReaderRegistry:
 
         """
         cls._readers.clear()
+        cls._enabled.clear()
+        cls._priorities.clear()
+        cls._discoverable_by_target.clear()

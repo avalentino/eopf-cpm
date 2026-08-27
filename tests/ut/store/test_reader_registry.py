@@ -78,6 +78,35 @@ def test_get_candidates_by_target_returns_multiple_matches(isolated_reader_regis
 
 
 @pytest.mark.unit
+def test_get_candidates_by_target_ignores_non_discoverable_reader(isolated_reader_registry):
+    EOReaderRegistry.register("reader_b")(_FakeReaderB)
+    EOReaderRegistry.register("reader_c", discoverable_by_target=False)(_FakeReaderC)
+
+    candidates = EOReaderRegistry.get_candidates_by_target("product.common")
+
+    assert candidates == [_FakeReaderB]
+    assert EOReaderRegistry.get_by_name("reader_c") is _FakeReaderC
+    assert EOReaderRegistry.is_discoverable_by_target("reader_c") is False
+
+
+@pytest.mark.unit
+def test_get_candidates_by_target_orders_by_descending_priority(isolated_reader_registry):
+    EOReaderRegistry.register("reader_b", priority=1)(_FakeReaderB)
+    EOReaderRegistry.register("reader_c", priority=2)(_FakeReaderC)
+
+    candidates = EOReaderRegistry.get_candidates_by_target("product.common")
+
+    assert candidates == [_FakeReaderC, _FakeReaderB]
+
+
+@pytest.mark.unit
+def test_reader_priority_is_available(isolated_reader_registry):
+    EOReaderRegistry.register("reader_a", priority=3)(_FakeReaderA)
+
+    assert EOReaderRegistry.priority("reader_a") == 3
+
+
+@pytest.mark.unit
 def test_get_candidates_by_target_raises_when_no_match(isolated_reader_registry):
     EOReaderRegistry.register("reader_a")(_FakeReaderA)
 
@@ -101,7 +130,7 @@ def test_get_by_name_returns_registered_reader(isolated_reader_registry):
 def test_get_by_name_raises_when_missing(isolated_reader_registry):
     with pytest.raises(
         EONoRegisteredWriterError,
-        match=r"No registered reader with format : missing_reader",
+        match=r"No registered reader with name : missing_reader",
     ):
         EOReaderRegistry.get_by_name("missing_reader")
 
@@ -114,6 +143,31 @@ def test_available_returns_copy_of_registry(isolated_reader_registry):
     available["reader_b"] = _FakeReaderB
 
     assert EOReaderRegistry.available() == {"reader_a": _FakeReaderA}
+
+
+@pytest.mark.unit
+def test_disabled_reader_is_not_available_or_discoverable(isolated_reader_registry):
+    EOReaderRegistry.register("reader_a")(_FakeReaderA)
+    EOReaderRegistry.disable("reader_a")
+
+    assert EOReaderRegistry.available() == {}
+    assert EOReaderRegistry.registered() == {"reader_a": _FakeReaderA}
+    assert EOReaderRegistry.is_enabled("reader_a") is False
+    with pytest.raises(EONoRegisteredReaderError, match=r"Reader 'reader_a' is disabled"):
+        EOReaderRegistry.get_by_name("reader_a")
+    with pytest.raises(EONoRegisteredReaderError):
+        EOReaderRegistry.get_candidates_by_target("product.a")
+
+
+@pytest.mark.unit
+def test_reader_can_be_enabled_and_disabled(isolated_reader_registry):
+    EOReaderRegistry.register("reader_a")(_FakeReaderA)
+
+    EOReaderRegistry.disable("reader_a")
+    EOReaderRegistry.enable("reader_a")
+
+    assert EOReaderRegistry.is_enabled("reader_a") is True
+    assert EOReaderRegistry.get_by_name("reader_a") is _FakeReaderA
 
 
 @pytest.mark.unit

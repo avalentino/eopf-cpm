@@ -5,7 +5,7 @@ default_stages:
 repos:
   - repo: https://github.com/astral-sh/uv-pre-commit
     # uv version.
-    rev: 0.11.32
+    rev: 0.12.6
     hooks:
       - id: uv-lock
       - id: uv-export
@@ -38,14 +38,14 @@ repos:
           - --unsafe
 
   - repo: https://github.com/commitizen-tools/commitizen
-    rev: v4.16.5
+    rev: v4.18.0
     hooks:
       - id: commitizen
         stages:
           - commit-msg
 
   - repo: https://github.com/astral-sh/ruff-pre-commit
-    rev: v0.16.0
+    rev: v0.16.4
     hooks:
       # Run the linter.
       - id: ruff-check
@@ -70,7 +70,7 @@ repos:
       - id: add-trailing-comma
 
   - repo: https://github.com/rstcheck/rstcheck
-    rev: v6.2.5
+    rev: v6.3.0
     hooks:
       - id: rstcheck
         args:

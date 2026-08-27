@@ -17,6 +17,7 @@ from click.testing import CliRunner
 
 from eopf import EOConfiguration
 from eopf.cli.cli_convert import convert_cli
+from eopf.exceptions.errors import EONoRegisteredWriterError
 
 
 @pytest.mark.unit
@@ -27,7 +28,7 @@ def test_cli_convert_does_not_use_dask_config_by_default(monkeypatch):
 
     monkeypatch.setattr("eopf.cli.cli_convert.convert", fake_convert)
 
-    result = CliRunner().invoke(convert_cli, ["source", "target"])
+    result = CliRunner().invoke(convert_cli, ["source", "target.zarr"])
     print(repr(result.exception))
     assert result.exit_code == 0
 
@@ -40,7 +41,7 @@ def test_cli_convert_can_use_dask_config(monkeypatch):
 
     monkeypatch.setattr("eopf.cli.cli_convert.convert", fake_convert)
 
-    result = CliRunner().invoke(convert_cli, ["source", "target", "--use-dask-config"])
+    result = CliRunner().invoke(convert_cli, ["source", "target.zarr", "--use-dask-config"])
     print(result.exception)
     assert result.exit_code == 0
 
@@ -73,3 +74,17 @@ def test_cli_convert_accepts_generated_names_with_target_engine(monkeypatch):
     )
 
     assert result.exit_code == 0
+
+
+@pytest.mark.unit
+def test_cli_convert_explains_filename_policies_when_writer_is_unavailable(monkeypatch):
+    def fail_convert(**kwargs):
+        raise EONoRegisteredWriterError("No registered writer compatible with filename : output")
+
+    monkeypatch.setattr("eopf.cli.cli_convert.convert", fail_convert)
+
+    result = CliRunner().invoke(convert_cli, ["source", "output"])
+
+    assert result.exit_code != 0
+    assert "CPM 3 filename policies are explicit" in result.output
+    assert "automatic filename strategy detection from CPM 2 is no longer available" in result.output

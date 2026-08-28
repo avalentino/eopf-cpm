@@ -31,21 +31,20 @@ from xarray import DataTree
 from eopf.common.constants import EOCONTAINER_CATEGORY, EOPRODUCT_CATEGORY
 from eopf.logging import configure_logging_from_directory, reset_logging
 from eopf.product.conveniences import init_datatree
-from tests.conftest import PARENT_DATA_PATH
+from tests.conftest import PARENT_DATA_PATH, EOPF_CPM_PATH
 from tests.test_utils import glob_fixture
 
 # ----------------------------------#
 # --- pytest command line options --#
 # ----------------------------------#
 TRIGGER_TEMPLATE_PATH = os.path.join(
-    PARENT_DATA_PATH,
-    "eopf",
+    EOPF_CPM_PATH,
     "triggering",
     "example",
     "trigger.yaml",
 )
 
-MAPPING_PATH = os.path.join(PARENT_DATA_PATH, "eopf", "ut/store", "mapping")
+MAPPING_PATH = os.path.join(EOPF_CPM_PATH, "ut", "store", "mapping")
 
 
 @cache

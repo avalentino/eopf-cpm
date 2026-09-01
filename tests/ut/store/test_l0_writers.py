@@ -39,8 +39,8 @@ def s3_l0_datatree():
         "stac_discovery": {
             "properties": {
                 "providers": [{"name": "CS"}, {"name": "CS"}],
-                "sat:platform_international_designator": "S2B",
-                "platform": "S2B",
+                "sat:platform_international_designator": "2018-039A",
+                "platform": "sentinel-3b",
                 "created": "20241021",
                 "eopf:data_take_id": 255,
                 "processing:software": {"IPF-0": "6.14"},
@@ -158,12 +158,12 @@ def s1_l0_tree_multi_pol():
         "stac_discovery": {
             "properties": {
                 "providers": [{"name": "CS"}, {"name": "CS"}],
-                "sat:platform_international_designator": "S2B",
-                "processing:facility": "2BPS",
+                "sat:platform_international_designator": "2014-016A",
+                "processing:facility": "1APS",
                 "created": "20241021",
                 "eopf:data_take_id": [255],
                 "eopf:instrument_mode": "SM",
-                "platform": "S2B",
+                "platform": "sentinel-1a",
             },
             "geometry": {"coordinates": "1 1 1 1"},
         },

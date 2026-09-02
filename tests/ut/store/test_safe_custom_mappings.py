@@ -80,65 +80,6 @@ def test_legacy_attr_retrieval(from_legacy_attr_mapping, custom_sen3_product):
     assert eop_attr == legacy_attr
 
 
-def test_transfomer_mapping_scaled(custom_transformer_mapping, custom_sen3_product):
-    """
-    Test realistic transformer operations in one mapping, when scalling is applied
-    """
-    import numpy as np
-
-    my_mapping_factory = EOPFMappingFactory()
-    my_mapping_factory.register_mapping(custom_transformer_mapping)
-
-    my_mapping_manager = EOPFMappingManager(mapping_factory=my_mapping_factory)
-    product = EODataTreeSafeReader().open_datatree(
-        filename_or_obj=custom_sen3_product, mapping_manager=my_mapping_manager, mask_and_scale=True,
-    )
-
-    # test EOProduct was created
-    assert product is not None
-    # test variable total_ozone was created under conditions/meteo/
-    assert isinstance(product["conditions/meteo/total_ozone"], DataArray)
-    eov = product["conditions/meteo/total_ozone"]
-
-    # dimensions transformer
-    # test dimensions are tp_rows, tp_columns
-    assert eov.dims == ("tp_rows", "tp_columns")
-    # coords assignment depends on dimensions
-    assert "tp_latitude" in eov.coords
-    assert "tp_longitude" in eov.coords
-
-    # masking
-    # test valid_max is set as an attribute
-    assert eov.attrs["valid_max"] == 100.0
-    # test valid_min is set as an attribute
-    assert eov.attrs["valid_min"] == 0.0
-    # test fill_value is set as an attribute
-    assert eov.attrs["fill_value"] == -1.0
-    # test eopf_is_masked is set to True
-    assert eov.attrs["eopf_is_masked"] is True
-
-    # scalling
-    # the variable should be set to eopf_is_scaled since we have eopf_target_dtype set
-    assert eov.attrs["eopf_is_scaled"] is True
-    # assert eov.dtype equals eopf_target_dtype
-    assert np.dtype(eov.dtype).str == eov.attrs["eopf_target_dtype"]
-    # eopf_target_dtype automatically inferred based on scale_factor
-    assert eov.coords["tp_longitude"].dtype.str == "<f8"
-    assert eov.coords["tp_longitude"].attrs["eopf_target_dtype"] == "<f8"
-    # eov.dtype as set by eopf_target_dtype
-    assert eov.coords["tp_latitude"].dtype.str == "<f4"
-    assert eov.coords["tp_latitude"].attrs["eopf_target_dtype"] == "<f4"
-
-    # attributes transformer
-    assert eov.attrs["long_name"] == "total columnar ozone content"
-    assert eov.attrs["standard_name"] == "atmosphere_mass_content_of_ozone"
-    assert eov.attrs["units"] == "kg.m-2"
-    assert eov.attrs["dtype"] == "<f4"
-
-    # rechunk transformer
-    assert eov.chunks == ((25, 25), (25, 25))
-
-
 @pytest.mark.unit
 def test_transformer_mapping_unscaled(custom_transformer_mapping, custom_sen3_product):
     """

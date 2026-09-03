@@ -173,6 +173,8 @@ following template can be found in the installation folder
         path: s3::/mnt/1TERA/EOPF/Test_data_unit/S3A_OL_1_EFR____20200101T101517_20200101T101817_20200102T141102_0179_053_179_2520_LN1_O_NT_002.SAFE
         reader_params:
         # storage options directly in the payload ( not recommended )
+          # chunks allows to re-chunk the input by the given chunk sizes
+          chunks: {}
           storage_options :
             key : <key>
             secret : <secret>

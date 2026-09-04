@@ -23,7 +23,7 @@ Using ``uv``::
 
 Using Conda::
 
-    conda create -n eopf python=3.11
+    conda create -n eopf python=3.13
     conda activate eopf
 
 Using ``venv``::

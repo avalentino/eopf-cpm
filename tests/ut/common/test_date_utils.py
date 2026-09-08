@@ -39,6 +39,10 @@ from eopf.common.date_utils import convert_to_unix_time
             datetime.datetime(2021, 4, 2, 1, 1, 1),
         ),
         (
+            "UTC=2021-04-02T01:01:01Z",
+            datetime.datetime(2021, 4, 2, 1, 1, 1),
+        ),
+        (
             "2021-04-02T01:01:01.053Z",
             datetime.datetime(2021, 4, 2, 1, 1, 1, 53000),
         ),
@@ -50,6 +54,7 @@ from eopf.common.date_utils import convert_to_unix_time
             "2021-04-02T01:01:01",
             datetime.datetime(2021, 4, 2, 1, 1, 1),
         ),
+
     ],
 )
 def test_get_datetime_from_utc(utcstr: str, result: datetime.datetime):

@@ -41,7 +41,9 @@ def get_datetime_from_utc(utcstr: str) -> datetime.datetime:
     """
     if utcstr.startswith("UTC"):
         if "Z" in utcstr:
-            return datetime.datetime.strptime(utcstr, "UTC=%Y-%m-%dT%H:%M:%S.%fZ")
+            if "." in utcstr:
+                return datetime.datetime.strptime(utcstr, "UTC=%Y-%m-%dT%H:%M:%S.%fZ")
+            return datetime.datetime.strptime(utcstr, "UTC=%Y-%m-%dT%H:%M:%SZ")
         if "." in utcstr:
             return datetime.datetime.strptime(utcstr, "UTC=%Y-%m-%dT%H:%M:%S.%f")
         return datetime.datetime.strptime(utcstr, "UTC=%Y-%m-%dT%H:%M:%S")

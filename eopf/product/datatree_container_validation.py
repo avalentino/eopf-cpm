@@ -219,6 +219,16 @@ def validate_container_against_model(
     """
     Validate a container against an :class:`EOContainerModel`.
 
+    Prefer ``model.attrs_schema`` for richer attribute type, value and nested
+    object/list constraints. JSON Schema ignores ``EXACT``, ``AT_LEAST`` and
+    ``ANY`` and applies its rules unchanged. ``model.attrs`` remains supported;
+    both formats are validated when supplied together.
+
+    See the `JSON Schema specification (Draft 2020-12)
+    <https://json-schema.org/draft/2020-12>`__ and
+    `Understanding JSON Schema
+    <https://json-schema.org/understanding-json-schema/>`__ for examples.
+
     Validation behavior depends on whether the validated container is
     considered a final published container or an intermediate/internal one.
 

@@ -125,7 +125,17 @@ Recommended replacement when distributed execution is not needed, but the run st
 Triggering payload migration
 ============================
 
-Removed style:
+.. warning::
+
+    The top-level ``dask_context`` payload section is **strongly deprecated**.
+    It is accepted only for backward compatibility and emits a deprecation
+    warning. Migrate existing payloads to ``context_managers`` and use that
+    syntax for all new distributed execution configurations. The Python
+    ``DaskContext`` API itself is not deprecated.
+
+See :ref:`triggering_dask_context_migration` for the full parameter migration.
+
+Old style (deprecated section and removed cluster type):
 
 .. code-block:: yaml
 
@@ -140,23 +150,31 @@ Replacement when connecting to an existing scheduler:
 
 .. code-block:: yaml
 
-    dask_context:
-      cluster_type: address
-      client_config:
-        address: tcp://scheduler-host:8786
+    context_managers:
+      - module: eopf.dask_utils.dask_context_manager
+        context_manager: DaskContext
+        parameters:
+          cluster_type: address
+          client_config:
+            address: tcp://scheduler-host:8786
 
 Replacement when using Dask Gateway:
 
 .. code-block:: yaml
 
-    dask_context:
-      cluster_type: gateway
-      cluster_config:
-        address: https://gateway.example/services/dask-gateway
-        n_workers: 4
-      client_config: {}
+    context_managers:
+      - module: eopf.dask_utils.dask_context_manager
+        context_manager: DaskContext
+        parameters:
+          cluster_type: gateway
+          cluster_config:
+            address: https://gateway.example/services/dask-gateway
+            n_workers: 4
+          client_config: {}
 
-Replacement when distributed execution is not needed:
+When distributed execution is not needed, keep configuration-only settings in
+the supported top-level ``dask_config`` section. No ``DaskContext`` entry in
+``context_managers`` is needed:
 
 .. code-block:: yaml
 
@@ -169,7 +187,8 @@ Impact on validation
 
 Old payloads or configuration values using removed cluster types will
 now fail during cluster type parsing. Update them to ``local``,
-``gateway`` or ``address`` before running CPM. If no distributed client
+``gateway`` or ``address`` before running CPM, and declare the triggering
+``DaskContext`` under ``context_managers`` as shown above. If no distributed client
 is needed, remove ``dask_context`` and use top-level ``dask_config`` or
 standard Dask configuration instead.
 

@@ -30,7 +30,8 @@ If you look at the example provided in eopf/triggering/example you can see that:
   ``compute=False``. It is intended for local filesystem Zarr targets, and
   direct ``s3://`` targets are rejected. S3 staging uses it only for the local
   temporary product before uploading the completed Zarr directory.
-- ``dask_context`` is removed from triggering payloads. Use the generic
+- The top-level ``dask_context`` section is **strongly deprecated** and
+  accepted only for backward compatibility with a deprecation warning. Use the generic
   ``context_managers`` section and declare
   ``eopf.dask_utils.dask_context_manager.DaskContext`` there instead.
 - ``type: filename`` in input and output product declarations is renamed to ``type: file``.
@@ -65,10 +66,18 @@ If you look at the example provided in eopf/triggering/example you can see that:
            type: file
 
 
+.. _triggering_dask_context_migration:
+
 Dask context migration
 ----------------------
 
-Triggering no longer recommends a dedicated top-level ``dask_context`` section.
+.. warning::
+
+   The top-level ``dask_context`` payload section is **strongly deprecated**.
+   Migrate existing payloads to ``context_managers`` and use that syntax for
+   all new distributed execution configurations. The Python ``DaskContext``
+   API itself is not deprecated.
+
 Runtime contexts are now declared in the ordered top-level
 ``context_managers`` list. This makes Dask just one context manager among
 others that can be entered around the workflow run.
@@ -76,6 +85,9 @@ others that can be entered around the workflow run.
 Old payloads using ``dask_context`` are still accepted in compatibility mode
 and emit a deprecation warning. They are converted to a ``DaskContext`` item in
 ``context_managers``.
+
+See :ref:`dask_context_migration` for supported cluster types and replacement
+examples using an existing scheduler or Dask Gateway.
 
 Before:
 

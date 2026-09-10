@@ -1213,8 +1213,8 @@ def test_any_path_relpath_symlink(tmp_path, monkeypatch, relative_reference, use
     link.symlink_to(storage, target_is_directory=True)
     monkeypatch.chdir(tmp_path)
     reference = Path("EOPF/product.SAFE") if relative_reference else link / "product.SAFE"
-    root = AnyPath(reference)
-    current = root.find(r"AUX_DATA/AUX_ECMWFT")[0] if use_find else AnyPath(source)
+    root = AnyPath(str(reference))
+    current = root.find(r"AUX_DATA/AUX_ECMWFT")[0] if use_find else AnyPath(str(source))
 
     assert current.relpath(root) == os.path.join("AUX_DATA", "AUX_ECMWFT")
 

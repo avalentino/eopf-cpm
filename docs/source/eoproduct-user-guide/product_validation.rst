@@ -256,6 +256,61 @@ Three modes are available for model validation:
  - AT_LEAST: must contains and validate at least the model, extra elements authorized
  - ANY: Will validate the model constraints on existing elements. Can have more or less elements than the model
 
+.. important::
+
+   **Prefer JSON Schema (``attrs_schema``) for new attribute constraints** in
+   product, container and variable models. It provides more control than
+   ``attrs``: types, enumerations, numeric bounds, string patterns, nested
+   objects and lists, required fields and extra-field policies.
+
+   See the `JSON Schema specification (Draft 2020-12)
+   <https://json-schema.org/draft/2020-12>`__ and
+   `Understanding JSON Schema
+   <https://json-schema.org/understanding-json-schema/>`__ for examples.
+
+   JSON Schema does not use ``EXACT``, ``AT_LEAST`` or ``ANY``. Its rules,
+   including ``required``, ``additionalProperties`` and ``minItems``, apply
+   unchanged. In particular, ``ANY`` does not make schema-required attributes
+   optional, and ``EXACT`` does not automatically forbid extra attributes
+   in the schema. Define attribute strictness explicitly in the schema.
+
+   ``attrs`` remains supported. If both ``attrs`` and ``attrs_schema`` are
+   supplied, both are validated; neither overrides the other. JSON Schema
+   does not replace variable dtype/dimension or product-structure constraints.
+
+For example, this product specification requires an integer quality level
+between 0 and 3, rejects extra fields inside ``other_metadata``, and allows
+other root attributes:
+
+.. code-block:: json
+
+    {
+        "attrs_schema": {
+            "$schema": "https://json-schema.org/draft/2020-12/schema",
+            "type": "object",
+            "required": ["other_metadata"],
+            "properties": {
+                "other_metadata": {
+                    "type": "object",
+                    "required": ["quality_level"],
+                    "properties": {
+                        "quality_level": {
+                            "type": "integer",
+                            "minimum": 0,
+                            "maximum": 3
+                        }
+                    },
+                    "additionalProperties": false
+                }
+            },
+            "additionalProperties": true
+        }
+    }
+
+The same ``attrs_schema`` field is available on container and variable
+specifications. See :ref:`processing_model` for attribute schemas inside
+processor contracts, including nested-list validation.
+
 Official product type models used in ``product.cpm.is_valid(ValidationMode.MODEL)`` are now versioned.
 
 By default, CPM looks for models in the configured model folder, which points
@@ -347,7 +402,13 @@ or using the python function:
     model = product_to_model(product)
     dummy_product = model_to_product(model)
 
-Here is an example of product model :
+Generation currently produces ``attrs`` constraints, not ``attrs_schema``.
+The following product and container examples illustrate that supported
+format. For new attribute value constraints, prefer ``attrs_schema`` as
+shown above. Dummy-product generation currently uses ``attrs`` and does not
+synthesize attribute values satisfying an ``attrs_schema``.
+
+Here is an example of a product model using ``attrs``:
 
 .. code-block:: json
 

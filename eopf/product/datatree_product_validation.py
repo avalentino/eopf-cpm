@@ -636,6 +636,16 @@ def validate_product_against_model(
     This function verifies that the input product matches the metadata,
     variables and attribute constraints defined by the supplied model.
 
+    Prefer ``model.attrs_schema`` for richer attribute type, value and nested
+    object/list constraints. JSON Schema ignores ``EXACT``, ``AT_LEAST`` and
+    ``ANY`` and applies its rules unchanged. ``model.attrs`` remains supported;
+    both formats are validated when supplied together.
+
+    See the `JSON Schema specification (Draft 2020-12)
+    <https://json-schema.org/draft/2020-12>`__ and
+    `Understanding JSON Schema
+    <https://json-schema.org/understanding-json-schema/>`__ for examples.
+
 
 
     Additional checks
@@ -842,6 +852,16 @@ def validate_variable(
 ) -> None:
     """
     Validate a variable against its model
+
+    Prefer ``model.attrs_schema`` for richer attribute type, value and nested
+    object/list constraints. JSON Schema ignores ``EXACT``, ``AT_LEAST`` and
+    ``ANY`` and applies its rules unchanged. ``model.attrs`` remains supported;
+    both formats are validated when supplied together.
+
+    See the `JSON Schema specification (Draft 2020-12)
+    <https://json-schema.org/draft/2020-12>`__ and
+    `Understanding JSON Schema
+    <https://json-schema.org/understanding-json-schema/>`__ for examples.
 
     Parameters
     ----------

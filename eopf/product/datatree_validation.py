@@ -111,7 +111,18 @@ ModelValidationMode = Literal["EXACT", "AT_LEAST", "ANY"]
 
 
 class AttributeModel(BaseModel):
-    """Validation model for a DataTree attribute."""
+    """Presence and regex constraints for an attribute addressed by dictionary path.
+
+    This format remains supported. Prefer the containing model's
+    ``attrs_schema`` for richer type, value and nested object/list constraints.
+    JSON Schema ignores ``EXACT``, ``AT_LEAST`` and ``ANY`` and applies its
+    rules unchanged. If both formats are supplied, both are validated.
+
+    See the `JSON Schema specification (Draft 2020-12)
+    <https://json-schema.org/draft/2020-12>`__ and
+    `Understanding JSON Schema
+    <https://json-schema.org/understanding-json-schema/>`__ for examples.
+    """
 
     required: bool = True  # attribute must be present
     dont_look_under: bool = False  # Don't look for sub node as they are instance dependent (creation date etc)
@@ -166,13 +177,24 @@ def validate_attrs_against_jsonschema(
     logger: Logger | None,
 ) -> None:
     """
-    Validate attrs against the schema
+    Validate attributes against JSON Schema, the preferred constraint format.
+
+    JSON Schema provides type, enumeration, bound and nested object/list
+    constraints. Its rules apply unchanged, independently of ``EXACT``,
+    ``AT_LEAST`` and ``ANY``. In particular, ``required``,
+    ``additionalProperties`` and ``minItems`` are not relaxed by the mode.
+
+    See the `JSON Schema specification (Draft 2020-12)
+    <https://json-schema.org/draft/2020-12>`__ and
+    `Understanding JSON Schema
+    <https://json-schema.org/understanding-json-schema/>`__ for examples.
 
     Parameters
     ----------
     eo_object : DataTree | Dataset | DataArray,
     attrs_jsonschema
     mode
+        Accepted for interface consistency but not used by this validator.
     out_anomalies
     logger
 
@@ -195,7 +217,17 @@ def validate_attrs_against_model(
     logger: Logger | None,
 ) -> None:
     """
-    validate attrs when its a list
+    Validate dictionary-path attribute constraints using the supplied mode.
+
+    This format remains supported. Prefer ``attrs_schema`` for richer type,
+    value and nested object/list constraints. JSON Schema validation ignores
+    ``EXACT``, ``AT_LEAST`` and ``ANY`` and applies its own rules unchanged.
+    When both formats are supplied, both validations run.
+
+    See the `JSON Schema specification (Draft 2020-12)
+    <https://json-schema.org/draft/2020-12>`__ and
+    `Understanding JSON Schema
+    <https://json-schema.org/understanding-json-schema/>`__ for examples.
 
     Parameters
     ----------

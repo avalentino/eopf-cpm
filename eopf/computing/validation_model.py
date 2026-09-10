@@ -13,7 +13,19 @@ from eopf.product.datatree_product_model import EOProductModel
 
 
 class DataTypeModel(BaseRegexSpec):
-    """Model describing an input or output data type specification."""
+    """Model describing an input or output data type specification.
+
+    For attribute constraints in ``spec``, prefer ``attrs_schema`` over
+    ``attrs`` for richer type, value and nested object/list validation.
+    JSON Schema ignores ``EXACT``, ``AT_LEAST`` and ``ANY`` and applies its
+    own rules unchanged. Both attribute formats remain supported and are
+    checked when supplied together.
+
+    See the `JSON Schema specification (Draft 2020-12)
+    <https://json-schema.org/draft/2020-12>`__ and
+    `Understanding JSON Schema
+    <https://json-schema.org/understanding-json-schema/>`__ for examples.
+    """
 
     type: Literal["product", "container"]
     spec: EOProductModel | EOContainerModel
@@ -151,7 +163,20 @@ class ModeConfig(BaseModel):
 
 
 class EOProcessingModel(BaseModel):
-    """Top-level validation model for processing modes."""
+    """Top-level validation model for processing modes.
+
+    Prefer ``attrs_schema`` for attribute constraints in embedded product,
+    container and variable specifications. JSON Schema provides richer type,
+    value and nested object/list constraints than ``attrs``. It ignores
+    ``EXACT``, ``AT_LEAST`` and ``ANY``; its rules apply unchanged.
+    ``attrs`` remains supported, and both formats are checked when supplied
+    together. This preference does not replace runtime ``ParameterSpec`` rules.
+
+    See the `JSON Schema specification (Draft 2020-12)
+    <https://json-schema.org/draft/2020-12>`__ and
+    `Understanding JSON Schema
+    <https://json-schema.org/understanding-json-schema/>`__ for examples.
+    """
 
     available_modes: list[str] = Field(..., description="All supported processing modes")
     default_mode: str = Field(..., description="Default processing mode")

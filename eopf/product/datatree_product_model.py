@@ -34,6 +34,16 @@ DEFAULT_GENERATED_MODEL_VERSION = "1.0.0"
 class EOVariableModel(BaseModel):
     """
     Pydantic model for variable validation.
+
+    Prefer ``attrs_schema`` for attribute constraints: JSON Schema offers
+    types, enumerations, bounds and nested object/list validation. It ignores
+    ``EXACT``, ``AT_LEAST`` and ``ANY``; schema rules apply unchanged.
+    ``attrs`` remains supported, and both are checked when supplied together.
+
+    See the `JSON Schema specification (Draft 2020-12)
+    <https://json-schema.org/draft/2020-12>`__ and
+    `Understanding JSON Schema
+    <https://json-schema.org/understanding-json-schema/>`__ for examples.
     """
 
     dtype: str | None = None
@@ -55,6 +65,16 @@ class EOProductModel(BaseModel):
     The model is used in different validation contexts: final published
     product validation, intermediate product validation and nested product
     validation inside containers.
+
+    Prefer ``attrs_schema`` for attribute constraints: JSON Schema offers
+    types, enumerations, bounds and nested object/list validation. It ignores
+    ``EXACT``, ``AT_LEAST`` and ``ANY``; schema rules apply unchanged.
+    ``attrs`` remains supported, and both are checked when supplied together.
+
+    See the `JSON Schema specification (Draft 2020-12)
+    <https://json-schema.org/draft/2020-12>`__ and
+    `Understanding JSON Schema
+    <https://json-schema.org/understanding-json-schema/>`__ for examples.
     """
 
     product_type: str | None = None

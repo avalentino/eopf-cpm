@@ -1201,6 +1201,25 @@ def test_any_path_relpath(base, path, relpath):
 
 
 @pytest.mark.unit
+@pytest.mark.parametrize("relative_reference", [False, True], ids=["absolute", "relative"])
+@pytest.mark.parametrize("use_find", [False, True], ids=["resolved", "find"])
+def test_any_path_relpath_symlink(tmp_path, monkeypatch, relative_reference, use_find):
+    storage = tmp_path / "storage"
+    product = storage / "product.SAFE"
+    source = product / "AUX_DATA" / "AUX_ECMWFT"
+    source.parent.mkdir(parents=True)
+    source.touch()
+    link = tmp_path / "EOPF"
+    link.symlink_to(storage, target_is_directory=True)
+    monkeypatch.chdir(tmp_path)
+    reference = Path("EOPF/product.SAFE") if relative_reference else link / "product.SAFE"
+    root = AnyPath(str(reference))
+    current = root.find(r"AUX_DATA/AUX_ECMWFT")[0] if use_find else AnyPath(str(source))
+
+    assert current.relpath(root) == os.path.join("AUX_DATA", "AUX_ECMWFT")
+
+
+@pytest.mark.unit
 @pytest.mark.parametrize(
     "ref, path, abspath",
     [

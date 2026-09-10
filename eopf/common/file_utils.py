@@ -1054,9 +1054,20 @@ class AnyPath:
         """
         Return this filesystem path relative to a reference path.
 
+        When both paths are local and not archive-backed, resolve symlinks
+        in both paths before computing the relative path. Other filesystem
+        paths retain their existing lexical relative-path behavior.
+
         :param reference: Reference path.
         :return: Relative path as string.
         """
+        if (
+            self.islocal()
+            and reference.islocal()
+            and not self.is_archive_candidate()
+            and not reference.is_archive_candidate()
+        ):
+            return os.path.relpath(Path(self.fs_path).resolve(), start=Path(reference.fs_path).resolve())
         return os.path.relpath(self.fs_path, start=reference.fs_path)
 
     def get(self, recursive: bool = False) -> Self:

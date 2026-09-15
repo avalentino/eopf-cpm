@@ -19,6 +19,10 @@ repos:
     rev: v6.0.0
     hooks:
       - id: check-merge-conflict
+      - id: check-added-large-files
+        args: [ --maxkb=1024 ]
+      - id: check-case-conflict
+      - id: check-symlinks
       - id: end-of-file-fixer
       - id: trailing-whitespace
       - id: check-toml
@@ -34,8 +38,19 @@ repos:
         args:
           - --unsafe
         exclude: "(?x)^(\n templates/.*\\.yaml|\n  tests/ut/data/.+\\.yaml\n)$\n"
-        args:
-          - --unsafe
+
+  - repo: https://github.com/Yelp/detect-secrets
+    rev: v1.5.0
+    hooks:
+      - id: detect-secrets
+        # Scan locally without verifying credentials against external services.
+        args: [ --no-verify ]
+        types: [ text ]
+
+  - repo: https://github.com/shellcheck-py/shellcheck-py
+    rev: v0.11.0.1
+    hooks:
+      - id: shellcheck
 
   - repo: https://github.com/commitizen-tools/commitizen
     rev: v4.18.0

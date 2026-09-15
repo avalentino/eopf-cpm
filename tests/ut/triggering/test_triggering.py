@@ -1037,6 +1037,18 @@ def record_workflow_callback(context: WorkflowCallbackContext, marker: str | Non
 
 
 @pytest.mark.unit
+def test_runner_missing_module_error() -> None:
+    namespace: dict[str, object] = {}
+    with pytest.raises(TriggerInvalidWorkflow) as error:
+        EORunner()._import_one_module(namespace, "alias", None, "runner_missing_test_module", False)
+
+    assert str(error.value) == "Module runner_missing_test_module not found"
+    assert isinstance(error.value.__cause__, ImportError)
+    assert isinstance(error.value.__cause__.__cause__, ModuleNotFoundError)
+    assert namespace == {}
+
+
+@pytest.mark.unit
 def test_triggering_loads_default_configuration_by_default():
     EOConfiguration().clear_loaded_configurations()
 

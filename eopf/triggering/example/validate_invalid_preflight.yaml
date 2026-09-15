@@ -1,0 +1,19 @@
+# Invalid preflight: leave missing_validation_input.zarr absent beside this file.
+---
+general_configuration:
+  triggering__load_default_configuration: false
+
+io:
+  input_products:
+    - id: missing_input
+      path: ./missing_validation_input.zarr
+      engine: cpm_zarr
+
+workflow:
+  - name: process
+    module: eopf.computing.utils
+    processing_unit: EOHeavyProcessingUnit
+    inputs:
+      in: missing_input
+    parameters:
+      full_image_ops: false

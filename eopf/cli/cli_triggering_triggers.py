@@ -23,6 +23,8 @@ import json
 import logging
 import urllib.parse as urlparser
 import warnings
+from collections.abc import Iterator
+from pathlib import Path
 from pprint import pformat
 from typing import Any
 
@@ -31,10 +33,14 @@ import requests
 import yaml
 
 from eopf import EOConfiguration, __version__
-from eopf.cli.cli import async_cmd, click_callback
+from eopf.cli.cli import async_cmd, click_callback, setup_cli_basic_logging
 from eopf.common.execution_status import get_execution_status
-from eopf.exceptions.errors import ExceptionWithExitCode
-from eopf.triggering.payload_loader import load_triggering_payload_file
+from eopf.common.functions_utils import change_working_dir
+from eopf.common.import_utils import import_module
+from eopf.exceptions import TriggeringConfigurationError
+from eopf.exceptions.errors import ExceptionWithExitCode, TriggerInvalidWorkflow
+from eopf.triggering.parsers import validate_triggering_payload_structure
+from eopf.triggering.payload_loader import INCLUDABLE_PAYLOAD_SECTIONS, load_triggering_payload_file
 from eopf.triggering.runner import EORunner
 
 
@@ -71,6 +77,179 @@ class CustomClickException(click.ClickException):
 )
 def trigger_cli() -> None:
     """Trigger-related commands."""
+
+
+class _PayloadStructureLoader(yaml.SafeLoader):
+    """Read CPM tagged mappings as data, without constructing runtime objects."""
+
+    def construct_tagged_mapping(self, node: yaml.Node) -> Iterator[dict[Any, Any]]:
+        """Use a loader-typed callback for PyYAML's constructor registration."""
+        yield from self.construct_yaml_map(node)
+
+
+for _tag in ("!ZarrCompressor", "!BasicAuth", "!AioHttpBasicAuth", "!aiohttp.BasicAuth"):
+    _PayloadStructureLoader.add_constructor(_tag, _PayloadStructureLoader.construct_tagged_mapping)
+
+
+def _validate_payload_structure_file(payload_file: Path) -> None:
+    """Validate inline payload sections without resolving included files."""
+    logger = logging.getLogger("eopf.cli.trigger.validate")
+    logger.info("Checking payload structure")
+    loader = _PayloadStructureLoader(payload_file.read_text(encoding="utf-8"))
+    try:
+        payload = loader.get_single_data()
+    finally:
+        loader.dispose()
+
+    if not isinstance(payload, dict):
+        raise click.ClickException("Payload must contain a YAML mapping")
+
+    # Included sections are opaque references. Use empty valid structures
+    # only for those sections, retaining required-field checks elsewhere.
+    payload = dict(payload)
+    if "io" not in payload and "I/O" in payload:
+        payload["io"] = payload.pop("I/O")
+    for section in INCLUDABLE_PAYLOAD_SECTIONS:
+        if isinstance(payload.get(section), str):
+            if section == "io":
+                payload[section] = {}
+            else:
+                payload.pop(section)
+
+    validate_triggering_payload_structure(payload)
+
+
+def _prepare_validation_payload(payload: dict[str, Any]) -> dict[str, Any]:
+    """Load only the configuration needed by workflow and preflight validation."""
+    # Keep preparation dependencies local to the levels that use them.
+    from eopf.common.file_utils import make_absolute_path  # pylint: disable=import-outside-toplevel
+    from eopf.config.secret_providers.file_secret_store import (
+        FileSecretStore,  # pylint: disable=import-outside-toplevel
+    )
+    from eopf.config.secrets_manager import SecretsManager  # pylint: disable=import-outside-toplevel
+    from eopf.product.product_convention_provider import (  # pylint: disable=import-outside-toplevel
+        configure_product_convention,
+        reset_product_convention,
+    )
+    from eopf.triggering.parsers import (  # pylint: disable=import-outside-toplevel
+        ConfigFilesSection,
+        GeneralConfigurationSection,
+        ProductConventionSection,
+        SecretSection,
+        load_section,
+        normalize_legacy_dask_context_section,
+    )
+    from eopf.triggering.payload_loader import prepare_triggering_payload  # pylint: disable=import-outside-toplevel
+
+    payload = prepare_triggering_payload(normalize_legacy_dask_context_section(payload))
+    configuration = EOConfiguration()
+    configuration.clear_loaded_configurations()
+    SecretsManager.clear()
+    reset_product_convention()
+
+    convention = load_section(payload, ProductConventionSection).product_convention
+    if convention is not None:
+        convention = convention.make_absolute()
+        module = import_module(convention.module, convention.folder)
+        try:
+            convention_class = getattr(module, convention.convention)
+        except AttributeError as exc:
+            raise TriggerInvalidWorkflow(
+                f"Product convention {convention.convention} not found in module {convention.module}",
+            ) from exc
+        configure_product_convention(convention_class)
+
+    config_files = [path.resolve() for path in load_section(payload, ConfigFilesSection).config]
+    general_config = dict(load_section(payload, GeneralConfigurationSection).general_configuration)
+    if payload.get("id") is not None and "triggering__id" not in general_config:
+        general_config["triggering__id"] = payload["id"]
+    for config_file in config_files:
+        configuration.load_file(config_file)
+    secret_files = [make_absolute_path(path) for path in load_section(payload, SecretSection).secret]
+    for secret_file in secret_files:
+        SecretsManager().add_provider(FileSecretStore(secret_file))
+    configuration.load_dict(general_config)
+    if configuration.get("triggering__load_default_configuration", True):
+        configuration.load_default_file(policy="old")
+    return payload
+
+
+def _validate_payload_workflow(payload: dict[str, Any], *, check_input_paths: bool) -> None:
+    """Validate workflow declarations without invoking the triggering runner."""
+    # Planning dependencies are unnecessary for structural validation.
+    from eopf.triggering.parsers import build_io, build_workflow_unit  # pylint: disable=import-outside-toplevel
+    from eopf.triggering.workflow_plan import WorkflowPlanner  # pylint: disable=import-outside-toplevel
+    from eopf.triggering.workflow_validation import WorkflowValidator  # pylint: disable=import-outside-toplevel
+
+    logger = logging.getLogger("eopf.cli.trigger.validate")
+    logger.info("Preparing payload configuration")
+    payload = _prepare_validation_payload(payload)
+    logger.info("Checking resolved payload structure")
+    structure = validate_triggering_payload_structure(payload)
+    logger.info("Checking processors, workflow dependencies, and I/O declarations")
+    for external_module in structure.external_modules.external_modules:
+        external_module = external_module.make_absolute()
+        import_module(external_module.name, external_module.folder)
+    io_config = build_io(structure.io.io)
+    units = [build_workflow_unit(raw) for raw in structure.workflow.workflow]
+    plan = WorkflowPlanner().build([unit for unit in units if unit is not None])
+    WorkflowValidator(plan=plan).validate(io_config.adfs, io_config.input_products, io_config.output_products)
+    if check_input_paths:
+        from eopf.triggering.workflow_input import WorkflowInputManager  # pylint: disable=import-outside-toplevel
+
+        logger.info("Checking input and ADF references")
+        WorkflowInputManager(plan=plan).validate_input_references(io_config.input_products, io_config.adfs)
+
+
+@trigger_cli.command(
+    name="validate",
+    no_args_is_help=True,
+    help=(
+        "Validate a triggering payload. Structure checks inline fields and types only. "
+        "Workflow resolves configuration and checks processors, dependencies, and I/O declarations. "
+        "Preflight also checks input/ADF paths. No level executes processing or starts runtime contexts."
+    ),
+)
+@click.argument("payload_file", type=click.Path(path_type=Path))
+@click.option(
+    "--level",
+    type=click.Choice(["structure", "workflow", "preflight"]),
+    default="structure",
+    show_default=True,
+)
+@click.option(
+    "--working-dir",
+    type=click.Path(path_type=Path),
+    help="Working directory for workflow/preflight validation; defaults to the payload directory.",
+)
+def validate_payload_command(payload_file: Path, level: str, working_dir: Path | None) -> None:
+    """Validate the supplied payload at the selected level."""
+    if level == "structure" and working_dir is not None:
+        raise click.UsageError("--working-dir requires --level workflow or --level preflight")
+    setup_cli_basic_logging()
+    logger = logging.getLogger("eopf.cli.trigger.validate")
+    logger.info("Validating payload at %s level", level)
+    if level != "structure":
+        try:
+            logger.info("Loading payload and included sections")
+            payload_path = payload_file.resolve()
+            payload = load_triggering_payload_file(payload_path)
+            if "io" not in payload and "I/O" in payload:
+                payload["io"] = payload.pop("I/O")
+            with change_working_dir(working_dir if working_dir is not None else payload_path.parent):
+                _validate_payload_workflow(payload, check_input_paths=level == "preflight")
+        except Exception as exc:
+            # Plugin imports and validation hooks can raise plugin-specific errors.
+            # Convert failures at the CLI boundary without catching interrupts.
+            raise click.ClickException(str(exc)) from exc
+        click.echo(f"Payload {level} validation passed.")
+        return
+    try:
+        _validate_payload_structure_file(payload_file)
+    except (OSError, UnicodeError, yaml.YAMLError, TriggeringConfigurationError, TypeError, ValueError) as exc:
+        raise click.ClickException(str(exc)) from exc
+
+    click.echo("Payload structure is valid.")
 
 
 @trigger_cli.command(

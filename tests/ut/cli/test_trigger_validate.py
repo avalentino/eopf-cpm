@@ -30,22 +30,31 @@ from eopf.cli.cli_triggering_triggers import trigger_cli
 
 
 @pytest.fixture(autouse=True)
-def restore_console_logging() -> Iterator[None]:
-    """Restore pytest logging after CLI basicConfig replaces the root handlers."""
-    root = logging.getLogger()
-    handlers = list(root.handlers)
-    level = root.level
+def restore_console_logging(setup_log_and_conf_unit: None) -> Iterator[None]:
+    """Isolate CLI logging from the shared fixture and restore it afterwards."""
+    eopf_logger = logging.getLogger("eopf")
+    states = [
+        (logger, list(logger.handlers), logger.level, logger.propagate)
+        for logger in (logging.getLogger(), eopf_logger)
+    ]
+    # The shared fixture installs an EOPF DEBUG handler and level. A standalone
+    # CLI inherits the root level instead; basicConfig only resets root handlers.
+    eopf_logger.handlers.clear()
+    eopf_logger.setLevel(logging.NOTSET)
+    eopf_logger.propagate = True
     try:
         yield
     finally:
-        for handler in list(root.handlers):
-            if handler not in handlers:
-                root.removeHandler(handler)
-                handler.close()
-        for handler in handlers:
-            if handler not in root.handlers:
-                root.addHandler(handler)
-        root.setLevel(level)
+        for logger, handlers, level, propagate in states:
+            for handler in list(logger.handlers):
+                if handler not in handlers:
+                    logger.removeHandler(handler)
+                    handler.close()
+            for handler in handlers:
+                if handler not in logger.handlers:
+                    logger.addHandler(handler)
+            logger.setLevel(level)
+            logger.propagate = propagate
 
 
 def _validate(tmp_path: Path, source: str, *options: str) -> Result:

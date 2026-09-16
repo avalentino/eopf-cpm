@@ -37,7 +37,13 @@ CPM no longer provides any scaling and masking code.
 When reading from a Safe product the scaling and masking necessary attributes will be set to DataArray according to the mapping:
 
 - ``_FillValue`` : used for masking invalid or missing values under DataArray.attrs (Xarray specific attributes).
+- ``fill_value`` : used for masking invalid or missing values under DataArray.attrs (Zarr specific attributes).
 - ``valid_min`` : used for masking values that are strictly smaller than it, values of the packed data.
 - ``valid_max`` : used for masking values that are strictly bigger than it, values of the packed data.
 - ``scale_factor`` : scaling factor to apply/un-apply.
 - ``add_offset`` : used for offsetting/un-offsetting after/before applying the scale factor.
+
+.. note::
+
+    Since Zarr V3 and Xarray specifications regarding missing data, i.e., fill value, do not align, the safe_reader will add both attributes:
+    ``_FillValue`` and ``fill_value``. For more details see `issue <https://gitlab.eopf.copernicus.eu/cpm/eopf-cpm/-/issues/1179>`_ .

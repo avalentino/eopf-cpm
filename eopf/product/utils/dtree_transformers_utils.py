@@ -312,6 +312,15 @@ def transformation_attributes(
         parameter.pop("dimensions")
 
     attrs.update({k: v for k, v in parameter.items() if k not in {DTYPE}})
+    # Xarray uses CF compliant attribute _FillValue while Zarr uses fill_value
+    # to use the automatic masing abbilities of Xarray we force the addition of
+    # _FillValue wherever fill_value is present, see EOPF CPM issue 1179
+    if "fill_value" in parameter.keys():
+        if parameter["fill_value"] == "NaN":
+            # xarray is not able to interpret string NaN as not a number
+            # hence we have to force it
+            parameter["fill_value"] = np.nan
+        attrs.update({"_FillValue": parameter["fill_value"]})
     out = da_in.assign_attrs(attrs)
 
     if DTYPE in parameter:

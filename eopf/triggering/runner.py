@@ -21,9 +21,7 @@ Workflow runner
 
 from __future__ import annotations
 
-import importlib
 import logging
-import sys
 import time
 from abc import ABC
 from contextlib import ExitStack
@@ -33,6 +31,7 @@ from typing import TYPE_CHECKING, Any
 
 from eopf import EOConfiguration, __version__
 from eopf.common.execution_status import reset_execution_status
+from eopf.common.import_utils import import_module
 from eopf.config.secrets_manager import SecretsManager
 from eopf.exceptions.errors import TriggeringConfigurationError, TriggerInvalidWorkflow
 from eopf.logging import (
@@ -651,22 +650,12 @@ class EORunner(ABC):
     ) -> None:
         """Import one payload-declared external module."""
         try:
-            # add folder to sys.path if provided
-            if module_folder is not None:
-                # Convert to absolute string path
-                import_path = module_folder.resolve()
-                if not import_path.exists():
-                    raise TriggerInvalidWorkflow(
-                        f"Import folder {import_path} does not exist",
-                    )
+            imported_module = import_module(module_name, module_folder)
+        except ImportError as err:
+            raise TriggerInvalidWorkflow(str(err)) from err
 
-                # Add to sys.path if not already present
-                if str(import_path) not in sys.path:
-                    logger.info(f"Adding {import_path} to sys.path for imports")
-                    sys.path.insert(0, str(import_path))
-
+        try:
             # Determine the name to use in the global namespace
-            imported_module = importlib.import_module(module_name)
             global_dict[module_alias] = imported_module
             logger.info(f"Module {module_name} loaded successfully as {module_alias}")
             if module_star_import:

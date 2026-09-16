@@ -13,7 +13,8 @@ All the command line tools are available using the 'eopf' command :
 
 Standalone commands configure basic console logging using ``logging__level``,
 or ``INFO`` when it is not configured. The ``trigger`` command is an exception:
-triggering keeps its own payload-driven logging setup.
+triggering keeps its own payload-driven logging setup. The ``trigger validate``
+subcommand uses basic console logging like standalone commands.
 
 .. code-block:: text
 
@@ -263,6 +264,7 @@ trigger
         local      Run the payload on the current machine from the given...
         request    Trigger a specific EOProcessingUnit on the target web server...
         tasktable  Request the tasktable description from module_name/pu_name
+        validate   Validate a triggering payload
 
 .. code-block:: text
 
@@ -280,6 +282,112 @@ trigger
     Options:
         --working-dir PATH
         --help  Show this message and exit.
+
+
+.. code-block:: text
+
+    Usage: eopf trigger validate [OPTIONS] PAYLOAD_FILE
+
+    Validate a triggering payload at the selected level.
+
+    Options:
+        --level [structure|workflow|preflight]
+                            Validation level. [default: structure]
+        --working-dir PATH  Working directory for workflow/preflight validation;
+                            defaults to the payload directory.
+        --help              Show this message and exit.
+
+Running ``eopf trigger validate`` without arguments displays the full help and
+returns exit code ``2``. Explicit ``--help`` displays help and returns ``0``.
+Neither invocation starts validation. A payload file is required to validate.
+
+Validation levels:
+
+* ``structure`` checks YAML syntax, inline section structure, required fields,
+  and types. Referenced sections remain unopened, environment variables remain
+  unresolved, and workflow semantics and referenced paths are not checked.
+* ``workflow`` loads included sections and configuration, resolves environment
+  variables, and checks processor declarations and versions, dependencies,
+  required I/O declarations, mandatory parameters, and reader/writer configuration.
+* ``preflight`` adds triggering's input/ADF path availability, input expansion,
+  and multiplicity checks. Missing required paths fail; missing optional paths
+  produce warnings. It also checks all declared local and S3 output destinations.
+  These checks may access remote storage.
+
+S3 inputs, ADFs, and outputs use the same payload ``secret`` files as triggering.
+Select a secret with ``reader_params.secret_alias``, ``adf_params.secret_alias``,
+or ``writer_params.secret_alias``, respectively, or use ``secret_bindings`` in
+the secret file. Explicit ``storage_options`` remain supported. For example:
+
+.. code-block:: yaml
+
+    secret: [secrets.yaml]
+    io:
+      input_products:
+        - id: source
+          path: s3://input-bucket/product.zarr
+          engine: cpm_zarr
+          reader_params: {secret_alias: input}
+      output_products:
+        - id: destination
+          path: s3://output-bucket/new-prefix/
+          type: folder
+          engine: cpm_zarr
+          writer_params: {secret_alias: output}
+
+The corresponding ``secrets.yaml`` can reference environment variables:
+
+.. code-block:: yaml
+
+    input:
+      key: ${S3_KEY}
+      secret: ${S3_SECRET}
+      client_kwargs:
+        endpoint_url: ${S3_URL}
+        region_name: ${S3_REGION}
+    output:
+      key: ${S3_OUTPUT_KEY}
+      secret: ${S3_OUTPUT_SECRET}
+      client_kwargs:
+        endpoint_url: ${S3_OUTPUT_URL}
+        region_name: ${S3_OUTPUT_REGION}
+
+S3 output checks perform a bounded prefix listing and require listing access.
+New, empty prefixes are valid. This verifies reachability, not write permission;
+no objects are created or deleted. Local output checks require a writable target
+or writable, traversable nearest existing parent directory. Missing directories
+are allowed; blocking files and inaccessible destinations fail. Validation does
+not create these directories or enforce engine-specific overwrite behavior.
+
+``--working-dir`` is accepted only with ``workflow`` and ``preflight``. Included
+section paths remain relative to the file that declares them.
+
+Validation logs its selected level and stages to the console at ``INFO``, using
+the existing ``logging__level`` setting at command startup (default ``INFO``).
+Optional input/ADF warnings are also logged. Payload logging files are not loaded.
+
+Validation does not configure payload logging, activate breakpoints, create
+temporary folders, construct or enter runtime contexts, invoke callbacks, open
+products, execute processing units, or write outputs. Higher levels import
+plugins and instantiate processing units needed to inspect their declarations.
+
+Examples:
+
+.. code-block:: bash
+
+    eopf trigger validate trigger.yaml
+    eopf trigger validate trigger.yaml --level workflow
+    eopf trigger validate trigger.yaml --level preflight --working-dir /path/to/project
+
+Exit codes are ``0`` for success, ``1`` for file reading or validation errors,
+and ``2`` for invalid command usage. Errors are reported on stderr.
+
+See :ref:`triggering-payload-reference` for detailed validation behavior.
+The :ref:`standalone-payload-validation` provides a downloadable payload and
+commands for all three levels, requiring no environment variables, external
+configuration files, credentials, or input products.
+See :ref:`invalid-payload-validation-examples` for deliberate failures at each
+validation level and their expected diagnostics.
 
 
 validate

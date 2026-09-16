@@ -140,10 +140,35 @@ or::
 
     $ pre-commit run --all-files
 
+The hooks also check for secrets, newly added files larger than 1024 KiB,
+filenames that conflict on case-insensitive filesystems, broken symbolic
+references, and shell script errors.
+
+``detect-secrets`` scans text files, including tests and examples. Credential
+verification through external services is disabled with ``--no-verify``.
+No baseline is configured, so existing findings in files being checked must
+also be reviewed. For a confirmed dummy credential or other false positive,
+use a local ``# pragma: allowlist secret`` comment with an explanation where
+the file format supports comments. Keep exceptions specific to reviewed
+findings; do not exclude entire test or example directories.
+
+Run individual checks from the repository root, for example::
+
+    UV_CACHE_DIR="$PWD/.uv_cache" .venv/bin/uv run --frozen pre-commit run detect-secrets --files tests/conftest.py
+    UV_CACHE_DIR="$PWD/.uv_cache" .venv/bin/uv run --frozen pre-commit run shellcheck --files pre-commit-hook/check-*.sh
+
+The large-file check applies to files staged for addition. Store larger test
+datasets outside Git, or document a specific exception in the hook configuration.
+
 
 CI/CD
 -------
 The CI/CD executes a list of tools to ensure that the code is clean. If the CI computation fails, the branch cannot to be merged.
+
+GitLab secret detection also scans in CI. Dependency vulnerabilities are checked
+by the existing ``deps-sec-safety`` job using ``pip-audit``; that job currently
+allows failures. The dependency audit runs in CI because it requires network
+access.
 
 See https://sde.pages.eopf.copernicus.eu/sde/main/user-manual/integration-testing.html
 

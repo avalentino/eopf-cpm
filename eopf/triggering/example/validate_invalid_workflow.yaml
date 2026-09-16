@@ -1,0 +1,35 @@
+# Invalid workflow: the rechunking output refers to an undeclared output ID.
+---
+general_configuration:
+  triggering__load_default_configuration: false
+
+io:
+  output_products:
+    - id: rechunked
+      path: ./rechunked.zarr
+      engine: cpm_zarr
+      writer_params:
+        mode: w-
+
+workflow:
+  - name: generate
+    module: eopf.computing.utils
+    processing_unit: EOImageGeneratorUnit
+    parameters:
+      nb_var: 1
+      size_x: 8
+      size_y: 8
+      chunk_x: 8
+      chunk_y: 8
+
+  - name: rechunk
+    module: eopf.computing.utils
+    processing_unit: EORechunkingUnit
+    inputs:
+      image: generate.out
+    parameters:
+      chunks:
+        x: 4
+        y: 4
+    outputs:
+      image: undeclared_output

@@ -8,6 +8,220 @@ If you are editing an existing payload, focus first on
 ``general_configuration``, ``workflow`` and ``io``. The sections below
 are the complete reference for all payload features.
 
+Validate a payload
+==================
+
+Check the structure of a triggering YAML file before execution::
+
+    eopf trigger validate trigger.yaml
+    eopf trigger validate trigger.yaml --level workflow
+    eopf trigger validate trigger.yaml --level preflight --working-dir /path/to/project
+
+Select a validation level with ``--level``:
+
+.. list-table:: Validation levels
+   :header-rows: 1
+   :widths: 20 80
+
+   * - Level
+     - Checks
+   * - ``structure`` (default)
+     - YAML syntax, inline section structure, required fields, and types.
+   * - ``workflow``
+     - Resolved configuration, processor declarations and versions, dependency
+       graph, required I/O declarations, mandatory configuration parameters, and
+       reader/writer configuration.
+   * - ``preflight``
+     - All workflow checks plus input/ADF path availability, input expansion,
+       and multiplicity checks provided by triggering's existing reference validator.
+
+At the default ``structure`` level, the command checks a mapping at the document
+root and the required fields and types defined by the existing section parsers. Existing defaults and
+unknown-field handling are preserved. Inline sections are checked; string
+references to included sections are accepted without opening the referenced files.
+Their contents are therefore not validated.
+
+Structural validation does not check workflow semantics, dependencies, processing unit
+availability, or referenced paths. It does not load dotenv, configuration, or
+secret files, substitute environment variables, open products, start Dask
+resources, or execute processing. CPM YAML tags are read as mappings without
+constructing runtime objects. A valid structure does not guarantee a successful
+execution.
+
+The ``workflow`` and ``preflight`` levels load included sections, dotenv,
+configuration, and secret files using triggering's existing resolution and
+configuration precedence. They resolve environment variables, configure the
+product convention, import external modules, and instantiate processing units
+needed to inspect their declarations. Preflight may contact remote storage;
+missing required input/ADF paths fail validation, while missing optional paths
+produce warnings, matching triggering.
+
+For these levels, ``--working-dir`` defaults to the payload directory, as with
+``eopf trigger local``. Included section paths remain relative to the file that
+declares them. ``--working-dir`` is rejected with ``--level structure``.
+
+All levels use basic console logging, configured from ``logging__level`` at
+command startup, defaulting to ``INFO``. The selected level and validation stages
+are logged at ``INFO``; optional input/ADF warnings remain visible at ``WARNING``.
+Logging settings loaded later from the payload do not reconfigure console logging.
+Payload contents and secrets are not included in validation-stage messages.
+
+No level sets up payload logging, activates breakpoints, creates temporary
+folders, constructs or enters runtime contexts, invokes callbacks, opens products,
+executes processing, or writes outputs. Higher levels run plugin imports and
+processor constructors needed for validation; any effects of that plugin code
+are outside the command's control. Runtime-only setup is not validated.
+
+The command prints a success message and exits with code ``0``. Higher-level
+messages identify the completed level. File reading, YAML, and validation errors
+are reported on stderr with exit code ``1``. Invalid command usage returns exit
+code ``2``. The default structural behavior and existing triggering execution
+APIs are unchanged. Validation is implemented in the CLI and reuses the existing
+parsers and validators without invoking ``EORunner``. Higher validation levels
+change process configuration and may load environment values and plugins.
+
+.. _standalone-payload-validation:
+
+Standalone validation example
+-----------------------------
+
+With CPM installed, this payload can be used with all three validation levels
+without environment variables, external configuration files, credentials, or
+input products. It uses the built-in ``EOImageGeneratorUnit`` and
+``EORechunkingUnit``, with a local output declared for the ``cpm_zarr`` writer.
+Loading the default triggering configuration file is disabled.
+
+Download :download:`validate_standalone.yaml <../../../eopf/triggering/example/validate_standalone.yaml>`
+or save the following content as ``validate_standalone.yaml``:
+
+.. literalinclude:: ../../../eopf/triggering/example/validate_standalone.yaml
+   :language: yaml
+
+The workflow describes generation of one 8-by-8 variable with 8-by-8 chunks,
+followed by rechunking to 4-by-4 chunks. ``generate.out`` connects the generator's
+``out`` product to the rechunking unit's ``image`` input. The rechunking unit
+returns that same input key, so ``outputs.image: rechunked`` maps the result to
+the output declaration with ``id: rechunked``. Its target is
+``./rechunked.zarr``; ``mode: w-`` prevents overwriting an existing output during
+execution.
+
+From the directory containing the file, run:
+
+.. code-block:: bash
+
+    eopf trigger validate validate_standalone.yaml
+    eopf trigger validate validate_standalone.yaml --level workflow
+    eopf trigger validate validate_standalone.yaml --level preflight
+
+Each command should exit with code ``0``. Workflow and preflight validation
+check the processor declarations, dependency graph, output mapping, and writer
+configuration. Validation does not execute either unit or create
+``rechunked.zarr``. Since this example declares no external input products or
+ADFs, preflight has no input/ADF paths to check.
+
+.. _invalid-payload-validation-examples:
+
+Invalid payload examples
+------------------------
+
+These standalone examples use installed EOPF processing units and need no
+environment variables, credentials, or external configuration files. Each
+contains one deliberate defect. Validation stops at the first error; a
+structural defect therefore prevents higher-level checks from running.
+
+.. list-table:: Expected results by validation level
+   :header-rows: 1
+
+   * - File
+     - ``structure``
+     - ``workflow``
+     - ``preflight``
+   * - ``validate_invalid_structure.yaml``
+     - Fail (1)
+     - Fail (1)
+     - Fail (1)
+   * - ``validate_invalid_workflow.yaml``
+     - Pass (0)
+     - Fail (1)
+     - Fail (1)
+   * - ``validate_invalid_preflight.yaml``
+     - Pass (0)
+     - Pass (0)
+     - Fail (1)
+
+Numbers in parentheses are exit codes. The representative diagnostics below
+show the final stderr message, omitting progress logs. No validation level
+executes the processing units or creates output products.
+
+Invalid structure
+^^^^^^^^^^^^^^^^^
+
+The generator declaration omits the required ``processing_unit`` field. This is
+valid YAML, but an invalid payload structure.
+
+Download :download:`validate_invalid_structure.yaml <../../../eopf/triggering/example/validate_invalid_structure.yaml>`:
+
+.. literalinclude:: ../../../eopf/triggering/example/validate_invalid_structure.yaml
+   :language: yaml
+
+.. code-block:: bash
+
+    eopf trigger validate validate_invalid_structure.yaml --level structure
+
+Representative diagnostic:
+
+.. code-block:: text
+
+    Error: Error on payload missing value for field "workflow.processing_unit"
+
+Invalid workflow
+^^^^^^^^^^^^^^^^
+
+The rechunking unit maps its ``image`` output to ``undeclared_output``, while
+``io.output_products`` only declares ``rechunked``. Structure validation accepts
+the field types; workflow validation detects the missing output declaration.
+
+Download :download:`validate_invalid_workflow.yaml <../../../eopf/triggering/example/validate_invalid_workflow.yaml>`:
+
+.. literalinclude:: ../../../eopf/triggering/example/validate_invalid_workflow.yaml
+   :language: yaml
+
+.. code-block:: bash
+
+    eopf trigger validate validate_invalid_workflow.yaml --level workflow
+
+Representative diagnostic:
+
+.. code-block:: text
+
+    Error: undeclared_output output is requested for ['rechunk.image'] but is not available in I/O configuration
+
+Invalid preflight
+^^^^^^^^^^^^^^^^^
+
+``EOHeavyProcessingUnit`` requires its ``in`` input. The payload declares that
+input correctly, so structure and workflow validation pass. Preflight checks
+the declared local path and fails when it does not exist.
+
+Leave ``missing_validation_input.zarr`` absent beside the downloaded YAML file.
+The example needs no input file to reproduce the error. Without
+``--working-dir``, the relative path is resolved from the payload directory.
+
+Download :download:`validate_invalid_preflight.yaml <../../../eopf/triggering/example/validate_invalid_preflight.yaml>`:
+
+.. literalinclude:: ../../../eopf/triggering/example/validate_invalid_preflight.yaml
+   :language: yaml
+
+.. code-block:: bash
+
+    eopf trigger validate validate_invalid_preflight.yaml --level preflight
+
+Representative diagnostic:
+
+.. code-block:: text
+
+    Error: missing_input input is requested for ['process.in'] but its path is not available
+
 Payload template
 ================
 

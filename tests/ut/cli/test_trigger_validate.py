@@ -15,12 +15,14 @@
 """Unit tests for triggering payload validation levels."""
 
 import logging
+import os
 import sys
+import uuid
 from collections.abc import Iterator
 from contextlib import ExitStack
 from pathlib import Path
 from textwrap import dedent
-from unittest.mock import patch
+from unittest.mock import Mock, patch
 
 import pytest
 import yaml
@@ -232,6 +234,215 @@ def _workflow_source(extra: str = "") -> str:
         f"workflow: [{{name: first, module: {__name__}, processing_unit: _ValidationUnit}}]\n"
         + extra
     )
+
+
+def _s3_payload(tmp_path: Path, credentials: dict, *, binding: bool = False) -> dict:
+    secrets = {"storage": credentials}
+    if binding:
+        secrets["secret_bindings"] = {"s3://bucket/": "storage"}
+    (tmp_path / "secrets.yaml").write_text(yaml.safe_dump(secrets), encoding="utf-8")
+    payload = yaml.safe_load(_workflow_source())
+    payload["secret"] = ["secrets.yaml"]
+    params = {} if binding else {"secret_alias": "storage"}  # pragma: allowlist secret - provider alias
+    payload["io"] = {
+        "input_products": [
+            {
+                "id": "source",
+                "path": "s3://bucket/input.zarr",
+                "engine": "cpm_zarr",
+                "reader_params": dict(params),
+            },
+        ],
+        "adfs": [{"id": "aux", "path": "s3://bucket/aux.json", "adf_params": dict(params)}],
+        "output_products": [
+            {
+                "id": "destination",
+                "path": "s3://bucket/new/output",
+                "type": "folder",
+                "engine": "cpm_zarr",
+                "writer_params": dict(params),
+            },
+        ],
+    }
+    payload["workflow"][0].update(
+        inputs={"source": "source"},
+        adfs={"aux": "aux"},
+        outputs={"result": "destination"},
+        parameters={"needs_input": True, "needs_adf": True},
+    )
+    return payload
+
+
+@pytest.fixture
+def s3_validation_fs():
+    credentials = {
+        "key": "test-key",
+        "secret": "test-secret",  # pragma: allowlist secret - fake credential for mocked S3
+        "client_kwargs": {"endpoint_url": "https://s3.invalid", "region_name": "test-region"},
+    }
+    fs = Mock(spec=["exists", "isdir", "ls", "find", "split_path", "call_s3", "sep", "root_marker", "protocol"])
+    fs.protocol = "s3"
+    fs.sep = "/"
+    fs.root_marker = ""
+    fs.exists.return_value = True
+    fs.isdir.return_value = True
+    fs.ls.return_value = ["bucket/input.zarr"]
+    fs.find.return_value = ["bucket/input.zarr"]
+    fs.split_path.side_effect = lambda path: (*path.split("/", 1), None)
+    fs.call_s3.return_value = {"KeyCount": 0}
+    with patch("eopf.common.file_utils.s3fs.S3FileSystem", return_value=fs) as factory:
+        yield credentials, fs, factory
+
+
+@pytest.mark.unit
+@pytest.mark.parametrize("binding", [False, True])
+def test_preflight_s3_secrets_and_empty_output_prefix(tmp_path, s3_validation_fs, binding):
+    credentials, fs, factory = s3_validation_fs
+    payload = _s3_payload(tmp_path, credentials, binding=binding)
+    with patch(
+        "eopf.triggering.workflow_input.WorkflowInputManager.open_product", side_effect=AssertionError("Opened"),
+    ):
+        result = _validate(tmp_path, yaml.safe_dump(payload), "--level", "preflight")
+    assert result.exit_code == 0, result.output
+    assert factory.call_count >= 3
+    for call in factory.call_args_list:
+        assert call.kwargs == {**credentials, "skip_instance_cache": True}
+    fs.exists.assert_any_call("bucket/input.zarr")
+    fs.exists.assert_any_call("bucket/aux.json")
+    fs.call_s3.assert_called_once_with("list_objects_v2", Bucket="bucket", Prefix="new/output/", MaxKeys=1)
+    assert "test-secret" not in result.output
+
+
+@pytest.mark.unit
+@pytest.mark.parametrize("kind", ["input_products", "adfs"])
+@pytest.mark.parametrize("required", [True, False])
+@pytest.mark.parametrize("denied", [False, True])
+def test_preflight_s3_unavailable_references(tmp_path, s3_validation_fs, kind, required, denied):
+    credentials, fs, _ = s3_validation_fs
+    payload = _s3_payload(tmp_path, credentials)
+    reference = "bucket/input.zarr" if kind == "input_products" else "bucket/aux.json"
+
+    def exists(path):
+        if path == reference and denied:
+            raise PermissionError("test-secret")
+        return path != reference
+
+    fs.exists.side_effect = exists
+    if not required:
+        unit = payload["workflow"][0]
+        unit["inputs" if kind == "input_products" else "adfs"] = {}
+        unit["parameters"]["needs_input" if kind == "input_products" else "needs_adf"] = False
+    result = _validate(tmp_path, yaml.safe_dump(payload), "--level", "preflight")
+    assert result.exit_code == (1 if required else 0), result.output
+    assert ("path is not available" if required else "Optional") in result.stderr
+    assert "test-secret" not in result.output
+
+
+@pytest.mark.unit
+@pytest.mark.parametrize("path_type,multiplicity", [("folder", 1), ("regex", 1), ("regex", 2)])
+def test_preflight_s3_expansion(tmp_path, s3_validation_fs, path_type, multiplicity):
+    credentials, fs, _ = s3_validation_fs
+    payload = _s3_payload(tmp_path, credentials)
+    payload["io"]["input_products"][0].update(
+        path="s3://bucket",
+        type=path_type,
+        regex=r".*input\.zarr$",
+        multiplicity=multiplicity,
+    )
+    result = _validate(tmp_path, yaml.safe_dump(payload), "--level", "preflight")
+    assert result.exit_code == (1 if multiplicity == 2 else 0), result.output
+    assert fs.find.called if path_type == "regex" else fs.ls.called
+
+
+@pytest.mark.unit
+@pytest.mark.parametrize("failure", [None, FileNotFoundError, PermissionError, ConnectionError])
+def test_preflight_s3_output_reachability(tmp_path, s3_validation_fs, failure):
+    credentials, fs, _ = s3_validation_fs
+    payload = _s3_payload(tmp_path, credentials)
+    fs.call_s3.return_value = {"KeyCount": 1, "Contents": [{"Key": "new/output/existing"}]}
+    if failure:
+        fs.call_s3.side_effect = failure("test-secret")
+    result = _validate(tmp_path, yaml.safe_dump(payload), "--level", "preflight")
+    assert result.exit_code == (1 if failure else 0), result.output
+    if failure:
+        assert "Output destination destination s3://bucket/new/output is not accessible" in result.stderr
+        assert failure.__name__ in result.stderr
+    assert "test-secret" not in result.output
+
+
+@pytest.mark.unit
+@pytest.mark.parametrize("level", ["structure", "workflow"])
+def test_non_preflight_does_not_contact_s3(tmp_path, s3_validation_fs, level):
+    credentials, fs, factory = s3_validation_fs
+    payload = _s3_payload(tmp_path, credentials)
+    result = _validate(tmp_path, yaml.safe_dump(payload), "--level", level)
+    assert result.exit_code == 0, result.output
+    factory.assert_not_called()
+    assert not fs.mock_calls
+
+
+@pytest.mark.unit
+@pytest.mark.parametrize("case", ["file", "folder", "zarr", "missing", "blocked", "denied", "dangling"])
+def test_preflight_local_outputs(tmp_path, case):
+    target = tmp_path / "output.zarr"
+    folder = case == "folder"
+    if case in {"folder", "zarr"}:
+        target.mkdir()
+    elif case in {"file", "blocked"}:
+        target.touch()
+    elif case == "dangling":
+        target.symlink_to(tmp_path / "missing-target")
+    if case in {"missing", "blocked"}:
+        target = target / "nested" / "result.zarr"
+    payload = yaml.safe_load(_workflow_source())
+    payload["io"] = {
+        "output_products": [
+            {
+                "id": "destination",
+                "path": str(target),
+                "type": "folder" if folder else "file",
+                "engine": "cpm_zarr",
+            },
+        ],
+    }
+    before = sorted(tmp_path.rglob("*"))
+    with ExitStack() as stack:
+        if case == "denied":
+            stack.enter_context(
+                patch(
+                    "eopf.cli.cli_triggering_triggers.os.access",
+                    side_effect=lambda path, mode: not mode & os.W_OK,
+                ),
+            )
+        result = _validate(tmp_path, yaml.safe_dump(payload), "--level", "preflight")
+    assert result.exit_code == (1 if case in {"blocked", "denied", "dangling"} else 0), result.output
+    assert sorted(path for path in tmp_path.rglob("*") if path.name != "payload.yaml") == before
+
+
+@pytest.mark.real_s3
+@pytest.mark.parametrize("missing", [None, "input_products", "adfs"], ids=["valid", "missing-input", "missing-adf"])
+def test_preflight_real_s3_inputs_adfs_and_output(tmp_path, s3_test_data, s3_config_real, s3_output_config_real, missing):
+    protocol, input_root = s3_test_data
+    output_root = os.environ.get("S3_OUTPUT_TEST_DATA_FOLDER", "")
+    assert protocol == "s3" and output_root.startswith("s3://"), "Configure S3 input and output test roots"
+    payload = _s3_payload(tmp_path, s3_config_real)
+    secrets = {"storage": s3_config_real, "output": s3_output_config_real}
+    (tmp_path / "secrets.yaml").write_text(yaml.safe_dump(secrets), encoding="utf-8")
+    input_path = f"s3://{input_root.rstrip('/')}/olci_zarr_test.zarr"
+    payload["io"]["input_products"][0]["path"] = input_path
+    payload["io"]["adfs"][0]["path"] = input_path
+    if missing is not None:
+        payload["io"][missing][0]["path"] = f"s3://{input_root.rstrip('/')}/missing-{uuid.uuid4().hex}.zarr"
+    output = payload["io"]["output_products"][0]
+    output["path"] = f"{output_root.rstrip('/')}/unit_test_output/preflight-{uuid.uuid4().hex}"
+    output["writer_params"] = {"secret_alias": "output"}  # pragma: allowlist secret - provider alias
+    print(payload)
+    result = _validate(tmp_path, yaml.safe_dump(payload), "--level", "preflight")
+    assert result.exit_code == (0 if missing is None else 1), result.output
+    if missing is not None:
+        reference = "source input" if missing == "input_products" else "aux adf"
+        assert f"{reference} is requested" in result.stderr
+        assert "path is not available" in result.stderr
 
 
 @pytest.mark.unit

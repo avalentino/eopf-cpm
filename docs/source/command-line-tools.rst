@@ -311,7 +311,53 @@ Validation levels:
   required I/O declarations, mandatory parameters, and reader/writer configuration.
 * ``preflight`` adds triggering's input/ADF path availability, input expansion,
   and multiplicity checks. Missing required paths fail; missing optional paths
-  produce warnings. These checks may access remote storage.
+  produce warnings. It also checks all declared local and S3 output destinations.
+  These checks may access remote storage.
+
+S3 inputs, ADFs, and outputs use the same payload ``secret`` files as triggering.
+Select a secret with ``reader_params.secret_alias``, ``adf_params.secret_alias``,
+or ``writer_params.secret_alias``, respectively, or use ``secret_bindings`` in
+the secret file. Explicit ``storage_options`` remain supported. For example:
+
+.. code-block:: yaml
+
+    secret: [secrets.yaml]
+    io:
+      input_products:
+        - id: source
+          path: s3://input-bucket/product.zarr
+          engine: cpm_zarr
+          reader_params: {secret_alias: input}
+      output_products:
+        - id: destination
+          path: s3://output-bucket/new-prefix/
+          type: folder
+          engine: cpm_zarr
+          writer_params: {secret_alias: output}
+
+The corresponding ``secrets.yaml`` can reference environment variables:
+
+.. code-block:: yaml
+
+    input:
+      key: ${S3_KEY}
+      secret: ${S3_SECRET}
+      client_kwargs:
+        endpoint_url: ${S3_URL}
+        region_name: ${S3_REGION}
+    output:
+      key: ${S3_OUTPUT_KEY}
+      secret: ${S3_OUTPUT_SECRET}
+      client_kwargs:
+        endpoint_url: ${S3_OUTPUT_URL}
+        region_name: ${S3_OUTPUT_REGION}
+
+S3 output checks perform a bounded prefix listing and require listing access.
+New, empty prefixes are valid. This verifies reachability, not write permission;
+no objects are created or deleted. Local output checks require a writable target
+or writable, traversable nearest existing parent directory. Missing directories
+are allowed; blocking files and inaccessible destinations fail. Validation does
+not create these directories or enforce engine-specific overwrite behavior.
 
 ``--working-dir`` is accepted only with ``workflow`` and ``preflight``. Included
 section paths remain relative to the file that declares them.

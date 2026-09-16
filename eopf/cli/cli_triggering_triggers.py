@@ -21,6 +21,8 @@ Triggering CLI command implementation
 import importlib
 import json
 import logging
+import os
+import stat
 import urllib.parse as urlparser
 import warnings
 from collections.abc import Iterator
@@ -199,6 +201,48 @@ def _validate_payload_workflow(payload: dict[str, Any], *, check_input_paths: bo
 
         logger.info("Checking input and ADF references")
         WorkflowInputManager(plan=plan).validate_input_references(io_config.input_products, io_config.adfs)
+        logger.info("Checking output destinations")
+        for output in io_config.output_products.values():
+            _validate_output_destination(output.path, output.path_type.value, output.writer_params, output.id)
+
+
+def _validate_local_output(path: Path, *, folder: bool) -> None:
+    """Check existing targets or writable ancestors without creating anything."""
+    target = path
+    while True:
+        try:
+            mode = target.stat().st_mode
+            break
+        except FileNotFoundError:
+            if target.is_symlink():
+                raise ValueError("Dangling output symlink") from None
+            target = target.parent
+    if (target != path or folder) and not stat.S_ISDIR(mode):
+        raise NotADirectoryError(target)
+    permissions = os.W_OK | os.X_OK if stat.S_ISDIR(mode) else os.W_OK
+    if not os.access(target, permissions):
+        raise PermissionError("Output destination is not writable or traversable")
+
+
+def _validate_output_destination(path: str, path_type: str, writer_params: dict[str, Any], identifier: str) -> None:
+    """Check local accessibility or S3 prefix reachability without writing outputs."""
+    from eopf.common.file_utils import AnyPath  # pylint: disable=import-outside-toplevel
+
+    try:
+        target = AnyPath(path, auto_open_archives=False, **writer_params.get("storage_options", {}))
+        if target.protocol == "s3":
+            bucket, key, _ = target.fs.split_path(target.fs_path)
+            if not bucket:
+                raise ValueError("Missing S3 bucket")
+            prefix = key.rstrip("/") + "/" if key and path_type == "folder" else key
+            target.fs.call_s3("list_objects_v2", Bucket=bucket, Prefix=prefix, MaxKeys=1)
+        elif target.protocol in {"file", "local"}:
+            _validate_local_output(Path(target.fs_path).absolute(), folder=path_type == "folder")
+    except Exception as exc:
+        # Backend exception messages can contain credentials; report only their type.
+        raise TriggerInvalidWorkflow(
+            f"Output {identifier} destination {path} is not accessible ({type(exc).__name__})",
+        ) from exc
 
 
 @trigger_cli.command(
@@ -207,7 +251,8 @@ def _validate_payload_workflow(payload: dict[str, Any], *, check_input_paths: bo
     help=(
         "Validate a triggering payload. Structure checks inline fields and types only. "
         "Workflow resolves configuration and checks processors, dependencies, and I/O declarations. "
-        "Preflight also checks input/ADF paths. No level executes processing or starts runtime contexts."
+        "Preflight also checks local/S3 input/ADF paths and output destinations without writing. "
+        "No level executes processing or starts runtime contexts."
     ),
 )
 @click.argument("payload_file", type=click.Path(path_type=Path))

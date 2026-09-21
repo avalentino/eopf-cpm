@@ -135,6 +135,7 @@ security = [
     "pip-audit >=2",
 ]
 notebook = [
+    "jupyter-server >=2.21.0", #deps-sec CVE-2026-86049
     "IPython >=9, <10",
     "fonttools >=4, <5", # deps-sec
     "jupyter >=1, <2",

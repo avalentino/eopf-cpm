@@ -37,6 +37,19 @@ multiple writes, because writing has side effects and must select one output
 format deterministically. Select a writer explicitly with ``engine=...`` when
 needed.
 
+The CPM Zarr reader uses ``get_xarray_zarr_read_kwargs`` to build its read
+options. With Dask available, ``chunks={}`` is the default and preserves the
+storage chunking. Without Dask, it defaults to ``chunks=None`` and uses
+non-Dask backend arrays. Explicit reader keyword arguments override these
+defaults. Pass ``chunks="auto"`` to use xarray's automatic chunking mode
+(requires Dask):
+
+.. code-block:: python
+
+    from eopf import open_datatree
+
+    product = open_datatree("/path/to/product.zarr", engine="cpm_zarr", chunks="auto")
+
 
 .. jupyter-execute::
 

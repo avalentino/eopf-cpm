@@ -82,6 +82,16 @@ SAFE products are read into an in-memory ``DataTree``. The returned tree is
 not backed by a Zarr group, so code processing SAFE reader results must not
 assume that Zarr-backed accessors such as ``get_zarr_group()`` are available.
 
+For Zarr products, reading defaults to ``chunks={}`` when Dask is available,
+preserving the chunking stored in the product. Without Dask, the default is
+``chunks=None``, which uses non-Dask backend arrays. Explicit read options
+override the defaults. To use xarray's automatic chunking mode, pass
+``chunks="auto"`` (requires Dask):
+
+.. code-block:: python
+
+    input_product = open_datatree("/path/to/product.zarr", chunks="auto")
+
 
 Create an OLCI L1 EFR DataTree DataTree from scratch
 ------------------------------------------------------

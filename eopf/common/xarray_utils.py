@@ -392,17 +392,22 @@ def validate_xarray_zarr_write_kwargs(**kwargs: Any) -> None:
 
 def get_xarray_zarr_read_kwargs(*, filename_or_obj: str | Path | Any, **kwargs: Any) -> dict[str, Any]:
     """
+    Build Zarr read options, using storage chunking when Dask is available.
 
     Parameters
     ----------
     filename_or_obj
     kwargs
+        Explicit read options override the defaults. By default, ``chunks={}``
+        preserves storage chunking when Dask is available; otherwise,
+        ``chunks=None`` uses non-Dask backend arrays. Pass ``chunks="auto"``
+        to use xarray's automatic chunking mode (requires Dask).
 
     Returns
     -------
 
     """
-    default_chunks: str | None = "auto" if module_available("dask") else None
+    default_chunks: dict[str, int] | None = {} if module_available("dask") else None
     used_read_kwargs: dict[str, Any] = {
         "engine": "zarr",
         # Preserve store chunking with Dask when available. Without Dask,

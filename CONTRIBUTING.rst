@@ -122,8 +122,6 @@ Editable mode only::
     pip install -e .
 
 
-
-
 Pre-commit hook
 ---------------
 
@@ -358,15 +356,29 @@ CPM use the following scope order to have a harmonized structure:
 
 Each scope follows the alphabetic order.
 
-Git Commit Convention
-=====================
+Git methodology
+================
 
-For commits, CPM use the `Conventional commits specification`_
+Git Workflow
+-------------
 
-Type
-----
+The CPM Git repository adopted a Git Trunk-Based Development methodology, using the main branch as the trunk and single integration branch.
 
-Type must be one from the following list:
+Development shall be performed on short-lived branches, created from main and merged back into main as soon as the change is ready.
+This follows the Trunk-Based Development principle of integrating small changes frequently instead of maintaining long-lived development or integration branches.
+
+Before integration, development branches shall be rebased on the latest main, rather than merging main into a development/rc branch.
+This ensures that integration conflicts are handled before the Merge Request is completed and helps maintain a clean and linear Git history.
+
+The expected workflow is:
+main → short-lived development branch → rebase onto main → Merge Request / CI validation / squashing → main
+
+
+Git Commit
+-----------
+
+For commits, CPM uses the `Conventional commits specification`_
+All commit messages must be prefixed with the commit type:
 
 * **build**: Changes that affect the build system or external dependencies (example scopes: gulp, broccoli, npm)
 * **ci**: Changes to the CI configuration files and scripts (example scopes: Travis, Circle, BrowserStack, SauceLabs)

@@ -1,6 +1,6 @@
 <!--
 
-* Use this anomaly template for reporting problems, bugs, issus 
+* Use this anomaly template for reporting problems, bugs, issus
 * The text contained within the HTML comment tags will not be displayed in
   the GitLab UI. It provides information on the expected contents
   of the different sections.
@@ -10,7 +10,7 @@
 
 -->
 
-# Environment 
+# Environment
 - CPM version: XXX
 - OS version: XXX
 - ...

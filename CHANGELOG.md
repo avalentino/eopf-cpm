@@ -8,11 +8,153 @@ All notable changes to the EOPF-CPM are documented in this file.
 
 # Current release
 
-## Release 3.0.0 - Due date: 07/08/2026
+## Release 3.1.0rc1 - Due date: 21/09/2026
+
+### Description
+
+Follow-up version after the release of V3.0.0. Implements all high priority issues that were not delivered in the V3.0.0 release. Also, fixes high priority issues raised with V3.0.0.
+
+
+### Features
+
+| Issue | State  | Title |
+| --- |--------| --- |
+| [#825](https://gitlab.eopf.copernicus.eu/cpm/eopf-cpm/-/issues/825) | closed |Add CI conditional step to add Integration test coverage files to sonar (#825) |
+| [#1042](https://gitlab.eopf.copernicus.eu/cpm/eopf-cpm/-/issues/1042) | closed |Join polarization along a dimension (#1042) |
+| [#1109](https://gitlab.eopf.copernicus.eu/cpm/eopf-cpm/-/issues/1109) | closed     |Deep testing of new S3 features on a gateway cluster : staging, fast_zarr, sub-datatree writing (#1109) |
+| [#1128](https://gitlab.eopf.copernicus.eu/cpm/eopf-cpm/-/issues/1128) | closed |ESA logo licence (#1128) |
+| [#1161](https://gitlab.eopf.copernicus.eu/cpm/eopf-cpm/-/issues/1161) | closed |EOWriterRegistry cannot resolve two writers that both claim `.zarr` by target (#1161) |
+| [#1175](https://gitlab.eopf.copernicus.eu/cpm/eopf-cpm/-/issues/1175) | closed |[WOW] Simplify GitLab Issue creation workflow (#1175) |
+| [#1176](https://gitlab.eopf.copernicus.eu/cpm/eopf-cpm/-/issues/1176) | closed |[WOW] Adopt Git trunk-based workflow (#1176) |
+| [#1183](https://gitlab.eopf.copernicus.eu/cpm/eopf-cpm/-/issues/1183) | closed |add typed attribute constraints to product models (#1183) |
+| [#1202](https://gitlab.eopf.copernicus.eu/cpm/eopf-cpm/-/issues/1202) | closed |Add payload validator command line tool (#1202) |
+
+### Fixes / Anomalies
+
+| Issue | State | Title |
+| --- | --- | --- |
+| [#1015](https://gitlab.eopf.copernicus.eu/cpm/eopf-cpm/-/issues/1015) | opened |Very low performance during S1L0 output product copy to the object storage. (#1015) |
+| [#1073](https://gitlab.eopf.copernicus.eu/cpm/eopf-cpm/-/issues/1073) | closed |Lots of warnings when converting S1_IW_SLC SAFE product to ZARR S01SIWSLC (#1073) |
+| [#1095](https://gitlab.eopf.copernicus.eu/cpm/eopf-cpm/-/issues/1095) | closed |`open_datatree` raises 140 warnings when reading a Sentinel-1 GRD SAFE (#1095) |
+| [#1110](https://gitlab.eopf.copernicus.eu/cpm/eopf-cpm/-/issues/1110) | closed |Can not read Sentinel-1 WV SAFE products (#1110) |
+| [#1126](https://gitlab.eopf.copernicus.eu/cpm/eopf-cpm/-/issues/1126) | closed |CPM 3.0.0rc4 converter fails (#1126) |
+| [#1135](https://gitlab.eopf.copernicus.eu/cpm/eopf-cpm/-/issues/1135) | closed |Dask changed entrypoint names thus crashing docker (#1135) |
+| [#1146](https://gitlab.eopf.copernicus.eu/cpm/eopf-cpm/-/issues/1146) | closed |SLSTR L0 chunking is not preserved when opening products with eopf 3.0 rc4 (#1146) |
+| [#1149](https://gitlab.eopf.copernicus.eu/cpm/eopf-cpm/-/issues/1149) | closed |Mapping SR_1_LAN_RD doesn't work in case acquisition.nc missing (#1149) |
+| [#1157](https://gitlab.eopf.copernicus.eu/cpm/eopf-cpm/-/issues/1157) | closed |Inconsistencies in the documentation (#1157) |
+| [#1162](https://gitlab.eopf.copernicus.eu/cpm/eopf-cpm/-/issues/1162) | closed |`convert()` collapses S3 (and other URL-scheme) targets via `pathlib.Path`, breaking direct remote writes (#1162) |
+| [#1163](https://gitlab.eopf.copernicus.eu/cpm/eopf-cpm/-/issues/1163) | closed |Document two undiscoverable parts of the third-party writer/CLI extension contract (#1163) |
+| [#1168](https://gitlab.eopf.copernicus.eu/cpm/eopf-cpm/-/issues/1168) | closed |Convert CLI functionality does not work with unspecified zarr name (#1168) |
+| [#1171](https://gitlab.eopf.copernicus.eu/cpm/eopf-cpm/-/issues/1171) | closed |Reading SAFE product fails when dask is not installed. (#1171) |
+| [#1173](https://gitlab.eopf.copernicus.eu/cpm/eopf-cpm/-/issues/1173) | closed |Sphinx objects.inv does not contain any py: entries (#1173) |
+| [#1174](https://gitlab.eopf.copernicus.eu/cpm/eopf-cpm/-/issues/1174) | closed |ValueError when opening NetCDF file with attributes containing numpy.ndarray values (#1174) |
+| [#1177](https://gitlab.eopf.copernicus.eu/cpm/eopf-cpm/-/issues/1177) | closed |Missing dependency: defusedxml (#1177) |
+| [#1179](https://gitlab.eopf.copernicus.eu/cpm/eopf-cpm/-/issues/1179) | closed |Zarr v3 OLCI products missing CF _FillValue, so xarray does not mask invalid pixels (#1179) |
+| [#1192](https://gitlab.eopf.copernicus.eu/cpm/eopf-cpm/-/issues/1192) | closed |Error in time without milliseconds reading (#1192) |
+| [#1195](https://gitlab.eopf.copernicus.eu/cpm/eopf-cpm/-/issues/1195) | closed |Change default chunking strategy on product opening to have the storage chunks instead of auto (#1195) |
+| [#1199](https://gitlab.eopf.copernicus.eu/cpm/eopf-cpm/-/issues/1199) | closed |Add datetime.timezone when string date starts with UTC (#1199) |
+| [#1211](https://gitlab.eopf.copernicus.eu/cpm/eopf-cpm/-/issues/1211) | closed |model_to_product output is missing variables (#1211) |
+
+========================================================================
+`
+Summary
+-   Milestone issues : 35
+-   Features         : 9
+-   Fixes            : 23
+-   Warnings         : 3
+
+# Past releases
+
+## Release 3.0.0 - Release date: 09/08/2026
 
 ### Description
 
 
+Software release note
+=====================
+
+Introduction
+------------
+
+This section constitutes the Software release note (SRN) for the eopf-cpm, release
+`3.0.0 <https://gitlab.eopf.copernicus.eu/cpm/eopf-cpm/-/tags/3.0.0>`_,
+
+
+Software release overview
+-------------------------
+
+EOPF-CPM latest release: `3.0.0 <https://gitlab.eopf.copernicus.eu/cpm/eopf-cpm/-/tags/3.0.0>`_,
+
+If you want to access information on previous releases, please visit the
+`release page <https://gitlab.eopf.copernicus.eu/cpm/eopf-cpm/-/releases>`_
+
+
+Status of the software
+----------------------
+
+This version is the starting point of a new CPM architecture oriented around Xarray functionalities and Zarr 3 specs.
+The jump to  version 3.0.0 for users already using versions 3.0.0rcX should be smooth, no major changes, mainly corrections.
+Nevertheless, for first time users or users of version 2.X.Y a (re)-visiting the documentation is necessary.
+
+Some issues still exists, and will be addressed in the future releases:
+- Sentinel-1 and Sentinel-2 L0 can be converted, nevertheless some corrections and updates are expected.
+
+For a global overview of mappings' status see `supported formats <./eoproduct-user-guide/supported_formats.rst>`_
+
+Evolution since previous version
+--------------------------------
+
+**Content of the release:**
+
+Evolutions of 3.0.0:
+
+- Fast Zarr Store serializes nested group attributes as JSON strings instead of structured objects: see MR `1250 <https://gitlab.eopf.copernicus.eu/cpm/eopf-cpm/-/merge_requests/1250>`_
+- fixed conversion of input from S3 bucket : see issue `1105 <https://gitlab.eopf.copernicus.eu/cpm/eopf-cpm/-/issues/1105>`_
+- treated warnings, mainly appearing during conversion: see issue `823 <https://gitlab.eopf.copernicus.eu/cpm/eopf-cpm/-/issues/823>`_
+
+
+Product related:
+
+- add support for Sentinel-1 and Sentinel-2 L0 products, previously only support on version 2.X.Y of EOPF-CPM.
+- Sentinel-1 L1 mappings were missing "units" attribute for M8[ns] variables: : see MR `1241 <https://gitlab.eopf.copernicus.eu/cpm/eopf-cpm/-/merge_requests/1241>`_
+- add support for Sentinel-1 L2 products IPF4.0: see MR `1241 <https://gitlab.eopf.copernicus.eu/cpm/eopf-cpm/-/merge_requests/1241>`_
+- fixed invalid conversion of some NRT FRP products: see issue `924 <https://gitlab.eopf.copernicus.eu/cpm/eopf-cpm/-/issues/924>`_
+- fixed conversion issues for some S03 altimetry products: see issue `1129 <https://gitlab.eopf.copernicus.eu/cpm/eopf-cpm/-/issues/1129>`_
+- pydantic product models were updated and validated.
+
+Dask related:
+
+- in previous Dask versions (used in EOPF versions before 3.0.0), task names followed a permissive naming contract: identical names could be assigned to different tasks, and name tokenisation was handled internally. With the new Dask version, this behaviour is no longer supported, which led to incorrect results when ambiguous task names were generated.
+
+Please find the technical changes since the previous version in the :ref:`changelog` file.
+
+
+Known problems or limitations
+-----------------------------
+
+**Remaining issues:**
+
+- Conversions of Sentinel-1 and Sentinel-2 Level-0 products is working but some improvements are expected.
+
+**General limitations:**
+
+In its current state, eopf-cpm has a few limitations:
+
+- EOPF-CPM is successfully executed on Debian based system (Ubuntu,Debian...). We are doing our best to keep Windows compatibility, however issues might arise due to dependencies.
+- Due to rasterio library limitations direct streaming (from s3 storage) of Sentinel 2 products is not possible. Products are downloaded in temporary folder for Sentinel 2.
+- Legacy (SAFE) product conversion for Sentinel-1 and Sentinel-2 Level-0 require installing the L0 Processor.
+
+Advice for use of the software configuration item
+-------------------------------------------------
+
+Internally we use "uv" for configuration and installation, we recommend users to revisit the installation documentation and try using uv.
+Also, note that EOPF-CPM 3.X.Y. is more permissive in defining dependencies' versions. Nevertheless, we also provide a pinned versions of dependecies, for which we guarantee software stability.
+For more details see: `supported formats <./quickstart/installation.rst>`_.
+
+On-going changes
+----------------
+
+- Updates on the triggering functionality (modification in progress on the triggering file structure)
 
 ### Issues
 
@@ -20,18 +162,6 @@ All notable changes to the EOPF-CPM are documented in this file.
 | id | state | title |
 |-----|-----|-----|
 | 1155 | closed | [CPM V3 RC4] Fast Zarr Store serializes nested group attributes as JSON strings instead of structured objects |
-| 1071 | closed | Investigate zarr v3 type incompatibility |
-| 1060 | closed | Add support for Sentinel-1 L2 products with IPF v4.0 in October 2025 |
-| 1059 | closed | Sentinel-1 L1 mappings are missing "units" attribute for M8[ns] variables |
-| 1058 | closed | Verify products compatibility with xarray |
-| 1035 | closed | Issue with S02 RAW mappings |
-| 1032 | closed | Missing key errors in some s1 l0 conversions |
-| 980 | closed | L0 very long conversion time |
-| 924 | closed | Converting product with eopf convert outputs invalid NRT FRP products |
-| 881 | closed | Update pydantic validation code to fit the need of #880 |
-| 880 | closed | Check and correct the products using the Pydantic models |
-| 823 | closed | Huge amount of warnings in tests |
-| 550 | closed | Status of backward conversion for all product types |
 | 1152 | closed | Product model is missing the model_version at creation |
 | 1151 | closed | EOProduct empty group validation is wrong |
 | 1131 | closed | Incorrect validation range for `relative_orbit` in `COMMON_inspections.json` |
@@ -41,10 +171,21 @@ All notable changes to the EOPF-CPM are documented in this file.
 | 1113 | closed | Improve license declaration in pyproject.toml |
 | 1105 | closed | Conversion of input from S3 bucket |
 | 1101 | closed | CRISTAL: error in number of characters by orbit number (naming) |
+| 1071 | closed | Investigate zarr v3 type incompatibility |
+| 1060 | closed | Add support for Sentinel-1 L2 products with IPF v4.0 in October 2025 |
+| 1059 | closed | Sentinel-1 L1 mappings are missing "units" attribute for M8[ns] variables |
+| 1058 | closed | Verify products compatibility with xarray |
+| 1035 | closed | Issue with S02 RAW mappings |
+| 1032 | closed | Missing key errors in some s1 l0 conversions |
 | 1011 | closed | Function `check_for_subtring` fails when dealing with remote files |
+| 980 | closed | L0 very long conversion time |
+| 924 | closed | Converting product with eopf convert outputs invalid NRT FRP products |
+| 881 | closed | Update pydantic validation code to fit the need of #880 |
+| 880 | closed | Check and correct the products using the Pydantic models |
+| 823 | closed | Huge amount of warnings in tests |
+| 550 | closed | Status of backward conversion for all product types |
 
 
-# Past releases
 
 ## Release 3.0.0rc4 - Release date: 17/06/2026
 
@@ -84,15 +225,15 @@ All notable changes to the EOPF-CPM are documented in this file.
 
 ### Description
 
-
+Last release of EOPF-CPM version 2.X.Y
 
 ### Issues
 
 
 | id | state | title |
 |-----|-----|-----|
-| 1091 | closed | mapping for SR_1_CAL and MW_1_CAL products |
 | 1088 | closed | OLCI L1 EO and L2 mappings: inconsistencies and issues |
+| 1091 | closed | mapping for SR_1_CAL and MW_1_CAL products |
 | 1072 | closed | Update STAC extensions |
 | 1066 | closed | Help for S1 & S3-Alt Task-tables |
 | 1050 | closed | Improve product search in integration tests |
@@ -108,7 +249,7 @@ All notable changes to the EOPF-CPM are documented in this file.
 
 
 
-# CPM V3 rc3 – Changelog
+# CPM V3 rc3 Changelog
 
 ## Features
 
@@ -166,7 +307,6 @@ All notable changes to the EOPF-CPM are documented in this file.
 
 | id | state | title |
 |-----|-----|-----|
-| 828 | opened | Test obstore instead of s3fs |
 | 1081 | closed | CPM V3: output writer engine is ignored |
 | 1077 | closed | Consider replacing lxml-stubs by types-lxml |
 | 1063 | closed | Make the Product Interface interchangeable |
@@ -186,6 +326,7 @@ All notable changes to the EOPF-CPM are documented in this file.
 | 966 | closed | Numpy 2.4.0 breaks the HDF kerchunk compatibilty |
 | 962 | closed | NetCDF 1.7.3 and beyond compatiblity issue |
 | 867 | closed | Refactor click command |
+| 828 | closed | Test obstore instead of s3fs |
 | 471 | closed | NETCDF EOProduct format definition |
 | 252 | closed | Refactor netcdfaccessor |
 

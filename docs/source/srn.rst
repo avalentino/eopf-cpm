@@ -20,13 +20,13 @@ Introduction
 ------------
 
 This section constitutes the Software release note (SRN) for the eopf-cpm, release
-`3.0.0 <https://gitlab.eopf.copernicus.eu/cpm/eopf-cpm/-/tags/3.0.0>`_,
+`3.1.0rc1 <https://gitlab.eopf.copernicus.eu/cpm/eopf-cpm/-/tags/3.0.0>`_,
 
 
 Software release overview
 -------------------------
 
-EOPF-CPM latest release: `3.0.0 <https://gitlab.eopf.copernicus.eu/cpm/eopf-cpm/-/tags/3.0.0>`_,
+EOPF-CPM latest release: `3.0.0rc1 <https://gitlab.eopf.copernicus.eu/cpm/eopf-cpm/-/tags/3.1.0rc1>`_,
 
 If you want to access information on previous releases, please visit the
 `release page <https://gitlab.eopf.copernicus.eu/cpm/eopf-cpm/-/releases>`_
@@ -35,9 +35,9 @@ If you want to access information on previous releases, please visit the
 Status of the software
 ----------------------
 
-This version is the starting point of a new CPM architecture oriented around Xarray functionalities and Zarr 3 specs.
-The jump to  version 3.0.0 for users already using versions 3.0.0rcX should be smooth, no major changes, mainly corrections.
-Nevertheless, for first time users or users of version 2.X.Y a (re)-visiting the documentation is necessary.
+This version focuses on fixing issues reported on version 3.0.0. The jump to  version 3.0.0 for users already using
+versions 3.0.0rcX or 3.0.0 should be smooth, no major changes, mainly corrections.
+Nevertheless, for first time users or users of version 3.X.Y a (re)-visiting the documentation is necessary.
 
 Some issues still exists, and will be addressed in the future releases:
 - Sentinel-1 and Sentinel-2 L0 can be converted, nevertheless some corrections and updates are expected.
@@ -49,25 +49,25 @@ Evolution since previous version
 
 **Content of the release:**
 
-Evolutions of 3.0.0:
+Evolutions of 3.0.0rc1:
 
-- Fast Zarr Store serializes nested group attributes as JSON strings instead of structured objects: see MR `1250 <https://gitlab.eopf.copernicus.eu/cpm/eopf-cpm/-/merge_requests/1250>`_
-- fixed conversion of input from S3 bucket : see issue `1105 <https://gitlab.eopf.copernicus.eu/cpm/eopf-cpm/-/issues/1105>`_
-- treated warnings, mainly appearing during conversion: see issue `823 <https://gitlab.eopf.copernicus.eu/cpm/eopf-cpm/-/issues/823>`_
+- Payload validator tool introduced: see issue `1202 <https://gitlab.eopf.copernicus.eu/cpm/eopf-cpm/-/issues/1202>`_
+- Enhance working with GIT: see issues `1176 <https://gitlab.eopf.copernicus.eu/cpm/eopf-cpm/-/issues/1176>`_ and `1175 <https://gitlab.eopf.copernicus.eu/cpm/eopf-cpm/-/issues/1175>`_
+- Added  models for S01*NRB products: see `1039 <https://gitlab.eopf.copernicus.eu/cpm/eopf-cpm/-/issues/1039>`_
 
+Corrections:
+- Time related: see issues `1199 <https://gitlab.eopf.copernicus.eu/cpm/eopf-cpm/-/issues/1199>`_ and `1192 <https://gitlab.eopf.copernicus.eu/cpm/eopf-cpm/-/issues/1192>`_
+- Model related: see issues `1211 <https://gitlab.eopf.copernicus.eu/cpm/eopf-cpm/-/issues/1211>`_ , `1183 <https://gitlab.eopf.copernicus.eu/cpm/eopf-cpm/-/issues/1183>`_ and `1211 <https://gitlab.eopf.copernicus.eu/cpm/eopf-cpm/-/issues/1211>`_
+- Dependency related: see issues `1171 <https://gitlab.eopf.copernicus.eu/cpm/eopf-cpm/-/issues/1171>`_ and `1177 <https://gitlab.eopf.copernicus.eu/cpm/eopf-cpm/-/issues/1177>`_
+- Documentation related: see issues `1157 <https://gitlab.eopf.copernicus.eu/cpm/eopf-cpm/-/issues/1157>`_ , `1163 <https://gitlab.eopf.copernicus.eu/cpm/eopf-cpm/-/issues/1163>`_ and `1173 <https://gitlab.eopf.copernicus.eu/cpm/eopf-cpm/-/issues/1173>`_
+- Product related:
 
-Product related:
+    - Mapping SR_1_LAN_RD doesn't work in case acquisition.nc missing: see issue `1149 <https://gitlab.eopf.copernicus.eu/cpm/eopf-cpm/-/issues/1179>`_
+    - Chunking related: see issues `1146 <https://gitlab.eopf.copernicus.eu/cpm/eopf-cpm/-/issues/1146>`_ and `1195 <https://gitlab.eopf.copernicus.eu/cpm/eopf-cpm/-/issues/1195>`_
+    - Can not read Sentinel-1 WV SAFE products: see issue `1110 <https://gitlab.eopf.copernicus.eu/cpm/eopf-cpm/-/issues/1110>`_
+    - Removed/reduced warning when reading products: see issues `1073 <https://gitlab.eopf.copernicus.eu/cpm/eopf-cpm/-/issues/1073>`_ and `1095 <https://gitlab.eopf.copernicus.eu/cpm/eopf-cpm/-/issues/1095>`_
+- Dask related: see issue `1135 <https://gitlab.eopf.copernicus.eu/cpm/eopf-cpm/-/issues/1135>`_
 
-- add support for Sentinel-1 and Sentinel-2 L0 products, previously only support on version 2.X.Y of EOPF-CPM.
-- Sentinel-1 L1 mappings were missing "units" attribute for M8[ns] variables: : see MR `1241 <https://gitlab.eopf.copernicus.eu/cpm/eopf-cpm/-/merge_requests/1241>`_
-- add support for Sentinel-1 L2 products IPF4.0: see MR `1241 <https://gitlab.eopf.copernicus.eu/cpm/eopf-cpm/-/merge_requests/1241>`_
-- fixed invalid conversion of some NRT FRP products: see issue `924 <https://gitlab.eopf.copernicus.eu/cpm/eopf-cpm/-/issues/924>`_
-- fixed conversion issues for some S03 altimetry products: see issue `1129 <https://gitlab.eopf.copernicus.eu/cpm/eopf-cpm/-/issues/1129>`_
-- pydantic product models were updated and validated.
-
-Dask related:
-
-- in previous Dask versions (used in EOPF versions before 3.0.0), task names followed a permissive naming contract: identical names could be assigned to different tasks, and name tokenisation was handled internally. With the new Dask version, this behaviour is no longer supported, which led to incorrect results when ambiguous task names were generated.
 
 Please find the technical changes since the previous version in the :ref:`changelog` file.
 
@@ -97,4 +97,4 @@ For more details see: `supported formats <./quickstart/installation.rst>`_.
 On-going changes
 ----------------
 
-- Updates on the triggering functionality (modification in progress on the triggering file structure)
+- STAC validation for all products

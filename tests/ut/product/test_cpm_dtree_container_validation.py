@@ -31,7 +31,7 @@ from eopf.product.datatree_container_model import (
 from eopf.product.datatree_container_validation import (
     validate_container_against_model,
 )
-from eopf.product.datatree_product_model import EOProductModel, EOVariableModel
+from eopf.product.datatree_product_model import EOProductModel, EOVariableModel, model_to_product
 from eopf.product.datatree_validation import AttributeModel, ValidationMode
 from eopf.product.product_stac_convention import StacProductConvention
 from eopf.product.structure_convention_protocol import StacProductStructureConventionMixin
@@ -319,3 +319,20 @@ def test_json_to_model(container, EMBEDED_TEST_DATA_FOLDER_UNIT):
 def test_model_to_container(container_model):
     container = model_to_container(container_model)
     assert container is not None
+
+@pytest.mark.unit
+@pytest.mark.dask_only
+def test_model_to_product():
+
+    model_dict = {
+        "product_type": "FOO",
+        "processing_version": "1.0.0",
+        "model_version": "1.0.0",
+        "variables": {
+            "/measurements/foo": {"dtype": "float64", "dims": ["polarization", "azimuth_time", "ground_range"]},
+            "/measurements/bar": {"dtype": "float64", "dims": ["polarization", "azimuth_time", "ground_range"]},
+        },
+    }
+    model = EOProductModel(**model_dict)
+    assert "/measurements/foo" in model.variables
+    assert "/measurements/bar" in model.variables

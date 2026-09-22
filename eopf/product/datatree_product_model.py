@@ -20,7 +20,7 @@ from typing import Any
 import numpy as np
 import xarray
 from pydantic import BaseModel, field_validator
-from xarray import DataTree
+from xarray import DataArray, DataTree
 
 from eopf.common.functions_utils import get_all_paths_in_dict, nested_dict_from_paths, validate_semver
 from eopf.common.type_utils import dask_array_module
@@ -266,14 +266,14 @@ def _post_process_attrs_from_model(attrs: dict[str, Any]) -> dict[str, Any]:
     return hook(attrs)
 
 
-def _ensure_node(root: DataTree, path: str) -> DataTree:
+def _ensure_node(root: DataTree, path: str) -> DataTree | DataArray:
     """
     Ensure that a DataTree node exists at the given path.
     """
     if path in ("", "/"):
         return root
 
-    node = root
+    node: DataTree | DataArray = root
     parts = [p for p in path.strip("/").split("/") if p]
     for part in parts:
         if part in node.children:
@@ -281,7 +281,7 @@ def _ensure_node(root: DataTree, path: str) -> DataTree:
         else:
             child = DataTree(name=part)
             node[part] = child
-            node = child
+            node = node[part]
     return node
 
 

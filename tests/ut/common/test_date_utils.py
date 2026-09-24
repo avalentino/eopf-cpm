@@ -21,6 +21,7 @@ import pytz
 from eopf.common import date_utils
 from eopf.common.date_utils import convert_to_unix_time
 
+DIFFERENT_TIMEZONE = datetime.timezone(datetime.timedelta(hours=2))
 
 @pytest.mark.unit
 @pytest.mark.parametrize(
@@ -120,6 +121,10 @@ def test_get_datetime_from_yyyymmdd(datestr: str, result: datetime.datetime):
         (
             datetime.datetime(year=2021, month=10, day=1, hour=1, minute=1, second=1),
             "2021-10-01T01:01:01Z",
+        ),
+        (
+                datetime.datetime(year=2021, month=10, day=1, hour=3, minute=1, second=1, tzinfo=DIFFERENT_TIMEZONE),
+                "2021-10-01T01:01:01Z",
         ),
     ],
 )

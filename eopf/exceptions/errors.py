@@ -185,7 +185,7 @@ class ProductRetrievalError(ExceptionWithExitCode):
 ########################
 
 
-class EOProductError(Exception):
+class EOProductError(ExceptionWithExitCode):
     """Parent class of product Exception"""
 
 

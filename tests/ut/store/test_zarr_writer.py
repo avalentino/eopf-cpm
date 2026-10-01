@@ -139,25 +139,15 @@ def test_zarr_write_s3(OUTPUT_DIR, fake_quality_datatree, s3_output_test_data, s
 
 @pytest.mark.unit
 @pytest.mark.real_s3
+@pytest.mark.parametrize("use_obstore", [True, False], ids=["obstore", "fsspec"])
 def test_zarr_write_s3_obstore(
-    OUTPUT_DIR, fake_quality_datatree, s3_output_test_data, obstore_s3_output_config_real,
+    fake_quality_datatree,
+    s3_output_test_data,
+    obstore_s3_output_config_real,
     s3_output_config_real,
+    use_obstore,
 ):
-    """
-    Should fail on OVH
 
-    Parameters
-    ----------
-    OUTPUT_DIR
-    fake_quality_datatree
-    s3_output_test_data
-    obstore_s3_output_config_real
-    s3_output_config_real
-
-    Returns
-    -------
-
-    """
     from obstore.store import S3Store
     from zarr.storage import ObjectStore
 
@@ -172,11 +162,12 @@ def test_zarr_write_s3_obstore(
             filename_or_obj=ObjectStore(store),
             mode="w",
             consolidated = False,
+            use_obstore=use_obstore,
         )
-    except Exception as e:
-        pytest.xfail(f"Conditional PUT not supported by backend: {e}")
     finally:
-        AnyPath(output_file, **s3_output_config_real).rm(recursive=True)
+        path = AnyPath(output_file, **s3_output_config_real)
+        if path.exists():
+            path.rm(recursive=True)
 
 
 @pytest.mark.unit
@@ -188,11 +179,7 @@ async def test_obstore_conditional_put_support(
         obstore_s3_output_config_real,
 ):
     """
-    Validate whether the backend supports conditional PUT (mode="create").
-
-    Expected:
-    - plain PUT works
-    - conditional PUT may fail with 501 on some S3-compatible backends (e.g. OVH)
+    Validate that the backend supports plain and conditional PUT (mode="create").
     """
 
     import obstore as obs
@@ -213,15 +200,8 @@ async def test_obstore_conditional_put_support(
     )
 
     try:
-        # --- Plain PUT (should always work) ---
         await obs.put_async(store, "plain.txt", b"ok")
-
-        # --- Conditional PUT ---
-        try:
-            await obs.put_async(store, "create.txt", b"ok", mode="create")
-        except Exception as e:
-            pytest.xfail(f"Conditional PUT not supported by backend: {e}")
-
+        await obs.put_async(store, "create.txt", b"ok", mode="create")
     finally:
         # --- Cleanup (best effort) ---
         # Remove created objects to avoid polluting bucket

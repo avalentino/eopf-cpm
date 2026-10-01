@@ -345,9 +345,6 @@ def test_fast_zarr_write_real_s3_with_storage_options(
 
 @pytest.mark.unit
 @pytest.mark.real_s3
-@pytest.mark.xfail(
-    reason="Some S3-compatible providers do not support obstore PUT semantics and return 501 Not Implemented",
-)
 def test_fast_zarr_write_real_s3_obstore(
     s3_output_test_data,
     s3_output_config_real,

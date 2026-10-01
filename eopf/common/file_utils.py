@@ -47,6 +47,9 @@ from fsspec.implementations.local import make_path_posix
 from fsspec.implementations.reference import ReferenceFileSystem
 from fsspec.utils import get_protocol
 
+from eopf import EOConfiguration
+from eopf.common.type_utils import installed_zarr_format
+from eopf.common.types import ZarrFormat, ensure_zarr_format
 from eopf.exceptions import JSONParsingError
 
 if TYPE_CHECKING:
@@ -1566,3 +1569,52 @@ def storage_options_to_obstore_config(
         config["skip_signature"] = True
 
     return config
+
+
+def s3_zarr_to_obstore(
+    filename_or_obj: str | Path | Any,
+    *,
+    storage_options: dict[str, Any] | None = None,
+    read_only: bool = True,
+    use_obstore: bool = True,
+) -> str | Path | Any:
+    """Convert an S3 Zarr v3 path to an Obstore-backed Zarr store."""
+    if not use_obstore:
+        return filename_or_obj
+
+    if not isinstance(filename_or_obj, (str, Path)):
+        return filename_or_obj
+
+    path_str = str(filename_or_obj)
+    parsed = urlparse(path_str)
+
+    if parsed.scheme != "s3" or not path_str.endswith(".zarr"):
+        return filename_or_obj
+
+    # Local import avoids import cycles with type_utils.
+    from eopf.common.type_utils import zarr_v3
+
+    if not zarr_v3():
+        return filename_or_obj
+
+    from obstore.store import S3Store
+    from zarr.storage import ObjectStore
+
+    obstore_config = storage_options_to_obstore_config(storage_options) if storage_options is not None else None
+
+    store = S3Store.from_url(path_str, config=obstore_config)
+    return ObjectStore(store, read_only=read_only)
+
+
+def resolve_zarr_format(zarr_format: ZarrFormat | None) -> ZarrFormat:
+    """Return the configured Zarr format."""
+    if zarr_format is not None:
+        return zarr_format
+    if EOConfiguration().has_value("zarr__format"):
+        return ensure_zarr_format(int(EOConfiguration().zarr__format))
+    return ensure_zarr_format(installed_zarr_format())
+
+
+def s3_staging_enable() -> bool:
+    """Return true if s3 staging writing mode is enable"""
+    return bool(EOConfiguration().get("triggering__stage_s3_outputs", False))

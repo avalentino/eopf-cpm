@@ -54,7 +54,7 @@ def test_zarr_reader_does_not_log_storage_secrets(monkeypatch, caplog):
     with caplog.at_level("INFO", logger="eopf.store.zarr_reader"):
         EODataTreeZarrReader().open_datatree(
             filename_or_obj="product.zarr",
-            use_obstore=False,
+            use_obstore=True,
             storage_options={
                 "key": "clear-key",
                 "secret": "clear-secret",
@@ -247,8 +247,9 @@ def zarr_product_written_on_disk(setup_and_cleanup_files, tmp_path: Path):
     return file_name
 
 
-@pytest.fixture
-def zarr_container_written_on_disk(setup_and_cleanup_files, tmp_path: Path):
+@pytest.fixture(params=[True, False], ids=["obstore", "fsspec"])
+def zarr_container_written_on_disk(setup_and_cleanup_files, tmp_path: Path, request):
+    use_obstore = request.param
     container = DataTree(name="test")
     container.cpm.product_kind = EOCONTAINER_CATEGORY
     container.attrs = {"stac_discovery": {"properties": {"product:type": "S02MSIL1C"}}}
@@ -273,7 +274,7 @@ def zarr_container_written_on_disk(setup_and_cleanup_files, tmp_path: Path):
     container["subcont"] = sub_container
     file_name = str(tmp_path / _FILES["zarrcontainer"])
     print(f"writing container {file_name}")
-    EODataTreeZarrWriter().write(container, file_name)
+    EODataTreeZarrWriter().write(container, file_name, use_obstore=use_obstore)
     return f"file://{file_name}"
 
 

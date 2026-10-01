@@ -28,28 +28,18 @@ from typing import Any, cast
 from xarray import DataTree
 from zarr.errors import ContainsGroupError
 
-from eopf.common.file_utils import AnyPath
-from eopf.common.type_utils import installed_zarr_format, module_available
-from eopf.common.types import ZarrFormat, ensure_zarr_format
+from eopf.common.file_utils import AnyPath, resolve_zarr_format, s3_staging_enable, s3_zarr_to_obstore
+from eopf.common.type_utils import module_available
+from eopf.common.types import ZarrFormat
 from eopf.common.xarray_utils import (
     ZARR_XARRAY_ALLOWED_MODES,
     get_xarray_zarr_write_kwargs,
 )
 from eopf.common.yaml_codecs import BloscSpec, replace_blosc_codec
-from eopf.config.config import EOConfiguration
 from eopf.exceptions.errors import EOStoreProductAlreadyExistsError
 from eopf.store.abstract import EOWriter
 from eopf.store.constants import ZARR_EXTENSIONS
 from eopf.store.writer_registry import EOWriterRegistry
-
-
-def _resolve_zarr_format(zarr_format: ZarrFormat | None) -> ZarrFormat:
-    """Return the configured Zarr format."""
-    if zarr_format is not None:
-        return zarr_format
-    if EOConfiguration().has_value("zarr__format"):
-        return ensure_zarr_format(int(EOConfiguration().zarr__format))
-    return ensure_zarr_format(installed_zarr_format())
 
 
 @EOWriterRegistry.register("cpm_zarr")
@@ -71,6 +61,7 @@ class EODataTreeZarrWriter(EOWriter):
         zarr_format: ZarrFormat | None = None,
         encoding: Mapping[Hashable, Any] | None = None,
         default_codec: BloscSpec | Any = None,
+        use_obstore: bool = True,
         **kwargs: Any,
     ) -> Any:
         """
@@ -91,7 +82,7 @@ class EODataTreeZarrWriter(EOWriter):
             writes this is backend-specific. With ``compute=False``, xarray may
             return a Dask delayed write object.
         """
-        zarr_format = _resolve_zarr_format(zarr_format)
+        zarr_format = resolve_zarr_format(zarr_format)
         # Replace any BloscDesc with actual blosc codec
         encoding = replace_blosc_codec(encoding, zarr_format=zarr_format) if encoding is not None else encoding
         default_codec = (
@@ -108,6 +99,18 @@ class EODataTreeZarrWriter(EOWriter):
             default_codec=default_codec,
             **kwargs,
         )
+        if use_obstore and not s3_staging_enable():
+            logger.info(
+                "Obstore is enabled by default. "
+                "If you encounter any issues with this backend, "
+                "you can disable it by setting 'use_obstore=False'.",
+            )
+            filename_or_obj = s3_zarr_to_obstore(
+                filename_or_obj,
+                storage_options=used_write_kwargs.get("storage_options"),
+                read_only=False,
+            )
+            used_write_kwargs.pop("storage_options", None)
         logger.debug(f"Writing {filename_or_obj} with params : {used_write_kwargs}")
 
         try:
@@ -141,11 +144,12 @@ class EODataTreeSubDataTreeZarrWriter(EOWriter):
         *,
         zarr_format: ZarrFormat | None = None,
         encoding: Mapping[Hashable, Any] | None = None,
+        use_obstore: bool = False,
         default_codec: BloscSpec | Any = None,
         **kwargs: Any,
     ) -> Any:
         """Write a DataTree one node at a time to a local filesystem Zarr product."""
-        zarr_format = _resolve_zarr_format(zarr_format)
+        zarr_format = resolve_zarr_format(zarr_format)
         encoding = replace_blosc_codec(encoding, zarr_format=zarr_format) if encoding is not None else encoding
         default_codec = (
             replace_blosc_codec(default_codec, zarr_format=zarr_format) if default_codec is not None else default_codec
@@ -169,9 +173,15 @@ class EODataTreeSubDataTreeZarrWriter(EOWriter):
     def validate_write_options(
         self,
         filename_or_obj: str | Path | Any,
+        use_obstore: bool = False,
         **kwargs: Any,
     ) -> None:
         """Validate sub-DataTree writer options without writing data."""
+        if use_obstore:
+            raise NotImplementedError(
+                "use_obstore=True is not supported by cpm_zarr_subdatatree.",
+            )
+
         super().validate_write_options(filename_or_obj, **kwargs)
         self._reject_s3_target(filename_or_obj)
         if kwargs.get("compute") is False:

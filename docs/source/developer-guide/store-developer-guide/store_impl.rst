@@ -260,7 +260,7 @@ The supported API is intentionally restricted:
   uploading the completed Zarr directory.
 * ``group``, ``consolidated``, ``storage_options``, ``default_codec`` and
   ``zarr_format``: supported.
-* ``use_obstore``: supported for S3-backed Zarr stores.
+* ``use_obstore``: supported for S3-backed Zarr stores. By default, it's True.
 * ``encoding``: only ``chunks``, ``dtype``, ``_FillValue``, ``fill_value``,
   ``compressor`` and ``compressors`` are supported.
 

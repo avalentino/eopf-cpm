@@ -30,16 +30,15 @@ from typing import Any, cast
 import numpy as np
 from xarray import DataTree
 
-from eopf.common.file_utils import AnyPath
+from eopf.common.file_utils import AnyPath, resolve_zarr_format, s3_zarr_to_obstore
 from eopf.common.json_utils import RESTRICTED_ATTRS
-from eopf.common.type_utils import installed_zarr_format, module_available
-from eopf.common.types import ZarrFormat, ensure_zarr_format
+from eopf.common.type_utils import module_available
+from eopf.common.types import ZarrFormat
 from eopf.common.xarray_utils import (
     ZARR_XARRAY_ALLOWED_MODES,
     get_xarray_zarr_write_kwargs,
 )
 from eopf.common.yaml_codecs import BloscSpec, replace_blosc_codec
-from eopf.config.config import EOConfiguration
 from eopf.store.abstract import EOWriter
 from eopf.store.constants import ZARR_EXTENSIONS
 from eopf.store.writer_registry import EOWriterRegistry
@@ -242,7 +241,7 @@ class EODataTreeFastZarrWriter(EOWriter):
         **kwargs: Any,
     ) -> _FastZarrWriteOptions:
         """Resolve and validate direct Zarr write options."""
-        resolved_zarr_format = self._resolve_zarr_format(zarr_format)
+        resolved_zarr_format = resolve_zarr_format(zarr_format)
         resolved_encoding = (
             replace_blosc_codec(encoding, zarr_format=resolved_zarr_format) if encoding is not None else encoding
         )
@@ -318,15 +317,6 @@ class EODataTreeFastZarrWriter(EOWriter):
             else:
                 zarr.consolidate_metadata(store)
         return result
-
-    @staticmethod
-    def _resolve_zarr_format(zarr_format: ZarrFormat | None) -> ZarrFormat:
-        """Return the configured Zarr format."""
-        if zarr_format is not None:
-            return zarr_format
-        if EOConfiguration().has_value("zarr__format"):
-            return ensure_zarr_format(int(EOConfiguration().zarr__format))
-        return ensure_zarr_format(installed_zarr_format())
 
     @staticmethod
     def _direct_zarr_storage_options(storage_options: dict[str, Any]) -> dict[str, Any]:
@@ -416,12 +406,35 @@ class EODataTreeFastSubDataTreeZarrWriter(EODataTreeFastZarrWriter):
         *,
         zarr_format: ZarrFormat | None = None,
         encoding: Mapping[Hashable, Any] | None = None,
+        use_obstore: bool = True,
         default_codec: BloscSpec | Any = None,
         **kwargs: Any,
     ) -> Any:
         """Write a DataTree one node at a time through direct Zarr API calls."""
         self._reject_s3_write_by_subdatatree(filename_or_obj)
         self._warn_experimental_subdatatree()
+        zarr_format = resolve_zarr_format(zarr_format)
+        logger = logging.getLogger("eopf.store.xarray_zarr_writer")
+        if use_obstore:
+            logger.info(
+                "Obstore is enabled by default. "
+                "If you encounter any issues with this backend, "
+                "you can disable it by setting 'use_obstore=False'.",
+            )
+            used_write_kwargs = get_xarray_zarr_write_kwargs(
+                filename_or_obj=filename_or_obj,
+                value=dtree,
+                zarr_format=zarr_format,
+                encoding=encoding,
+                default_codec=default_codec,
+                **kwargs,
+            )
+            filename_or_obj = s3_zarr_to_obstore(
+                filename_or_obj,
+                storage_options=used_write_kwargs.get("storage_options"),
+                read_only=False,
+            )
+            used_write_kwargs.pop("storage_options", None)
         return self._write_direct_zarr(
             dtree=dtree,
             filename_or_obj=filename_or_obj,

@@ -219,6 +219,11 @@ class ProductWriter:
 
         write_started_at = time.perf_counter()
         if self._should_stage_s3_output(path=product_path, eo_data=eo_data):
+            use_obstore = writer_params.get("use_obstore", None)
+            if use_obstore:
+                raise NotImplementedError(
+                    "use_obstore=True is not supported by cpm_zarr_subdatatree. Use cpm_zarr or disable Obstore.",
+                )
             writer_result = self._write_staged_s3_product(
                 eo_data=eo_data,
                 engine=engine,

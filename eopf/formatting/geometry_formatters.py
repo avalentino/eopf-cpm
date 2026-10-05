@@ -61,7 +61,7 @@ class ToBbox(EOAbstractSingleValueFormatter):
             min_lon = min(aux, key=lambda x: x[0])[0]  # Return tuple with smallest value on index 0
             max_lat = max(aux, key=lambda x: x[1])[1]  # Return tuple with biggest value on index 1
             min_lat = min(aux, key=lambda x: x[1])[1]  # Return tuple with smallest value on index 1
-            return [max_lon, min_lat, min_lon, max_lat]  # Order to be reviewed
+            return [min_lon, min_lat, max_lon, max_lat]
         except (ValueError, SyntaxError):
             pass
 
@@ -73,7 +73,7 @@ class ToBbox(EOAbstractSingleValueFormatter):
             min_lon = min(poly_coords, key=lambda x: x[0])[0]  # Return tuple with smallest value on index 0
             max_lat = max(poly_coords, key=lambda x: x[1])[1]  # Return tuple with biggest value on index 1
             min_lat = min(poly_coords, key=lambda x: x[1])[1]  # Return tuple with smallest value on index 1
-            return [max_lon, min_lat, min_lon, max_lat]  # Order to be reviewed
+            return [min_lon, min_lat, max_lon, max_lat]
         except Exception as e:
             raise FormattingError(f"{e}") from e
 

@@ -80,6 +80,17 @@
                 "path_template": "@#copy{'map':'<SELF[manifest_template_path]>'}#@"
             }
         },
+                {
+            "source_path": "annotation/s1*001.xml:generalAnnotation/productInformation/radarFrequency",
+            "target_path": "attrs:/:stac_discovery",
+            "accessor_id": "xmlmetadata",
+            "accessor_config": {
+                "mapping": {
+                    "properties": {"sar:center_frequency" : "to_float(generalAnnotation/productInformation/radarFrequency)"}
+                },
+                "namespaces": "@#copy{'map':'<SELF[namespaces]>'}#@"
+            }
+        },
         {
             "@#find_unroll{'product_url': '<URL>', 'pattern': 'annotation/s1.*\\.xml', 'json_data_in':'<VALUE>'}#@": {
                 "source_path": "{{product_path}}",

@@ -5,6 +5,7 @@ import datetime
 import glob
 import itertools
 import logging
+import re
 import xml.etree.ElementTree as ET
 from typing import Any, Dict, Iterable, List, Optional, TextIO, Tuple
 
@@ -45,6 +46,19 @@ DEPRECATED_ATTRS = [
     "range_sampling_rate",
     "timeliness_category",
 ]
+PRODUCT_POL_INDEX = {
+    "S01SS.SLC": -1,
+    "S01SS.GRD": -1,
+    "S01SS.OCN": -1,
+    "S01SIWSLC": -2,
+    "S01SIWGRD": -1,
+    "S01SIWOCN": -2,
+    "S01SEWSLC": -2,
+    "S01SEWGRD": -1,
+    "S01SEWOCN": -2,
+    "S01SWVSLC": -3,
+    "S01SWVOCN": -1,
+}
 
 
 def to_snake_recursive(
@@ -535,6 +549,15 @@ def refine_attrs(
     other_metadata[name_aggreg] = name_aggreg_attrs
 
 
+def _get_pol_index_in_name(prod_name: str) -> int:
+    for prod, i in PRODUCT_POL_INDEX.items():
+        if re.match(prod, prod_name) is not None:
+            break
+    else:
+        raise ValueError(f"Not recognized product name: {prod_name}")
+    return i
+
+
 def group_products_for_swath(
     cntnrs: List[Tuple[str, Any]],
     pols: List[str],
@@ -549,8 +572,11 @@ def group_products_for_swath(
             "swath_proc_params_list"
         ][0]["swath"],
     ):
-        cntnrs = list(grouped_cntnr)
-        prod_name = cntnrs[0][0]  # name from first container
+        random_cntnrs = list(grouped_cntnr)
+        prod_name = random_cntnrs[0][0]  # name from first container
+        i = _get_pol_index_in_name(prod_name)
+        # order data following pols order
+        cntnrs = sorted(random_cntnrs, key=lambda x: pols.index(x[0].rsplit("_")[i]))
         for pol in pols:
             prod_name = prod_name.replace(f"_{pol}", "")  # remove pol from name
         measurements_prod: Dict[str, Any] = {prod_name: []}
@@ -964,7 +990,9 @@ class S01SXWSLCSafeFinalize(S01SLCSafeFinalize):
 
                 for var_name, var in product.measurements.items():
                     splitted_data_var = var.isel(azimuth_time=slice(start_idx, end_idx))
-                    splitted_data_var_retimed = splitted_data_var.assign_coords({"azimuth_time": azimuth_time_burst})
+                    splitted_data_var_retimed = splitted_data_var.assign_coords(
+                        {"azimuth_time": azimuth_time_burst[: splitted_data_var.azimuth_time.size]}
+                    )
                     container_data[product_burst_name]["measurements"][var_name] = splitted_data_var_retimed
 
                 for group_name, group in product.conditions.items():

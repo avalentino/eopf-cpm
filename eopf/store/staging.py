@@ -21,7 +21,9 @@ from pathlib import Path
 from typing import Any
 
 import psutil
+from distributed import Client
 
+from eopf.common.type_utils import module_available
 from eopf.config import EOConfiguration
 from eopf.exceptions.errors import EONoRegisteredWriterError
 from eopf.store.constants import ZARR_EXTENSIONS
@@ -160,6 +162,7 @@ def _prepare_remote_staged_local_write(
         estimated_nbytes=estimated_nbytes,
         memory_fit_safety_ratio_config=memory_fit_safety_ratio_config,
         default_memory_fit_safety_ratio=default_memory_fit_safety_ratio,
+        logger=logger,
     )
     subdatatree_engine = _subdatatree_engine_for_large_zarr_output(
         engine=engine,
@@ -202,13 +205,88 @@ def _fits_available_memory(
     estimated_nbytes: int,
     memory_fit_safety_ratio_config: str,
     default_memory_fit_safety_ratio: float,
+    logger: Logger,
 ) -> bool:
     """Check the staged product size against the configured driver-memory safety margin."""
     ratio = _memory_fit_safety_ratio(
         memory_fit_safety_ratio_config=memory_fit_safety_ratio_config,
         default_memory_fit_safety_ratio=default_memory_fit_safety_ratio,
     )
-    return estimated_nbytes <= psutil.virtual_memory().available * ratio
+    free_ram_scheduler = free_ram_distributed_client(logger)
+    client_memory = psutil.virtual_memory()
+    if free_ram_scheduler is None:
+        free_ram_client = client_memory.available
+        logger.info("Scheduler available memory is unavailable; estimating from client memory only")
+        threshold = free_ram_client * ratio
+    else:
+        free_ram_client = client_memory.free
+        threshold = min(free_ram_scheduler, free_ram_client) * ratio
+
+    logger.info(f"Available ram scheduler: {free_ram_scheduler}")
+    logger.info(f"Available ram client: {free_ram_client}")
+    logger.info(f"dataset size Gb: {estimated_nbytes}")
+    logger.info(f"Threshold Gb: {threshold}")
+
+    return estimated_nbytes <= threshold
+
+
+def free_ram_distributed_client(logger: Logger) -> int | None:
+    """Return available scheduler memory in bytes, or None if it cannot be determined."""
+    client = get_distributed_client()
+    if client is None:
+        return None
+
+    def read_available_memory(*args: Any) -> int:
+        _scheduler = args[0] if args else None
+
+        with open("/proc/meminfo", encoding="ascii") as meminfo:
+            available_line = next(line for line in meminfo if line.startswith("MemAvailable:"))
+        host_available = int(available_line.split()[1]) * 1024
+
+        try:
+            with open("/sys/fs/cgroup/memory.max", encoding="ascii") as memory_max:
+                limit = int(memory_max.read().strip())
+            with open("/sys/fs/cgroup/memory.current", encoding="ascii") as memory_current:
+                current = int(memory_current.read().strip())
+            if limit != "max":
+                return min(host_available, max(0, int(limit) - current))
+        except (OSError, ValueError):
+            pass
+
+        return host_available
+
+    try:
+        return client.run_on_scheduler(read_available_memory)
+    except Exception:
+        logger.warning("Unable to read available memory on the Dask scheduler", exc_info=True)
+        return None
+
+
+def max_ram_distributed_client() -> int:
+    """Return whether the active Dask client is attached to a non-local scheduler."""
+    client = get_distributed_client()
+    if client is None:
+        return False
+    stats = client.run_on_scheduler(lambda dask_scheduler: open("/sys/fs/cgroup/memory.max").read())
+    return int(int(stats) / 1024**3)
+
+
+def get_distributed_client() -> Client | None:
+    """
+    Get the client, None if not available or no longer connected.
+    """
+    if not module_available("distributed"):
+        return None
+
+    from distributed import get_client
+
+    try:
+        client = get_client()
+    except ValueError:
+        client = None
+    if client is not None and (client.status != "running" or client.scheduler is None):
+        return None
+    return client
 
 
 def _memory_fit_safety_ratio(

@@ -17,7 +17,7 @@ import logging
 
 import pytest
 
-from eopf.store.staging import prepare_staged_local_write
+from eopf.store.staging import _fits_available_memory, prepare_staged_local_write
 
 
 class _FakeProduct:
@@ -36,6 +36,40 @@ class _FakeProduct:
 
 class _CustomWriter:
     SUPPORTS_ASYNC_WRITE = False
+
+
+@pytest.mark.unit
+def test_fits_available_memory_uses_client_available_memory_when_scheduler_is_unavailable(monkeypatch):
+    monkeypatch.setattr("eopf.store.staging._memory_fit_safety_ratio", lambda **_: 0.25)
+    monkeypatch.setattr("eopf.store.staging.free_ram_distributed_client", lambda _: None)
+    monkeypatch.setattr(
+        "eopf.store.staging.psutil.virtual_memory",
+        lambda: type("Memory", (), {"available": 100})(),
+    )
+
+    assert _fits_available_memory(
+        estimated_nbytes=25,
+        memory_fit_safety_ratio_config="memory_fit_ratio",
+        default_memory_fit_safety_ratio=0.25,
+        logger=logging.getLogger("test"),
+    ) is True
+
+
+@pytest.mark.unit
+def test_fits_available_memory_limits_client_available_memory_by_scheduler(monkeypatch):
+    monkeypatch.setattr("eopf.store.staging._memory_fit_safety_ratio", lambda **_: 0.25)
+    monkeypatch.setattr("eopf.store.staging.free_ram_distributed_client", lambda _: 40)
+    monkeypatch.setattr(
+        "eopf.store.staging.psutil.virtual_memory",
+        lambda: type("Memory", (), {"available": 1_000, "free": 40})(),
+    )
+
+    assert _fits_available_memory(
+        estimated_nbytes=11,
+        memory_fit_safety_ratio_config="memory_fit_ratio",
+        default_memory_fit_safety_ratio=0.25,
+        logger=logging.getLogger("test"),
+    ) is False
 
 
 @pytest.mark.unit

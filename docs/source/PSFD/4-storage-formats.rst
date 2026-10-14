@@ -7,9 +7,9 @@
 
 This section describes the “physical” storage representation of the EOPF
 data products. An EOPF product can be stored in files of different
-alternative formats, in particular zarr, NetCDF4/HDF5, COG, and in SAFE
+alternative formats, in particular zarr and in SAFE
 format. The data to be stored and the particular structures of the
-different product types are defined in later sections 5, 6, and 7 on
+different product types are defined in later sections on
 “logical” structures of EOPF data products. This section introduces
 generic rules how groups, variables, and metadata of EOPF data products
 are represented in the different formats.
@@ -49,7 +49,7 @@ than the other chunks. Arrays and their chunks can have any number of
 dimensions. The respective keys of the chunks have as many numbers
 as there are dimensions, e.g. “1.0.3” for a chunk of a 3D array.
 Different arrays are stored in different directories. A simple JSON file
-named .zarray (key measurements/b12/.zarray) contains type and dimension
+named zarr.json (key measurements/b12/zarr.json) contains type and dimension
 information for the array stored in a directory.
 
 ·       A hierarchy of directories with arrays in (leaf) directories
@@ -57,10 +57,9 @@ builds a zarr structure. The directory hierarchy, if more than a second
 level, represents a group structure.
 
 ·       Attributes can be added to any level of the directories down to
-the array directories. Attributes are represented as files named
-.zattrs. Their content is a JSON structure with attribute names and
-values. All attributes and array properties can be consolidated into a
-.zmetadata JSON file available on the top level zarr directory. Only
+the array directories. Attributes are also represented in zarr.json with  names and
+values. All attributes and array properties can be consolidated into
+the zarr.json file available on the top level zarr directory. Only
 this single file needs to be read to access information on all variables
 and attributes of the zarr data item.
 
@@ -70,70 +69,8 @@ reading and writing in any sequence and concurrently.
 
 Section 4.4 explains how EOPF data products are represented in zarr.
 
-4.1.2     NetCDF4/HDF5 (NCDF)
-*****************************
 
-The Hierarchical Data Format HDF5 is a storage format for typed
-n-dimensional data arrays (variables) in a single file. Variables are
-internally compressed in chunks. NetCDF4 is a format based on HDF5 with
-a few restrictions regarding data types supported.
-
-·       NCDF has dimensions, groups, variables, and attributes.
-Dimensions have unique name and a size. Variables have name, type, a
-sequence of dimensions according to their array shape, and attributes.
-
-·       Variables can be sorted into a hierarchy of groups. Variable
-names are unique within their group.
-
-·       NCDF supports attributes of variables and “global” attributes
-of the complete data set. Attributes in NetCDF4 are flat key-value
-pairs. Keys are strings. Values can be integer or floating point numbers
-or strings.
-
-Access to NCDF files is provided by a library with adapters for
-different programming languages. The library requires random access to
-files during reading and writing. Reading from and writing to streams is
-not supported. If stored in cloud storage (S3, Swift), the data file
-must first be staged to a local POSIX file system for reading or writing access.
-
-Section 4.5 explains how EOPF data products are represented in NetCDF4.
-
-4.1.3     Cloud-Optimised GeoTIFF (COG)
-***************************************
-
-A Cloud Optimised GeoTIFF (COG) is a GeoTIFF file with an internal
-organization that enables clients issuing ​\ `HTTP GET range
-requests <https://tools.ietf.org/html/rfc7233>`__\  to ask for
-parts of a file [COG][COG-OGC].
-(Partial file access via HTTP GET range requests (1997) has been virtually possible with GeoTIFF since its release in 1995 (Specification 1.0). COG is just a GeoTIFF layout that places all metadata at the beginning, allowing software to fetch metadata in a single range request. It also defines required creation options (https://gdal.org/en/stable/drivers/raster/cog.html#creation-options) and guidelines for generating overviews. However, HTTP GET range requests can work just as well on a standard GeoTIFF.)
-
-COG files are tiled, which is the same as chunked, and they can contain overviews,
-i.e. downsampled images in addition to the original resolution.
-(The COG specification uses the term “shall” rather than “must”, meaning that including overview is not an absolute requirement. In practice, some implementations allow users to specify “no overview”. This is the case in EOPF-CPM: https://gitlab.eopf.copernicus.eu/cpm/eopf-cpm/-/blame/main/eopf/store/cog.py)
-
-Due to the pyramidal overviews, the size of the representation in COG is in principle
-twice the size of the same data in other compressed formats. However, it is entirely possible to create a COG without including overviews, and this is the choice made in EOPF-CPM.
-(Although adding overviews does increase file size, the magnitude of this increase depends on factors such as the spatial autocorrelation, the number of overview levels, the efficiency of the compression algorithm, etc.)
-
-GeoTIFF files are geo-referenced for spatial reference of the data,
-with inherent capability of the format to support spatial references.
-
-·       GeoTIFF images are generally restricted to 2-dimensional arrays. Although a single GeoTIFF image is typically conceptualized as a 2D array, the GeoTIFF format itself is not strictly limited to two dimensions. Modern implementations, such as GDALGeoTIFF, can represent 1D, 2D, and 3D arrays without breaking compatibility with GIS software. See https://github.com/csaybar/ESA-zar-zip-decision/issues/4
-
-·       GeoTIFF files can have more than a single image. But all images
-are required to share a common data type. The GeoTIFF standard does allow for the inclusion of images (or pages) with different data types. However, in many software implementations, including GDAL, consistency in data types is often enforced to simplify data processing. This constraint is thus a practical consideration rather than an inherent limitation of the format.
-
-·       GeoTIFF images in a GeoTIFF file do not have a name. TIFF standard includes tags like ImageDescription (tag 270) for storing human-readable information about the image. However, this tag is not commonly used in the Earth Observation (EO) community. Instead, the GDAL_METADATA tag (42112) is used, which allows storing descriptions, including names, at both the band and image levels. This approach is adopted by software like QGIS and ArcGIS.
-
-·       There are very specific TIFF tags for attributes. There is no
-generic way to store arbitrary attributes in a TIFF file. However, for GDALGeoTIFF, it is indeed possible to store arbitrary attributes at both the band and image levels using the GDAL_METADATA tag (42112), which essentially saves metadata using an XML-formatted container. This provides a flexible way to include a wide range of attribute information. However, the current trend in the EO community is using STAC for this purpose.
-
-There are software packages for various programming languages to read
-and write COG files. GDAL is one of the libraries capable of handling COG.
-
-Section 4.6 explains how EOPF data products are represented with COG files.
-
-4.1.4     SAFE
+4.1.2     SAFE
 **************
 
 The Standard Archive Format for Europe SAFE [SAFE] is a container format
@@ -188,14 +125,6 @@ Table 4‑2: Features of EOPF Storage Formats
      - reading
      - 1
      - download, zarr, eopf
-   * - NetCDF4/HDF5
-     - no
-     - 1
-     - NCDF tools
-   * - COG
-     - reading
-     - #vars
-     - GIS
    * - SAFE
      - no
      - #vars / #vars_per_file
@@ -218,19 +147,6 @@ preferred transfer format. The command to be used is :  
 
    zip -0 -R product.zarr.zip product.zarr
 
-·       An EOPF product item can be stored with all variables and the
-group hierarchy in a HDF5 file using the NetCDF4 convention. It is
-readable with both NetCDF4 and HDF5 libraries. It is a single file
-which simplifies transfer in some cases, e.g. for download.
-
-·       The COG format for EOPF product stores all suitable variables
-into individual COG files in a directory hierarchy of the group
-structure (the same as for zarr). An additional json file provides the
-structure information and the attributes in a single file per product
-item (like .zmetadata in zarr) on top level. Variables that are 3D
-are stored in several COG files. The COG format serves the GeoTIFF
-user community.
-
 ·       The SAFE format is the legacy format that is supported for
 reading legacy inputs and also for writing to serve as inputs
 for tools that expect SAFE inputs. There are some restrictions
@@ -240,68 +156,17 @@ preserved.
 
 The supported conversions by the eopf-cpm are:
  - EOProduct to ZARR
- - EOProduct to SAFE
- - EOProduct to NCDF (to be implemented)
- - EOProduct to COG (to be implemented)
  - ZARR to EOProduct
  - SAFE to EOProduct
- - SAFE to ZARR, (NCDF, COG) (to be implemented)
- - ZARR to SAFE, (NCDF, COG) (to be implemented)
+- EOProduct to SAFE (only available for select Sentinel-3 L0 products)
 
- 
-
-**Level 0**
-
-Level-0 products in SAFE format are convertible to ZARR format only.
-
-Their conversion to any other format is not supported by the eopf-cpm.
-
- 
-
-**Conversion to COG**
-
-Variables with more than one-dimension array are converted to TIFF.
-
-The COG conversion applies the following rule:
-
-Rule = IF variable type is not string nor time type AND variable is 2D (or more) AND x,y dimensions > 8,
-THEN convert to TIFF images.
-
-Each TIFF image has the two last dimensions of the variable (i.e. y,x dimensions).
-
-All variables in 1D or non tiff-able are discarded from the resulting COG product.
-
-There is no COG formatting possibility for SRAL products.
-
-So the conversion to COG is not applicable to SRAL products.
-
- 
-
-**Conversion back to SAFE**
-
-The conversion back to SAFE is never complete, some elements are missing.
-
-The missing elements are detailed in further section.
-
-
-
-4.3     COG and ZARR Comparison
-###############################
-
-.. image:: ../_static/TableFormatJustification.png
-   :width: 700
-   :alt: ZARR and COG justifications 
-
-
-\
-
-4.4     Zarr representation of EOPF data products
+4.3     Zarr representation of EOPF data products
 #################################################
 
 Zarr is the default format for EOPF product items. It supports
 concurrent reading, processing and writing.
 
-Zarr storage specification 2 [Zarr v2] defines how a zarr storage is
+Zarr storage specification 2 [Zarr v3] defines how a zarr storage is
 mapped to file systems or other key-value stores.
 
 ·       One array store represents one EOProduct.
@@ -313,19 +178,19 @@ section 5.
 ·       Variables are stored in leaf directories. Variables per product
 type are defined in section 5 as well.
 
-·       Variable attributes are stored in JSON format in .zattrs files
+·       Variable attributes are stored in JSON format in zarr.json files
 in leaf directories. Concrete variable attributes are defined in
 section 6.
 
 ·       The data content of a variable is an array that is stored in
 chunk files in directories for variables. Chunk files that only contain
-fill_value can be missing. A .zarray file represents the array
+fill_value can be missing. The zarr.json also cotains the array
 parameters like shape, chunks, dtype, fill_value.
 
-·       EOProduct attributes are stored in a .zattrs file in JSON format
+·       EOProduct attributes are stored in the zarr.json file in JSON format
 in the root directory of the array store.
 
-·       Consolidated metadata are stored in a .zmetadata file in the
+·       Consolidated metadata are stored in the zarr.json file in the
 root directory of the array store. STAC attributes and product type
 specific attributes are defined in section 7.
 
@@ -334,11 +199,11 @@ The following tree shows an example of an OLCI L1B product in zarr format.
 ::
 
    $ tree S03OLCEFR_20200101T101517_00179_A0053_S8F1.zarr
-   ├── .zgroup
-   ├── .zmetadata
-   ├── .zattrs
+   ├── zarr.json
    ├── measurements
+   │   ├── zarr.json
    │   ├── image
+   │   │   ├── zarr.json
    │   │   ├── oa01_radiance
    │   │   ├── oa02_radiance
    │   │   ├── oa03_radiance
@@ -346,19 +211,24 @@ The following tree shows an example of an OLCI L1B product in zarr format.
    │   │   ├── oa20_radiance
    │   │   └── oa21_radiance
    │   └── orphans
+   │       ├── zarr.json
    │       ├── orphan_01_radiance
    │       ├── orphan_02_radiance
    │       ├── ...
    │       └── orphan_21_radiance
    ├── quality
+   │    └── zarr.json
    │    └── quality_flags
    └── conditions
+       ├── zarr.json
        ├── geometry
+       │   ├── zarr.json
        │   ├── oaa
        │   ├── oza
        │   ├── saa
        │   └── sza
        ├── meteo
+       │   ├── zarr.json
        │   ├── atmospheric_temperature_profile
        │   ├── horizontal_wind
        │   ├── humidity
@@ -367,15 +237,14 @@ The following tree shows an example of an OLCI L1B product in zarr format.
        │   ├── total_columnar_water_vapour
        │   └── total_ozone
        └── instrument
+           ├── zarr.json
            ├── frame_offset
            ├── fwhm
            ├── relative_spectral_covariance
            └── solar_flux
 
-Figure 4-4: Directory structure of a Sentinel-3 OLCI Level 1B product in
-zarr format with the group hierarchy and leaf directories for variables
-(.zgroup, .zarray and data files are shown very partially)
-
+Figure 4-3: Directory structure of a Sentinel-3 OLCI Level 1B product in
+zarr format with the group hierarchy and leaf directories for variables.
 It is a standard zarr structure.
 
 ·       The name of the directory is <product-name>.zarr as defined in
@@ -385,16 +254,6 @@ section 3.2, e.g. S03OLCEFR_20200101T101517_00179_A0053_S8F1.zarr
 quality, and conditions. Leaf directories are
 variables. In-between there may be sub-groups.
 
-·       Group directories contain a .zgroup file.
-
-·       The top-level directory contains .zmetadata with all the metadata of the complete zarr structure.
-
-·       The top-level directory contains .zattrs with the product-level metadata.
-
-·       Variable directories contain .zarray with the dimensions of the array.
-
-·       Variable directories contain .zattrs with the variable attributes.
-
 ·       Variable directories also contain the data chunk files for
 subsets of the array. They contain the compressed subset of the array at the respective chunk
 tile position. Data files are missing if all content is fill_value.
@@ -402,13 +261,14 @@ For two-dimensional (n rows, m columns) arrays, the files are named
 
 <n>.<m>  (0.0, 0.1, 0.2, 1.0, 1.1, ...)
 
-\
-
 The zarr format can store any EOProduct structure.
 
 The default compressor for zarr format used in eopf-cpm is
 
-DEFAULT_COMPRESSOR = Blosc(cname='zstd', clevel=3, shuffle=BITSHUFFLE, blocksize=0)
+If you do not setup any particular encoding (compression), then CPM will use zarr default (zstd level 0)
+If you do setup an encoding for some variables (set_vars) but not for others (unset_vars)
+- variables under set_vars you will be encoded with the user defined encoding
+- variables under unset_vars will be encoded with CPM default (zstd level 3)
 
 If stored in a zip file, the zip file is named
 
@@ -425,124 +285,8 @@ Then the full zarr folder can be retrieved with the following command:
 
    s3cmd get –recursive product.zarr
 
-\
 
-4.5     NetCDF4/HDF5 file representation of an EOPF data product
-################################################################
-
-An EOProduct can be stored in a single file in NetCDF4/HDF5 format.
-NetCDF4 using the enhanced model, and also HDF5 in general, are
-hierarchical data formats that support groups, multi-dimensional
-variables, and attributes:
-
-·       An EOProduct is represented in a single NetCDF file with the
-name of the product (as defined previously) and the suffix .nc .
-
-·       A Group is represented by a NetCDF Group with the path name for
-its position in the hierarchy.
-
-·       A Variable is represented by a NetCDF variable located in the
-NetCDF group corresponding to the position in the hierarchy.
-
-·       Variable attributes are stored with the NetCDF variable.
-
-·       Top-level attributes are stored as global attributes in NetCDF.
-
-·       The NetCDF representation does not make use of shared dimensions
-in groups.
-
-While NetCDF4 is a HDF5 format with additional NetCDF conventions,
-specific features of HDF5 like non-hierarchical groups are not used to
-represent EOProducts. An HDF5 file that represents an EO data product
-item follows the NetCDF4 conventions.
-
-4.6     COG files for an EO data product representation
-#######################################################
-
-An EOProduct with certain restrictions can be stored in a set of
-single-band TIFF files. COG is a format for 2-dimensional data. It can be
-used to store single variables of EOProducts if they are 2-dimensional
-grids. The image data usually are. Some variables from acquisition
-conditions like instrument data in Sentinel-3 OLCI L1 or viscal data in
-Sentinel-3 SLSTR L1 are not. Some of them are rather tables than images,
-some have just one dimension, others have three or four dimensions.
-
-A 3-dimensional variable can be stored as a set of TIFF files. For
-example, some Sentinel-1 Level-1 variables are 3-dimensional due to
-polarisation; in COG format, each polarisation is stored in a separate
-TIFF file.
-
-The definition of the COG format for EOProducts is restricted to those
-EOProducts that mainly have images or 2D array data. This means that
-SRAL products are excluded from the COG format possibility.
-COG can then be used as a format to store tiffable variables:
-
-·       An EOProduct is represented as a directory tree with the group
-hierarchy. Directories represent groups. The name of the top directory is
-<product-name>.cog as defined in section 3.2, e.g. S03OLCEFR_20200101T101517_00179_A0053_S8F1.cog
-
-·       2D variables are represented by TIFF files with the name of the
-variable and extension .tif . They are placed in the directory of their group.
-
-·       3D variables may be represented by a set of TIFF files.
-For example, different polarisations of an S01SIWGRH
-product are stored in different TIFF files. The polarisation is the last
-element in the file name (e.g. for a Sentinel-1 3D variable with dimensions
-polarisations, azimuth, range, a TIFF image is created for each polarisation
-e.g. grd_iw_vh.tif).
-
-·       EOPF product metadata are represented as a JSON file
-attrs.json in the top level directory, with the same content as the .attrs
-in the ZARR format.
-
-·       Variables (1D) that cannot be represented as TIFF files are discarded.
-
-·       The rule to convert a SAFE or ZARR product to COG is : if
-variable is 2D (or more) and each x,y dimension is > 8, then convert to TIFF
-images. Each TIFF image has the two last dimensions (usually y and x) of the variable.
-
-·       For homogenisation and for the automatic application of the
-previous rule for conversion to COG, the y and x dimensions of a 3D or 4D
-variable are always the two last dimensions.
-
-::
-
-    $ tree S02MSIL1C_20211122T043109_00028_B0133_T5F2_45QYD.cog
-    ├── attrs.json
-    ├── measurements
-    │   ├── reflectances_10m
-    │   │   ├── b02_10m.tif
-    │   │   ├── b03_10m.tif
-    │   │   ├── b04_10m.tif
-    │   │   ├── b08_10m.tif
-    │   │   └── b08_10m.tif
-    │   ├── reflectances_20m
-    │   │   ├── b05_20m.tif
-    │   │   ├── b06_20m.tif
-    │   │   ├── b07_20m.tif
-    │   │   ├── b8a_20m.tif
-    │   │   ├── b11_20m.tif
-    │   │   └── b12_20m.tif
-    │   └── reflectances_60m
-    │       ├── b01_60m.tif
-    │       ├── b09_60m.tif
-    │       └── b10_60m.tif
-    ├── quality
-    │   ├── msk_quality_b01.tif
-    │   ├── msk_quality_b02.tif
-    │   └── ...
-    └── conditions
-        ├── geometry
-        │   ├── saa.tif
-        │   └── sza.tif
-        └── meteo
-            ├── tcwv.tif
-            └── tco3.tif
-
-Figure 4‑6: Directory structure of a Sentinel-2 MSI Level-1C product
-in COG format with the group hierarchy and variables (shown partially)
-
-4.7     SAFE representation of EOPF data products and its restrictions
+4.4     SAFE representation of EOPF data products and its restrictions
 ######################################################################
 
 The SAFE structure consists of a directory tree of data files and
@@ -610,7 +354,7 @@ item.
    │   └── S2_User_Product_Level-1C_Metadata.xsd
    └── S2A_MSIL1C_20220207T101201_N0400_R022_T33UUA_20220207T122038-ql.jpg
 
-Figure 4‑7: SAFE directory structure and files of a legacy Sentinel-2
+Figure 4‑4: SAFE directory structure and files of a legacy Sentinel-2
 MSI L1C product item
 
 ·       For Sentinel-2 (the example above) there are
@@ -674,7 +418,7 @@ describes what is preserved and can be reconstructed and what is
 partially filled or dropped.
 
 
-Table 4‑7: Preserved and dropped information for EOPF conversion from
+Table 4‑4: Preserved and dropped information for EOPF conversion from
 and to SAFE format
 
 .. list-table:: EOPF conversion from and to SAFE format
@@ -748,9 +492,6 @@ expected that all information, not mentioned explicitly in the table
 above, converted from SAFE and preserved, is also preserved when
 converting back to SAFE.
 
-Note that the conversion of COG and NCDF formatted products back
-to SAFE or ZARR formats is not guaranteed by the eopf-cpm.
-
 The conversion from SAFE to an external format of EOProduct like ZARR
 always uses an in-memory representation of EOProduct as intermediate
 state. As a consequence, SAFE may be used as input format for processing
@@ -760,7 +501,7 @@ but SAFE can still be used as input.
 
 There are a few products with more specific conversion rules.
 
-4.7.1     Specific rules for Sentinel-1 Level-2 OCN products
+4.4.1     Specific rules for Sentinel-1 Level-2 OCN products
 ************************************************************
 
 Compared to Sentinel-1 OCN products in legacy SAFE format, ten variables
@@ -774,7 +515,7 @@ product using the proper gridding method instead.
 included in the product in anticipation of future developments not
 considered relevant anymore.
 
-Table 4-7-1: Discarded variables in Sentinel-1 OCN products
+Table 4-4-1: Discarded variables in Sentinel-1 OCN products
 
 .. list-table:: Discarded legacy variables in EOPF S1 OCN
    :widths: 10 40
@@ -802,7 +543,7 @@ Table 4-7-1: Discarded variables in Sentinel-1 OCN products
 
 \
 
-4.7.2     Specific rules for Sentinel-2 Level-1C products
+4.4.2     Specific rules for Sentinel-2 Level-1C products
 *********************************************************
 
 Compared to Sentinel-2 L1C products in legacy SAFE format, some
@@ -830,7 +571,7 @@ missing:
 All these restrictions should be true for the other L1 and L2 product types.
 This is to be confirmed in the coming months.
 
-4.8     Options for quicklooks
+4.5     Options for quicklooks
 ##############################
 
 In the current data model, quicklooks are dropped in favour of functions
@@ -866,7 +607,7 @@ both are part of the same product. Copy would be more cumbersome, though.
 
 A later version of the product format may revisit the quicklook question.
 
-4.9     EOContainer
+4.6     EOContainer
 ###################
 
 The concept of EOContainer is just a packaging function of multiple EOProducts and generally, there is no type and no mapping model for EOContainer in the CPM library. However, there are a few exceptions. For example, the Sentinel-1 level-2 product type S01SXXOCN defines an EOCOntainer in its mapping model, with 3 EOProducts inside (S01SXXOWI, S01SXXOSW and S01SXXRVL).

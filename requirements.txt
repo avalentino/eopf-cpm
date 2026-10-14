@@ -163,10 +163,11 @@ msgpack==1.2.2
     #   eopf
 msgspec==0.21.1
     # via zarr
-multidict==6.9.0
+multidict==6.9.1
     # via
     #   aiobotocore
     #   aiohttp
+    #   eopf
     #   yarl
 ndindex==1.10.1
     # via blosc2

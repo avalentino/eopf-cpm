@@ -275,11 +275,13 @@ def prepare_noise_azimuth(noise_azimuth_node: DataArray, product: DataTree, var:
         else:
             azimuth_sub_sizes.append(noise_azimuth_swath.line.where(noise_azimuth_swath.line >= 0, drop=True).size)
     max_length_azimuth = max(azimuth_sub_sizes)
+    dtype = "int32"
+    fill_value = -999
     noise_azimuth_lut = np.full((max_length_azimuth, len(swaths)), np.nan)
-    first_azimuth_line = np.full(len(swaths), np.nan)
-    last_azimuth_line = np.full(len(swaths), np.nan)
-    first_range_sample = np.full(len(swaths), np.nan)
-    last_range_sample = np.full(len(swaths), np.nan)
+    first_azimuth_line = np.full(len(swaths), fill_value, dtype=dtype)
+    last_azimuth_line = np.full(len(swaths), fill_value, dtype=dtype)
+    first_range_sample = np.full(len(swaths), fill_value, dtype=dtype)
+    last_range_sample = np.full(len(swaths), fill_value, dtype=dtype)
     for n, sw in enumerate(swaths):
         noise_azimuth_swath = noise_azimuth.sel(swath=sw)
         lines: List[Any] = []

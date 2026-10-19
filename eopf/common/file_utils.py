@@ -709,7 +709,15 @@ class AnyPath:
         """
         self.fs.rm(self.fs_path, recursive=recursive)
 
-    def copy_to(self, target: "AnyPath", *, max_workers: int | None = None, **copy_kwargs: Any) -> None:
+    def copy_to(
+        self,
+        target: "AnyPath",
+        *,
+        max_workers: int | None = None,
+        storage_options: Mapping[str, Any] | None = None,
+        use_obstore: bool = True,
+        **copy_kwargs: Any,
+    ) -> None:
         """
         Copy this file or directory to another path.
 
@@ -722,10 +730,10 @@ class AnyPath:
         * same non-local protocol on both sides (typically S3 → S3): use the
           filesystem's server-side ``copy`` to avoid downloading and
           re-uploading every chunk;
-        * local → S3 with ``max_workers > 1``: stream files in parallel,
-          using bounded file buffers instead of recursive bulk uploads;
-        * other local → remote transfers: use ``target.fs.put(recursive=True)`` so backends like
+        * local → remote: use ``target.fs.put(recursive=True)`` so backends like
           :mod:`s3fs` can batch and use multipart uploads;
+        * local → S3 with ``max_workers > 1``: use parallel per-file fsspec
+          streaming, or :mod:`obstore` uploads when ``use_obstore`` is true;
         * remote → local: use ``self.fs.get(recursive=True)`` for the symmetric
           download fast path;
         * otherwise fall back to per-file streaming, parallelized with
@@ -733,32 +741,123 @@ class AnyPath:
 
         ``max_workers`` only applies to the per-file streaming fallback; bulk
         backend transfers manage their own concurrency.
+
+        ``storage_options`` supplies the S3 connection options for obstore
+        uploads. When omitted, the target path's options are used.
         """
         if self.isdir():
             if self._can_use_server_side_copy(target):
+                logger.info(
+                    "Copying directory with server-side copy using %s backend",
+                    self._copy_backend_label(self.fs),
+                )
                 self.fs.copy(self.fs_path, target.fs_path, recursive=True)
                 return
             if self.islocal() and not target.islocal():
-                self._copy_local_dir_to_remote(target=target, max_workers=max_workers, **copy_kwargs)
+                self._copy_local_dir_to_remote(
+                    target=target,
+                    max_workers=max_workers,
+                    storage_options=target.fs_kwargs if storage_options is None else storage_options,
+                    use_obstore=use_obstore,
+                    **copy_kwargs,
+                )
                 return
             if not self.islocal() and target.islocal():
+                logger.info(
+                    "Copying directory with remote-to-local transfer using %s backend",
+                    self._copy_backend_label(self.fs),
+                )
                 self.fs.get(self.fs_path, target.fs_path, recursive=True, **copy_kwargs)
                 return
-            if max_workers is not None and max_workers > 1:
-                self._copy_dir_to_parallel(target=target, max_workers=max_workers, **copy_kwargs)
-                return
-            for source_file in self.find(include_dirs=False):
-                relative_path = source_file.relpath(self)
-                source_file._copy_file_to(target / relative_path, **copy_kwargs)
+            self._copy_dir_with_streaming(
+                target=target,
+                max_workers=max_workers,
+                storage_options=target.fs_kwargs if storage_options is None else storage_options,
+                use_obstore=use_obstore,
+                **copy_kwargs,
+            )
             return
+        logger.info(
+            "Copying file with streaming (source backend: %s, target backend: %s)",
+            self._copy_backend_label(self.fs),
+            self._copy_backend_label(target.fs),
+        )
         self._copy_file_to(target, **copy_kwargs)
 
-    def _copy_local_dir_to_remote(self, *, target: "AnyPath", max_workers: int | None, **copy_kwargs: Any) -> None:
-        """Select parallel streaming for S3 uploads when requested, otherwise recursive put."""
+    def _copy_local_dir_to_remote(
+        self,
+        *,
+        target: "AnyPath",
+        max_workers: int | None,
+        storage_options: Mapping[str, Any],
+        use_obstore: bool = True,
+        **copy_kwargs: Any,
+    ) -> None:
+        """Upload a local directory using parallel S3 uploads or the filesystem's recursive put."""
         if target.protocol == "s3" and max_workers is not None and max_workers > 1:
-            self._copy_dir_to_parallel(target=target, max_workers=max_workers, **copy_kwargs)
-        else:
-            target.fs.put(self.fs_path, target.fs_path, recursive=True, **copy_kwargs)
+            logger.info(
+                "Copying directory with parallel per-file streaming (source backend: %s, target backend: %s)",
+                self._copy_backend_label(self.fs),
+                self._copy_backend_label(target.fs),
+            )
+            self._copy_dir_to_parallel(
+                target=target,
+                max_workers=max_workers,
+                storage_options=storage_options,
+                use_obstore=use_obstore,
+                **copy_kwargs,
+            )
+            return
+        logger.info(
+            "Copying directory with local-to-remote transfer using %s backend",
+            self._copy_backend_label(target.fs),
+        )
+        target.fs.put(self.fs_path, target.fs_path, recursive=True, **copy_kwargs)
+
+    def _copy_dir_with_streaming(
+        self,
+        *,
+        target: "AnyPath",
+        max_workers: int | None,
+        storage_options: Mapping[str, Any],
+        use_obstore: bool = True,
+        **copy_kwargs: Any,
+    ) -> None:
+        """Copy a directory using serial or parallel per-file streaming."""
+        if max_workers is not None and max_workers > 1:
+            logger.info(
+                "Copying directory with parallel per-file streaming (source backend: %s, target backend: %s)",
+                self._copy_backend_label(self.fs),
+                self._copy_backend_label(target.fs),
+            )
+            self._copy_dir_to_parallel(
+                target=target,
+                max_workers=max_workers,
+                storage_options=storage_options,
+                use_obstore=use_obstore,
+                **copy_kwargs,
+            )
+            return
+        logger.info(
+            "Copying directory with per-file streaming (source backend: %s, target backend: %s)",
+            self._copy_backend_label(self.fs),
+            self._copy_backend_label(target.fs),
+        )
+        for source_file in self.find(include_dirs=False):
+            relative_path = source_file.relpath(self)
+            source_file._copy_file_to(target / relative_path, **copy_kwargs)
+
+    @staticmethod
+    def _copy_backend_label(filesystem: Any) -> str:
+        """Return a safe descriptive label for the filesystem used by a copy."""
+        if isinstance(filesystem, s3fs.S3FileSystem):
+            return "s3fs"
+        filesystem_type = type(filesystem)
+        module_name = filesystem_type.__module__.lower()
+        class_name = filesystem_type.__name__
+        if "obstore" in module_name or "objectstore" in class_name.lower():
+            return "obstore"
+        return f"fsspec ({class_name})"
 
     def _can_use_server_side_copy(self, target: "AnyPath") -> bool:
         """Return whether ``self.fs.copy`` can perform a same-filesystem transfer."""
@@ -770,18 +869,93 @@ class AnyPath:
             return True
         return self.fs_kwargs == target.fs_kwargs
 
-    def _copy_dir_to_parallel(self, *, target: "AnyPath", max_workers: int, **copy_kwargs: Any) -> None:
+    def _copy_dir_to_parallel(
+        self,
+        *,
+        target: "AnyPath",
+        max_workers: int,
+        storage_options: Mapping[str, Any],
+        use_obstore: bool = True,
+        **copy_kwargs: Any,
+    ) -> None:
         """
         Copy this directory with parallel per-file transfers.
+
+        Local → S3 copies use obstore uploads when ``use_obstore`` is true,
+        otherwise files are streamed through fsspec.
         """
-        source_files = self.find(include_dirs=False)
+        try:
+            source_files = self.find(include_dirs=False)
+            if use_obstore and self.islocal() and target.protocol == "s3":
+                self._copy_local_dir_to_s3_parallel_obstore(
+                    target=target,
+                    source_files=source_files,
+                    max_workers=max_workers,
+                    storage_options=storage_options,
+                    **copy_kwargs,
+                )
+                return
 
-        def copy_one(source_file: AnyPath) -> None:
-            relative_path = source_file.relpath(self)
-            source_file._copy_file_to(target / relative_path, **copy_kwargs)
+            def copy_one(source_file: AnyPath) -> None:
+                relative_path = source_file.relpath(self)
+                source_file._copy_file_to(target / relative_path, **copy_kwargs)
 
-        with ThreadPoolExecutor(max_workers=max_workers) as executor:
-            list(executor.map(copy_one, source_files))
+            with ThreadPoolExecutor(max_workers=max_workers) as executor:
+                list(executor.map(copy_one, source_files))
+        except Exception as exc:
+            raise RuntimeError(
+                f"Parallel directory copy failed (source={self.fs_path}, "
+                f"target={target.fs_path}, max_workers={max_workers})",
+            ) from exc
+
+    def _copy_local_dir_to_s3_parallel_obstore(
+        self,
+        *,
+        target: "AnyPath",
+        source_files: list["AnyPath"],
+        max_workers: int,
+        storage_options: Mapping[str, Any],
+        **copy_kwargs: Any,
+    ) -> None:
+        """Upload a local directory to S3 with concurrent obstore uploads."""
+        try:
+            import obstore
+            from obstore.store import S3Store
+
+            # obstore manages multipart chunking and per-object concurrency itself.
+            copy_kwargs.pop("block_size", None)
+            if copy_kwargs:
+                unexpected = ", ".join(sorted(copy_kwargs))
+                raise TypeError(f"Unsupported obstore S3 upload option(s): {unexpected}")
+            bucket, prefix = self._split_s3_target(target)
+
+            store = S3Store(bucket, config=storage_options_to_obstore_config(dict(storage_options)))
+            logger.info(
+                "Copying directory with parallel obstore S3 uploads (files=%d, max_workers=%d)",
+                len(source_files),
+                max_workers,
+            )
+
+            def upload_one(source_file: AnyPath) -> None:
+                relative_path = source_file.relpath(self)
+                key = posixpath.join(prefix.rstrip("/"), str(relative_path).replace(os.sep, "/"))
+                obstore.put(store, key, Path(source_file.fs_path))
+
+            with ThreadPoolExecutor(max_workers=max_workers) as executor:
+                list(executor.map(upload_one, source_files))
+        except Exception as exc:
+            raise RuntimeError(
+                f"Parallel obstore S3 upload failed (source={self.fs_path}, "
+                f"target={target.fs_path}, files={len(source_files)}, max_workers={max_workers})",
+            ) from exc
+
+    @staticmethod
+    def _split_s3_target(target: "AnyPath") -> tuple[str, str]:
+        """Return the bucket and key prefix of an S3 target."""
+        bucket, separator, prefix = target.fs_path.partition("/")
+        if not bucket:
+            raise ValueError(f"Invalid S3 target path: {target.url}")
+        return bucket, prefix if separator else ""
 
     def _copy_file_to(self, target: "AnyPath", **copy_kwargs: Any) -> None:
         """
@@ -1111,7 +1285,7 @@ class AnyPath:
             return self._tmp_dir
         return self._tmp_dir / self.basename
 
-    def to_zarr_store(self, *, use_obstore: bool = False) -> "ZarrStoreLike":
+    def to_zarr_store(self, *, use_obstore: bool = True) -> "ZarrStoreLike":
         """
         Convert this path object to a Zarr store.
 

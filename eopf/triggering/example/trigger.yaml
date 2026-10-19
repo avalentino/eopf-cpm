@@ -35,6 +35,13 @@ general_configuration: # Optional
   triggering__stage_s3_memory_fit_safety_ratio: 0.25
   # When S3 staging is enabled, upload first to a temporary S3 prefix before final copy, default to false
   triggering__stage_s3_temporary_prefix: false
+  # Maximum number of files uploaded concurrently from the local staged product to S3, default 32, using Obstore by default.
+  # Set writer_params.use_obstore to false for fsspec. Use ``1`` for a single recursive fsspec upload.
+  # With use_obstore: true, concurrency can be increased substantially, e.g. 128 files on a client with 16 CPU cores.
+  # Tune this value to the available memory, network bandwidth, and S3 endpoint capacity.
+  triggering__stage_s3_upload_max_concurrency: 32
+  # Keyword arguments forwarded to the store in charge of staged upload, default ``{}``. With ``use_obstore: true``, ``block_size`` is ignored and other options are rejected.
+  triggering__stage_s3_upload_options: {"block_size": 67108864}
   # Validate the outputs of the processing units
   triggering__validate_run: true
   # Validate and log the workflow plan without opening products, running units, or writing outputs
@@ -205,6 +212,8 @@ io:
       # Engine is mandatory for folder
       engine: cpm_zarr
       writer_params:
+        # Default for staged S3 uploads; set false to use fsspec instead.
+        use_obstore: true
         default_codec: !ZarrCompressor
           cname: "zstd"
           clevel: 3

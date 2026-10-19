@@ -30,6 +30,9 @@ If you look at the example provided in eopf/triggering/example you can see that:
   ``compute=False``. It is intended for local filesystem Zarr targets, and
   direct ``s3://`` targets are rejected. S3 staging uses it only for the local
   temporary product before uploading the completed Zarr directory.
+  ``use_obstore`` is supported with S3 staging: it is not forwarded to the
+  local staged write and selects obstore (default) or fsspec for the final
+  upload to S3.
 - The top-level ``dask_context`` section is **strongly deprecated** and
   accepted only for backward compatibility with a deprecation warning. Use the generic
   ``context_managers`` section and declare

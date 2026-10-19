@@ -140,8 +140,11 @@ def prepare_staged_local_write(
 
 
 def _local_writer_kwargs(writer_kwargs: dict[str, Any]) -> dict[str, Any]:
-    """Remove options that belong to the final remote target, not the local staging path."""
-    return {k: v for k, v in writer_kwargs.items() if k not in {"engine", "storage_options"}}
+    """Remove options that belong to the final remote target, not the local staging path.
+
+    ``use_obstore`` only applies to the final S3 upload, so it is not forwarded to the local writer.
+    """
+    return {k: v for k, v in writer_kwargs.items() if k not in {"engine", "storage_options", "use_obstore"}}
 
 
 def _prepare_remote_staged_local_write(

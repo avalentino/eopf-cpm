@@ -261,6 +261,7 @@ The supported API is intentionally restricted:
 * ``group``, ``consolidated``, ``storage_options``, ``default_codec`` and
   ``zarr_format``: supported.
 * ``use_obstore``: supported for S3-backed Zarr stores. By default, it's True.
+  it selects obstore (``true``) or fsspec (``false``) for the final upload to S3.
 * ``encoding``: only ``chunks``, ``dtype``, ``_FillValue``, ``fill_value``,
   ``compressor`` and ``compressors`` are supported.
 
@@ -287,7 +288,8 @@ pressure by flushing one DataTree node before moving to the next one:
 Use these writers only for local filesystem targets. For S3 outputs, enable
 triggering S3 staging and keep the declared output engine as ``cpm_zarr`` or
 ``fast_zarr``; triggering will use the sub-DataTree writer only against the
-local staged product when needed.
+local staged product when needed. ``use_obstore`` can still be set in this
+case: it applies to the final upload of the staged product to S3.
 
 
 .. _Zarr: https://zarr.readthedocs.io/en/stable/

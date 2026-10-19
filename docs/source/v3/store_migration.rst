@@ -280,6 +280,8 @@ Available CPM engines:
 
     By default reading a Zarr on S3 uses obstore.
     You can disable it with ``use_obstore=False``.
+    With triggering S3 output staging, ``use_obstore`` selects the client used
+    to upload the local staged product to S3.
 
 
 What changed in writing

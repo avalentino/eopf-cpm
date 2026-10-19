@@ -167,7 +167,6 @@ multidict==6.9.1
     # via
     #   aiobotocore
     #   aiohttp
-    #   eopf
     #   yarl
 ndindex==1.10.1
     # via blosc2

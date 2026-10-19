@@ -122,6 +122,8 @@ On the command line:
 The local staging folder is controlled by ``temporary__folder_local`` in
 ``EOConfiguration``.
 
+The staged product is uploaded only with fsspec.
+
 S3 credentials via secret aliases
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 

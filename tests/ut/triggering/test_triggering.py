@@ -594,6 +594,47 @@ def test_product_writer_logs_experimental_s3_staging_warning(monkeypatch: pytest
 
 
 @pytest.mark.unit
+def test_product_writer_staged_s3_output_forwards_use_obstore_to_upload_only(monkeypatch: pytest.MonkeyPatch):
+    EOConfiguration()["triggering__stage_s3_outputs"] = True
+    product = DataTree(name="product")
+    product["measurements"] = DataTree(
+        name="measurements",
+        dataset=xr.Dataset({"measurement": ("x", [1])}),
+    )
+    write_calls: list[dict[str, Any]] = []
+    uploads: list[dict[str, Any]] = []
+
+    def fake_write_datatree(dtree, filename_or_obj, engine=None, **kwargs):
+        write_calls.append({"engine": engine, "kwargs": kwargs})
+
+    def fake_upload_staged_product(*, local_product_path, product_path, writer_params):
+        uploads.append(writer_params)
+
+    monkeypatch.setattr("eopf.write_datatree", fake_write_datatree)
+    monkeypatch.setattr(ProductWriter, "_upload_staged_product", staticmethod(fake_upload_staged_product))
+    monkeypatch.setattr(ProductWriter, "_has_remote_distributed_client", staticmethod(lambda: False))
+    writer_params = {"mode": "w", "use_obstore": True, "storage_options": {"anon": True}}
+
+    try:
+        ProductWriter().write(
+            product,
+            eoqc_processor=_NoQCProcessor(),
+            engine="cpm_zarr",
+            writer_params=writer_params,
+            reopen_params=None,
+            output_id="output",
+            output_type=PathType.File,
+            output_path="s3://bucket/output.zarr",
+            apply_eoqc=False,
+        )
+    finally:
+        EOConfiguration()["triggering__stage_s3_outputs"] = False
+
+    assert write_calls == [{"engine": "cpm_zarr", "kwargs": {"mode": "w"}}]
+    assert uploads == [writer_params]
+
+
+@pytest.mark.unit
 def test_product_writer_staged_s3_output_chains_delayed_upload(monkeypatch: pytest.MonkeyPatch):
     EOConfiguration()["triggering__stage_s3_outputs"] = True
     product = DataTree(name="product")
@@ -657,10 +698,18 @@ def test_product_writer_staged_s3_output_chains_delayed_upload(monkeypatch: pyte
 
 
 @pytest.mark.unit
+@pytest.mark.parametrize(
+    ("extra_writer_params", "expected_use_obstore"),
+    [({}, True), ({"use_obstore": False}, False)],
+)
+@pytest.mark.parametrize("configured_workers", [None, 16, 1])
 def test_product_writer_staged_s3_upload_uses_configured_copy_options(
     monkeypatch: pytest.MonkeyPatch,
     tmp_path: Path,
     caplog,
+    extra_writer_params: dict[str, Any],
+    expected_use_obstore: bool,
+    configured_workers: int | None,
 ):
     caplog.set_level(logging.INFO, logger="eopf.triggering.workflow_writer")
     local_product_path = tmp_path / "output.zarr"
@@ -679,25 +728,32 @@ def test_product_writer_staged_s3_upload_uses_configured_copy_options(
 
     monkeypatch.setattr(AnyPath, "copy_to", fake_copy_to)
     monkeypatch.setattr(ProductWriter, "_prepare_staged_target", staticmethod(lambda *, target, mode: None))
-    EOConfiguration()["triggering__stage_s3_upload_workers"] = 16
+    previous_workers = EOConfiguration().get("triggering__stage_s3_upload_max_concurrency")
+    assert previous_workers == 32
+    if configured_workers is not None:
+        EOConfiguration()["triggering__stage_s3_upload_max_concurrency"] = configured_workers
     EOConfiguration()["triggering__stage_s3_upload_options"] = {"block_size": 64 * 1024 * 1024}
 
     try:
         ProductWriter._upload_staged_product(
             local_product_path=str(local_product_path),
             product_path="s3://bucket/output.zarr",
-            writer_params={"mode": "w", "storage_options": {"anon": True}},
+            writer_params={"mode": "w", "storage_options": {"anon": True}, **extra_writer_params},
         )
     finally:
-        EOConfiguration()["triggering__stage_s3_upload_workers"] = 8
+        EOConfiguration()["triggering__stage_s3_upload_max_concurrency"] = previous_workers
         EOConfiguration()["triggering__stage_s3_upload_options"] = {}
 
     assert copy_calls == [
         {
             "source": str(local_product_path),
             "target": "bucket/output.zarr",
-            "max_workers": 16,
-            "copy_kwargs": {"block_size": 64 * 1024 * 1024},
+            "max_workers": 32 if configured_workers is None else configured_workers,
+            "copy_kwargs": {
+                "block_size": 64 * 1024 * 1024,
+                "storage_options": {"anon": True},
+                "use_obstore": expected_use_obstore,
+            },
         },
     ]
     assert f"Uploaded staged S3 output s3://bucket/output.zarr from {local_product_path} in " in caplog.text
@@ -715,6 +771,7 @@ def test_product_writer_staged_s3_upload_can_use_temporary_prefix(
     cleaned_targets: list[str] = []
 
     def fake_copy_to(self, target, *, max_workers=None, **copy_kwargs):
+        assert copy_kwargs["storage_options"] == {"anon": True}
         copy_calls.append({"source": self.fs_path, "target": target.fs_path})
 
     def fake_prepare_target(*, target, mode):

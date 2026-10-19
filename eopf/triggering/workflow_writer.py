@@ -43,6 +43,7 @@ from eopf.triggering.workflow_types import OutputWriteStatus
 logger = logging.getLogger(__name__)
 S3_PROTOCOL_PREFIX = "s3://"
 DEFAULT_STAGE_S3_MEMORY_FIT_SAFETY_RATIO = 0.25
+DEFAULT_STAGE_S3_UPLOAD_MAX_CONCURRENCY = 32
 STAGE_S3_MEMORY_FIT_SAFETY_RATIO_CONFIG = "triggering__stage_s3_memory_fit_safety_ratio"
 
 EOConfiguration().register_requested_parameter(
@@ -64,9 +65,9 @@ EOConfiguration().register_requested_parameter(
     ),
 )
 EOConfiguration().register_requested_parameter(
-    "triggering__stage_s3_upload_workers",
-    8,
-    description="Maximum parallel file uploads used when copying an experimental staged S3 directory output",
+    "triggering__stage_s3_upload_max_concurrency",
+    DEFAULT_STAGE_S3_UPLOAD_MAX_CONCURRENCY,
+    description="Maximum parallel file uploads for staged S3 directory outputs (Obstore by default)",
 )
 EOConfiguration().register_requested_parameter(
     "triggering__stage_s3_upload_options",
@@ -219,11 +220,6 @@ class ProductWriter:
 
         write_started_at = time.perf_counter()
         if self._should_stage_s3_output(path=product_path, eo_data=eo_data):
-            use_obstore = writer_params.get("use_obstore", None)
-            if use_obstore:
-                raise NotImplementedError(
-                    "use_obstore=True is not supported by cpm_zarr_subdatatree. Use cpm_zarr or disable Obstore.",
-                )
             writer_result = self._write_staged_s3_product(
                 eo_data=eo_data,
                 engine=engine,
@@ -387,11 +383,14 @@ class ProductWriter:
         )
         target = AnyPath.cast(product_path, **(storage_options or {}))
         mode = writer_params.get("mode", "w")
+        use_obstore = bool(writer_params.get("use_obstore", True))
         if bool(EOConfiguration().get("triggering__stage_s3_temporary_prefix", False)):
             ProductWriter._upload_staged_product_through_temporary_prefix(
                 local_product_path=local_product_path,
                 target=target,
                 mode=mode,
+                storage_options=storage_options,
+                use_obstore=use_obstore,
             )
             return
 
@@ -400,6 +399,8 @@ class ProductWriter:
         AnyPath.cast(local_product_path).copy_to(
             target,
             max_workers=ProductWriter._staged_s3_upload_workers(),
+            storage_options=storage_options,
+            use_obstore=use_obstore,
             **ProductWriter._staged_s3_upload_options(),
         )
         logger.info(
@@ -415,6 +416,8 @@ class ProductWriter:
         local_product_path: str,
         target: AnyPath,
         mode: str,
+        storage_options: dict[str, Any] | None,
+        use_obstore: bool = True,
     ) -> None:
         """Upload an experimental staged product to a temporary S3 prefix, then copy it to the final target."""
         ProductWriter._check_staged_target_can_be_replaced(target=target, mode=mode)
@@ -424,12 +427,15 @@ class ProductWriter:
             AnyPath.cast(local_product_path).copy_to(
                 temporary_target,
                 max_workers=ProductWriter._staged_s3_upload_workers(),
+                storage_options=storage_options,
+                use_obstore=use_obstore,
                 **ProductWriter._staged_s3_upload_options(),
             )
             ProductWriter._prepare_staged_target(target=target, mode=mode)
             temporary_target.copy_to(
                 target,
                 max_workers=ProductWriter._staged_s3_upload_workers(),
+                storage_options=storage_options,
                 **ProductWriter._staged_s3_upload_options(),
             )
         finally:
@@ -452,8 +458,11 @@ class ProductWriter:
 
     @staticmethod
     def _staged_s3_upload_workers() -> int:
-        """Return the configured parallel upload worker count for experimental staged S3 outputs."""
-        configured_workers = EOConfiguration().get("triggering__stage_s3_upload_workers", 8)
+        """Return the maximum concurrent file uploads for experimental staged S3 outputs."""
+        configured_workers = EOConfiguration().get(
+            "triggering__stage_s3_upload_max_concurrency",
+            DEFAULT_STAGE_S3_UPLOAD_MAX_CONCURRENCY,
+        )
         return 1 if configured_workers is None else max(1, int(configured_workers))
 
     @staticmethod

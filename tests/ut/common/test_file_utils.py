@@ -18,9 +18,10 @@ import os
 import os.path as osp
 import platform
 import shutil
-from io import BytesIO
 import uuid
+from io import BytesIO
 from pathlib import Path
+from unittest import mock
 
 import pytest
 import zarr
@@ -49,6 +50,7 @@ from eopf.common.temp_utils import EOLocalTemporaryFolder
 from eopf.common.yaml_codecs import register_yaml_codecs
 from eopf.config.secret_providers.file_secret_store import FileSecretStore
 from eopf.config.secrets_manager import SecretsManager
+
 SAMPLE_OL_1_EFR = "S3A_OL_1_EFR____20231011T123858_20231011T124158_20231011T143747_0179_104_209_2160_PS1_O_NR_003.SEN3"
 SAMPLE_OL_1_EFR_zip = (
     "S3A_OL_1_EFR____20231011T123858_20231011T124158_20231011T143747_0179_104_209_2160_PS1_O_NR_003.SEN3.zip"
@@ -1620,8 +1622,7 @@ def test_compute_json_size():
 
 
 @pytest.mark.unit
-@pytest.mark.parametrize("max_workers", [None, 1])
-def test_anypath_copy_to_uses_recursive_put_for_local_directory_to_remote(tmp_path: Path, max_workers):
+def test_anypath_copy_to_uses_recursive_put_for_local_directory_to_remote(tmp_path: Path):
     source_path = tmp_path / "source.zarr"
     source_path.mkdir()
     (source_path / "zarr.json").write_text("{}", encoding="utf-8")
@@ -1640,7 +1641,7 @@ def test_anypath_copy_to_uses_recursive_put_for_local_directory_to_remote(tmp_pa
 
     target._fs = FakeRemoteFs()
 
-    AnyPath.cast(source_path).copy_to(target, max_workers=max_workers)
+    AnyPath.cast(source_path).copy_to(target)
 
     assert put_calls == [
         {
@@ -1652,30 +1653,124 @@ def test_anypath_copy_to_uses_recursive_put_for_local_directory_to_remote(tmp_pa
 
 
 @pytest.mark.unit
-@pytest.mark.parametrize("max_workers", [2, 8])
-def test_anypath_copy_to_streams_local_directory_to_s3_in_parallel(tmp_path, monkeypatch, max_workers):
+def test_anypath_copy_to_parallel_s3_uses_fsspec_streaming(tmp_path: Path, monkeypatch):
     source_path = tmp_path / "source.zarr"
     (source_path / "sub").mkdir(parents=True)
     (source_path / "zarr.json").write_bytes(b"{}")
     (source_path / "sub" / "data").write_bytes(b"chunk")
-    target = AnyPath("s3://bucket/output.zarr", anon=True)
-    copies = []
+    target = AnyPath.cast("s3://bucket/output.zarr", anon=True)
+    copies: list[tuple[str, str, dict[str, object]]] = []
 
-    class FakeRemoteFs:
-        def put(self, *args, **kwargs):
-            pytest.fail("Parallel local-to-S3 copies must not use recursive put")
+    def fake_copy_file_to(self, file_target, **copy_kwargs):
+        copies.append((self.fs_path, file_target.url, copy_kwargs))
 
-    target._fs = FakeRemoteFs()
+    monkeypatch.setattr(AnyPath, "_copy_file_to", fake_copy_file_to)
+    obstore_put = mock.Mock(side_effect=AssertionError("The fsspec unit test must not upload through Obstore"))
+    monkeypatch.setattr("obstore.put", obstore_put)
 
-    def copy_file(source, destination, **kwargs):
-        copies.append((source.fs_path, destination.fs_path, kwargs))
+    AnyPath.cast(source_path).copy_to(target, max_workers=2, use_obstore=False, block_size=8 * 1024 * 1024)
 
-    monkeypatch.setattr(AnyPath, "_copy_file_to", copy_file)
-    AnyPath.cast(source_path).copy_to(target, max_workers=max_workers, block_size=8 * 1024 * 1024)
+    obstore_put.assert_not_called()
     assert sorted(copies) == [
-        (str(source_path / "sub" / "data"), "bucket/output.zarr/sub/data", {"block_size": 8 * 1024 * 1024}),
-        (str(source_path / "zarr.json"), "bucket/output.zarr/zarr.json", {"block_size": 8 * 1024 * 1024}),
+        (str(source_path / "sub" / "data"), "s3://bucket/output.zarr/sub/data", {"block_size": 8 * 1024 * 1024}),
+        (str(source_path / "zarr.json"), "s3://bucket/output.zarr/zarr.json", {"block_size": 8 * 1024 * 1024}),
     ]
+
+
+@pytest.mark.unit
+def test_anypath_copy_to_parallel_s3_can_use_obstore(tmp_path: Path, monkeypatch):
+    source_path = tmp_path / "source.zarr"
+    (source_path / "sub").mkdir(parents=True)
+    (source_path / "zarr.json").write_bytes(b"{}")
+    (source_path / "sub" / "data").write_bytes(b"chunk")
+    target = AnyPath.cast("s3://bucket/output.zarr", anon=True)
+    storage_options = {
+        "key": "resolved-key",
+        "secret": "resolved-secret",
+        "client_kwargs": {"endpoint_url": "https://s3.example.test", "region_name": "eu-west-1"},
+    }
+    s3_store = mock.Mock()
+    s3_store_factory = mock.Mock(return_value=s3_store)
+    put = mock.Mock()
+    copy_file_to = mock.Mock()
+    monkeypatch.setattr("obstore.store.S3Store", s3_store_factory)
+    monkeypatch.setattr("obstore.put", put)
+    monkeypatch.setattr(AnyPath, "_copy_file_to", copy_file_to)
+
+    AnyPath.cast(source_path).copy_to(
+        target,
+        max_workers=2,
+        storage_options=storage_options,
+        use_obstore=True,
+        block_size=8 * 1024 * 1024,
+    )
+
+    s3_store_factory.assert_called_once_with(
+        "bucket",
+        config={
+            "access_key_id": "resolved-key",
+            "secret_access_key": "resolved-secret",
+            "endpoint": "https://s3.example.test",
+            "region": "eu-west-1",
+        },
+    )
+    copy_file_to.assert_not_called()
+    calls = sorted((c.args[1], c.args[2]) for c in put.call_args_list)
+    assert calls == [
+        ("output.zarr/sub/data", source_path / "sub" / "data"),
+        ("output.zarr/zarr.json", source_path / "zarr.json"),
+    ]
+    assert all(c.args[0] is s3_store for c in put.call_args_list)
+    assert all(c.kwargs == {} for c in put.call_args_list)
+
+
+@pytest.mark.unit
+@pytest.mark.parametrize("use_obstore", [False, True])
+def test_anypath_parallel_copy_wraps_failure(tmp_path, monkeypatch, caplog, use_obstore):
+    source_path = tmp_path / "source.zarr"
+    source_path.mkdir()
+    (source_path / "data").write_bytes(b"chunk")
+    target = AnyPath("s3://bucket/output.zarr", anon=True)
+    failure = RuntimeError("intentional upload failure")
+    if use_obstore:
+        monkeypatch.setattr("obstore.store.S3Store", mock.Mock())
+        monkeypatch.setattr("obstore.put", mock.Mock(side_effect=failure))
+    else:
+        monkeypatch.setattr(AnyPath, "_copy_file_to", mock.Mock(side_effect=failure))
+
+    with pytest.raises(RuntimeError) as raised:
+        AnyPath.cast(source_path).copy_to(target, max_workers=2, use_obstore=use_obstore)
+
+    assert "Parallel directory copy failed" in str(raised.value)
+    assert str(source_path) in str(raised.value)
+    assert "bucket/output.zarr" in str(raised.value)
+    assert "max_workers=2" in str(raised.value)
+    cause = raised.value.__cause__
+    if use_obstore:
+        assert isinstance(cause, RuntimeError)
+        assert "Parallel obstore S3 upload failed" in str(cause)
+        assert "files=1" in str(cause)
+        assert cause.__cause__ is failure
+    else:
+        assert cause is failure
+    records = [record for record in caplog.records if record.name == "eopf.common.file_utils"]
+    errors = [record for record in records if record.levelno == logging.ERROR]
+    assert errors == []
+
+
+@pytest.mark.unit
+def test_anypath_copy_to_parallel_s3_obstore_rejects_unsupported_options(tmp_path: Path):
+    source_path = tmp_path / "source.zarr"
+    source_path.mkdir()
+    (source_path / "data").write_bytes(b"chunk")
+    target = AnyPath.cast("s3://bucket/output.zarr", anon=True)
+
+    with pytest.raises(RuntimeError, match="Parallel directory copy failed") as raised:
+        AnyPath.cast(source_path).copy_to(target, max_workers=2, use_obstore=True, ExtraArgs={})
+    obstore_error = raised.value.__cause__
+    assert isinstance(obstore_error, RuntimeError)
+    assert isinstance(obstore_error.__cause__, TypeError)
+    assert "Unsupported obstore S3 upload option" in str(obstore_error.__cause__)
 
 
 @pytest.mark.unit
@@ -1753,32 +1848,51 @@ def test_anypath_copy_to_remote_file_does_not_create_parent_marker():
 
 @pytest.mark.unit
 @pytest.mark.real_s3
+@pytest.mark.parametrize("max_workers", [1, 32], ids=["recursive", "parallel-32"])
+@pytest.mark.parametrize("upload_backend", ["default", "obstore", "fsspec"])
 def test_anypath_copy_to_local_to_remote_real_s3(
     tmp_path: Path,
     s3_output_test_data,
     s3_output_config_real,
+    max_workers: int,
+    upload_backend: str,
+    caplog: pytest.LogCaptureFixture,
 ):
     protocol, base_path = s3_output_test_data
-    if protocol is None:
-        pytest.skip("S3_OUTPUT_TEST_DATA_FOLDER must include a protocol")
+    if protocol != "s3":
+        raise ValueError("S3_OUTPUT_TEST_DATA_FOLDER must use the s3:// protocol")
 
     source_path = tmp_path / "source.zarr"
     source_path.mkdir()
-    (source_path / "zarr.json").write_text("{}", encoding="utf-8")
-    (source_path / "sub").mkdir()
-    (source_path / "sub" / "data.bin").write_bytes(b"data")
+    files = {
+        "zarr.json": b"{}",
+        "sub/data.bin": b"data",
+        "sub/large.bin": bytes(range(256)) * (24 * 1024),
+        **{f"chunks/{index}.bin": f"chunk-{index}".encode("ascii") for index in range(35)},
+    }
+    for relative_path, content in files.items():
+        local_file = source_path / relative_path
+        local_file.parent.mkdir(parents=True, exist_ok=True)
+        local_file.write_bytes(content)
 
     run_path = f"{protocol}://{base_path}/{uuid.uuid4()}"
     target = AnyPath(f"{run_path}/output.zarr", **s3_output_config_real)
+    copy_options = {} if upload_backend == "default" else {"use_obstore": upload_backend == "obstore"}
+    caplog.set_level(logging.INFO, logger="eopf.common.file_utils")
     try:
-        AnyPath.cast(source_path).copy_to(target, max_workers=2)
+        AnyPath.cast(source_path).copy_to(
+            target,
+            max_workers=max_workers,
+            storage_options=s3_output_config_real,
+            block_size=8 * 1024 * 1024,
+            **copy_options,
+        )
 
-        assert (target / "zarr.json").exists()
-        assert (target / "sub" / "data.bin").exists()
-        with (target / "zarr.json").open("rb") as f:
-            assert f.read() == b"{}"
-        with (target / "sub" / "data.bin").open("rb") as f:
-            assert f.read() == b"data"
+        for relative_path, content in files.items():
+            with (target / relative_path).open("rb") as uploaded:
+                assert uploaded.read() == content, relative_path
+        if max_workers > 1 and upload_backend != "fsspec":
+            assert "Copying directory with parallel obstore S3 uploads" in caplog.text
     finally:
         run = AnyPath(run_path, **s3_output_config_real)
         if run.exists():

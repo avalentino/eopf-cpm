@@ -24,7 +24,6 @@ dependencies = [
     "deepdiff >=8.6.1", # deps-sec
     "msgpack >=1.2.1", # deps-sec GHSA-6v7p-g79w-8964
     "h2 >=4.4.1", # deps-sec CVE-2026-7155
-    "multidict >=6.9.1", # deps-sec CVE-2026-104874
     "setuptools >=78.1.1",
     "python-dotenv >=1, <2",
     "pydantic >=2, <3",
@@ -136,7 +135,6 @@ security = [
 ]
 notebook = [
     "jupyter-server >=2.21.0", #deps-sec CVE-2026-86049
-    "notebook >=7.6.3 ", #deps-sec CVE-2026-102831
     "IPython >=9, <10",
     "fonttools >=4, <5", # deps-sec
     "jupyter >=1, <2",

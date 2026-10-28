@@ -476,8 +476,11 @@ combine-coverages:
   needs:
     - job: unit-tests
     - job: integration-tests-s1
+      optional: true
     - job: integration-tests-s2
+      optional: true
     - job: integration-tests-s3
+      optional: true
   dependencies:
     - unit-tests
     - integration-tests-s1

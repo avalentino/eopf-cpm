@@ -378,6 +378,8 @@ general_configuration:
     * **"triggering__stage_s3_memory_fit_safety_ratio"** : fraction of available runner memory a staged S3 Zarr output may use before switching to the experimental sub-DataTree writer, default 0.25
     * **"triggering__stage_s3_temporary_prefix"** : experimental; when staged S3 outputs are enabled, upload to a
       temporary S3 prefix before copying to the final prefix, default false
+    * **"triggering__stage_s3_upload_workers"** : maximum number of files uploaded in parallel from the local staged product to S3, default 8. Values greater than 1 select per-file streaming; 1 uses a recursive fsspec upload.
+    * **"triggering__stage_s3_upload_options"** : keyword arguments forwarded to fsspec for staged uploads, default ``{}``. For example, ``{"block_size": 67108864}`` configures a 64 MiB write buffer per file.
     * **"triggering__cache_writer_params"** : writer parameters forwarded when writing special ``cache`` workflow outputs. Temporary storage options are added automatically. Cache outputs always use the ``cpm_zarr`` writer for compatibility.
     * **"triggering__cache_reader_params"** : reader parameters forwarded when reopening special ``cache`` workflow outputs. Temporary storage options are added automatically. Cache outputs always use the ``cpm_zarr`` reader for compatibility.
     * **"triggering__progress_logging"** : log workflow progress at orchestration milestones, default to true. Percentages are weighted with minimal input-read weight, each processing unit's ``PROCESSING_COMPLEXITY`` marker, and the number of declared outputs including ``cache`` outputs. Per-unit timings measure the processing unit call and output handling, so lazy Dask computation or delayed writes may complete later.
@@ -597,6 +599,21 @@ io:
         final prefix during the initial upload, but it adds an S3-to-S3 copy
         and the final promotion is still not atomic.
 
+      Staged S3 upload tuning:
+
+      * ``triggering__stage_s3_upload_workers`` controls the number of files
+        uploaded concurrently, default ``8``. Values greater than ``1`` use
+        per-file fsspec streaming instead of recursive bulk upload.
+        Set it to ``1`` to keep the recursive fsspec upload.
+      * ``triggering__stage_s3_upload_options`` forwards options to fsspec.
+        ``block_size`` controls the S3 write buffer per file, in bytes.
+        For example, ``67108864`` sets a 64 MiB buffer. Tune this together
+        with the worker count: more concurrent files and larger buffers
+        increase memory usage, including additional multipart buffering.
+
+      These parameters belong to ``general_configuration``, not
+      ``writer_params``.
+
       Example staged S3 Zarr output::
 
         general_configuration:
@@ -604,6 +621,9 @@ io:
           triggering__stage_s3_outputs_min_size: 0
           triggering__stage_s3_memory_fit_safety_ratio: 0.25
           triggering__stage_s3_temporary_prefix: true
+          triggering__stage_s3_upload_workers: 8
+          triggering__stage_s3_upload_options:
+            block_size: 67108864
 
         io:
           output_products:

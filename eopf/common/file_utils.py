@@ -722,7 +722,9 @@ class AnyPath:
         * same non-local protocol on both sides (typically S3 → S3): use the
           filesystem's server-side ``copy`` to avoid downloading and
           re-uploading every chunk;
-        * local → remote: use ``target.fs.put(recursive=True)`` so backends like
+        * local → S3 with ``max_workers > 1``: stream files in parallel,
+          using bounded file buffers instead of recursive bulk uploads;
+        * other local → remote transfers: use ``target.fs.put(recursive=True)`` so backends like
           :mod:`s3fs` can batch and use multipart uploads;
         * remote → local: use ``self.fs.get(recursive=True)`` for the symmetric
           download fast path;
@@ -737,7 +739,7 @@ class AnyPath:
                 self.fs.copy(self.fs_path, target.fs_path, recursive=True)
                 return
             if self.islocal() and not target.islocal():
-                target.fs.put(self.fs_path, target.fs_path, recursive=True, **copy_kwargs)
+                self._copy_local_dir_to_remote(target=target, max_workers=max_workers, **copy_kwargs)
                 return
             if not self.islocal() and target.islocal():
                 self.fs.get(self.fs_path, target.fs_path, recursive=True, **copy_kwargs)
@@ -750,6 +752,13 @@ class AnyPath:
                 source_file._copy_file_to(target / relative_path, **copy_kwargs)
             return
         self._copy_file_to(target, **copy_kwargs)
+
+    def _copy_local_dir_to_remote(self, *, target: "AnyPath", max_workers: int | None, **copy_kwargs: Any) -> None:
+        """Select parallel streaming for S3 uploads when requested, otherwise recursive put."""
+        if target.protocol == "s3" and max_workers is not None and max_workers > 1:
+            self._copy_dir_to_parallel(target=target, max_workers=max_workers, **copy_kwargs)
+        else:
+            target.fs.put(self.fs_path, target.fs_path, recursive=True, **copy_kwargs)
 
     def _can_use_server_side_copy(self, target: "AnyPath") -> bool:
         """Return whether ``self.fs.copy`` can perform a same-filesystem transfer."""

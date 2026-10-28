@@ -1620,7 +1620,8 @@ def test_compute_json_size():
 
 
 @pytest.mark.unit
-def test_anypath_copy_to_uses_recursive_put_for_local_directory_to_remote(tmp_path: Path):
+@pytest.mark.parametrize("max_workers", [None, 1])
+def test_anypath_copy_to_uses_recursive_put_for_local_directory_to_remote(tmp_path: Path, max_workers):
     source_path = tmp_path / "source.zarr"
     source_path.mkdir()
     (source_path / "zarr.json").write_text("{}", encoding="utf-8")
@@ -1639,7 +1640,7 @@ def test_anypath_copy_to_uses_recursive_put_for_local_directory_to_remote(tmp_pa
 
     target._fs = FakeRemoteFs()
 
-    AnyPath.cast(source_path).copy_to(target)
+    AnyPath.cast(source_path).copy_to(target, max_workers=max_workers)
 
     assert put_calls == [
         {
@@ -1647,6 +1648,33 @@ def test_anypath_copy_to_uses_recursive_put_for_local_directory_to_remote(tmp_pa
             "target_path": "bucket/output.zarr",
             "recursive": True,
         },
+    ]
+
+
+@pytest.mark.unit
+@pytest.mark.parametrize("max_workers", [2, 8])
+def test_anypath_copy_to_streams_local_directory_to_s3_in_parallel(tmp_path, monkeypatch, max_workers):
+    source_path = tmp_path / "source.zarr"
+    (source_path / "sub").mkdir(parents=True)
+    (source_path / "zarr.json").write_bytes(b"{}")
+    (source_path / "sub" / "data").write_bytes(b"chunk")
+    target = AnyPath("s3://bucket/output.zarr", anon=True)
+    copies = []
+
+    class FakeRemoteFs:
+        def put(self, *args, **kwargs):
+            pytest.fail("Parallel local-to-S3 copies must not use recursive put")
+
+    target._fs = FakeRemoteFs()
+
+    def copy_file(source, destination, **kwargs):
+        copies.append((source.fs_path, destination.fs_path, kwargs))
+
+    monkeypatch.setattr(AnyPath, "_copy_file_to", copy_file)
+    AnyPath.cast(source_path).copy_to(target, max_workers=max_workers, block_size=8 * 1024 * 1024)
+    assert sorted(copies) == [
+        (str(source_path / "sub" / "data"), "bucket/output.zarr/sub/data", {"block_size": 8 * 1024 * 1024}),
+        (str(source_path / "zarr.json"), "bucket/output.zarr/zarr.json", {"block_size": 8 * 1024 * 1024}),
     ]
 
 

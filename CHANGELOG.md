@@ -8,12 +8,44 @@ All notable changes to the EOPF-CPM are documented in this file.
 
 # Current release
 
+# Release 3.1.0rc2 - Due date: 30/10/2026
+
+### Description
+
+This version introduces the obstore writer feature alongside several bug fixes.
+
+### Features
+
+| Issue | State  | Title |
+| --- |--------| --- |
+| [#1127](https://https://gitlab.eopf.copernicus.eu/cpm/eopf-cpm/-/work_items/1127) | closed |Test obstore writing on OVH (#1127) |
+
+### Fixes / Anomalies
+
+| Issue | State | Title |
+| --- | --- | --- |
+| [#1252](https://https://gitlab.eopf.copernicus.eu/cpm/eopf-cpm/-/work_items/1252) | closed |Missing SciPy runtime dependency causes Sentinel-1 IW SLC SAFE conversion to fail. (#1252) |
+| [#1251](https://https://gitlab.eopf.copernicus.eu/cpm/eopf-cpm/-/work_items/1251) | closed |High memory usage when uploading staged products to S3. (#1251) |
+| [#1229](https://https://gitlab.eopf.copernicus.eu/cpm/eopf-cpm/-/work_items/1229) | closed |EOProductError doesn't derive from ExceptionWithExitCode. (#1229) |
+| [#1209](https://https://gitlab.eopf.copernicus.eu/cpm/eopf-cpm/-/work_items/1209) | closed |Analyse why staging threshold uses host memory instead of scheduler memory. (#1209) |
+| [#1208](https://https://gitlab.eopf.copernicus.eu/cpm/eopf-cpm/-/work_items/1208) | closed |CPM get_utc_str_now() and get_utc_from_datetime() return local time labeled as UTC without UTC conversion. (#1208) |
+| [#1186](https://https://gitlab.eopf.copernicus.eu/cpm/eopf-cpm/-/work_items/1186) | closed |docs: inconsistencies between pages for Dask context migration. (#1186) |
+
+========================================================================
+`
+Summary
+-   Milestone issues : 7
+-   Features         : 1
+-   Fixes            : 6
+-   Warnings         : 0
+
+# Past releases
+
 ## Release 3.1.0rc1 - Due date: 21/09/2026
 
 ### Description
 
 Follow-up version after the release of V3.0.0. Implements all high priority issues that were not delivered in the V3.0.0 release. Also, fixes high priority issues raised with V3.0.0.
-
 
 ### Features
 
@@ -62,8 +94,6 @@ Summary
 -   Features         : 9
 -   Fixes            : 23
 -   Warnings         : 3
-
-# Past releases
 
 ## Release 3.0.0 - Release date: 09/08/2026
 

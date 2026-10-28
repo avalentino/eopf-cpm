@@ -20,13 +20,13 @@ Introduction
 ------------
 
 This section constitutes the Software release note (SRN) for the eopf-cpm, release
-`3.1.0rc1 <https://gitlab.eopf.copernicus.eu/cpm/eopf-cpm/-/tags/3.0.0>`_,
+`3.1.0rc2 <https://gitlab.eopf.copernicus.eu/cpm/eopf-cpm/-/tags/3.1.0rc2>`_,
 
 
 Software release overview
 -------------------------
 
-EOPF-CPM latest release: `3.0.0rc1 <https://gitlab.eopf.copernicus.eu/cpm/eopf-cpm/-/tags/3.1.0rc1>`_,
+EOPF-CPM latest release: `3.1.0rc2 <https://gitlab.eopf.copernicus.eu/cpm/eopf-cpm/-/tags/3.1.0rc2>`_,
 
 If you want to access information on previous releases, please visit the
 `release page <https://gitlab.eopf.copernicus.eu/cpm/eopf-cpm/-/releases>`_
@@ -35,8 +35,9 @@ If you want to access information on previous releases, please visit the
 Status of the software
 ----------------------
 
-This version focuses on fixing issues reported on version 3.0.0. The jump to  version 3.0.0 for users already using
+This version continue to fix issues reported from version 3.0.0. The jump to  version 3.0.0 for users already using
 versions 3.0.0rcX or 3.0.0 should be smooth, no major changes, mainly corrections.
+
 Nevertheless, for first time users or users of version 3.X.Y a (re)-visiting the documentation is necessary.
 
 Some issues still exists, and will be addressed in the future releases:

@@ -360,9 +360,12 @@ directly by the accessor:
 
    tree.cpm.mission_specific = "CAL"
 
-This value is not stored directly in attrs by default but is used during
-product identifier computation.
-The product identifier is computed by the configured product convention.
+The default value is ``None``. This value is transient accessor state:
+it is not stored in ``attrs`` and is not guaranteed to survive DataTree
+copies, serialization, or reconstruction. Set it on the product instance
+before calling ``tree.cpm.product_id()``. Assign ``None`` to clear it.
+The configured product convention receives this value when computing
+the product identifier.
 
 --------------
 
@@ -377,7 +380,7 @@ from:
 
 -  ``product_type``
 -  DataTree attributes
--  Optional ``mission_specific`` information provided in the call product_id(mission_specific="MCI")
+-  Optional ``tree.cpm.mission_specific`` information set on the accessor
 
 Access:
 
@@ -393,8 +396,9 @@ Behavioral notes:
 -  The identifier is generated using the same logic as in CPM V2, via a
    shared utility function
 
-This makes ``product_id`` a **computed property**, not a stored
-attribute.
+This makes ``product_id()`` a **computation method**, not a stored
+attribute. Do not assign a string to ``tree.cpm.product_id``, as that
+would mask the method.
 
 --------------
 

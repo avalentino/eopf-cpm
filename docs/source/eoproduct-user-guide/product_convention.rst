@@ -59,7 +59,15 @@ The product identifier remains computed metadata:
 .. code-block:: python
 
    product_id = product.cpm.product_id()
-   cal_product_id = product.cpm.product_id(mission_specific="CAL")
+   product.cpm.mission_specific = "CAL"
+   cal_product_id = product.cpm.product_id()
+   product.cpm.mission_specific = None
+
+``mission_specific`` defaults to ``None``. It is transient accessor state,
+not persisted product metadata, and is not guaranteed to survive DataTree
+copies, serialization, or reconstruction. Set it on the product instance
+before computing its identifier. Do not assign a value to
+``product.cpm.product_id`` itself, as that would mask the method.
 
 Processing version validation
 -----------------------------

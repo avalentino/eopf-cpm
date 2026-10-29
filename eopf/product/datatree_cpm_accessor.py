@@ -114,6 +114,7 @@ class CPMProductAccessor:
     def __init__(self, tree: DataTree):
         self.tree = tree
         self._short_names: Mapping[str, str] = MappingProxyType({})
+        self.mission_specific: str | None = None
 
     # ======================================================================
     # standard python overrides
@@ -256,13 +257,18 @@ class CPMProductAccessor:
 
     def product_id(self, mission_specific: str | None = None) -> str:
         """
-        Return the product identifier.
+        Return the product identifier using ``self.mission_specific``.
+
+        Set ``tree.cpm.mission_specific`` before calling this method to
+        provide an optional discriminator to the configured product
+        convention. It defaults to ``None`` and is transient accessor
+        state, not persisted metadata; its preservation across DataTree
+        copies or serialization is not guaranteed.
 
         Parameters
         ----------
         mission_specific : str, optional
-            Optional mission-specific discriminator forwarded to
-            ``eopf.product.conveniences.get_product_id_stac_based``.
+            Currently ignored. Set ``tree.cpm.mission_specific`` instead.
 
         Returns
         -------
@@ -275,7 +281,7 @@ class CPMProductAccessor:
             If the product type is missing.
         """
         self._assert_product_or_container_child()
-        return get_product_convention().product_id(self.tree, mission_specific)
+        return get_product_convention().product_id(self.tree, self.mission_specific)
 
     # ======================================================================
     # VERSIONING

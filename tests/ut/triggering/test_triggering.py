@@ -20,6 +20,7 @@ import sys
 import traceback
 import types
 import uuid
+import zipfile
 from pathlib import Path
 from pprint import pprint
 from typing import Any
@@ -649,7 +650,12 @@ def test_product_writer_stages_s3_zarr_output_locally(monkeypatch: pytest.Monkey
             product,
             eoqc_processor=_NoQCProcessor(),
             engine="cpm_zarr",
-            writer_params={"mode": "w", "compute": False, "storage_options": {"token": "secret"}},
+            writer_params={
+                "mode": "w",
+                "compute": False,
+                "storage_options": {"token": "secret"},
+                "zip_zarr": True,
+            },
             reopen_params=None,
             output_id="output",
             output_type=PathType.File,
@@ -667,14 +673,37 @@ def test_product_writer_stages_s3_zarr_output_locally(monkeypatch: pytest.Monkey
     assert write_calls[0]["kwargs"]["compute"] is True
     assert "write_by_subdatatree" not in write_calls[0]["kwargs"]
     assert "storage_options" not in write_calls[0]["kwargs"]
+    assert "zip_zarr" not in write_calls[0]["kwargs"]
     assert uploads == [
         {
             "local_product_path": write_calls[0]["filename_or_obj"],
             "product_path": "s3://bucket/output.zarr",
-            "writer_params": {"mode": "w", "compute": False, "storage_options": {"token": "secret"}},
+            "writer_params": {
+                "mode": "w",
+                "compute": False,
+                "storage_options": {"token": "secret"},
+                "zip_zarr": True,
+            },
         },
     ]
     assert "Wrote staged S3 output s3://bucket/output.zarr locally at " in caplog.text
+
+
+@pytest.mark.unit
+def test_product_writer_rejects_zip_zarr_without_staging(monkeypatch: pytest.MonkeyPatch):
+    monkeypatch.setitem(EOConfiguration(), "triggering__stage_s3_outputs", False)
+    with pytest.raises(TriggerInvalidWorkflow, match="zip_zarr.*only for outputs that use S3 staging"):
+        ProductWriter().write(
+            DataTree(name="product"),
+            eoqc_processor=_NoQCProcessor(),
+            engine="cpm_zarr",
+            writer_params={"zip_zarr": True},
+            reopen_params=None,
+            output_id="output",
+            output_type=PathType.File,
+            output_path="s3://bucket/output.zarr",
+            apply_eoqc=False,
+        )
 
 
 @pytest.mark.unit
@@ -860,6 +889,228 @@ def test_product_writer_staged_s3_upload_uses_configured_copy_options(
         },
     ]
     assert f"Uploaded staged S3 output s3://bucket/output.zarr from {local_product_path} in " in caplog.text
+
+
+@pytest.mark.unit
+def test_product_writer_staged_s3_uploads_zarr_and_uncompressed_zip(
+    monkeypatch: pytest.MonkeyPatch,
+    tmp_path: Path,
+):
+    local_product_path = tmp_path / "output.zarr"
+    local_product_path.mkdir()
+    (local_product_path / ".zgroup").write_text("{}", encoding="utf-8")
+    nested_group = local_product_path / "measurements"
+    nested_group.mkdir()
+    (nested_group / "zarr.json").write_text("{}", encoding="utf-8")
+    uploads: list[dict[str, str]] = []
+
+    def fake_copy_to(self, target, *, max_workers=None, **copy_kwargs):
+        uploads.append({"source": self.fs_path, "target": target.fs_path})
+
+    monkeypatch.setattr(AnyPath, "copy_to", fake_copy_to)
+    monkeypatch.setattr(ProductWriter, "_prepare_staged_target", staticmethod(lambda *, target, mode: None))
+    previous_temporary_prefix = EOConfiguration().get("triggering__stage_s3_temporary_prefix", False)
+    EOConfiguration()["triggering__stage_s3_temporary_prefix"] = False
+
+    try:
+        ProductWriter._upload_staged_product(
+            local_product_path=str(local_product_path),
+            product_path="s3://bucket/output.zarr",
+            writer_params={"mode": "w", "zip_zarr": True, "storage_options": {"anon": True}},
+        )
+    finally:
+        EOConfiguration()["triggering__stage_s3_temporary_prefix"] = previous_temporary_prefix
+
+    archive_path = tmp_path / "output.zarr.zip"
+    assert uploads == [
+        {"source": str(local_product_path), "target": "bucket/output.zarr"},
+        {"source": str(archive_path), "target": "bucket/output.zarr.zip"},
+    ]
+    with zipfile.ZipFile(archive_path) as archive:
+        assert archive.namelist() == ["output.zarr/.zgroup", "output.zarr/measurements/zarr.json"]
+        assert all(info.compress_type == zipfile.ZIP_STORED for info in archive.infolist())
+
+
+@pytest.mark.unit
+def test_product_writer_rolls_back_successful_uploads_after_later_upload_failure(
+    monkeypatch: pytest.MonkeyPatch,
+    tmp_path: Path,
+):
+    local_product_path = tmp_path / "output.zarr"
+    local_product_path.mkdir()
+    (local_product_path / ".zgroup").write_text("{}", encoding="utf-8")
+    uploads: list[str] = []
+    removed_targets: list[str] = []
+
+    class FakeTarget:
+        def __init__(self, path: str):
+            self.path = path
+            self.present = True
+
+        def exists(self) -> bool:
+            return self.present
+
+        def rm(self, *, recursive: bool) -> None:
+            assert recursive
+            removed_targets.append(self.path)
+            self.present = False
+
+    def fake_upload(*, local_product_path, product_path, writer_params):
+        uploads.append(product_path)
+        if product_path.endswith(".zip"):
+            raise RuntimeError("archive upload failed")
+
+    monkeypatch.setattr(ProductWriter, "_upload_staged_product_to_target", staticmethod(fake_upload))
+    monkeypatch.setattr(
+        ProductWriter,
+        "_staged_s3_target",
+        staticmethod(lambda *, path, storage_options: FakeTarget(path)),
+    )
+
+    with pytest.raises(RuntimeError, match="archive upload failed.*rollback verified") as error:
+        ProductWriter._upload_staged_product(
+            local_product_path=str(local_product_path),
+            product_path="s3://bucket/output.zarr",
+            writer_params={"mode": "w", "zip_zarr": True},
+        )
+
+    assert uploads == ["s3://bucket/output.zarr", "s3://bucket/output.zarr.zip"]
+    assert removed_targets == ["s3://bucket/output.zarr"]
+    assert "s3://bucket/output.zarr" in str(error.value)
+
+
+@pytest.mark.unit
+def test_product_writer_reports_when_staged_s3_rollback_does_not_remove_target(
+    monkeypatch: pytest.MonkeyPatch,
+    tmp_path: Path,
+):
+    local_product_path = tmp_path / "output.zarr"
+    local_product_path.mkdir()
+    (local_product_path / ".zgroup").write_text("{}", encoding="utf-8")
+
+    class PersistentTarget:
+        def exists(self) -> bool:
+            return True
+
+        def rm(self, *, recursive: bool) -> None:
+            assert recursive
+
+    def fake_upload(*, local_product_path, product_path, writer_params):
+        if product_path.endswith(".zip"):
+            raise RuntimeError("archive upload failed")
+
+    monkeypatch.setattr(ProductWriter, "_upload_staged_product_to_target", staticmethod(fake_upload))
+    monkeypatch.setattr(
+        ProductWriter,
+        "_staged_s3_target",
+        staticmethod(lambda *, path, storage_options: PersistentTarget()),
+    )
+
+    with pytest.raises(RuntimeError, match="archive upload failed.*Rollback failed.*Rollback did not remove"):
+        ProductWriter._upload_staged_product(
+            local_product_path=str(local_product_path),
+            product_path="s3://bucket/output.zarr",
+            writer_params={"mode": "w", "zip_zarr": True},
+        )
+
+
+@pytest.mark.unit
+@pytest.mark.parametrize("temporary_prefix", [False, True])
+def test_product_writer_folder_zips_each_zarr_separately(
+    monkeypatch: pytest.MonkeyPatch,
+    temporary_prefix: bool,
+):
+    monkeypatch.setitem(EOConfiguration(), "triggering__stage_s3_outputs", True)
+    monkeypatch.setitem(EOConfiguration(), "triggering__stage_s3_outputs_min_size", 0)
+    monkeypatch.setitem(EOConfiguration(), "triggering__use_default_filename", False)
+    monkeypatch.setitem(EOConfiguration(), "triggering__stage_s3_temporary_prefix", temporary_prefix)
+    monkeypatch.setattr(ProductWriter, "_has_remote_distributed_client", staticmethod(lambda: False))
+    monkeypatch.setattr(ProductWriter, "_prepare_staged_target", staticmethod(lambda **_: None))
+    monkeypatch.setattr(ProductWriter, "_check_staged_target_can_be_replaced", staticmethod(lambda **_: None))
+    monkeypatch.setattr(ProductWriter, "_cleanup_staged_s3_temporary_prefix", staticmethod(lambda _: None))
+    uploaded_contents: dict[str, dict[str, bytes] | bytes] = {}
+    archives: list[str] = []
+
+    def fake_copy_to(self, target, **copy_kwargs):
+        if not self.islocal():
+            uploaded_contents[target.url] = uploaded_contents[self.url]
+        elif self.isfile():
+            assert self.fs_path.endswith(".zarr.zip")
+            uploaded_contents[target.url] = Path(self.fs_path).read_bytes()
+            archives.append(self.fs_path)
+        else:
+            assert self.fs_path.endswith(".zarr")
+            source = Path(self.fs_path)
+            uploaded_contents[target.url] = {
+                path.relative_to(source).as_posix(): path.read_bytes()
+                for path in source.rglob("*")
+                if path.is_file()
+            }
+
+    monkeypatch.setattr(AnyPath, "copy_to", fake_copy_to)
+    products = [("region_a/day_1", "first"), ("region_a/day_1", "second"), ("region_b/day_2", "third")]
+    expected_targets: set[str] = set()
+    for subfolder, product_name in products:
+        product = DataTree(name=product_name)
+        product["measurements"] = DataTree(dataset=xr.Dataset({"signal": ("x", [1, 2])}))
+        product["conditions"] = DataTree(dataset=xr.Dataset({"quality": ("x", [3, 4])}))
+        status = ProductWriter().write(
+            product,
+            eoqc_processor=_NoQCProcessor(),
+            engine="cpm_zarr",
+            writer_params={"mode": "w", "zarr_format": 3, "zip_zarr": True, "storage_options": {"anon": True}},
+            reopen_params=None,
+            output_id="output",
+            output_type=PathType.Folder,
+            output_path=f"s3://bucket/outputs/{subfolder}",
+            apply_eoqc=False,
+        )
+        product_path = f"s3://bucket/outputs/{subfolder}/{product_name}.zarr"
+        assert status.product_path == product_path
+        expected_targets.update((product_path, f"{product_path}.zip"))
+        directory_contents = uploaded_contents[product_path]
+        archive_contents = uploaded_contents[f"{product_path}.zip"]
+        assert isinstance(directory_contents, dict)
+        assert isinstance(archive_contents, bytes)
+        assert "zarr.json" in directory_contents
+        assert any(path.startswith("measurements/signal/") for path in directory_contents)
+        assert any(path.startswith("conditions/quality/") for path in directory_contents)
+        with zipfile.ZipFile(io.BytesIO(archive_contents)) as archive:
+            assert {name: archive.read(name) for name in archive.namelist()} == {
+                f"{product_name}.zarr/{name}": contents for name, contents in directory_contents.items()
+            }
+            assert all(info.compress_type == zipfile.ZIP_STORED for info in archive.infolist())
+
+    final_targets = {path for path in uploaded_contents if ".tmp-" not in path}
+    assert final_targets == expected_targets
+    assert len(archives) == len(products)
+    assert all(not Path(path).exists() for path in archives)
+
+
+@pytest.mark.unit
+def test_product_writer_zip_zarr_checks_both_targets_before_w_minus_upload(
+    monkeypatch: pytest.MonkeyPatch,
+    tmp_path: Path,
+):
+    local_product_path = tmp_path / "output.zarr"
+    local_product_path.mkdir()
+    (local_product_path / ".zgroup").write_text("{}", encoding="utf-8")
+    checked_targets: list[str] = []
+
+    def reject_existing_archive(*, target, mode):
+        checked_targets.append(target.url)
+        if target.url.endswith(".zarr.zip"):
+            raise RuntimeError("archive target already exists")
+
+    monkeypatch.setattr(ProductWriter, "_check_staged_target_can_be_replaced", staticmethod(reject_existing_archive))
+    with pytest.raises(RuntimeError, match="archive target already exists"):
+        ProductWriter._upload_staged_product(
+            local_product_path=str(local_product_path),
+            product_path="s3://bucket/output.zarr",
+            writer_params={"mode": "w-", "zip_zarr": True},
+        )
+
+    assert checked_targets == ["s3://bucket/output.zarr", "s3://bucket/output.zarr.zip"]
 
 
 @pytest.mark.unit
@@ -1800,6 +2051,33 @@ def test_build_output_product_validates_fast_zarr_unsupported_kwargs_before_writ
                 path="output.zarr",
                 engine="cpm_fast_zarr",
                 writer_params={"append_dim": "time"},
+            ),
+        )
+
+
+@pytest.mark.unit
+def test_build_output_product_accepts_zip_zarr_writer_param():
+    output = build_output_product(
+        EOOutputRaw(
+            id="output",
+            path="s3://bucket/output.zarr",
+            engine="cpm_zarr",
+            writer_params={"zip_zarr": True},
+        ),
+    )
+
+    assert output.writer_params == {"zip_zarr": True}
+
+
+@pytest.mark.unit
+def test_build_output_product_requires_zip_zarr_to_be_boolean():
+    with pytest.raises(TriggeringConfigurationError, match="zip_zarr.*must be a boolean"):
+        build_output_product(
+            EOOutputRaw(
+                id="output",
+                path="s3://bucket/output.zarr",
+                engine="cpm_zarr",
+                writer_params={"zip_zarr": "true"},
             ),
         )
 

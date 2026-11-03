@@ -480,6 +480,9 @@ def build_output_product(raw: EOOutputRaw) -> EOOutputProductParserResult:
 
     writer_params = resolve_storage_options(raw.writer_params, raw.path)
     reopen_params = resolve_storage_options(raw.reopen_params, raw.path) if raw.reopen_params is not None else None
+    zip_zarr = writer_params.get("zip_zarr", False)
+    if not isinstance(zip_zarr, bool):
+        raise TriggeringConfigurationError("Writer parameter 'zip_zarr' must be a boolean")
     path_type = PathType(raw.type)
     if raw.engine is not None:
         writer_cls = EOWriterRegistry.get_by_name(raw.engine)
@@ -491,7 +494,8 @@ def build_output_product(raw: EOOutputRaw) -> EOOutputProductParserResult:
         writer_cls = EOWriterRegistry.get_by_target(raw.path)
 
     try:
-        writer_cls().validate_write_options(raw.path, **writer_params)
+        validation_params = {key: value for key, value in writer_params.items() if key != "zip_zarr"}
+        writer_cls().validate_write_options(raw.path, **validation_params)
     except (NotImplementedError, TypeError, ValueError) as exc:
         raise TriggeringConfigurationError(f"Invalid writer configuration for output {raw.id}: {exc}") from exc
 

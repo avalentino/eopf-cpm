@@ -299,6 +299,25 @@ io:
       staging outputs below a logical byte-size threshold; the default is ``0``.
       S3 output staging is experimental and its behavior, configuration, and
       failure recovery may still change.
+      For a staged Zarr output, set ``writer_params.zip_zarr: true`` to upload
+      both the Zarr directory and an uncompressed ZIP archive named
+      ``<product>.zarr.zip``. This option is supported only when the output
+      actually uses S3 staging: the target must be an ``s3://`` ``.zarr``
+      output, ``triggering__stage_s3_outputs`` must be ``true``, and the
+      product must meet ``triggering__stage_s3_outputs_min_size``. Without
+      staging, ``zip_zarr`` is rejected before the writer runs; direct local
+      writes and direct S3 writes do not create a ZIP. The two S3 objects are
+      uploaded separately. If an upload fails, CPM attempts to delete objects
+      whose uploads already completed, verifies that each destination is
+      absent, and raises an exception reporting the upload failure and rollback
+      result. If deletion fails or a destination remains, the exception reports
+      the affected destination(s). Rollback does not restore an object that was
+      already overwritten by the staged upload, and CPM cannot guarantee cleanup
+      of a partial object left by the upload that itself failed.
+      With ``type: folder``, each generated Zarr product gets its own
+      ``<product>.zarr.zip`` alongside its Zarr directory, preserving the
+      output subfolder path. The containing folder is not archived as a
+      whole, and existing Zarr products under it are not scanned.
       With a remote Dask scheduler, CPM materializes the result on the runner
       before local disk I/O. If a Zarr product is estimated not to fit within
       ``triggering__stage_s3_memory_fit_safety_ratio`` of available runner

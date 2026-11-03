@@ -18,12 +18,14 @@
 from __future__ import annotations
 
 import logging
+import os
 import socket
 import time
 import uuid
+import zipfile
 from dataclasses import dataclass
 from pathlib import Path
-from typing import Any
+from typing import Any, NoReturn
 from urllib.parse import urlparse
 
 from eopf import EOConfiguration
@@ -204,6 +206,15 @@ class ProductWriter:
             engine=engine,
         )
         writer_params = writer_params if writer_params is not None else {}
+        zip_zarr = writer_params.get("zip_zarr", False)
+        if not isinstance(zip_zarr, bool):
+            raise TriggerInvalidWorkflow("Writer parameter 'zip_zarr' must be a boolean")
+        should_stage_s3_output = self._should_stage_s3_output(path=product_path, eo_data=eo_data)
+        self._validate_zip_zarr_target(
+            zip_zarr=zip_zarr,
+            product_path=product_path,
+            should_stage_s3_output=should_stage_s3_output,
+        )
         logger.info(
             f"Writing Datatree {product_name} to {product_path} with engine {engine} and params {writer_params}",
         )
@@ -219,7 +230,7 @@ class ProductWriter:
             eoqc_processor.check(eo_data)
 
         write_started_at = time.perf_counter()
-        if self._should_stage_s3_output(path=product_path, eo_data=eo_data):
+        if should_stage_s3_output:
             writer_result = self._write_staged_s3_product(
                 eo_data=eo_data,
                 engine=engine,
@@ -230,7 +241,7 @@ class ProductWriter:
             writer_result = self._write_product(
                 eo_data=eo_data,
                 engine=engine,
-                writer_params=writer_params,
+                writer_params={key: value for key, value in writer_params.items() if key != "zip_zarr"},
                 product_path=product_path,
             )
         write_submit_seconds = time.perf_counter() - write_started_at
@@ -266,6 +277,24 @@ class ProductWriter:
             write_submit_seconds=write_submit_seconds,
             write_finished_at=write_finished_at,
         )
+
+    @staticmethod
+    def _validate_zip_zarr_target(
+        *,
+        zip_zarr: bool,
+        product_path: str,
+        should_stage_s3_output: bool,
+    ) -> None:
+        """Reject ZIP outputs that cannot use staged S3 Zarr writing."""
+        if zip_zarr and not product_path.endswith(".zarr"):
+            raise TriggerInvalidWorkflow(
+                "'zip_zarr' requires a .zarr output",
+            )
+        if zip_zarr and not should_stage_s3_output:
+            raise TriggerInvalidWorkflow(
+                "'zip_zarr' is supported only for outputs that use S3 staging; enable "
+                "'triggering__stage_s3_outputs' and ensure the output meets the staging threshold",
+            )
 
     def _write_product(
         self,
@@ -304,7 +333,7 @@ class ProductWriter:
                 eo_data=eo_data,
                 engine=engine,
                 product_path=product_path,
-                writer_kwargs=writer_params,
+                writer_kwargs={key: value for key, value in writer_params.items() if key != "zip_zarr"},
                 has_remote_client=self._has_remote_distributed_client(),
                 memory_fit_safety_ratio_config=STAGE_S3_MEMORY_FIT_SAFETY_RATIO_CONFIG,
                 default_memory_fit_safety_ratio=DEFAULT_STAGE_S3_MEMORY_FIT_SAFETY_RATIO,
@@ -387,11 +416,156 @@ class ProductWriter:
         writer_params: dict[str, Any],
     ) -> None:
         """Upload an experimental staged local product to its final S3 destination."""
+        uploads = ProductWriter._staged_product_uploads(
+            local_product_path=local_product_path,
+            product_path=product_path,
+            writer_params=writer_params,
+        )
+        uploaded_paths: list[str] = []
+        try:
+            ProductWriter._upload_staged_product_files(
+                uploads=uploads,
+                writer_params=writer_params,
+                uploaded_paths=uploaded_paths,
+            )
+        except Exception as upload_error:
+            ProductWriter._raise_staged_product_upload_error(
+                product_path=product_path,
+                upload_error=upload_error,
+                uploaded_paths=uploaded_paths,
+                writer_params=writer_params,
+            )
+
+    @staticmethod
+    def _staged_product_uploads(
+        *,
+        local_product_path: str,
+        product_path: str,
+        writer_params: dict[str, Any],
+    ) -> list[tuple[str, str]]:
+        """Build the local-to-S3 upload list, including an optional Zarr archive."""
+        uploads = [(local_product_path, product_path)]
+        if writer_params.get("zip_zarr", False):
+            if not product_path.endswith(".zarr"):
+                raise ValueError(f"zip_zarr requires a .zarr S3 target, got {product_path}")
+
+            archive_path = f"{local_product_path}.zip"
+            ProductWriter._create_zarr_zip(local_product_path=local_product_path, archive_path=archive_path)
+            archive_target_path = f"{product_path}.zip"
+            mode = writer_params.get("mode", "w")
+            if mode == "w-":
+                storage_options = resolve_storage_options_from_secrets(
+                    product_path,
+                    writer_params.get("storage_options"),
+                )
+                for path in (product_path, archive_target_path):
+                    target = ProductWriter._staged_s3_target(path=path, storage_options=storage_options)
+                    ProductWriter._check_staged_target_can_be_replaced(target=target, mode=mode)
+            uploads.append((archive_path, archive_target_path))
+        return uploads
+
+    @staticmethod
+    def _upload_staged_product_files(
+        *,
+        uploads: list[tuple[str, str]],
+        writer_params: dict[str, Any],
+        uploaded_paths: list[str],
+    ) -> None:
+        """Upload each staged product and record completed destinations."""
+        for local_path, target_path in uploads:
+            ProductWriter._upload_staged_product_to_target(
+                local_product_path=local_path,
+                product_path=target_path,
+                writer_params=writer_params,
+            )
+            uploaded_paths.append(target_path)
+
+    @staticmethod
+    def _raise_staged_product_upload_error(
+        *,
+        product_path: str,
+        upload_error: Exception,
+        uploaded_paths: list[str],
+        writer_params: dict[str, Any],
+    ) -> NoReturn:
+        """Rollback completed uploads and raise an error with the rollback result."""
+        rollback_errors = ProductWriter._rollback_staged_product_uploads(
+            uploaded_paths=uploaded_paths,
+            writer_params=writer_params,
+        )
+        if rollback_errors:
+            raise RuntimeError(
+                f"Staged S3 upload failed for {product_path}: {upload_error}. "
+                f"Rollback failed for {', '.join(rollback_errors)}.",
+            ) from upload_error
+
+        rollback_status = (
+            f"rollback verified for {', '.join(uploaded_paths)}"
+            if uploaded_paths
+            else "no previously completed uploads required rollback"
+        )
+        raise RuntimeError(
+            f"Staged S3 upload failed for {product_path}: {upload_error}; {rollback_status}.",
+        ) from upload_error
+
+    @staticmethod
+    def _rollback_staged_product_uploads(
+        *,
+        uploaded_paths: list[str],
+        writer_params: dict[str, Any],
+    ) -> list[str]:
+        """Remove completed uploads in reverse order and collect rollback failures."""
+        rollback_errors: list[str] = []
+        for uploaded_path in reversed(uploaded_paths):
+            try:
+                ProductWriter._cleanup_staged_s3_product_target(
+                    path=uploaded_path,
+                    writer_params=writer_params,
+                )
+            except Exception as rollback_error:
+                rollback_errors.append(f"{uploaded_path}: {rollback_error}")
+        return rollback_errors
+
+    @staticmethod
+    def _cleanup_staged_s3_product_target(*, path: str, writer_params: dict[str, Any]) -> None:
+        """Remove a completed upload and raise if the destination still exists."""
+        storage_options = resolve_storage_options_from_secrets(
+            path,
+            writer_params.get("storage_options"),
+        )
+        target = ProductWriter._staged_s3_target(path=path, storage_options=storage_options)
+        if target.exists():
+            target.rm(recursive=True)
+        if target.exists():
+            raise RuntimeError(f"Rollback did not remove staged S3 output {path}")
+
+    @staticmethod
+    def _create_zarr_zip(*, local_product_path: str, archive_path: str) -> None:
+        """Create an uncompressed ZIP archive containing the staged Zarr directory."""
+        source = Path(local_product_path)
+        if not source.is_dir():
+            raise ValueError(f"Cannot create a ZIP archive from non-directory Zarr output {local_product_path}")
+
+        with zipfile.ZipFile(archive_path, "w", compression=zipfile.ZIP_STORED) as archive:
+            for directory, subdirectories, filenames in os.walk(source):
+                subdirectories.sort()
+                for filename in sorted(filenames):
+                    file_path = Path(directory) / filename
+                    archive.write(file_path, arcname=file_path.relative_to(source.parent).as_posix())
+
+    @staticmethod
+    def _upload_staged_product_to_target(
+        *,
+        local_product_path: str,
+        product_path: str,
+        writer_params: dict[str, Any],
+    ) -> None:
+        """Upload one local staged product to its final S3 destination."""
         storage_options = resolve_storage_options_from_secrets(
             product_path,
             writer_params.get("storage_options"),
         )
-        target = AnyPath.cast(product_path, **(storage_options or {}))
+        target = ProductWriter._staged_s3_target(path=product_path, storage_options=storage_options)
         mode = writer_params.get("mode", "w")
         use_obstore = bool(writer_params.get("use_obstore", True))
         if bool(EOConfiguration().get("triggering__stage_s3_temporary_prefix", False)):
@@ -406,7 +580,7 @@ class ProductWriter:
 
         ProductWriter._prepare_staged_target(target=target, mode=mode)
         upload_started_at = time.perf_counter()
-        AnyPath.cast(local_product_path).copy_to(
+        AnyPath(local_product_path, auto_open_archives=False).copy_to(
             target,
             max_workers=ProductWriter._staged_s3_upload_workers(),
             storage_options=storage_options,
@@ -419,6 +593,13 @@ class ProductWriter:
             local_product_path,
             time.perf_counter() - upload_started_at,
         )
+
+    @staticmethod
+    def _staged_s3_target(*, path: str, storage_options: dict[str, Any] | None) -> AnyPath:
+        """Create an S3 output target without treating a ZIP filename as an input archive."""
+        if path.endswith(".zarr.zip"):
+            return AnyPath(path, auto_open_archives=False, **(storage_options or {}))
+        return AnyPath.cast(path, **(storage_options or {}))
 
     @staticmethod
     def _upload_staged_product_through_temporary_prefix(
@@ -434,7 +615,7 @@ class ProductWriter:
         temporary_target = AnyPath.cast(f"{target.url}.tmp-{uuid.uuid4()}", **target.fs_kwargs)
         upload_started_at = time.perf_counter()
         try:
-            AnyPath.cast(local_product_path).copy_to(
+            AnyPath(local_product_path, auto_open_archives=False).copy_to(
                 temporary_target,
                 max_workers=ProductWriter._staged_s3_upload_workers(),
                 storage_options=storage_options,

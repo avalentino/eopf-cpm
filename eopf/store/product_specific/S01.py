@@ -920,6 +920,21 @@ class S01SXWSLCSafeFinalize(S01SLCSafeFinalize):
                 product_burst_data["quality"],
             )
             subproduct.attrs = build_burst_polygon(product_burst_data)
+            min_date = subproduct.measurements.slc.azimuth_time.min()
+            max_date = subproduct.measurements.slc.azimuth_time.max()
+            subproduct.attrs["stac_discovery"]["properties"]["start_datetime"] = min_date.dt.strftime(
+                "%Y-%m-%dT%H:%M:%S.%fZ"
+            ).item()
+            subproduct.attrs["stac_discovery"]["properties"]["end_datetime"] = max_date.dt.strftime(
+                "%Y-%m-%dT%H:%M:%S.%fZ"
+            ).item()
+            middle_duration_ms = (max_date - min_date).item() / 2 / 1000
+            subproduct.attrs["stac_discovery"]["properties"]["datetime"] = (
+                datetime.datetime.strptime(
+                    min_date.dt.strftime("%Y-%m-%dT%H:%M:%S.%fZ").item(), "%Y-%m-%dT%H:%M:%S.%fZ"
+                )
+                + datetime.timedelta(microseconds=middle_duration_ms)
+            ).strftime("%Y-%m-%dT%H:%M:%S.%fZ")
             burst_id = subproduct.attrs["stac_discovery"]["properties"]["sar:relative_burst"]
             for pol in subproduct.attrs["other_metadata"]:
                 burst_list = subproduct.attrs["other_metadata"][pol]["burst_timing"].pop("burst_list")

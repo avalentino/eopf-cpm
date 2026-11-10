@@ -812,7 +812,10 @@ class AnyPath:
             "Copying directory with local-to-remote transfer using %s backend",
             self._copy_backend_label(target.fs),
         )
-        target.fs.put(self.fs_path, target.fs_path, recursive=True, **copy_kwargs)
+        # Copy directory contents even when the destination already exists.
+        # Without the trailing slash, fsspec nests the source directory inside it.
+        source_path = self.fs_path.rstrip("/") + "/"
+        target.fs.put(source_path, target.fs_path, recursive=True, **copy_kwargs)
 
     def _copy_dir_with_streaming(
         self,

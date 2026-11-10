@@ -26,6 +26,7 @@ from unittest import mock
 import pytest
 import zarr
 from aiohttp import BasicAuth
+from fsspec.implementations.memory import MemoryFileSystem
 from kerchunk import hdf
 
 from eopf.common.file_utils import (
@@ -1645,11 +1646,35 @@ def test_anypath_copy_to_uses_recursive_put_for_local_directory_to_remote(tmp_pa
 
     assert put_calls == [
         {
-            "source": str(source_path),
+            "source": str(source_path) + "/",
             "target_path": "bucket/output.zarr",
             "recursive": True,
         },
     ]
+
+
+@pytest.mark.unit
+@pytest.mark.parametrize("target_exists", [False, True])
+def test_anypath_copy_to_remote_preserves_product_layout(tmp_path: Path, target_exists: bool):
+    source_path = tmp_path / "product.zarr"
+    (source_path / "measurements").mkdir(parents=True)
+    (source_path / "zarr.json").write_bytes(b"{}")
+    (source_path / "measurements" / "zarr.json").write_bytes(b'{"node_type":"group"}')
+    target = AnyPath.cast(f"s3://bucket/{uuid.uuid4()}/product.zarr", anon=True)
+    remote = MemoryFileSystem()
+    target._fs = remote
+    if target_exists:
+        remote.makedirs(target.fs_path, exist_ok=True)
+
+    try:
+        AnyPath.cast(source_path).copy_to(target)
+
+        assert remote.cat(f"{target.fs_path}/zarr.json") == b"{}"
+        assert remote.cat(f"{target.fs_path}/measurements/zarr.json") == b'{"node_type":"group"}'
+        assert not remote.exists(f"{target.fs_path}/product.zarr")
+    finally:
+        if remote.exists(target.fs_path):
+            remote.rm(target.fs_path, recursive=True)
 
 
 @pytest.mark.unit

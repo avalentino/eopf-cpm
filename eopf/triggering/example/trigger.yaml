@@ -39,7 +39,7 @@ general_configuration: # Optional
   # Set writer_params.use_obstore to false for fsspec. Use ``1`` for a single recursive fsspec upload.
   # With use_obstore: true, concurrency can be increased substantially, e.g. 128 files on a client with 16 CPU cores.
   # Tune this value to the available memory, network bandwidth, and S3 endpoint capacity.
-  triggering__stage_s3_upload_max_concurrency: 32
+  triggering__stage_s3_upload_workers: 32
   # Keyword arguments forwarded to the store in charge of staged upload, default ``{}``. With ``use_obstore: true``, ``block_size`` is ignored and other options are rejected.
   triggering__stage_s3_upload_options: {"block_size": 67108864}
   # Validate the outputs of the processing units

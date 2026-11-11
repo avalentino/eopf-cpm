@@ -43,7 +43,7 @@ from eopf.triggering.workflow_types import OutputWriteStatus
 logger = logging.getLogger(__name__)
 S3_PROTOCOL_PREFIX = "s3://"
 DEFAULT_STAGE_S3_MEMORY_FIT_SAFETY_RATIO = 0.25
-DEFAULT_STAGE_S3_UPLOAD_MAX_CONCURRENCY = 32
+DEFAULT_STAGE_S3_UPLOAD_WORKERS = 32
 STAGE_S3_MEMORY_FIT_SAFETY_RATIO_CONFIG = "triggering__stage_s3_memory_fit_safety_ratio"
 
 EOConfiguration().register_requested_parameter(
@@ -65,8 +65,8 @@ EOConfiguration().register_requested_parameter(
     ),
 )
 EOConfiguration().register_requested_parameter(
-    "triggering__stage_s3_upload_max_concurrency",
-    DEFAULT_STAGE_S3_UPLOAD_MAX_CONCURRENCY,
+    "triggering__stage_s3_upload_workers",
+    DEFAULT_STAGE_S3_UPLOAD_WORKERS,
     description="Maximum parallel file uploads for staged S3 directory outputs (Obstore by default)",
 )
 EOConfiguration().register_requested_parameter(
@@ -205,7 +205,7 @@ class ProductWriter:
         )
         writer_params = writer_params if writer_params is not None else {}
         logger.info(
-            f"Writing Datatree {product_name} to {product_path} with params {writer_params}",
+            f"Writing Datatree {product_name} to {product_path} with engine {engine} and params {writer_params}",
         )
         if EOConfiguration().has_value("dask__export_graphs"):
             folder = Path(EOConfiguration().dask__export_graphs)
@@ -460,8 +460,8 @@ class ProductWriter:
     def _staged_s3_upload_workers() -> int:
         """Return the maximum concurrent file uploads for experimental staged S3 outputs."""
         configured_workers = EOConfiguration().get(
-            "triggering__stage_s3_upload_max_concurrency",
-            DEFAULT_STAGE_S3_UPLOAD_MAX_CONCURRENCY,
+            "triggering__stage_s3_upload_workers",
+            DEFAULT_STAGE_S3_UPLOAD_WORKERS,
         )
         return 1 if configured_workers is None else max(1, int(configured_workers))
 

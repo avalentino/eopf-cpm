@@ -378,7 +378,7 @@ general_configuration:
     * **"triggering__stage_s3_memory_fit_safety_ratio"** : fraction of available runner memory a staged S3 Zarr output may use before switching to the experimental sub-DataTree writer, default 0.25
     * **"triggering__stage_s3_temporary_prefix"** : experimental; when staged S3 outputs are enabled, upload to a
       temporary S3 prefix before copying to the final prefix, default false
-    * **"triggering__stage_s3_upload_max_concurrency"** : maximum number of files uploaded concurrently from the local staged product to S3, default 32, using Obstore by default. Use ``1`` for a single recursive fsspec upload.
+    * **"triggering__stage_s3_upload_workers"** : maximum number of files uploaded concurrently from the local staged product to S3, default 32, using Obstore by default. Use ``1`` for a single recursive fsspec upload.
     * **"triggering__stage_s3_upload_options"** : keyword arguments forwarded to the store in charge of staged upload, for example ``{"block_size": 67108864}``, default ``{}``. With ``use_obstore: true``, ``block_size`` is ignored and other options are rejected.
     * **"triggering__cache_writer_params"** : writer parameters forwarded when writing special ``cache`` workflow outputs. Temporary storage options are added automatically. Cache outputs always use the ``cpm_zarr`` writer for compatibility.
     * **"triggering__cache_reader_params"** : reader parameters forwarded when reopening special ``cache`` workflow outputs. Temporary storage options are added automatically. Cache outputs always use the ``cpm_zarr`` reader for compatibility.
@@ -598,7 +598,7 @@ io:
         prefix and cleaning the temporary prefix. This avoids exposing the
         final prefix during the initial upload, but it adds an S3-to-S3 copy
         and the final promotion is still not atomic.
-      * ``triggering__stage_s3_upload_max_concurrency``: maximum number of staged
+      * ``triggering__stage_s3_upload_workers``: maximum number of staged
         files uploaded concurrently, default ``32``.
       * ``triggering__stage_s3_upload_options``: fsspec upload options such as
         ``block_size``. With ``use_obstore: true``, ``block_size`` is ignored
@@ -619,7 +619,7 @@ io:
       ``use_obstore`` only affects the upload. It is not forwarded to the local
       staged write, so it can be combined with the sub-DataTree fallback
       writer. The parallel upload is used when
-      ``triggering__stage_s3_upload_max_concurrency`` is greater than ``1``; otherwise
+      ``triggering__stage_s3_upload_workers`` is greater than ``1``; otherwise
       fsspec uploads the directory with a recursive ``put``. The S3-to-S3
       promotion of ``triggering__stage_s3_temporary_prefix`` always uses
       fsspec.
@@ -631,7 +631,7 @@ io:
           triggering__stage_s3_outputs_min_size: 0
           triggering__stage_s3_memory_fit_safety_ratio: 0.25
           triggering__stage_s3_temporary_prefix: true
-          triggering__stage_s3_upload_max_concurrency: 32
+          triggering__stage_s3_upload_workers: 32
 
         io:
           output_products:

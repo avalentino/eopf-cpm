@@ -728,10 +728,10 @@ def test_product_writer_staged_s3_upload_uses_configured_copy_options(
 
     monkeypatch.setattr(AnyPath, "copy_to", fake_copy_to)
     monkeypatch.setattr(ProductWriter, "_prepare_staged_target", staticmethod(lambda *, target, mode: None))
-    previous_workers = EOConfiguration().get("triggering__stage_s3_upload_max_concurrency")
+    previous_workers = EOConfiguration().get("triggering__stage_s3_upload_workers")
     assert previous_workers == 32
     if configured_workers is not None:
-        EOConfiguration()["triggering__stage_s3_upload_max_concurrency"] = configured_workers
+        EOConfiguration()["triggering__stage_s3_upload_workers"] = configured_workers
     EOConfiguration()["triggering__stage_s3_upload_options"] = {"block_size": 64 * 1024 * 1024}
 
     try:
@@ -741,7 +741,7 @@ def test_product_writer_staged_s3_upload_uses_configured_copy_options(
             writer_params={"mode": "w", "storage_options": {"anon": True}, **extra_writer_params},
         )
     finally:
-        EOConfiguration()["triggering__stage_s3_upload_max_concurrency"] = previous_workers
+        EOConfiguration()["triggering__stage_s3_upload_workers"] = previous_workers
         EOConfiguration()["triggering__stage_s3_upload_options"] = {}
 
     assert copy_calls == [

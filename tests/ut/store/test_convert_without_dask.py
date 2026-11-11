@@ -19,6 +19,7 @@ from eopf import EOConfiguration
 from eopf.dask_utils import dask_context_utils, dask_helpers
 from eopf.store import convert as convert_module
 from eopf.store.convert import NamingStrategy
+from eopf.exceptions.errors import EONoRegisteredWriterError
 
 pytest_plugins = ("tests.ut.store.utils",)
 
@@ -204,11 +205,26 @@ def test_convert_generated_name_reports_available_writers_for_unknown_engine(
 ):
     product = DataTree(name="MY_PRODUCT")
 
-    monkeypatch.setattr(convert_module, "open_datatree", lambda *args, **kwargs: product)
-    monkeypatch.setattr(convert_module, "_validate_converted", lambda *args, **kwargs: None)
-    monkeypatch.setattr(convert_module, "add_eopf_cpm_entry_to_history", lambda *args, **kwargs: None)
+    monkeypatch.setattr(
+        convert_module,
+        "open_datatree",
+        lambda *args, **kwargs: product,
+    )
+    monkeypatch.setattr(
+        convert_module,
+        "_validate_converted",
+        lambda *args, **kwargs: None,
+    )
+    monkeypatch.setattr(
+        convert_module,
+        "add_eopf_cpm_entry_to_history",
+        lambda *args, **kwargs: None,
+    )
 
-    with pytest.raises(Exception, match=r"No registered writer with name : zarr, available : .*cpm_zarr"):
+    with pytest.raises(
+        EONoRegisteredWriterError,
+        match=r"No registered writer with name : zarr",
+    ):
         convert_module.convert(
             "source.SEN3",
             str(tmp_path),

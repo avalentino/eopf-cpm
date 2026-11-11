@@ -21,7 +21,6 @@ write_datatree
 
 from __future__ import annotations
 
-import importlib
 import logging
 from pathlib import Path
 from typing import TYPE_CHECKING, Any
@@ -34,58 +33,7 @@ if TYPE_CHECKING:
 
     from eopf.store.abstract import EOWriter
 
-_DEFAULT_WRITER_NAMES = ("cpm_netcdf", "cpm_zarr")
 logger = logging.getLogger(__name__)
-
-# Maps writer name → (module, class, extra register kwargs)
-_BUILTIN_WRITERS: dict[str, tuple[str, str, dict[str, Any]]] = {
-    "cpm_netcdf": ("eopf.store.netcdf_writer", "EODataTreeNetCdfWriter", {}),
-    "cpm_zarr": ("eopf.store.zarr_writer", "EODataTreeZarrWriter", {}),
-    "fast_zarr": ("eopf.store.fast_zarr_writer", "EODataTreeFastZarrWriter", {"discoverable_by_target": False}),
-    "cpm_zarr_subdatatree": (
-        "eopf.store.zarr_writer",
-        "EODataTreeSubDataTreeZarrWriter",
-        {"discoverable_by_target": False},
-    ),
-    "fast_zarr_subdatatree": (
-        "eopf.store.fast_zarr_writer",
-        "EODataTreeFastSubDataTreeZarrWriter",
-        {"discoverable_by_target": False},
-    ),
-}
-
-
-def _ensure_default_writer_registered(name: str) -> bool:
-    """Register one built-in writer by name and report whether the name is built in."""
-    if EOWriterRegistry.contains(name):
-        return True
-    if name not in _BUILTIN_WRITERS:
-        return False
-    module_path, class_name, kwargs = _BUILTIN_WRITERS[name]
-    writer_cls = getattr(importlib.import_module(module_path), class_name)
-    if not EOWriterRegistry.contains(name):
-        EOWriterRegistry.register(name, **kwargs)(writer_cls)
-    return True
-
-
-def _ensure_default_writers_registered(filename_or_obj: str | Path | Any | None = None) -> None:
-    """Register built-in writers needed for a target, or all built-ins when no target is known."""
-    for name in _DEFAULT_WRITER_NAMES:
-        _ensure_default_writer_registered(name)
-
-
-def get_writer_by_name(name: str) -> type[EOWriter]:
-    """Get a writer by name after registering built-in writers lazily."""
-    _ensure_default_writer_registered(name)
-    if not EOWriterRegistry.contains(name):
-        _ensure_default_writers_registered()
-    return EOWriterRegistry.get_by_name(name)
-
-
-def get_writer_by_target(filename_or_obj: str | Path | Any) -> type[EOWriter]:
-    """Get a writer for a target after registering matching built-in writers lazily."""
-    _ensure_default_writers_registered(filename_or_obj)
-    return EOWriterRegistry.get_by_target(filename_or_obj)
 
 
 def _writer_name(writer_cls: type[EOWriter]) -> str:
@@ -100,32 +48,30 @@ def assert_writer_available(
     engine: str | None = None,
 ) -> None:
     """
-    Test if a writer is available to handle this file
+    Test if a writer is available to handle this file.
 
     Parameters
     ----------
     path: str
-        path to the corresponding product
+        Path to the corresponding product.
     engine: str
-        key for the EOStoreFactory to retrieve the correct type of store
+        Writer registry key.
 
-    Returns
-    -------
-    Type[EOProductStore]
-
-    See Also
-    --------
-    eopf.product.store.EOProductStore
-    eopf.product.store.store_factory.EOStoreFactory
+    Raises
+    ------
+    EONoRegisteredWriterError
     """
 
     if engine is not None:
-        writer = get_writer_by_name(engine)
+        writer = EOWriterRegistry.get_by_name(engine)
         if not writer.guess_can_write(path):
-            raise EONoRegisteredWriterError(f"No writer  {engine} available to write {path}")
+            raise EONoRegisteredWriterError(
+                f"No writer {engine} available to write {path}",
+            )
         return
+
     if path is not None:
-        get_writer_by_target(path)
+        EOWriterRegistry.get_by_target(path)
         return
 
     raise EONoRegisteredWriterError("Either path or engine requested")
@@ -155,12 +101,14 @@ def write_datatree(
     Returns
     -------
     Any
-        The selected writer's backend-specific write result. If the writer was
-        called lazily, for example with ``compute=False``, this may be a Dask
-        delayed object representing the pending write.
+        The selected writer's backend-specific write result.
     """
-    writer_cls = get_writer_by_name(engine) if engine is not None else get_writer_by_target(filename_or_obj)
+    writer_cls = (
+        EOWriterRegistry.get_by_name(engine) if engine is not None else EOWriterRegistry.get_by_target(filename_or_obj)
+    )
+
     selected_engine = engine if engine is not None else _writer_name(writer_cls)
+
     logger.info(
         "Selected writer engine '%s' (%s) for %s",
         selected_engine,
@@ -169,4 +117,9 @@ def write_datatree(
     )
 
     writer = writer_cls()
-    return writer.write(dtree=dtree, filename_or_obj=filename_or_obj, **kwargs)
+
+    return writer.write(
+        dtree=dtree,
+        filename_or_obj=filename_or_obj,
+        **kwargs,
+    )

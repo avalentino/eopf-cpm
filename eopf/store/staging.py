@@ -27,11 +27,11 @@ from eopf.common.type_utils import module_available
 from eopf.config import EOConfiguration
 from eopf.exceptions.errors import EONoRegisteredWriterError
 from eopf.store.constants import ZARR_EXTENSIONS
-from eopf.store.writer_dispatcher import get_writer_by_name, get_writer_by_target
+from eopf.store.writer_registry import EOWriterRegistry
 
 SUBDATATREE_WRITER_BY_ENGINE = {
     "cpm_zarr": "cpm_zarr_subdatatree",
-    "fast_zarr": "fast_zarr_subdatatree",
+    "cpm_fast_zarr": "cpm_fast_zarr_subdatatree",
 }
 
 
@@ -173,11 +173,19 @@ def _prepare_remote_staged_local_write(
         fits_available_memory=fits_available_memory,
     )
 
-    writer_cls = get_writer_by_name(engine) if engine is not None else get_writer_by_target(product_path)
+    writer_cls = (
+        EOWriterRegistry.get_by_name(engine) if engine is not None else EOWriterRegistry.get_by_target(product_path)
+    )
+
     if getattr(writer_cls, "SUPPORTS_ASYNC_WRITE", False):
         writer_kwargs["compute"] = True
+
     if subdatatree_engine is not None:
-        logger.info("Using %s for staged output %s", subdatatree_engine, product_path)
+        logger.info(
+            "Using %s for staged output %s",
+            subdatatree_engine,
+            product_path,
+        )
         return StagedLocalWrite(
             eo_data=eo_data,
             engine=subdatatree_engine,
@@ -318,13 +326,18 @@ def _subdatatree_engine_for_large_zarr_output(
     if fits_available_memory:
         return None
 
-    writer_cls = get_writer_by_name(engine) if engine is not None else get_writer_by_target(product_path)
+    writer_cls = (
+        EOWriterRegistry.get_by_name(engine) if engine is not None else EOWriterRegistry.get_by_target(product_path)
+    )
     if not any(extension in ZARR_EXTENSIONS for extension in writer_cls.EXTENSIONS):
         return None
 
+    if engine in SUBDATATREE_WRITER_BY_ENGINE.values():
+        return engine
+
     try:
         subdatatree_engine = SUBDATATREE_WRITER_BY_ENGINE["cpm_zarr" if engine is None else engine]
-        get_writer_by_name(subdatatree_engine)
+        EOWriterRegistry.get_by_name(subdatatree_engine)
     except (KeyError, ValueError, EONoRegisteredWriterError):
         return None
     return subdatatree_engine

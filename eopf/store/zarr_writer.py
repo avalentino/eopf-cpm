@@ -39,15 +39,16 @@ from eopf.common.yaml_codecs import BloscSpec, replace_blosc_codec
 from eopf.exceptions.errors import EOStoreProductAlreadyExistsError
 from eopf.store.abstract import EOWriter
 from eopf.store.constants import ZARR_EXTENSIONS
-from eopf.store.writer_registry import EOWriterRegistry
 
 
-@EOWriterRegistry.register("cpm_zarr")
 class EODataTreeZarrWriter(EOWriter):
     """
     Xarray datatree to_zarr wrapper to provide default parameters value
     """
 
+    WRITER_NAME = "cpm_zarr"
+    DISCOVERABLE_BY_TARGET = True
+    PRIORITY = 100
     SUPPORTS_ASYNC_WRITE = True
     EXTENSIONS = ZARR_EXTENSIONS
     DEFAULT_EXTENSION = ".zarr"
@@ -128,10 +129,12 @@ class EODataTreeZarrWriter(EOWriter):
             raise EOStoreProductAlreadyExistsError(f"Product already exists in {filename_or_obj}") from e
 
 
-@EOWriterRegistry.register("cpm_zarr_subdatatree", discoverable_by_target=False)
 class EODataTreeSubDataTreeZarrWriter(EOWriter):
     """Experimental local filesystem Zarr writer that flushes one DataTree node at a time."""
 
+    WRITER_NAME = "cpm_zarr_subdatatree"
+    DISCOVERABLE_BY_TARGET = False
+    PRIORITY = 10
     SUPPORTS_ASYNC_WRITE = True
     EXTENSIONS = ZARR_EXTENSIONS
     DEFAULT_EXTENSION = ".zarr"

@@ -36,6 +36,7 @@ from dacite import Config, MissingValueError, WrongTypeError, from_dict
 from eopf.common.functions_utils import AllowedMultiplicity, safe_eval
 from eopf.exceptions import TriggeringConfigurationError
 from eopf.exceptions.errors import TriggerInvalidWorkflow
+from eopf.store.writer_registry import EOWriterRegistry
 from eopf.triggering.interfaces import (
     EOADFStoreParserResult,
     EOBreakPointParserResult,
@@ -475,23 +476,19 @@ def build_output_product(raw: EOOutputRaw) -> EOOutputProductParserResult:
     TriggeringConfigurationError
         If the store type or opening mode is invalid.
     """
-    from eopf.store.writer_dispatcher import (  # pylint: disable=import-outside-toplevel
-        get_writer_by_name,
-        get_writer_by_target,
-    )
     from eopf.triggering.general_utils import resolve_storage_options  # pylint: disable=import-outside-toplevel
 
     writer_params = resolve_storage_options(raw.writer_params, raw.path)
     reopen_params = resolve_storage_options(raw.reopen_params, raw.path) if raw.reopen_params is not None else None
     path_type = PathType(raw.type)
     if raw.engine is not None:
-        writer_cls = get_writer_by_name(raw.engine)
+        writer_cls = EOWriterRegistry.get_by_name(raw.engine)
         if path_type is PathType.File and not writer_cls.guess_can_write(raw.path):
             raise TriggeringConfigurationError(f"Engine {raw.engine} is not able to write {raw.path}")
     elif path_type in (PathType.Regex, PathType.Folder):
         raise TriggeringConfigurationError("engine param is mandatory in output desc type is regex or folder")
     else:
-        writer_cls = get_writer_by_target(raw.path)
+        writer_cls = EOWriterRegistry.get_by_target(raw.path)
 
     try:
         writer_cls().validate_write_options(raw.path, **writer_params)

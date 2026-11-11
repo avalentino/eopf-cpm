@@ -33,7 +33,7 @@ def test_fast_zarr_write_matches_cpm_zarr_write(tmp_path):
     reader = EODataTreeZarrReader()
 
     write_datatree(product, cpm_zarr_path, engine="cpm_zarr", zarr_format=2)
-    write_datatree(product, fast_zarr_path, engine="fast_zarr", zarr_format=2)
+    write_datatree(product, fast_zarr_path, engine="cpm_fast_zarr", zarr_format=2)
 
     xr.testing.assert_identical(
         reader.open_datatree(cpm_zarr_path),
@@ -59,7 +59,7 @@ def test_fast_zarr_compute_false_returns_delayed_write(tmp_path):
     output_path = tmp_path / "fast-lazy.zarr"
     reader = EODataTreeZarrReader()
 
-    result = write_datatree(product, output_path, engine="fast_zarr", zarr_format=2, compute=False)
+    result = write_datatree(product, output_path, engine="cpm_fast_zarr", zarr_format=2, compute=False)
 
     assert result is not None
     assert output_path.exists()
@@ -91,7 +91,7 @@ def test_fast_zarr_compute_false_consolidates_metadata_after_delayed_write(tmp_p
 
     monkeypatch.setattr(zarr, "consolidate_metadata", fake_consolidate_metadata)
 
-    result = write_datatree(product, output_path, engine="fast_zarr", zarr_format=2, compute=False)
+    result = write_datatree(product, output_path, engine="cpm_fast_zarr", zarr_format=2, compute=False)
 
     assert result is not None
     assert consolidate_calls == []
@@ -118,7 +118,7 @@ def test_fast_zarr_compute_false_propagates_dask_write_failure(tmp_path):
     )
     output_path = tmp_path / "fast-lazy-failure.zarr"
 
-    result = write_datatree(product, output_path, engine="fast_zarr", zarr_format=2, compute=False)
+    result = write_datatree(product, output_path, engine="cpm_fast_zarr", zarr_format=2, compute=False)
 
     assert result is not None
     assert output_path.exists()
@@ -133,8 +133,8 @@ def test_fast_zarr_write_by_subdatatree_matches_normal_write(tmp_path):
     subdatatree_path = tmp_path / "fast-subdatatree.zarr"
     reader = EODataTreeZarrReader()
 
-    write_datatree(product, normal_path, engine="fast_zarr", zarr_format=2)
-    write_datatree(product, subdatatree_path, engine="fast_zarr_subdatatree", zarr_format=2)
+    write_datatree(product, normal_path, engine="cpm_fast_zarr", zarr_format=2)
+    write_datatree(product, subdatatree_path, engine="cpm_fast_zarr_subdatatree", zarr_format=2)
 
     xr.testing.assert_identical(
         reader.open_datatree(normal_path),
@@ -176,7 +176,7 @@ def test_fast_zarr_subdatatree_writer_flushes_each_dask_node(tmp_path, monkeypat
 
     monkeypatch.setattr(da, "store", recording_store)
 
-    write_datatree(product, tmp_path / "fast-subdatatree-dask.zarr", engine="fast_zarr_subdatatree")
+    write_datatree(product, tmp_path / "fast-subdatatree-dask.zarr", engine="cpm_fast_zarr_subdatatree")
 
     assert store_calls == [1, 1]
 
@@ -187,7 +187,7 @@ def test_fast_zarr_subdatatree_writer_rejects_compute_false(tmp_path):
         write_datatree(
             _fast_zarr_reference_product(),
             tmp_path / "fast-subdatatree-lazy.zarr",
-            engine="fast_zarr_subdatatree",
+            engine="cpm_fast_zarr_subdatatree",
             zarr_format=2,
             compute=False,
         )
@@ -199,7 +199,7 @@ def test_fast_zarr_subdatatree_writer_rejects_direct_s3_target():
         write_datatree(
             _fast_zarr_reference_product(),
             "s3://bucket/fast-subdatatree.zarr",
-            engine="fast_zarr_subdatatree",
+            engine="cpm_fast_zarr_subdatatree",
             zarr_format=2,
         )
 
@@ -213,7 +213,7 @@ def test_fast_zarr_matches_cpm_zarr_for_zarr_format(tmp_path, zarr_format):
     reader = EODataTreeZarrReader()
 
     write_datatree(product, cpm_zarr_path, engine="cpm_zarr", zarr_format=zarr_format, consolidated=(zarr_format == 2))
-    write_datatree(product, fast_zarr_path, engine="fast_zarr", zarr_format=zarr_format, consolidated=(zarr_format == 2))
+    write_datatree(product, fast_zarr_path, engine="cpm_fast_zarr", zarr_format=zarr_format, consolidated=(zarr_format == 2))
 
     xr.testing.assert_identical(
         reader.open_datatree(cpm_zarr_path, consolidated=(zarr_format == 2)),
@@ -241,7 +241,7 @@ def test_fast_zarr_matches_cpm_zarr_with_encoding(tmp_path, zarr_format):
     }
 
     write_datatree(product, cpm_zarr_path, engine="cpm_zarr", zarr_format=zarr_format, encoding=encoding, consolidated=(zarr_format == 2))
-    write_datatree(product, fast_zarr_path, engine="fast_zarr", zarr_format=zarr_format, encoding=encoding, consolidated=(zarr_format == 2))
+    write_datatree(product, fast_zarr_path, engine="cpm_fast_zarr", zarr_format=zarr_format, encoding=encoding, consolidated=(zarr_format == 2))
 
     xr.testing.assert_identical(
         reader.open_datatree(cpm_zarr_path, consolidated=(zarr_format == 2)),
@@ -265,7 +265,7 @@ def test_fast_zarr_matches_cpm_zarr_for_many_small_metadata_groups(tmp_path):
     reader = EODataTreeZarrReader()
 
     write_datatree(product, cpm_zarr_path, engine="cpm_zarr", zarr_format=2)
-    write_datatree(product, fast_zarr_path, engine="fast_zarr", zarr_format=2)
+    write_datatree(product, fast_zarr_path, engine="cpm_fast_zarr", zarr_format=2)
 
     xr.testing.assert_identical(
         reader.open_datatree(cpm_zarr_path),
@@ -279,7 +279,7 @@ def test_fast_zarr_rejects_unsupported_xarray_kwargs(tmp_path):
         write_datatree(
             _fast_zarr_reference_product(),
             tmp_path / "unsupported.zarr",
-            engine="fast_zarr",
+            engine="cpm_fast_zarr",
             append_dim="x",
         )
 
@@ -290,7 +290,7 @@ def test_fast_zarr_rejects_unsupported_write_mode(tmp_path):
         write_datatree(
             _fast_zarr_reference_product(),
             tmp_path / "append.zarr",
-            engine="fast_zarr",
+            engine="cpm_fast_zarr",
             mode="a",
         )
 
@@ -309,7 +309,7 @@ def test_fast_zarr_rejects_unsupported_encoding_keys(tmp_path):
         write_datatree(
             _fast_zarr_reference_product(),
             tmp_path / "unsupported-encoding.zarr",
-            engine="fast_zarr",
+            engine="cpm_fast_zarr",
             encoding=encoding,
         )
 
@@ -328,7 +328,7 @@ def test_fast_zarr_write_real_s3_with_storage_options(
         write_datatree(
             _fast_zarr_reference_product(),
             output_file,
-            engine="fast_zarr",
+            engine="cpm_fast_zarr",
             zarr_format=2,
             storage_options=s3_output_config_real,
         )
@@ -357,7 +357,7 @@ def test_fast_zarr_write_real_s3_obstore(
         write_datatree(
             _fast_zarr_reference_product(),
             output_file,
-            engine="fast_zarr",
+            engine="cpm_fast_zarr",
             zarr_format=2,
             mode="w",
             storage_options=s3_output_config_real,
@@ -391,7 +391,7 @@ def test_fast_zarr_real_s3_overwrite_semantics(
         write_datatree(
             product,
             output_file,
-            engine="fast_zarr",
+            engine="cpm_fast_zarr",
             zarr_format=2,
             storage_options=s3_output_config_real,
         )
@@ -399,7 +399,7 @@ def test_fast_zarr_real_s3_overwrite_semantics(
             write_datatree(
                 product,
                 output_file,
-                engine="fast_zarr",
+                engine="cpm_fast_zarr",
                 zarr_format=2,
                 mode="w-",
                 storage_options=s3_output_config_real,

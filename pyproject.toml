@@ -216,6 +216,14 @@ analyse = "eopf.cli.cli_analyse:analyse_cli"
 [project.entry-points."eopf.io.mapping_folder"]
 default = "eopf.io.mapping"
 
+[project.entry-points."eopf_writers"]
+cpm_zarr = "eopf.store.zarr_writer:EODataTreeZarrWriter"
+cpm_zarr_subdatatree = "eopf.store.zarr_writer:EODataTreeSubDataTreeZarrWriter"
+cpm_fast_zarr= "eopf.store.fast_zarr_writer:EODataTreeFastZarrWriter"
+cpm_fast_zarr_subdatatree = "eopf.store.fast_zarr_writer:EODataTreeFastSubDataTreeZarrWriter"
+cpm_netcdf = "eopf.store.netcdf_writer:EODataTreeNetCdfWriter"
+
+
 [tool.ruff]
 line-length = 120
 include = ["pyproject.toml", "eopf/**/*.py"]

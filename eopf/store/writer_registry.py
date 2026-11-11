@@ -19,12 +19,14 @@ EOWriterRegistry
 
 """
 
-from collections.abc import Callable
+from importlib.metadata import EntryPoint, entry_points
 from pathlib import Path
 from typing import Any
 
 from eopf.exceptions.errors import EOAmbiguousWriterError, EONoRegisteredWriterError
 from eopf.store.abstract import EOWriter
+
+_ENTRY_POINT_GROUP = "eopf_writers"
 
 
 class EOWriterRegistry:
@@ -33,53 +35,54 @@ class EOWriterRegistry:
     """
 
     _writers: dict[str, type[EOWriter]] = {}
+    _entry_points: dict[str, EntryPoint] = {}
     _discoverable_by_target: dict[str, bool] = {}
     _enabled: dict[str, bool] = {}
     _priorities: dict[str, int] = {}
 
     @classmethod
-    def register(
-        cls,
-        name: str,
-        *,
-        discoverable_by_target: bool = True,
-        priority: int = 0,
-    ) -> Callable[
-        [type[EOWriter]],
-        type[EOWriter],
-    ]:
-        """
-        Register a writer
-        Parameters
-        ----------
-        name
-        discoverable_by_target
-            Whether the writer participates in target-based discovery.
-            Writers registered with ``False`` can still be retrieved by name.
-        priority
-            Priority used to select among matching writers. The highest
-            priority must be unique. Defaults to ``0``.
+    def _discover_entry_points(cls) -> None:
+        """Discover entry-points"""
+        if cls._entry_points:
+            return
 
-        Returns
-        -------
-
-        """
-
-        def decorator(
-            writer_cls: type[EOWriter],
-        ) -> type[EOWriter]:
-            if name in cls._writers:
-                raise ValueError(f"Writer {name!r} already registered")
-            cls._writers[name] = writer_cls
-            cls._discoverable_by_target[name] = discoverable_by_target
-            cls._enabled[name] = True
-            cls._priorities[name] = priority
-            return writer_cls
-
-        return decorator
+        for ep in entry_points(group=_ENTRY_POINT_GROUP):
+            cls._entry_points[ep.name] = ep
 
     @classmethod
-    def _is_matching_writer(cls, name: str, writer_cls: type[EOWriter], filename_or_obj: str | Path | Any) -> bool:
+    def _load_writer(cls, name: str) -> None:
+        """Load a writer from its entry point."""
+        if name in cls._writers:
+            return
+
+        cls._discover_entry_points()
+
+        ep = cls._entry_points.get(name)
+        if ep is None:
+            return
+
+        writer_cls = ep.load()
+
+        cls._writers[name] = writer_cls
+        cls._discoverable_by_target[name] = getattr(
+            writer_cls,
+            "DISCOVERABLE_BY_TARGET",
+            True,
+        )
+        cls._enabled[name] = True
+        cls._priorities[name] = getattr(
+            writer_cls,
+            "PRIORITY",
+            0,
+        )
+
+    @classmethod
+    def _is_matching_writer(
+        cls,
+        name: str,
+        writer_cls: type[EOWriter],
+        filename_or_obj: str | Path | Any,
+    ) -> bool:
         return (
             cls._enabled.get(name, True)
             and cls._discoverable_by_target.get(name, True)
@@ -103,6 +106,13 @@ class EOWriterRegistry:
         EONoRegisteredWriterError is none found
         EOAmbiguousWriterError is multiple found
         """
+        cls._discover_entry_points()
+
+        all_names = set(cls._writers) | set(cls._entry_points)
+
+        for name in all_names:
+            cls._load_writer(name)
+
         matches = [
             (cls._priorities.get(name, 0), writer_cls)
             for name, writer_cls in cls._writers.items()
@@ -133,34 +143,48 @@ class EOWriterRegistry:
         -------
 
         """
+        cls._load_writer(name)
+
         if name in cls._writers and cls._enabled.get(name, True):
             return cls._writers[name]
+
         if name in cls._writers:
             raise EONoRegisteredWriterError(f"Writer {name!r} is disabled")
+
         raise EONoRegisteredWriterError(
-            f"No registered writer with name : {name}, available : {list(cls._writers.keys())}",
+            f"No registered writer with name : {name}",
         )
 
     @classmethod
-    def available(
-        cls,
-    ) -> dict[str, type[EOWriter]]:
+    def available(cls) -> dict[str, type[EOWriter]]:
         """
         Get the enabled product writer dict.
         Returns
         -------
 
         """
+        cls._discover_entry_points()
+
+        for name in cls._entry_points:
+            cls._load_writer(name)
+
         return {name: writer_cls for name, writer_cls in cls._writers.items() if cls._enabled.get(name, True)}
 
     @classmethod
     def registered(cls) -> dict[str, type[EOWriter]]:
         """Get all registered product writers, including disabled writers."""
+        cls._discover_entry_points()
+
+        for name in cls._entry_points:
+            cls._load_writer(name)
+
         return dict(cls._writers)
 
     @classmethod
     def enable(cls, writer_name: str) -> None:
         """Enable a registered writer engine."""
+        cls._load_writer(writer_name)
+
         if writer_name not in cls._writers:
             raise EONoRegisteredWriterError(f"No registered writer with format : {writer_name}")
         cls._enabled[writer_name] = True
@@ -168,6 +192,8 @@ class EOWriterRegistry:
     @classmethod
     def disable(cls, writer_name: str) -> None:
         """Disable a registered writer engine."""
+        cls._load_writer(writer_name)
+
         if writer_name not in cls._writers:
             raise EONoRegisteredWriterError(f"No registered writer with format : {writer_name}")
         cls._enabled[writer_name] = False
@@ -175,11 +201,15 @@ class EOWriterRegistry:
     @classmethod
     def is_enabled(cls, writer_name: str) -> bool:
         """Return whether a writer engine is enabled."""
+        cls._load_writer(writer_name)
+
         return writer_name in cls._writers and cls._enabled.get(writer_name, True)
 
     @classmethod
     def priority(cls, writer_name: str) -> int:
         """Return the automatic selection priority of a registered writer."""
+        cls._load_writer(writer_name)
+
         if writer_name not in cls._writers:
             raise EONoRegisteredWriterError(f"No registered writer with format : {writer_name}")
         return cls._priorities.get(writer_name, 0)
@@ -187,6 +217,8 @@ class EOWriterRegistry:
     @classmethod
     def is_discoverable_by_target(cls, writer_name: str) -> bool:
         """Return whether a registered writer participates in target-based discovery."""
+        cls._load_writer(writer_name)
+
         return cls._discoverable_by_target.get(writer_name, True)
 
     @classmethod
@@ -201,17 +233,21 @@ class EOWriterRegistry:
         -------
 
         """
-        return writer_name in cls._writers
+        cls._discover_entry_points()
+
+        return writer_name in cls._writers or writer_name in cls._entry_points
 
     @classmethod
     def clear(cls) -> None:
         """
+        Clear all registered writers.
 
         Returns
         -------
 
         """
         cls._writers.clear()
+        cls._entry_points.clear()
         cls._discoverable_by_target.clear()
         cls._enabled.clear()
         cls._priorities.clear()

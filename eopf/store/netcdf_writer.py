@@ -28,15 +28,15 @@ from xarray import DataTree
 from eopf.common.xarray_utils import sanitize_datatree_attrs_for_netcdf
 from eopf.store.abstract import EOWriter
 from eopf.store.constants import NETCDF_EXTENSIONS
-from eopf.store.writer_registry import EOWriterRegistry
 
 
-@EOWriterRegistry.register("cpm_netcdf")
 class EODataTreeNetCdfWriter(EOWriter):
     """
     Xarray datatree to_netcdf wrapper to provide default parameters value and format datatree
     """
 
+    WRITER_NAME = "cpm_netcdf"
+    DISCOVERABLE_BY_TARGET = True
     SUPPORTS_ASYNC_WRITE = True
     EXTENSIONS = NETCDF_EXTENSIONS
     DEFAULT_EXTENSION = ".nc"

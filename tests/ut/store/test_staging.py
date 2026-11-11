@@ -18,6 +18,7 @@ import logging
 import pytest
 
 from eopf.store.staging import _fits_available_memory, prepare_staged_local_write
+from eopf.store.writer_registry import EOWriterRegistry
 
 
 class _FakeProduct:
@@ -102,7 +103,7 @@ def test_prepare_staged_local_write_uses_subdatatree_for_large_remote_zarr(monke
 
     staged_write = prepare_staged_local_write(
         eo_data=product,
-        engine="cpm_zarr",
+        engine="cpm_zarr_subdatatree",
         product_path="s3://bucket/product.zarr",
         writer_kwargs={"mode": "w", "storage_options": {"key": "secret"}},
         has_remote_client=True,
@@ -122,7 +123,7 @@ def test_prepare_staged_local_write_uses_subdatatree_for_large_remote_zarr(monke
 @pytest.mark.unit
 def test_prepare_staged_local_write_does_not_add_compute_for_custom_writer(monkeypatch):
     product = _FakeProduct()
-    monkeypatch.setattr("eopf.store.staging.get_writer_by_name", lambda _: _CustomWriter)
+    monkeypatch.setattr(EOWriterRegistry, "get_by_name", lambda _: _CustomWriter)
 
     staged_write = prepare_staged_local_write(
         eo_data=product,

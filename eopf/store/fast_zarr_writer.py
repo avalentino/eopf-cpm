@@ -41,7 +41,6 @@ from eopf.common.xarray_utils import (
 from eopf.common.yaml_codecs import BloscSpec, replace_blosc_codec
 from eopf.store.abstract import EOWriter
 from eopf.store.constants import ZARR_EXTENSIONS
-from eopf.store.writer_registry import EOWriterRegistry
 
 logger = logging.getLogger("eopf.store.fast_zarr_writer")
 
@@ -68,7 +67,6 @@ class _FastZarrWriteOptions:
     storage_options: dict[str, Any]
 
 
-@EOWriterRegistry.register("fast_zarr", discoverable_by_target=False)
 class EODataTreeFastZarrWriter(EOWriter):
     """
     Direct Zarr writer selected explicitly with ``engine="fast_zarr"``.
@@ -94,6 +92,8 @@ class EODataTreeFastZarrWriter(EOWriter):
     ``engine="cpm_zarr"`` for the full xarray API.
     """
 
+    WRITER_NAME = "cpm_fast_zarr"
+    DISCOVERABLE_BY_TARGET = False
     SUPPORTS_ASYNC_WRITE = True
     EXTENSIONS = ZARR_EXTENSIONS
     DEFAULT_EXTENSION = ".zarr"
@@ -395,9 +395,11 @@ def _consolidate_metadata_after(write_result: Any, store: Any) -> Any:
     return consolidate_after(write_result)
 
 
-@EOWriterRegistry.register("fast_zarr_subdatatree", discoverable_by_target=False)
 class EODataTreeFastSubDataTreeZarrWriter(EODataTreeFastZarrWriter):
     """Experimental direct Zarr writer that flushes one DataTree node at a time."""
+
+    WRITER_NAME = "cpm_fast_zarr_subdatatree"
+    DISCOVERABLE_BY_TARGET = False
 
     def write(
         self,

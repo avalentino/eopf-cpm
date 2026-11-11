@@ -1038,7 +1038,7 @@ def test_product_writer_staged_s3_remote_fast_zarr_uses_subdatatree_when_product
 
     ProductWriter()._write_staged_s3_product(
         eo_data=product,
-        engine="fast_zarr",
+        engine="cpm_fast_zarr",
         writer_params={"mode": "w", "compute": False, "storage_options": {"token": "secret"}},
         product_path="s3://bucket/output.zarr",
     )
@@ -1046,7 +1046,7 @@ def test_product_writer_staged_s3_remote_fast_zarr_uses_subdatatree_when_product
     assert write_calls[0] == {
         "dtree": product,
         "filename_or_obj": write_calls[0]["filename_or_obj"],
-        "engine": "fast_zarr_subdatatree",
+        "engine": "cpm_fast_zarr_subdatatree",
         "kwargs": {"mode": "w", "compute": True},
     }
 
@@ -1590,8 +1590,8 @@ def test_trigger_heavy(TRIGGER_YAML_HEAVY_FILE_FILLED, full_image_ops):
 )
 @pytest.mark.parametrize(
     "heavy_s3_writer_engine",
-    ["cpm_zarr", "fast_zarr"],
-    ids=["cpm_zarr", "fast_zarr"],
+    ["cpm_zarr", "cpm_fast_zarr"],
+    ids=["cpm_zarr", "cpm_fast_zarr"],
 )
 @pytest.mark.parametrize(
     "stage_s3_outputs",
@@ -1809,7 +1809,7 @@ def test_build_output_product_validates_fast_zarr_mode_before_write():
             EOOutputRaw(
                 id="output",
                 path="output.zarr",
-                engine="fast_zarr",
+                engine="cpm_fast_zarr",
                 writer_params={"mode": "a"},
             ),
         )
@@ -1842,7 +1842,7 @@ def test_build_output_product_validates_fast_zarr_unsupported_kwargs_before_writ
             EOOutputRaw(
                 id="output",
                 path="output.zarr",
-                engine="fast_zarr",
+                engine="cpm_fast_zarr",
                 writer_params={"append_dim": "time"},
             ),
         )

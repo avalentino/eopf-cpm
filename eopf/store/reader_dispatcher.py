@@ -14,8 +14,6 @@
 # limitations under the License.
 """
 Dispatch the reading to the correct reader, fallback to xarray if non suitable
-
-
 """
 
 from __future__ import annotations
@@ -26,66 +24,10 @@ from pathlib import Path
 from typing import TYPE_CHECKING, Any
 
 from eopf.exceptions.errors import EONoRegisteredReaderError
-from eopf.store.constants import NETCDF_EXTENSIONS, SAFE_EXTENSIONS_LOWER, ZARR_EXTENSIONS
 from eopf.store.reader_registry import EOReaderRegistry
 
 if TYPE_CHECKING:
     from xarray import DataTree
-
-
-_DEFAULT_READER_NAMES = ("cpm_netcdf", "safe", "cpm_zarr")
-
-
-def _default_reader_names_for_target(filename_or_obj: str | Path | Any) -> tuple[str, ...]:
-    """Return the default reader names whose suffixes match the target."""
-    if not isinstance(filename_or_obj, (str, Path)):
-        return _DEFAULT_READER_NAMES
-
-    suffixes = "".join(Path(filename_or_obj).suffixes).lower()
-    if suffixes.endswith(ZARR_EXTENSIONS):
-        return ("cpm_zarr",)
-    if suffixes.endswith(NETCDF_EXTENSIONS):
-        return ("cpm_netcdf",)
-    if suffixes.endswith(SAFE_EXTENSIONS_LOWER):
-        return ("safe",)
-
-    return _DEFAULT_READER_NAMES
-
-
-def _ensure_default_reader_registered(name: str) -> bool:
-    """Register one built-in reader by name and report whether the name is built in."""
-    if EOReaderRegistry.contains(name):
-        return True
-
-    if name == "cpm_netcdf":
-        from eopf.store.netcdf_reader import EODataTreeNetCdfReader  # pylint: disable=import-outside-toplevel
-
-        if not EOReaderRegistry.contains(name):
-            EOReaderRegistry.register(name)(EODataTreeNetCdfReader)
-        return True
-
-    if name == "safe":
-        from eopf.store.safe_reader import EODataTreeSafeReader  # pylint: disable=import-outside-toplevel
-
-        if not EOReaderRegistry.contains(name):
-            EOReaderRegistry.register(name)(EODataTreeSafeReader)
-        return True
-
-    if name == "cpm_zarr":
-        from eopf.store.zarr_reader import EODataTreeZarrReader  # pylint: disable=import-outside-toplevel
-
-        if not EOReaderRegistry.contains(name):
-            EOReaderRegistry.register(name)(EODataTreeZarrReader)
-        return True
-
-    return False
-
-
-def _ensure_default_readers_registered(filename_or_obj: str | Path | Any | None = None) -> None:
-    """Register built-in readers needed for a target, or all built-ins when no target is known."""
-    names = _DEFAULT_READER_NAMES if filename_or_obj is None else _default_reader_names_for_target(filename_or_obj)
-    for name in names:
-        _ensure_default_reader_registered(name)
 
 
 # --- utilities functions ---
@@ -94,40 +36,37 @@ def assert_reader_available(
     engine: str | None = None,
 ) -> None:
     """
-    Test if a reader is available to handle this file
+    Test if a reader is available to handle this file.
 
     Parameters
     ----------
-    path: str
-        path to the corresponding product
-    engine: str
-        key for the EOStoreFactory to retrieve the correct type of store
+    path : str
+        Path to the corresponding product.
+    engine : str
+        Reader name.
 
-    Returns
-    -------
-    Type[EOProductStore]
-
-    See Also
-    --------
-    eopf.product.store.EOProductStore
-    eopf.product.store.store_factory.EOStoreFactory
+    Raises
+    ------
+    EONoRegisteredReaderError
+        If no suitable reader is available.
     """
     if engine is not None:
-        _ensure_default_reader_registered(engine)
         reader = EOReaderRegistry.get_by_name(engine)
+
         if path is not None and not reader.guess_can_open(path):
             warnings.warn(
                 f"Reader {engine!r} does not heuristically match {path!r}; attempting anyway",
                 stacklevel=2,
             )
         return
+
     if path is not None:
-        _ensure_default_readers_registered(path)
-        # Will throw if none available
         EOReaderRegistry.get_candidates_by_target(path)
         return
 
-    raise EONoRegisteredReaderError("Either path or engine requested")
+    raise EONoRegisteredReaderError(
+        "Either path or engine must be provided",
+    )
 
 
 def open_datatree(
@@ -146,24 +85,13 @@ def open_datatree(
     engine
         Reader/backend to use.
 
-        - If `engine` matches a registered EO reader, that reader is used.
-        - Otherwise, the call is delegated to `xarray.open_datatree`.
+        - If ``engine`` matches a registered EO reader, that reader is used.
+        - Otherwise, the call is delegated to ``xarray.open_datatree``.
         - If omitted, EO readers are tried first and xarray fallback is attempted.
 
-        In automatic mode, more than one EO reader may match the target because
-        ``guess_can_open`` is heuristic. Matching readers are tried in registry
-        order until one opens the product successfully.
-
     **kwargs
-        Additional keyword arguments forwarded unchanged to the selected backend.
-
-        Notes
-        -----
-        Accepted keyword arguments depend on the selected reader/backend.
-        Reader-specific defaults, validation, and interpretation are handled
-        by the underlying reader implementation, not by this wrapper.
-
-
+        Additional keyword arguments forwarded unchanged to the selected
+        backend.
 
     Returns
     -------
@@ -176,29 +104,42 @@ def open_datatree(
         If no EO reader can handle the input and fallback opening fails.
     """
     logger = logging.getLogger("eopf.store.open_datatree")
+
     # Explicit engine: either one of ours, or delegate to xarray
     if engine is not None:
-        if _ensure_default_reader_registered(engine) or EOReaderRegistry.contains(engine):
+        try:
             reader_cls = EOReaderRegistry.get_by_name(engine)
+
             return reader_cls().open_datatree(
                 filename_or_obj,
                 **kwargs,
             )
-        logger.info("No CPM reader engine found, trying xarray ones")
-        import xarray as xr  # pylint: disable=import-outside-toplevel
 
-        return xr.open_datatree(
-            filename_or_obj,
-            engine=engine,
-            **kwargs,
-        )
+        except EONoRegisteredReaderError:
+            logger.info(
+                "No CPM reader engine found, trying xarray engine '%s'",
+                engine,
+            )
+
+            import xarray as xr  # pylint: disable=import-outside-toplevel
+
+            return xr.open_datatree(
+                filename_or_obj,
+                engine=engine,
+                **kwargs,
+            )
 
     # Auto mode: try our candidates first
-    _ensure_default_readers_registered(filename_or_obj)
     try:
-        reader_candidates = EOReaderRegistry.get_candidates_by_target(filename_or_obj)
+        reader_candidates = EOReaderRegistry.get_candidates_by_target(
+            filename_or_obj,
+        )
+
     except EONoRegisteredReaderError:
-        logger.info("No CPM registered reader candidates found, falling back to xarray ones")
+        logger.info(
+            "No CPM registered reader candidates found, falling back to xarray",
+        )
+
         import xarray as xr  # pylint: disable=import-outside-toplevel
 
         return xr.open_datatree(
@@ -215,12 +156,12 @@ def open_datatree(
                 filename_or_obj,
                 **kwargs,
             )
-        except Exception as exc:
+
+        except Exception as exc:  # pylint: disable=broad-exception-caught
             logger.exception(exc)
             errors.append(f"{reader_cls.__name__}: {exc}")
 
-    formatted_errors = "; ".join(errors)
     raise EONoRegisteredReaderError(
         f"No registered EOReader was able to open {filename_or_obj!r}. "
-        f"Tried {len(reader_candidates)} candidate(s): {formatted_errors}",
+        f"Tried {len(reader_candidates)} candidate(s): {'; '.join(errors)}",
     )

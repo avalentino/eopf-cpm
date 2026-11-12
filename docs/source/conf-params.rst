@@ -13,7 +13,6 @@ Available configuration parameters in EOPF CPM
     import eopf
 
     _CONFIG_REGISTRATION_MODULES = [
-        "eopf.accessor.memmap_accessors_impl",
         "eopf.common.temp_utils",
         "eopf.common.xarray_utils",
         "eopf.computing.abstract",
@@ -28,8 +27,6 @@ Available configuration parameters in EOPF CPM
         "eopf.product.template_factory",
         "eopf.product.versioning",
         "eopf.qualitycontrol.eo_qc_config",
-        "eopf.store.convert",
-        "eopf.store.mapping_factory",
         "eopf.triggering.runner",
         "eopf.triggering.telemetry",
         "eopf.triggering.workflow_callbacks",

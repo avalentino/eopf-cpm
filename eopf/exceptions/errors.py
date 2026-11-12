@@ -136,14 +136,6 @@ class JSONParsingError(ExceptionWithExitCode):
     """Raised when json have a non-valid structure"""
 
 
-class FormattingError(ExceptionWithExitCode):
-    """When a formatter raises exceptions"""
-
-
-class FormattingDecoratorMissingUri(ExceptionWithExitCode):
-    """When the decorated function is missing an argument path, url or key"""
-
-
 class XmlManifestNetCDFError(ExceptionWithExitCode):
     """When trying to compile the manifest from NetCDF data (Sentinel-3)"""
 
@@ -260,7 +252,7 @@ class EOComputingModelError(EOComputingError):
 
 
 ########################
-# Store Exceptions
+# EOContainer Exceptions
 ########################
 
 
@@ -295,14 +287,6 @@ class EOStoreInvalidPathError(EOStoreException):
 
 class EOStoreProductAlreadyExistsError(EOStoreException):
     """When creating an already existing eostore"""
-
-
-class MappingAccessorNotFoundError(EOStoreException):
-    """Raised when the corresponding accessor is not found"""
-
-
-class MappingConfigurationError(EOStoreException):
-    """Raised when an error occurs while retrieving an accessor config from the mapping"""
 
 
 class TemplateMissingError(EOStoreException):
@@ -367,51 +351,6 @@ class StoreReadFailure(EOStoreException):
 
 class RecognitionFunctionNotDefinedError(EOStoreException):
     """Raised when a product can not be read by Store"""
-
-
-########################
-# Accessors exceptions
-########################
-
-
-class AccessorError(ExceptionWithExitCode):
-    """Parent exception on all accessor exceptions"""
-
-
-class AccessorNotDefinedError(AccessorError):
-    """Raised when accessor is None in the given context"""
-
-
-class AccessorNotOpenError(AccessorError):
-    """Raised when trying to access a closed accessor"""
-
-
-class AccessorInvalidRequestError(AccessorError):
-    """Raised when an invalid request is done on an accessor, for example with a non-existing path"""
-
-
-class AccessorInvalidPathError(EOStoreException):
-    """When a wrong path has been register_requested_parameter in an eoaccessor"""
-
-
-class AccessorRetrieveError(AccessorError):
-    """Raised when retrieval of data via the accessor is failing"""
-
-
-class AccessorInvalidMode(AccessorError):
-    """Raised when opening an accessor in an invalid mode"""
-
-
-class AccessorInvalidMappingParameters(AccessorError):
-    """Raised when parameters from mapping are invalid"""
-
-
-class AccessorInitError(AccessorError):
-    """Raised when an accessor can not be initialized"""
-
-
-class AccessorOpenError(AccessorError):
-    """Raised when an accessor can not be opened"""
 
 
 ########################
@@ -510,40 +449,6 @@ class ProgressStepProgress(TracingError):
     """When the sum of each progress step is not sum_max_progress"""
 
 
-class MaskingError(TracingError):
-    """When an error occurs during the masking of an EOVariable"""
-
-
-class ScalingError(TracingError):
-    """When an error occurs during the scaling of an EOVariable"""
-
-
-# MappingFormatter errors
-class MappingFormatterError(ExceptionWithExitCode):
-    """Base MappingFormatter error"""
-
-
-class MissingArgumentsMappingFormatterError(ExceptionWithExitCode):
-    """Raised when arguments are missing for a specific Mapping Formatter"""
-
-
-class MappingDefinitionError(ExceptionWithExitCode):
-    """When elements of a mapping are not correctly defined or missing"""
-
-
-# MappingFactory errors
-class EOPFMappingFactory(ExceptionWithExitCode):
-    """Base EOPFMappingFactory error"""
-
-
-class MappingRegistrationError(EOPFMappingFactory):
-    """When registration of mappings fails"""
-
-
-class MappingMissingError(EOPFMappingFactory):
-    """When no mapping is found"""
-
-
 ########################
 # Processing History Exceptions
 ########################
@@ -576,19 +481,6 @@ class ProcessingHistoryInvalidEntry(ProcessingHistoryError):
 
 class MergingError(ExceptionWithExitCode):
     """Base Exception gfor all merging tool errors"""
-
-
-########################
-# Mapping Manager Exceptions
-########################
-
-
-class MappingManagerError(ExceptionWithExitCode):
-    """Base Exception for MappingManager"""
-
-
-class MappingManagerPreProcessingError(ExceptionWithExitCode):
-    """When preprocessing required by a mapping can not be carried"""
 
 
 ########################

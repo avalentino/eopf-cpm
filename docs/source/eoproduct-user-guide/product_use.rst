@@ -287,22 +287,6 @@ tree-defined short names without clearing the existing entries, use:
     eop2.cpm.merge_short_names_from_tree()
     eop2.cpm.short_names
 
-If you already have an EOPF mapping repository, you can also retrieve
-short names from the selected mapping and assign them to the product:
-
-.. jupyter-execute::
-
-    from pathlib import Path
-    from eopf.store.mapping_manager import EOPFMappingManager, get_short_names_from_mappings
-
-    mapping_manager = EOPFMappingManager(mapping_path=Path("eopf/store/mapping"))
-    mapping_short_names = get_short_names_from_mappings(
-        mapping_manager=mapping_manager,
-        product_type="S02MSIL2A",
-        processing_version="1.0.0",
-    )
-    eop2.cpm.short_names = mapping_short_names
-    list(eop2.cpm.short_names.items())[:2]
 
 If you also want STAC assets aligned with the current short-name
 registry, populate them explicitly:
@@ -379,12 +363,12 @@ when a helper exists.
     olci_l1.attrs["id"] = olci_l1.name.split('.zarr')[0]
     olci_l1
 
-One can also retrieve the processing history in the attributes of the SAFE product using:
+One can also retrieve the processing history in the attributes of the Zarr product using:
 
 .. jupyter-execute::
 
     path_to_safe  = os.path.join(os.getcwd(), 'docs', \
-    'source', '_data', 'S3B_OL_2_LFR____20230724T155519_20230724T155538_20230725T103722_0019_082_097_1080_PS2_O_NT_002.SEN3')
+    'source', '_data', 'S3B_OL_2_LFR____20230724T155519_20230724T155538_20230725T103722_0019_082_097_1080_PS2_O_NT_002.zarr')
 
     new_eoproduct = open_datatree(path_to_safe)
     print(str(new_eoproduct.attrs['processing_history'])[:128] + "...")
@@ -399,7 +383,7 @@ writers, in other supported formats. However there are some limitations:
 +----------------------+------------------------------------------------------------------------------------------------------+
 | Zarr                 | Output format is not 100% compatible with zarr libraries due to multiple folders hierarchy           |
 +----------------------+------------------------------------------------------------------------------------------------------+
-| NetCDF               | TBD                                                                                                  |
+| NetCDF               | Under development and testing see netcdf_writer                                                      |
 +----------------------+------------------------------------------------------------------------------------------------------+
 | COG                  | TBD                                                                                                  |
 +----------------------+------------------------------------------------------------------------------------------------------+

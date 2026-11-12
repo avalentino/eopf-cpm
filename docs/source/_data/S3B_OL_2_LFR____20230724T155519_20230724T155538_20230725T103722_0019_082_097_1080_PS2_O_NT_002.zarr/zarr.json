@@ -1,0 +1,3124 @@
+{
+    "attributes": {
+        "stac_discovery": {
+            "type": "Feature",
+            "stac_version": "1.1.0",
+            "stac_extensions": [
+                "https://stac-extensions.github.io/eopf/v1.2.0/schema.json",
+                "https://stac-extensions.github.io/eo/v2.0.0/schema.json",
+                "https://stac-extensions.github.io/sat/v1.1.0/schema.json",
+                "https://stac-extensions.github.io/view/v1.1.0/schema.json",
+                "https://stac-extensions.github.io/scientific/v1.0.0/schema.json",
+                "https://stac-extensions.github.io/processing/v1.2.0/schema.json",
+                "https://stac-extensions.github.io/product/v1.0.0/schema.json"
+            ],
+            "id": "S03OLCLFR_20230724T155518_00019_B0097_S4DB",
+            "geometry": {
+                "type": "Polygon",
+                "coordinates": [
+                    [
+                        [
+                            92.9785,
+                            75.3674
+                        ],
+                        [
+                            90.5388,
+                            75.3379
+                        ],
+                        [
+                            88.0975,
+                            75.2834
+                        ],
+                        [
+                            85.6856,
+                            75.2038
+                        ],
+                        [
+                            83.3157,
+                            75.1
+                        ],
+                        [
+                            80.9698,
+                            74.9687
+                        ],
+                        [
+                            78.6671,
+                            74.8164
+                        ],
+                        [
+                            76.4069,
+                            74.6417
+                        ],
+                        [
+                            74.206,
+                            74.4445
+                        ],
+                        [
+                            72.0653,
+                            74.2262
+                        ],
+                        [
+                            69.976,
+                            73.9856
+                        ],
+                        [
+                            67.959,
+                            73.7275
+                        ],
+                        [
+                            65.9992,
+                            73.4499
+                        ],
+                        [
+                            64.0991,
+                            73.1553
+                        ],
+                        [
+                            62.2735,
+                            72.8442
+                        ],
+                        [
+                            60.5084,
+                            72.5163
+                        ],
+                        [
+                            58.8128,
+                            72.172
+                        ],
+                        [
+                            57.1767,
+                            71.8153
+                        ],
+                        [
+                            55.5977,
+                            71.4442
+                        ],
+                        [
+                            54.0849,
+                            71.0619
+                        ],
+                        [
+                            56.2462,
+                            70.14
+                        ],
+                        [
+                            57.7275,
+                            70.5058
+                        ],
+                        [
+                            59.2685,
+                            70.8605
+                        ],
+                        [
+                            60.8585,
+                            71.2008
+                        ],
+                        [
+                            62.5007,
+                            71.5289
+                        ],
+                        [
+                            64.2032,
+                            71.8408
+                        ],
+                        [
+                            65.9573,
+                            72.1365
+                        ],
+                        [
+                            67.7757,
+                            72.4161
+                        ],
+                        [
+                            69.6445,
+                            72.6793
+                        ],
+                        [
+                            71.57,
+                            72.925
+                        ],
+                        [
+                            73.5401,
+                            73.152
+                        ],
+                        [
+                            75.5605,
+                            73.3588
+                        ],
+                        [
+                            77.6315,
+                            73.5457
+                        ],
+                        [
+                            79.7519,
+                            73.7113
+                        ],
+                        [
+                            81.9073,
+                            73.8562
+                        ],
+                        [
+                            84.1001,
+                            73.979
+                        ],
+                        [
+                            86.3269,
+                            74.082
+                        ],
+                        [
+                            88.55,
+                            74.1584
+                        ],
+                        [
+                            90.8181,
+                            74.2124
+                        ],
+                        [
+                            93.1006,
+                            74.2432
+                        ],
+                        [
+                            92.9785,
+                            75.3674
+                        ]
+                    ]
+                ]
+            },
+            "bbox": [
+                93.1006,
+                70.14,
+                54.0849,
+                75.3674
+            ],
+            "collection": "OL__L2L.002.11.02",
+            "properties": {
+                "datetime": "2023-07-24T15:55:28.544940Z",
+                "start_datetime": "2023-07-24T15:55:18.814865Z",
+                "end_datetime": "2023-07-24T15:55:38.275015Z",
+                "created": "2023-07-25T10:37:22Z",
+                "platform": "sentinel-3b",
+                "instruments": [
+                    "olci"
+                ],
+                "constellation": "sentinel-3",
+                "gsd": 270,
+                "providers": [
+                    {
+                        "name": "Copernicus Ground Segment",
+                        "roles": [
+                            "processor"
+                        ]
+                    },
+                    {
+                        "name": "ESA",
+                        "roles": [
+                            "producer"
+                        ]
+                    }
+                ],
+                "product:timeliness_category": "NT",
+                "product:timeliness": "P1M",
+                "product:acquisition_type": "Earth Observation",
+                "product:type": "S03OLCLFR",
+                "proj:shape": [
+                    {
+                        "name": "FR",
+                        "rows": 442,
+                        "columns": 4865
+                    }
+                ],
+                "classification:classes": [
+                    {
+                        "name": "invalid",
+                        "count": 65861,
+                        "percentage": 3.0
+                    },
+                    {
+                        "name": "cosmetic",
+                        "count": 442,
+                        "percentage": 0.0
+                    },
+                    {
+                        "name": "duplicated",
+                        "count": 491412,
+                        "percentage": 0.167124
+                    },
+                    {
+                        "name": "saturated",
+                        "count": 0,
+                        "percentage": 0.0
+                    },
+                    {
+                        "name": "dubious",
+                        "count": 0,
+                        "percentage": 0.0
+                    },
+                    {
+                        "name": "saline_water",
+                        "percentage": 43.0
+                    },
+                    {
+                        "name": "bright"
+                    },
+                    {
+                        "name": "coastal",
+                        "percentage": 0.000981
+                    },
+                    {
+                        "name": "fresh_water",
+                        "percentage": 0.0
+                    },
+                    {
+                        "name": "tidal",
+                        "percentage": 0.0
+                    }
+                ],
+                "sat:absolute_orbit": 27319,
+                "sat:orbit_cycle": 82,
+                "sat:relative_orbit": 97,
+                "sat:orbit_state": "ascending",
+                "sat:platform_international_designator": "2018-039A",
+                "processing:lineage": "systematic",
+                "processing:facility": "OPE",
+                "processing:software": {
+                    "PUG": "03.48"
+                },
+                "processing:level": "L2",
+                "mission": "copernicus",
+                "processing:version": "1.0.0"
+            },
+            "links": [
+                {
+                    "rel": "collection",
+                    "href": "./.zattrs.json",
+                    "type": "application/json"
+                }
+            ],
+            "assets": {
+                "rc681": {
+                    "href": "/measurements/rc681",
+                    "title": "rc681"
+                },
+                "rc865": {
+                    "href": "/measurements/rc865",
+                    "title": "rc865"
+                },
+                "gifapar": {
+                    "href": "/measurements/gifapar",
+                    "title": "gifapar"
+                },
+                "otci": {
+                    "href": "/measurements/otci",
+                    "title": "otci"
+                },
+                "iwv": {
+                    "href": "/measurements/iwv",
+                    "title": "iwv"
+                },
+                "lqsf": {
+                    "href": "/quality/lqsf",
+                    "title": "lqsf"
+                },
+                "otci_quality_flags": {
+                    "href": "/quality/otci_quality_flags",
+                    "title": "otci_quality_flags"
+                },
+                "otci_unc": {
+                    "href": "/quality/otci_unc",
+                    "title": "otci_unc"
+                },
+                "gifapar_unc": {
+                    "href": "/quality/gifapar_unc",
+                    "title": "gifapar_unc"
+                },
+                "rc681_unc": {
+                    "href": "/quality/rc681_unc",
+                    "title": "rc681_unc"
+                },
+                "rc865_unc": {
+                    "href": "/quality/rc865_unc",
+                    "title": "rc865_unc"
+                },
+                "iwv_unc": {
+                    "href": "/quality/iwv_unc",
+                    "title": "iwv_unc"
+                },
+                "detector_index": {
+                    "href": "/conditions/image/detector_index",
+                    "title": "detector_index"
+                },
+                "frame_offset": {
+                    "href": "/conditions/image/frame_offset",
+                    "title": "frame_offset"
+                },
+                "oaa": {
+                    "href": "/conditions/geometry/oaa",
+                    "title": "oaa"
+                },
+                "oza": {
+                    "href": "/conditions/geometry/oza",
+                    "title": "oza"
+                },
+                "saa": {
+                    "href": "/conditions/geometry/saa",
+                    "title": "saa"
+                },
+                "sza": {
+                    "href": "/conditions/geometry/sza",
+                    "title": "sza"
+                },
+                "temperature_profile": {
+                    "href": "/conditions/meteorology/temperature_profile",
+                    "title": "temperature_profile"
+                },
+                "horizontal_wind": {
+                    "href": "/conditions/meteorology/horizontal_wind",
+                    "title": "horizontal_wind"
+                },
+                "humidity": {
+                    "href": "/conditions/meteorology/humidity",
+                    "title": "humidity"
+                },
+                "sea_level_pressure": {
+                    "href": "/conditions/meteorology/sea_level_pressure",
+                    "title": "sea_level_pressure"
+                },
+                "total_columnar_water_vapour": {
+                    "href": "/conditions/meteorology/total_columnar_water_vapour",
+                    "title": "total_columnar_water_vapour"
+                },
+                "total_ozone": {
+                    "href": "/conditions/meteorology/total_ozone",
+                    "title": "total_ozone"
+                },
+                "fwhm": {
+                    "href": "/conditions/instrument/fwhm",
+                    "title": "fwhm"
+                },
+                "lambda0": {
+                    "href": "/conditions/instrument/lambda0",
+                    "title": "lambda0"
+                },
+                "relative_spectral_covariance": {
+                    "href": "/conditions/instrument/relative_spectral_covariance",
+                    "title": "relative_spectral_covariance"
+                },
+                "solar_flux": {
+                    "href": "/conditions/instrument/solar_flux",
+                    "title": "solar_flux"
+                }
+            }
+        },
+        "other_metadata": {
+            "eopf_category": "eoproduct",
+            "data_information": {
+                "atm_correction_type": "PARALLEL",
+                "measurement_accuracy": "2.000000",
+                "accuracy_reference": "0",
+                "earth_sun_distance": 151973222582,
+                "ocl_status": "true",
+                "sampling": {
+                    "along_track_time": 44002,
+                    "along_track_distance": 294,
+                    "across_track_distance": 270,
+                    "rows_per_tiepoint": 1,
+                    "columns_per_tiepoint": 64
+                }
+            },
+            "absolute_pass_number": 54637,
+            "relative_pass_number": 193,
+            "phase_identifier": 4,
+            "type": "start",
+            "ephemeris": {
+                "start": {
+                    "TAI": "2023-07-24T15:35:15.275015",
+                    "UTC": "2023-07-24T15:34:38.275015Z",
+                    "UT1": "2023-07-24T15:34:38.255529",
+                    "position": {
+                        "x": -809262.947,
+                        "y": 7138339.457,
+                        "z": -0.0
+                    },
+                    "velocity": {
+                        "x": 1630.793456,
+                        "y": 176.105892,
+                        "z": 7366.097496
+                    }
+                },
+                "stop": {
+                    "TAI": "2023-07-24T17:16:14.575079",
+                    "UTC": "2023-07-24T17:15:37.575079Z",
+                    "UT1": "2023-07-24T17:15:37.555588",
+                    "position": {
+                        "x": 2312756.413,
+                        "y": 6801581.215,
+                        "z": -0.002
+                    },
+                    "velocity": {
+                        "x": 1550.112736,
+                        "y": -536.264574,
+                        "z": 7366.094253
+                    }
+                }
+            },
+            "product_unit": {
+                "type": "FRAME",
+                "duration": 19,
+                "alongtrack_coordinate": 1080
+            },
+            "meteo": {
+                "source": "ECMWF",
+                "type": "ANALYSIS",
+                "missing_time": 0
+            }
+        },
+        "processing_history": {
+            "Unknown": [
+                {
+                    "processor": "PUG",
+                    "version": "03.48",
+                    "facility": "",
+                    "time": "1970-01-01T00:00:00.000000Z",
+                    "inputs": [],
+                    "outputs": [
+                        "docs/source/_data/S3B_OL_2_LFR____20230724T155519_20230724T155538_20230725T103722_0019_082_097_1080_PS2_O_NT_002.SEN3/"
+                    ]
+                },
+                {
+                    "processor": "EOPF-CPM",
+                    "version": "3.1.0rc1",
+                    "facility": "CS-SopraSteria",
+                    "time": "2026-10-13T08:41:47.365456Z",
+                    "inputs": [
+                        "docs/source/_data/S3B_OL_2_LFR____20230724T155519_20230724T155538_20230725T103722_0019_082_097_1080_PS2_O_NT_002.SEN3/"
+                    ],
+                    "outputs": [
+                        "docs/source/_data/S3B_OL_2_LFR____20230724T155519_20230724T155538_20230725T103722_0019_082_097_1080_PS2_O_NT_002.zarr"
+                    ]
+                }
+            ]
+        }
+    },
+    "zarr_format": 3,
+    "consolidated_metadata": {
+        "kind": "inline",
+        "must_understand": false,
+        "metadata": {
+            "conditions": {
+                "attributes": {},
+                "zarr_format": 3,
+                "consolidated_metadata": {
+                    "kind": "inline",
+                    "must_understand": false,
+                    "metadata": {}
+                },
+                "node_type": "group"
+            },
+            "measurements": {
+                "attributes": {
+                    "coordinates": "altitude time_stamp"
+                },
+                "zarr_format": 3,
+                "consolidated_metadata": {
+                    "kind": "inline",
+                    "must_understand": false,
+                    "metadata": {}
+                },
+                "node_type": "group"
+            },
+            "quality": {
+                "attributes": {
+                    "coordinates": "altitude time_stamp"
+                },
+                "zarr_format": 3,
+                "consolidated_metadata": {
+                    "kind": "inline",
+                    "must_understand": false,
+                    "metadata": {}
+                },
+                "node_type": "group"
+            },
+            "conditions/geometry": {
+                "attributes": {},
+                "zarr_format": 3,
+                "consolidated_metadata": {
+                    "kind": "inline",
+                    "must_understand": false,
+                    "metadata": {}
+                },
+                "node_type": "group"
+            },
+            "conditions/image": {
+                "attributes": {},
+                "zarr_format": 3,
+                "consolidated_metadata": {
+                    "kind": "inline",
+                    "must_understand": false,
+                    "metadata": {}
+                },
+                "node_type": "group"
+            },
+            "conditions/instrument": {
+                "attributes": {},
+                "zarr_format": 3,
+                "consolidated_metadata": {
+                    "kind": "inline",
+                    "must_understand": false,
+                    "metadata": {}
+                },
+                "node_type": "group"
+            },
+            "conditions/meteorology": {
+                "attributes": {},
+                "zarr_format": 3,
+                "consolidated_metadata": {
+                    "kind": "inline",
+                    "must_understand": false,
+                    "metadata": {}
+                },
+                "node_type": "group"
+            },
+            "measurements/altitude": {
+                "shape": [
+                    442,
+                    4865
+                ],
+                "data_type": "int16",
+                "chunk_grid": {
+                    "name": "regular",
+                    "configuration": {
+                        "chunk_shape": [
+                            442,
+                            1024
+                        ]
+                    }
+                },
+                "chunk_key_encoding": {
+                    "name": "default",
+                    "configuration": {
+                        "separator": "/"
+                    }
+                },
+                "fill_value": 0,
+                "codecs": [
+                    {
+                        "name": "bytes",
+                        "configuration": {
+                            "endian": "little"
+                        }
+                    },
+                    {
+                        "name": "zstd",
+                        "configuration": {
+                            "level": 0,
+                            "checksum": false
+                        }
+                    }
+                ],
+                "attributes": {
+                    "long_name": "DEM corrected altitude of surface elevation above reference ellipsoid",
+                    "standard_name": "altitude",
+                    "units": "m",
+                    "valid_min": -1000,
+                    "valid_max": 9000,
+                    "fill_value": -32768,
+                    "dtype": "<i2",
+                    "_FillValue": -32768
+                },
+                "dimension_names": [
+                    "rows",
+                    "columns"
+                ],
+                "zarr_format": 3,
+                "node_type": "array",
+                "storage_transformers": []
+            },
+            "measurements/gifapar": {
+                "shape": [
+                    442,
+                    4865
+                ],
+                "data_type": "uint8",
+                "chunk_grid": {
+                    "name": "regular",
+                    "configuration": {
+                        "chunk_shape": [
+                            442,
+                            1024
+                        ]
+                    }
+                },
+                "chunk_key_encoding": {
+                    "name": "default",
+                    "configuration": {
+                        "separator": "/"
+                    }
+                },
+                "fill_value": 0,
+                "codecs": [
+                    {
+                        "name": "bytes"
+                    },
+                    {
+                        "name": "zstd",
+                        "configuration": {
+                            "level": 0,
+                            "checksum": false
+                        }
+                    }
+                ],
+                "attributes": {
+                    "coordinates": "latitude longitude",
+                    "long_name": "Green Instantaneous Fraction of Absorbed Photosynthetically Available Radiation (GIFAPAR) on land pixels",
+                    "fill_value": 255,
+                    "scale_factor": 0.003937007859349251,
+                    "add_offset": 0.0,
+                    "short_name": "gifapar",
+                    "dtype": "<u1",
+                    "_FillValue": 255
+                },
+                "dimension_names": [
+                    "rows",
+                    "columns"
+                ],
+                "zarr_format": 3,
+                "node_type": "array",
+                "storage_transformers": []
+            },
+            "measurements/iwv": {
+                "shape": [
+                    442,
+                    4865
+                ],
+                "data_type": "uint8",
+                "chunk_grid": {
+                    "name": "regular",
+                    "configuration": {
+                        "chunk_shape": [
+                            442,
+                            1024
+                        ]
+                    }
+                },
+                "chunk_key_encoding": {
+                    "name": "default",
+                    "configuration": {
+                        "separator": "/"
+                    }
+                },
+                "fill_value": 0,
+                "codecs": [
+                    {
+                        "name": "bytes"
+                    },
+                    {
+                        "name": "zstd",
+                        "configuration": {
+                            "level": 0,
+                            "checksum": false
+                        }
+                    }
+                ],
+                "attributes": {
+                    "coordinates": "latitude longitude",
+                    "long_name": "atmospheric integrated water vapour column",
+                    "units": "kg.m-2",
+                    "fill_value": 255,
+                    "scale_factor": 0.29999998211860657,
+                    "add_offset": 0.0,
+                    "short_name": "iwv",
+                    "dtype": "<u1",
+                    "_FillValue": 255
+                },
+                "dimension_names": [
+                    "rows",
+                    "columns"
+                ],
+                "zarr_format": 3,
+                "node_type": "array",
+                "storage_transformers": []
+            },
+            "measurements/latitude": {
+                "shape": [
+                    442,
+                    4865
+                ],
+                "data_type": "int32",
+                "chunk_grid": {
+                    "name": "regular",
+                    "configuration": {
+                        "chunk_shape": [
+                            442,
+                            1024
+                        ]
+                    }
+                },
+                "chunk_key_encoding": {
+                    "name": "default",
+                    "configuration": {
+                        "separator": "/"
+                    }
+                },
+                "fill_value": 0,
+                "codecs": [
+                    {
+                        "name": "bytes",
+                        "configuration": {
+                            "endian": "little"
+                        }
+                    },
+                    {
+                        "name": "zstd",
+                        "configuration": {
+                            "level": 0,
+                            "checksum": false
+                        }
+                    }
+                ],
+                "attributes": {
+                    "long_name": "DEM corrected latitude",
+                    "standard_name": "latitude",
+                    "units": "degrees_north",
+                    "valid_min": -90000000,
+                    "valid_max": 90000000,
+                    "fill_value": -2147483648,
+                    "scale_factor": 1e-06,
+                    "dtype": "<i4",
+                    "_FillValue": -2147483648
+                },
+                "dimension_names": [
+                    "rows",
+                    "columns"
+                ],
+                "zarr_format": 3,
+                "node_type": "array",
+                "storage_transformers": []
+            },
+            "measurements/longitude": {
+                "shape": [
+                    442,
+                    4865
+                ],
+                "data_type": "int32",
+                "chunk_grid": {
+                    "name": "regular",
+                    "configuration": {
+                        "chunk_shape": [
+                            442,
+                            1024
+                        ]
+                    }
+                },
+                "chunk_key_encoding": {
+                    "name": "default",
+                    "configuration": {
+                        "separator": "/"
+                    }
+                },
+                "fill_value": 0,
+                "codecs": [
+                    {
+                        "name": "bytes",
+                        "configuration": {
+                            "endian": "little"
+                        }
+                    },
+                    {
+                        "name": "zstd",
+                        "configuration": {
+                            "level": 0,
+                            "checksum": false
+                        }
+                    }
+                ],
+                "attributes": {
+                    "long_name": "DEM corrected longitude",
+                    "standard_name": "longitude",
+                    "units": "degrees_east",
+                    "valid_min": -180000000,
+                    "valid_max": 180000000,
+                    "fill_value": -2147483648,
+                    "scale_factor": 1e-06,
+                    "dtype": "<i4",
+                    "_FillValue": -2147483648
+                },
+                "dimension_names": [
+                    "rows",
+                    "columns"
+                ],
+                "zarr_format": 3,
+                "node_type": "array",
+                "storage_transformers": []
+            },
+            "measurements/otci": {
+                "shape": [
+                    442,
+                    4865
+                ],
+                "data_type": "uint8",
+                "chunk_grid": {
+                    "name": "regular",
+                    "configuration": {
+                        "chunk_shape": [
+                            442,
+                            1024
+                        ]
+                    }
+                },
+                "chunk_key_encoding": {
+                    "name": "default",
+                    "configuration": {
+                        "separator": "/"
+                    }
+                },
+                "fill_value": 0,
+                "codecs": [
+                    {
+                        "name": "bytes"
+                    },
+                    {
+                        "name": "zstd",
+                        "configuration": {
+                            "level": 0,
+                            "checksum": false
+                        }
+                    }
+                ],
+                "attributes": {
+                    "coordinates": "latitude longitude",
+                    "long_name": "OLCI Terrestrial Chlorophyll Index on land pixels",
+                    "fill_value": 255,
+                    "scale_factor": 0.025590552017092705,
+                    "add_offset": 0.0,
+                    "short_name": "otci",
+                    "dtype": "<u1",
+                    "_FillValue": 255
+                },
+                "dimension_names": [
+                    "rows",
+                    "columns"
+                ],
+                "zarr_format": 3,
+                "node_type": "array",
+                "storage_transformers": []
+            },
+            "measurements/rc681": {
+                "shape": [
+                    442,
+                    4865
+                ],
+                "data_type": "uint16",
+                "chunk_grid": {
+                    "name": "regular",
+                    "configuration": {
+                        "chunk_shape": [
+                            442,
+                            1024
+                        ]
+                    }
+                },
+                "chunk_key_encoding": {
+                    "name": "default",
+                    "configuration": {
+                        "separator": "/"
+                    }
+                },
+                "fill_value": 0,
+                "codecs": [
+                    {
+                        "name": "bytes",
+                        "configuration": {
+                            "endian": "little"
+                        }
+                    },
+                    {
+                        "name": "zstd",
+                        "configuration": {
+                            "level": 0,
+                            "checksum": false
+                        }
+                    }
+                ],
+                "attributes": {
+                    "coordinates": "latitude longitude",
+                    "long_name": "rectified reflectance for the band 10 on land pixels",
+                    "units": "mW.m-2.sr-1.nm-1",
+                    "fill_value": 65535,
+                    "scale_factor": 1.5259254723787308e-05,
+                    "add_offset": 0.0,
+                    "short_name": "rc681",
+                    "dtype": "<u2",
+                    "_FillValue": 65535
+                },
+                "dimension_names": [
+                    "rows",
+                    "columns"
+                ],
+                "zarr_format": 3,
+                "node_type": "array",
+                "storage_transformers": []
+            },
+            "measurements/rc865": {
+                "shape": [
+                    442,
+                    4865
+                ],
+                "data_type": "uint16",
+                "chunk_grid": {
+                    "name": "regular",
+                    "configuration": {
+                        "chunk_shape": [
+                            442,
+                            1024
+                        ]
+                    }
+                },
+                "chunk_key_encoding": {
+                    "name": "default",
+                    "configuration": {
+                        "separator": "/"
+                    }
+                },
+                "fill_value": 0,
+                "codecs": [
+                    {
+                        "name": "bytes",
+                        "configuration": {
+                            "endian": "little"
+                        }
+                    },
+                    {
+                        "name": "zstd",
+                        "configuration": {
+                            "level": 0,
+                            "checksum": false
+                        }
+                    }
+                ],
+                "attributes": {
+                    "coordinates": "latitude longitude",
+                    "long_name": "rectified reflectance for the band 17 on land pixels",
+                    "units": "mW.m-2.sr-1.nm-1",
+                    "fill_value": 65535,
+                    "scale_factor": 1.5259254723787308e-05,
+                    "add_offset": 0.0,
+                    "short_name": "rc865",
+                    "dtype": "<u2",
+                    "_FillValue": 65535
+                },
+                "dimension_names": [
+                    "rows",
+                    "columns"
+                ],
+                "zarr_format": 3,
+                "node_type": "array",
+                "storage_transformers": []
+            },
+            "measurements/time_stamp": {
+                "shape": [
+                    442
+                ],
+                "data_type": "int64",
+                "chunk_grid": {
+                    "name": "regular",
+                    "configuration": {
+                        "chunk_shape": [
+                            442
+                        ]
+                    }
+                },
+                "chunk_key_encoding": {
+                    "name": "default",
+                    "configuration": {
+                        "separator": "/"
+                    }
+                },
+                "fill_value": 0,
+                "codecs": [
+                    {
+                        "name": "bytes",
+                        "configuration": {
+                            "endian": "little"
+                        }
+                    },
+                    {
+                        "name": "zstd",
+                        "configuration": {
+                            "level": 0,
+                            "checksum": false
+                        }
+                    }
+                ],
+                "attributes": {
+                    "long_name": "elapsed time since 01 Jan 2000 00:00:00 as time stamp for each row",
+                    "standard_name": "time",
+                    "fill_value": -1,
+                    "units": "nanoseconds since 1970-01-01",
+                    "calendar": "proleptic_gregorian",
+                    "_FillValue": -1
+                },
+                "dimension_names": [
+                    "rows"
+                ],
+                "zarr_format": 3,
+                "node_type": "array",
+                "storage_transformers": []
+            },
+            "quality/altitude": {
+                "shape": [
+                    442,
+                    4865
+                ],
+                "data_type": "int16",
+                "chunk_grid": {
+                    "name": "regular",
+                    "configuration": {
+                        "chunk_shape": [
+                            442,
+                            1024
+                        ]
+                    }
+                },
+                "chunk_key_encoding": {
+                    "name": "default",
+                    "configuration": {
+                        "separator": "/"
+                    }
+                },
+                "fill_value": 0,
+                "codecs": [
+                    {
+                        "name": "bytes",
+                        "configuration": {
+                            "endian": "little"
+                        }
+                    },
+                    {
+                        "name": "zstd",
+                        "configuration": {
+                            "level": 0,
+                            "checksum": false
+                        }
+                    }
+                ],
+                "attributes": {
+                    "long_name": "DEM corrected altitude of surface elevation above reference ellipsoid",
+                    "standard_name": "altitude",
+                    "units": "m",
+                    "valid_min": -1000,
+                    "valid_max": 9000,
+                    "fill_value": -32768,
+                    "dtype": "<i2",
+                    "_FillValue": -32768
+                },
+                "dimension_names": [
+                    "rows",
+                    "columns"
+                ],
+                "zarr_format": 3,
+                "node_type": "array",
+                "storage_transformers": []
+            },
+            "quality/gifapar_unc": {
+                "shape": [
+                    442,
+                    4865
+                ],
+                "data_type": "uint8",
+                "chunk_grid": {
+                    "name": "regular",
+                    "configuration": {
+                        "chunk_shape": [
+                            442,
+                            1024
+                        ]
+                    }
+                },
+                "chunk_key_encoding": {
+                    "name": "default",
+                    "configuration": {
+                        "separator": "/"
+                    }
+                },
+                "fill_value": 0,
+                "codecs": [
+                    {
+                        "name": "bytes"
+                    },
+                    {
+                        "name": "zstd",
+                        "configuration": {
+                            "level": 0,
+                            "checksum": false
+                        }
+                    }
+                ],
+                "attributes": {
+                    "coordinates": "latitude longitude",
+                    "long_name": "uncertainty estimate for the GIFAPAR on land pixels",
+                    "fill_value": 255,
+                    "scale_factor": 0.003937007859349251,
+                    "add_offset": 0.0,
+                    "short_name": "gifapar_unc",
+                    "dtype": "<u1",
+                    "_FillValue": 255
+                },
+                "dimension_names": [
+                    "rows",
+                    "columns"
+                ],
+                "zarr_format": 3,
+                "node_type": "array",
+                "storage_transformers": []
+            },
+            "quality/iwv_unc": {
+                "shape": [
+                    442,
+                    4865
+                ],
+                "data_type": "uint8",
+                "chunk_grid": {
+                    "name": "regular",
+                    "configuration": {
+                        "chunk_shape": [
+                            442,
+                            1024
+                        ]
+                    }
+                },
+                "chunk_key_encoding": {
+                    "name": "default",
+                    "configuration": {
+                        "separator": "/"
+                    }
+                },
+                "fill_value": 0,
+                "codecs": [
+                    {
+                        "name": "bytes"
+                    },
+                    {
+                        "name": "zstd",
+                        "configuration": {
+                            "level": 0,
+                            "checksum": false
+                        }
+                    }
+                ],
+                "attributes": {
+                    "coordinates": "latitude longitude",
+                    "long_name": "uncertainty estimate for the atmospheric integrated water vapour column",
+                    "units": "kg.m-2",
+                    "fill_value": 255,
+                    "scale_factor": 0.29999998211860657,
+                    "add_offset": 0.0,
+                    "short_name": "iwv_unc",
+                    "dtype": "<u1",
+                    "_FillValue": 255
+                },
+                "dimension_names": [
+                    "rows",
+                    "columns"
+                ],
+                "zarr_format": 3,
+                "node_type": "array",
+                "storage_transformers": []
+            },
+            "quality/latitude": {
+                "shape": [
+                    442,
+                    4865
+                ],
+                "data_type": "int32",
+                "chunk_grid": {
+                    "name": "regular",
+                    "configuration": {
+                        "chunk_shape": [
+                            442,
+                            1024
+                        ]
+                    }
+                },
+                "chunk_key_encoding": {
+                    "name": "default",
+                    "configuration": {
+                        "separator": "/"
+                    }
+                },
+                "fill_value": 0,
+                "codecs": [
+                    {
+                        "name": "bytes",
+                        "configuration": {
+                            "endian": "little"
+                        }
+                    },
+                    {
+                        "name": "zstd",
+                        "configuration": {
+                            "level": 0,
+                            "checksum": false
+                        }
+                    }
+                ],
+                "attributes": {
+                    "long_name": "DEM corrected latitude",
+                    "standard_name": "latitude",
+                    "units": "degrees_north",
+                    "valid_min": -90000000,
+                    "valid_max": 90000000,
+                    "fill_value": -2147483648,
+                    "scale_factor": 1e-06,
+                    "dtype": "<i4",
+                    "_FillValue": -2147483648
+                },
+                "dimension_names": [
+                    "rows",
+                    "columns"
+                ],
+                "zarr_format": 3,
+                "node_type": "array",
+                "storage_transformers": []
+            },
+            "quality/longitude": {
+                "shape": [
+                    442,
+                    4865
+                ],
+                "data_type": "int32",
+                "chunk_grid": {
+                    "name": "regular",
+                    "configuration": {
+                        "chunk_shape": [
+                            442,
+                            1024
+                        ]
+                    }
+                },
+                "chunk_key_encoding": {
+                    "name": "default",
+                    "configuration": {
+                        "separator": "/"
+                    }
+                },
+                "fill_value": 0,
+                "codecs": [
+                    {
+                        "name": "bytes",
+                        "configuration": {
+                            "endian": "little"
+                        }
+                    },
+                    {
+                        "name": "zstd",
+                        "configuration": {
+                            "level": 0,
+                            "checksum": false
+                        }
+                    }
+                ],
+                "attributes": {
+                    "long_name": "DEM corrected longitude",
+                    "standard_name": "longitude",
+                    "units": "degrees_east",
+                    "valid_min": -180000000,
+                    "valid_max": 180000000,
+                    "fill_value": -2147483648,
+                    "scale_factor": 1e-06,
+                    "dtype": "<i4",
+                    "_FillValue": -2147483648
+                },
+                "dimension_names": [
+                    "rows",
+                    "columns"
+                ],
+                "zarr_format": 3,
+                "node_type": "array",
+                "storage_transformers": []
+            },
+            "quality/lqsf": {
+                "shape": [
+                    442,
+                    4865
+                ],
+                "data_type": "uint32",
+                "chunk_grid": {
+                    "name": "regular",
+                    "configuration": {
+                        "chunk_shape": [
+                            442,
+                            1024
+                        ]
+                    }
+                },
+                "chunk_key_encoding": {
+                    "name": "default",
+                    "configuration": {
+                        "separator": "/"
+                    }
+                },
+                "fill_value": 0,
+                "codecs": [
+                    {
+                        "name": "bytes",
+                        "configuration": {
+                            "endian": "little"
+                        }
+                    },
+                    {
+                        "name": "zstd",
+                        "configuration": {
+                            "level": 0,
+                            "checksum": false
+                        }
+                    }
+                ],
+                "attributes": {
+                    "coordinates": "latitude longitude",
+                    "flag_masks": [
+                        1,
+                        2,
+                        4,
+                        2097152,
+                        8,
+                        8388608,
+                        16777216,
+                        16,
+                        32,
+                        64,
+                        128,
+                        256,
+                        512,
+                        1024,
+                        2048,
+                        4096,
+                        8192,
+                        16384,
+                        32768,
+                        65536,
+                        131072,
+                        262144,
+                        524288,
+                        1048576,
+                        4194304
+                    ],
+                    "flag_meanings": "invalid water land coastline cloud cloud_ambiguous cloud_margin snow_ice inland_water tidal cosmetic suspect hisolzen saturated wv_fail gifapar_fail otci_fail lrayfail gifapar_class_bad gifapar_class_ws gifapar_class_csi gifapar_class_bright gifapar_class_inval_rec otci_bad_in otci_class_clsn",
+                    "long_name": "classification, quality and science flags for land pixels",
+                    "short_name": "lqsf",
+                    "dtype": "<u4"
+                },
+                "dimension_names": [
+                    "rows",
+                    "columns"
+                ],
+                "zarr_format": 3,
+                "node_type": "array",
+                "storage_transformers": []
+            },
+            "quality/otci_quality_flags": {
+                "shape": [
+                    442,
+                    4865
+                ],
+                "data_type": "uint8",
+                "chunk_grid": {
+                    "name": "regular",
+                    "configuration": {
+                        "chunk_shape": [
+                            442,
+                            1024
+                        ]
+                    }
+                },
+                "chunk_key_encoding": {
+                    "name": "default",
+                    "configuration": {
+                        "separator": "/"
+                    }
+                },
+                "fill_value": 0,
+                "codecs": [
+                    {
+                        "name": "bytes"
+                    },
+                    {
+                        "name": "zstd",
+                        "configuration": {
+                            "level": 0,
+                            "checksum": false
+                        }
+                    }
+                ],
+                "attributes": {
+                    "coordinates": "latitude longitude",
+                    "flag_masks": [
+                        1,
+                        2,
+                        16,
+                        32,
+                        64,
+                        128
+                    ],
+                    "flag_meanings": "soil_flag_1 soil_flag_2 angle_flag_1 angle_flag_2 radiometry_flag tci_flag",
+                    "long_name": "optical terrestrial chlorophyll index quality flags",
+                    "flag_descriptions": "poor soil; good soil; fair geometry; good geometry; good radiometry; good tci",
+                    "short_name": "otci_quality_flags",
+                    "dtype": "<u1"
+                },
+                "dimension_names": [
+                    "rows",
+                    "columns"
+                ],
+                "zarr_format": 3,
+                "node_type": "array",
+                "storage_transformers": []
+            },
+            "quality/otci_unc": {
+                "shape": [
+                    442,
+                    4865
+                ],
+                "data_type": "uint8",
+                "chunk_grid": {
+                    "name": "regular",
+                    "configuration": {
+                        "chunk_shape": [
+                            442,
+                            1024
+                        ]
+                    }
+                },
+                "chunk_key_encoding": {
+                    "name": "default",
+                    "configuration": {
+                        "separator": "/"
+                    }
+                },
+                "fill_value": 0,
+                "codecs": [
+                    {
+                        "name": "bytes"
+                    },
+                    {
+                        "name": "zstd",
+                        "configuration": {
+                            "level": 0,
+                            "checksum": false
+                        }
+                    }
+                ],
+                "attributes": {
+                    "coordinates": "latitude longitude",
+                    "long_name": "uncertainty estimate for the optical terrestrial chlorophyll index on land pixels",
+                    "fill_value": 255,
+                    "scale_factor": 0.025590552017092705,
+                    "add_offset": 0.0,
+                    "short_name": "otci_unc",
+                    "dtype": "<u1",
+                    "_FillValue": 255
+                },
+                "dimension_names": [
+                    "rows",
+                    "columns"
+                ],
+                "zarr_format": 3,
+                "node_type": "array",
+                "storage_transformers": []
+            },
+            "quality/rc681_unc": {
+                "shape": [
+                    442,
+                    4865
+                ],
+                "data_type": "uint16",
+                "chunk_grid": {
+                    "name": "regular",
+                    "configuration": {
+                        "chunk_shape": [
+                            442,
+                            1024
+                        ]
+                    }
+                },
+                "chunk_key_encoding": {
+                    "name": "default",
+                    "configuration": {
+                        "separator": "/"
+                    }
+                },
+                "fill_value": 0,
+                "codecs": [
+                    {
+                        "name": "bytes",
+                        "configuration": {
+                            "endian": "little"
+                        }
+                    },
+                    {
+                        "name": "zstd",
+                        "configuration": {
+                            "level": 0,
+                            "checksum": false
+                        }
+                    }
+                ],
+                "attributes": {
+                    "coordinates": "latitude longitude",
+                    "long_name": "uncertainty estimate for the rectified reflectance for the band 10 on land pixels",
+                    "units": "mW.m-2.sr-1.nm-1",
+                    "fill_value": 65535,
+                    "scale_factor": 1.5259254723787308e-05,
+                    "add_offset": 0.0,
+                    "short_name": "rc681_unc",
+                    "dtype": "<u2",
+                    "_FillValue": 65535
+                },
+                "dimension_names": [
+                    "rows",
+                    "columns"
+                ],
+                "zarr_format": 3,
+                "node_type": "array",
+                "storage_transformers": []
+            },
+            "quality/rc865_unc": {
+                "shape": [
+                    442,
+                    4865
+                ],
+                "data_type": "uint16",
+                "chunk_grid": {
+                    "name": "regular",
+                    "configuration": {
+                        "chunk_shape": [
+                            442,
+                            1024
+                        ]
+                    }
+                },
+                "chunk_key_encoding": {
+                    "name": "default",
+                    "configuration": {
+                        "separator": "/"
+                    }
+                },
+                "fill_value": 0,
+                "codecs": [
+                    {
+                        "name": "bytes",
+                        "configuration": {
+                            "endian": "little"
+                        }
+                    },
+                    {
+                        "name": "zstd",
+                        "configuration": {
+                            "level": 0,
+                            "checksum": false
+                        }
+                    }
+                ],
+                "attributes": {
+                    "coordinates": "latitude longitude",
+                    "long_name": "uncertainty estimate for rectified reflectance for the band 17 on land pixels",
+                    "units": "mW.m-2.sr-1.nm-1",
+                    "fill_value": 65535,
+                    "scale_factor": 1.5259254723787308e-05,
+                    "add_offset": 0.0,
+                    "short_name": "rc865_unc",
+                    "dtype": "<u2",
+                    "_FillValue": 65535
+                },
+                "dimension_names": [
+                    "rows",
+                    "columns"
+                ],
+                "zarr_format": 3,
+                "node_type": "array",
+                "storage_transformers": []
+            },
+            "quality/time_stamp": {
+                "shape": [
+                    442
+                ],
+                "data_type": "int64",
+                "chunk_grid": {
+                    "name": "regular",
+                    "configuration": {
+                        "chunk_shape": [
+                            442
+                        ]
+                    }
+                },
+                "chunk_key_encoding": {
+                    "name": "default",
+                    "configuration": {
+                        "separator": "/"
+                    }
+                },
+                "fill_value": 0,
+                "codecs": [
+                    {
+                        "name": "bytes",
+                        "configuration": {
+                            "endian": "little"
+                        }
+                    },
+                    {
+                        "name": "zstd",
+                        "configuration": {
+                            "level": 0,
+                            "checksum": false
+                        }
+                    }
+                ],
+                "attributes": {
+                    "long_name": "elapsed time since 01 Jan 2000 00:00:00 as time stamp for each row",
+                    "standard_name": "time",
+                    "fill_value": -1,
+                    "units": "nanoseconds since 1970-01-01",
+                    "calendar": "proleptic_gregorian",
+                    "_FillValue": -1
+                },
+                "dimension_names": [
+                    "rows"
+                ],
+                "zarr_format": 3,
+                "node_type": "array",
+                "storage_transformers": []
+            },
+            "conditions/geometry/latitude": {
+                "shape": [
+                    442,
+                    77
+                ],
+                "data_type": "int32",
+                "chunk_grid": {
+                    "name": "regular",
+                    "configuration": {
+                        "chunk_shape": [
+                            442,
+                            77
+                        ]
+                    }
+                },
+                "chunk_key_encoding": {
+                    "name": "default",
+                    "configuration": {
+                        "separator": "/"
+                    }
+                },
+                "fill_value": 0,
+                "codecs": [
+                    {
+                        "name": "bytes",
+                        "configuration": {
+                            "endian": "little"
+                        }
+                    },
+                    {
+                        "name": "zstd",
+                        "configuration": {
+                            "level": 0,
+                            "checksum": false
+                        }
+                    }
+                ],
+                "attributes": {
+                    "long_name": "latitude of tie points",
+                    "standard_name": "latitude",
+                    "units": "degrees_north",
+                    "valid_min": -90000000,
+                    "valid_max": 90000000,
+                    "fill_value": -2147483648,
+                    "scale_factor": 1e-06,
+                    "dtype": "<i4",
+                    "_FillValue": -2147483648
+                },
+                "dimension_names": [
+                    "rows",
+                    "columns"
+                ],
+                "zarr_format": 3,
+                "node_type": "array",
+                "storage_transformers": []
+            },
+            "conditions/geometry/longitude": {
+                "shape": [
+                    442,
+                    77
+                ],
+                "data_type": "int32",
+                "chunk_grid": {
+                    "name": "regular",
+                    "configuration": {
+                        "chunk_shape": [
+                            442,
+                            77
+                        ]
+                    }
+                },
+                "chunk_key_encoding": {
+                    "name": "default",
+                    "configuration": {
+                        "separator": "/"
+                    }
+                },
+                "fill_value": 0,
+                "codecs": [
+                    {
+                        "name": "bytes",
+                        "configuration": {
+                            "endian": "little"
+                        }
+                    },
+                    {
+                        "name": "zstd",
+                        "configuration": {
+                            "level": 0,
+                            "checksum": false
+                        }
+                    }
+                ],
+                "attributes": {
+                    "long_name": "longitude of tie points",
+                    "standard_name": "longitude",
+                    "units": "degrees_east",
+                    "valid_min": -180000000,
+                    "valid_max": 180000000,
+                    "fill_value": -2147483648,
+                    "scale_factor": 1e-06,
+                    "dtype": "<i4",
+                    "_FillValue": -2147483648
+                },
+                "dimension_names": [
+                    "rows",
+                    "columns"
+                ],
+                "zarr_format": 3,
+                "node_type": "array",
+                "storage_transformers": []
+            },
+            "conditions/geometry/oaa": {
+                "shape": [
+                    442,
+                    77
+                ],
+                "data_type": "int32",
+                "chunk_grid": {
+                    "name": "regular",
+                    "configuration": {
+                        "chunk_shape": [
+                            442,
+                            77
+                        ]
+                    }
+                },
+                "chunk_key_encoding": {
+                    "name": "default",
+                    "configuration": {
+                        "separator": "/"
+                    }
+                },
+                "fill_value": 0,
+                "codecs": [
+                    {
+                        "name": "bytes",
+                        "configuration": {
+                            "endian": "little"
+                        }
+                    },
+                    {
+                        "name": "zstd",
+                        "configuration": {
+                            "level": 0,
+                            "checksum": false
+                        }
+                    }
+                ],
+                "attributes": {
+                    "coordinates": "latitude longitude",
+                    "long_name": "observation (viewing) azimuth angle",
+                    "units": "deg",
+                    "valid_min": -180000000,
+                    "valid_max": 180000000,
+                    "fill_value": -2147483648,
+                    "scale_factor": 1e-06,
+                    "short_name": "oaa",
+                    "dtype": "<i4",
+                    "_FillValue": -2147483648
+                },
+                "dimension_names": [
+                    "rows",
+                    "columns"
+                ],
+                "zarr_format": 3,
+                "node_type": "array",
+                "storage_transformers": []
+            },
+            "conditions/geometry/oza": {
+                "shape": [
+                    442,
+                    77
+                ],
+                "data_type": "uint32",
+                "chunk_grid": {
+                    "name": "regular",
+                    "configuration": {
+                        "chunk_shape": [
+                            442,
+                            77
+                        ]
+                    }
+                },
+                "chunk_key_encoding": {
+                    "name": "default",
+                    "configuration": {
+                        "separator": "/"
+                    }
+                },
+                "fill_value": 0,
+                "codecs": [
+                    {
+                        "name": "bytes",
+                        "configuration": {
+                            "endian": "little"
+                        }
+                    },
+                    {
+                        "name": "zstd",
+                        "configuration": {
+                            "level": 0,
+                            "checksum": false
+                        }
+                    }
+                ],
+                "attributes": {
+                    "coordinates": "latitude longitude",
+                    "long_name": "observation (viewing) zenith angle",
+                    "units": "degrees ",
+                    "valid_min": 0,
+                    "valid_max": 180000000,
+                    "fill_value": 4294967295,
+                    "scale_factor": 1e-06,
+                    "short_name": "oza",
+                    "dtype": "<u4",
+                    "_FillValue": 4294967295
+                },
+                "dimension_names": [
+                    "rows",
+                    "columns"
+                ],
+                "zarr_format": 3,
+                "node_type": "array",
+                "storage_transformers": []
+            },
+            "conditions/geometry/saa": {
+                "shape": [
+                    442,
+                    77
+                ],
+                "data_type": "int32",
+                "chunk_grid": {
+                    "name": "regular",
+                    "configuration": {
+                        "chunk_shape": [
+                            442,
+                            77
+                        ]
+                    }
+                },
+                "chunk_key_encoding": {
+                    "name": "default",
+                    "configuration": {
+                        "separator": "/"
+                    }
+                },
+                "fill_value": 0,
+                "codecs": [
+                    {
+                        "name": "bytes",
+                        "configuration": {
+                            "endian": "little"
+                        }
+                    },
+                    {
+                        "name": "zstd",
+                        "configuration": {
+                            "level": 0,
+                            "checksum": false
+                        }
+                    }
+                ],
+                "attributes": {
+                    "coordinates": "latitude longitude",
+                    "long_name": "sun azimuth angle",
+                    "units": "deg",
+                    "valid_min": -180000000,
+                    "valid_max": 180000000,
+                    "fill_value": -2147483648,
+                    "scale_factor": 1e-06,
+                    "short_name": "saa",
+                    "dtype": "<i4",
+                    "_FillValue": -2147483648
+                },
+                "dimension_names": [
+                    "rows",
+                    "columns"
+                ],
+                "zarr_format": 3,
+                "node_type": "array",
+                "storage_transformers": []
+            },
+            "conditions/geometry/sza": {
+                "shape": [
+                    442,
+                    77
+                ],
+                "data_type": "uint32",
+                "chunk_grid": {
+                    "name": "regular",
+                    "configuration": {
+                        "chunk_shape": [
+                            442,
+                            77
+                        ]
+                    }
+                },
+                "chunk_key_encoding": {
+                    "name": "default",
+                    "configuration": {
+                        "separator": "/"
+                    }
+                },
+                "fill_value": 0,
+                "codecs": [
+                    {
+                        "name": "bytes",
+                        "configuration": {
+                            "endian": "little"
+                        }
+                    },
+                    {
+                        "name": "zstd",
+                        "configuration": {
+                            "level": 0,
+                            "checksum": false
+                        }
+                    }
+                ],
+                "attributes": {
+                    "coordinates": "latitude longitude",
+                    "long_name": "sun zenith angle",
+                    "units": "deg",
+                    "valid_min": 0,
+                    "valid_max": 180000000,
+                    "fill_value": 4294967295,
+                    "scale_factor": 1e-06,
+                    "short_name": "sza",
+                    "dtype": "<u4",
+                    "_FillValue": 4294967295
+                },
+                "dimension_names": [
+                    "rows",
+                    "columns"
+                ],
+                "zarr_format": 3,
+                "node_type": "array",
+                "storage_transformers": []
+            },
+            "conditions/image/altitude": {
+                "shape": [
+                    442,
+                    4865
+                ],
+                "data_type": "int16",
+                "chunk_grid": {
+                    "name": "regular",
+                    "configuration": {
+                        "chunk_shape": [
+                            442,
+                            1024
+                        ]
+                    }
+                },
+                "chunk_key_encoding": {
+                    "name": "default",
+                    "configuration": {
+                        "separator": "/"
+                    }
+                },
+                "fill_value": 0,
+                "codecs": [
+                    {
+                        "name": "bytes",
+                        "configuration": {
+                            "endian": "little"
+                        }
+                    },
+                    {
+                        "name": "zstd",
+                        "configuration": {
+                            "level": 0,
+                            "checksum": false
+                        }
+                    }
+                ],
+                "attributes": {
+                    "long_name": "DEM corrected altitude of surface elevation above reference ellipsoid",
+                    "standard_name": "altitude",
+                    "units": "m",
+                    "valid_min": -1000,
+                    "valid_max": 9000,
+                    "fill_value": -32768,
+                    "dtype": "<i2",
+                    "_FillValue": -32768
+                },
+                "dimension_names": [
+                    "rows",
+                    "columns"
+                ],
+                "zarr_format": 3,
+                "node_type": "array",
+                "storage_transformers": []
+            },
+            "conditions/image/detector_index": {
+                "shape": [
+                    442,
+                    4865
+                ],
+                "data_type": "int16",
+                "chunk_grid": {
+                    "name": "regular",
+                    "configuration": {
+                        "chunk_shape": [
+                            442,
+                            1024
+                        ]
+                    }
+                },
+                "chunk_key_encoding": {
+                    "name": "default",
+                    "configuration": {
+                        "separator": "/"
+                    }
+                },
+                "fill_value": 0,
+                "codecs": [
+                    {
+                        "name": "bytes",
+                        "configuration": {
+                            "endian": "little"
+                        }
+                    },
+                    {
+                        "name": "zstd",
+                        "configuration": {
+                            "level": 0,
+                            "checksum": false
+                        }
+                    }
+                ],
+                "attributes": {
+                    "coordinates": "latitude longitude",
+                    "long_name": "detector index for each pixel",
+                    "valid_min": 0,
+                    "valid_max": 3699,
+                    "fill_value": -1,
+                    "short_name": "detector_index",
+                    "dtype": "<i2",
+                    "_FillValue": -1
+                },
+                "dimension_names": [
+                    "rows",
+                    "columns"
+                ],
+                "zarr_format": 3,
+                "node_type": "array",
+                "storage_transformers": []
+            },
+            "conditions/image/frame_offset": {
+                "shape": [
+                    442,
+                    4865
+                ],
+                "data_type": "int8",
+                "chunk_grid": {
+                    "name": "regular",
+                    "configuration": {
+                        "chunk_shape": [
+                            442,
+                            1024
+                        ]
+                    }
+                },
+                "chunk_key_encoding": {
+                    "name": "default",
+                    "configuration": {
+                        "separator": "/"
+                    }
+                },
+                "fill_value": 0,
+                "codecs": [
+                    {
+                        "name": "bytes"
+                    },
+                    {
+                        "name": "zstd",
+                        "configuration": {
+                            "level": 0,
+                            "checksum": false
+                        }
+                    }
+                ],
+                "attributes": {
+                    "long_name": "resampling along-track frame offset",
+                    "valid_min": -15,
+                    "valid_max": 15,
+                    "fill_value": -128,
+                    "short_name": "frame_offset",
+                    "dtype": "<i1",
+                    "coordinates": "altitude latitude longitude time_stamp",
+                    "_FillValue": -128
+                },
+                "dimension_names": [
+                    "rows",
+                    "columns"
+                ],
+                "zarr_format": 3,
+                "node_type": "array",
+                "storage_transformers": []
+            },
+            "conditions/image/latitude": {
+                "shape": [
+                    442,
+                    4865
+                ],
+                "data_type": "int32",
+                "chunk_grid": {
+                    "name": "regular",
+                    "configuration": {
+                        "chunk_shape": [
+                            442,
+                            1024
+                        ]
+                    }
+                },
+                "chunk_key_encoding": {
+                    "name": "default",
+                    "configuration": {
+                        "separator": "/"
+                    }
+                },
+                "fill_value": 0,
+                "codecs": [
+                    {
+                        "name": "bytes",
+                        "configuration": {
+                            "endian": "little"
+                        }
+                    },
+                    {
+                        "name": "zstd",
+                        "configuration": {
+                            "level": 0,
+                            "checksum": false
+                        }
+                    }
+                ],
+                "attributes": {
+                    "long_name": "DEM corrected latitude",
+                    "standard_name": "latitude",
+                    "units": "degrees_north",
+                    "valid_min": -90000000,
+                    "valid_max": 90000000,
+                    "fill_value": -2147483648,
+                    "scale_factor": 1e-06,
+                    "dtype": "<i4",
+                    "_FillValue": -2147483648
+                },
+                "dimension_names": [
+                    "rows",
+                    "columns"
+                ],
+                "zarr_format": 3,
+                "node_type": "array",
+                "storage_transformers": []
+            },
+            "conditions/image/longitude": {
+                "shape": [
+                    442,
+                    4865
+                ],
+                "data_type": "int32",
+                "chunk_grid": {
+                    "name": "regular",
+                    "configuration": {
+                        "chunk_shape": [
+                            442,
+                            1024
+                        ]
+                    }
+                },
+                "chunk_key_encoding": {
+                    "name": "default",
+                    "configuration": {
+                        "separator": "/"
+                    }
+                },
+                "fill_value": 0,
+                "codecs": [
+                    {
+                        "name": "bytes",
+                        "configuration": {
+                            "endian": "little"
+                        }
+                    },
+                    {
+                        "name": "zstd",
+                        "configuration": {
+                            "level": 0,
+                            "checksum": false
+                        }
+                    }
+                ],
+                "attributes": {
+                    "long_name": "DEM corrected longitude",
+                    "standard_name": "longitude",
+                    "units": "degrees_east",
+                    "valid_min": -180000000,
+                    "valid_max": 180000000,
+                    "fill_value": -2147483648,
+                    "scale_factor": 1e-06,
+                    "dtype": "<i4",
+                    "_FillValue": -2147483648
+                },
+                "dimension_names": [
+                    "rows",
+                    "columns"
+                ],
+                "zarr_format": 3,
+                "node_type": "array",
+                "storage_transformers": []
+            },
+            "conditions/image/time_stamp": {
+                "shape": [
+                    442
+                ],
+                "data_type": "int64",
+                "chunk_grid": {
+                    "name": "regular",
+                    "configuration": {
+                        "chunk_shape": [
+                            442
+                        ]
+                    }
+                },
+                "chunk_key_encoding": {
+                    "name": "default",
+                    "configuration": {
+                        "separator": "/"
+                    }
+                },
+                "fill_value": 0,
+                "codecs": [
+                    {
+                        "name": "bytes",
+                        "configuration": {
+                            "endian": "little"
+                        }
+                    },
+                    {
+                        "name": "zstd",
+                        "configuration": {
+                            "level": 0,
+                            "checksum": false
+                        }
+                    }
+                ],
+                "attributes": {
+                    "long_name": "elapsed time since 01 Jan 2000 00:00:00 as time stamp for each row",
+                    "standard_name": "time",
+                    "fill_value": -1,
+                    "units": "nanoseconds since 1970-01-01",
+                    "calendar": "proleptic_gregorian",
+                    "_FillValue": -1
+                },
+                "dimension_names": [
+                    "rows"
+                ],
+                "zarr_format": 3,
+                "node_type": "array",
+                "storage_transformers": []
+            },
+            "conditions/instrument/fwhm": {
+                "shape": [
+                    21,
+                    3700
+                ],
+                "data_type": "float32",
+                "chunk_grid": {
+                    "name": "regular",
+                    "configuration": {
+                        "chunk_shape": [
+                            21,
+                            3700
+                        ]
+                    }
+                },
+                "chunk_key_encoding": {
+                    "name": "default",
+                    "configuration": {
+                        "separator": "/"
+                    }
+                },
+                "fill_value": "NaN",
+                "codecs": [
+                    {
+                        "name": "bytes",
+                        "configuration": {
+                            "endian": "little"
+                        }
+                    },
+                    {
+                        "name": "zstd",
+                        "configuration": {
+                            "level": 0,
+                            "checksum": false
+                        }
+                    }
+                ],
+                "attributes": {
+                    "long_name": "OLCI bandwidth (Full Width at Half Maximum)",
+                    "units": "nm",
+                    "valid_min": 0.0,
+                    "valid_max": 650.0,
+                    "fill_value": -1.0,
+                    "short_name": "fwhm",
+                    "dtype": "<f4",
+                    "_FillValue": "AAAAAAAA8L8="
+                },
+                "dimension_names": [
+                    "bands",
+                    "detectors"
+                ],
+                "zarr_format": 3,
+                "node_type": "array",
+                "storage_transformers": []
+            },
+            "conditions/instrument/lambda0": {
+                "shape": [
+                    21,
+                    3700
+                ],
+                "data_type": "float32",
+                "chunk_grid": {
+                    "name": "regular",
+                    "configuration": {
+                        "chunk_shape": [
+                            21,
+                            3700
+                        ]
+                    }
+                },
+                "chunk_key_encoding": {
+                    "name": "default",
+                    "configuration": {
+                        "separator": "/"
+                    }
+                },
+                "fill_value": "NaN",
+                "codecs": [
+                    {
+                        "name": "bytes",
+                        "configuration": {
+                            "endian": "little"
+                        }
+                    },
+                    {
+                        "name": "zstd",
+                        "configuration": {
+                            "level": 0,
+                            "checksum": false
+                        }
+                    }
+                ],
+                "attributes": {
+                    "long_name": "OLCI characterised central wavelength",
+                    "units": "nm",
+                    "valid_min": 390.0,
+                    "valid_max": 1040.0,
+                    "fill_value": -1.0,
+                    "short_name": "lambda0",
+                    "dtype": "<f4",
+                    "_FillValue": "AAAAAAAA8L8="
+                },
+                "dimension_names": [
+                    "bands",
+                    "detectors"
+                ],
+                "zarr_format": 3,
+                "node_type": "array",
+                "storage_transformers": []
+            },
+            "conditions/instrument/relative_spectral_covariance": {
+                "shape": [
+                    21,
+                    21
+                ],
+                "data_type": "float32",
+                "chunk_grid": {
+                    "name": "regular",
+                    "configuration": {
+                        "chunk_shape": [
+                            21,
+                            21
+                        ]
+                    }
+                },
+                "chunk_key_encoding": {
+                    "name": "default",
+                    "configuration": {
+                        "separator": "/"
+                    }
+                },
+                "fill_value": "NaN",
+                "codecs": [
+                    {
+                        "name": "bytes",
+                        "configuration": {
+                            "endian": "little"
+                        }
+                    },
+                    {
+                        "name": "zstd",
+                        "configuration": {
+                            "level": 0,
+                            "checksum": false
+                        }
+                    }
+                ],
+                "attributes": {
+                    "long_name": "relative spectral covariance matrix",
+                    "fill_value": 0,
+                    "short_name": "relative_spectral_covariance",
+                    "dtype": "<f4",
+                    "_FillValue": "AAAAAAAAAAA="
+                },
+                "dimension_names": [
+                    "bands",
+                    "bands2"
+                ],
+                "zarr_format": 3,
+                "node_type": "array",
+                "storage_transformers": []
+            },
+            "conditions/instrument/solar_flux": {
+                "shape": [
+                    21,
+                    3700
+                ],
+                "data_type": "float32",
+                "chunk_grid": {
+                    "name": "regular",
+                    "configuration": {
+                        "chunk_shape": [
+                            21,
+                            3700
+                        ]
+                    }
+                },
+                "chunk_key_encoding": {
+                    "name": "default",
+                    "configuration": {
+                        "separator": "/"
+                    }
+                },
+                "fill_value": "NaN",
+                "codecs": [
+                    {
+                        "name": "bytes",
+                        "configuration": {
+                            "endian": "little"
+                        }
+                    },
+                    {
+                        "name": "zstd",
+                        "configuration": {
+                            "level": 0,
+                            "checksum": false
+                        }
+                    }
+                ],
+                "attributes": {
+                    "long_name": "in-band solar irradiance, seasonally corrected",
+                    "units": "mW.m-2.nm-1",
+                    "valid_min": 500.0,
+                    "valid_max": 2500.0,
+                    "fill_value": -1.0,
+                    "short_name": "solar_flux",
+                    "dtype": "<f4",
+                    "_FillValue": "AAAAAAAA8L8="
+                },
+                "dimension_names": [
+                    "bands",
+                    "detectors"
+                ],
+                "zarr_format": 3,
+                "node_type": "array",
+                "storage_transformers": []
+            },
+            "conditions/meteorology/horizontal_wind": {
+                "shape": [
+                    2,
+                    442,
+                    77
+                ],
+                "data_type": "float32",
+                "chunk_grid": {
+                    "name": "regular",
+                    "configuration": {
+                        "chunk_shape": [
+                            2,
+                            442,
+                            77
+                        ]
+                    }
+                },
+                "chunk_key_encoding": {
+                    "name": "default",
+                    "configuration": {
+                        "separator": "/"
+                    }
+                },
+                "fill_value": "NaN",
+                "codecs": [
+                    {
+                        "name": "bytes",
+                        "configuration": {
+                            "endian": "little"
+                        }
+                    },
+                    {
+                        "name": "zstd",
+                        "configuration": {
+                            "level": 0,
+                            "checksum": false
+                        }
+                    }
+                ],
+                "attributes": {
+                    "coordinates": "wind_vector latitude longitude",
+                    "long_name": "horizontal wind velocity vector at 10m altitude",
+                    "units": "m.s-1",
+                    "valid_min": -100.0,
+                    "valid_max": 100.0,
+                    "fill_value": 9.969209968386869e+36,
+                    "short_name": "horizontal_wind",
+                    "dtype": "<f4",
+                    "_FillValue": "AAAAAAAAnkc="
+                },
+                "dimension_names": [
+                    "wind_vector",
+                    "rows",
+                    "columns"
+                ],
+                "zarr_format": 3,
+                "node_type": "array",
+                "storage_transformers": []
+            },
+            "conditions/meteorology/humidity": {
+                "shape": [
+                    442,
+                    77
+                ],
+                "data_type": "float32",
+                "chunk_grid": {
+                    "name": "regular",
+                    "configuration": {
+                        "chunk_shape": [
+                            442,
+                            77
+                        ]
+                    }
+                },
+                "chunk_key_encoding": {
+                    "name": "default",
+                    "configuration": {
+                        "separator": "/"
+                    }
+                },
+                "fill_value": "NaN",
+                "codecs": [
+                    {
+                        "name": "bytes",
+                        "configuration": {
+                            "endian": "little"
+                        }
+                    },
+                    {
+                        "name": "zstd",
+                        "configuration": {
+                            "level": 0,
+                            "checksum": false
+                        }
+                    }
+                ],
+                "attributes": {
+                    "coordinates": "latitude longitude",
+                    "long_name": "relative humidity",
+                    "standard_name": "relative_humidity",
+                    "units": "%",
+                    "valid_min": 0.0,
+                    "valid_max": 100.0,
+                    "fill_value": -1.0,
+                    "short_name": "humidity",
+                    "dtype": "<f4",
+                    "_FillValue": "AAAAAAAA8L8="
+                },
+                "dimension_names": [
+                    "rows",
+                    "columns"
+                ],
+                "zarr_format": 3,
+                "node_type": "array",
+                "storage_transformers": []
+            },
+            "conditions/meteorology/latitude": {
+                "shape": [
+                    442,
+                    77
+                ],
+                "data_type": "int32",
+                "chunk_grid": {
+                    "name": "regular",
+                    "configuration": {
+                        "chunk_shape": [
+                            442,
+                            77
+                        ]
+                    }
+                },
+                "chunk_key_encoding": {
+                    "name": "default",
+                    "configuration": {
+                        "separator": "/"
+                    }
+                },
+                "fill_value": 0,
+                "codecs": [
+                    {
+                        "name": "bytes",
+                        "configuration": {
+                            "endian": "little"
+                        }
+                    },
+                    {
+                        "name": "zstd",
+                        "configuration": {
+                            "level": 0,
+                            "checksum": false
+                        }
+                    }
+                ],
+                "attributes": {
+                    "long_name": "latitude of tie points",
+                    "standard_name": "latitude",
+                    "units": "degrees_north",
+                    "valid_min": -90000000,
+                    "valid_max": 90000000,
+                    "fill_value": -2147483648,
+                    "scale_factor": 1e-06,
+                    "dtype": "<i4",
+                    "_FillValue": -2147483648
+                },
+                "dimension_names": [
+                    "rows",
+                    "columns"
+                ],
+                "zarr_format": 3,
+                "node_type": "array",
+                "storage_transformers": []
+            },
+            "conditions/meteorology/longitude": {
+                "shape": [
+                    442,
+                    77
+                ],
+                "data_type": "int32",
+                "chunk_grid": {
+                    "name": "regular",
+                    "configuration": {
+                        "chunk_shape": [
+                            442,
+                            77
+                        ]
+                    }
+                },
+                "chunk_key_encoding": {
+                    "name": "default",
+                    "configuration": {
+                        "separator": "/"
+                    }
+                },
+                "fill_value": 0,
+                "codecs": [
+                    {
+                        "name": "bytes",
+                        "configuration": {
+                            "endian": "little"
+                        }
+                    },
+                    {
+                        "name": "zstd",
+                        "configuration": {
+                            "level": 0,
+                            "checksum": false
+                        }
+                    }
+                ],
+                "attributes": {
+                    "long_name": "longitude of tie points",
+                    "standard_name": "longitude",
+                    "units": "degrees_east",
+                    "valid_min": -180000000,
+                    "valid_max": 180000000,
+                    "fill_value": -2147483648,
+                    "scale_factor": 1e-06,
+                    "dtype": "<i4",
+                    "_FillValue": -2147483648
+                },
+                "dimension_names": [
+                    "rows",
+                    "columns"
+                ],
+                "zarr_format": 3,
+                "node_type": "array",
+                "storage_transformers": []
+            },
+            "conditions/meteorology/pressure_level": {
+                "shape": [
+                    25
+                ],
+                "data_type": "float32",
+                "chunk_grid": {
+                    "name": "regular",
+                    "configuration": {
+                        "chunk_shape": [
+                            25
+                        ]
+                    }
+                },
+                "chunk_key_encoding": {
+                    "name": "default",
+                    "configuration": {
+                        "separator": "/"
+                    }
+                },
+                "fill_value": "NaN",
+                "codecs": [
+                    {
+                        "name": "bytes",
+                        "configuration": {
+                            "endian": "little"
+                        }
+                    },
+                    {
+                        "name": "zstd",
+                        "configuration": {
+                            "level": 0,
+                            "checksum": false
+                        }
+                    }
+                ],
+                "attributes": {
+                    "long_name": "coordinates of the vertical temperature profile",
+                    "units": "hPa",
+                    "dtype": "<f4",
+                    "_FillValue": "AAAAAAAA+H8="
+                },
+                "dimension_names": [
+                    "pressure_level"
+                ],
+                "zarr_format": 3,
+                "node_type": "array",
+                "storage_transformers": []
+            },
+            "conditions/meteorology/sea_level_pressure": {
+                "shape": [
+                    442,
+                    77
+                ],
+                "data_type": "float32",
+                "chunk_grid": {
+                    "name": "regular",
+                    "configuration": {
+                        "chunk_shape": [
+                            442,
+                            77
+                        ]
+                    }
+                },
+                "chunk_key_encoding": {
+                    "name": "default",
+                    "configuration": {
+                        "separator": "/"
+                    }
+                },
+                "fill_value": "NaN",
+                "codecs": [
+                    {
+                        "name": "bytes",
+                        "configuration": {
+                            "endian": "little"
+                        }
+                    },
+                    {
+                        "name": "zstd",
+                        "configuration": {
+                            "level": 0,
+                            "checksum": false
+                        }
+                    }
+                ],
+                "attributes": {
+                    "coordinates": "latitude longitude",
+                    "long_name": "mean sea level pressure",
+                    "standard_name": "air_pressure_at_sea_level",
+                    "units": "hPa",
+                    "valid_min": 0.0,
+                    "valid_max": 1500.0,
+                    "fill_value": -1.0,
+                    "short_name": "sea_level_pressure",
+                    "dtype": "<f4",
+                    "_FillValue": "AAAAAAAA8L8="
+                },
+                "dimension_names": [
+                    "rows",
+                    "columns"
+                ],
+                "zarr_format": 3,
+                "node_type": "array",
+                "storage_transformers": []
+            },
+            "conditions/meteorology/temperature_profile": {
+                "shape": [
+                    25,
+                    442,
+                    77
+                ],
+                "data_type": "float32",
+                "chunk_grid": {
+                    "name": "regular",
+                    "configuration": {
+                        "chunk_shape": [
+                            25,
+                            442,
+                            77
+                        ]
+                    }
+                },
+                "chunk_key_encoding": {
+                    "name": "default",
+                    "configuration": {
+                        "separator": "/"
+                    }
+                },
+                "fill_value": "NaN",
+                "codecs": [
+                    {
+                        "name": "bytes",
+                        "configuration": {
+                            "endian": "little"
+                        }
+                    },
+                    {
+                        "name": "zstd",
+                        "configuration": {
+                            "level": 0,
+                            "checksum": false
+                        }
+                    }
+                ],
+                "attributes": {
+                    "coordinates": "pressure_level latitude longitude",
+                    "long_name": "air temperature vertical profile",
+                    "standard_name": "air_temperature",
+                    "units": "K",
+                    "valid_min": 0.0,
+                    "valid_max": 400.0,
+                    "fill_value": -1.0,
+                    "short_name": "temperature_profile",
+                    "dtype": "<f4",
+                    "_FillValue": "AAAAAAAA8L8="
+                },
+                "dimension_names": [
+                    "pressure_level",
+                    "rows",
+                    "columns"
+                ],
+                "zarr_format": 3,
+                "node_type": "array",
+                "storage_transformers": []
+            },
+            "conditions/meteorology/total_columnar_water_vapour": {
+                "shape": [
+                    442,
+                    77
+                ],
+                "data_type": "float32",
+                "chunk_grid": {
+                    "name": "regular",
+                    "configuration": {
+                        "chunk_shape": [
+                            442,
+                            77
+                        ]
+                    }
+                },
+                "chunk_key_encoding": {
+                    "name": "default",
+                    "configuration": {
+                        "separator": "/"
+                    }
+                },
+                "fill_value": "NaN",
+                "codecs": [
+                    {
+                        "name": "bytes",
+                        "configuration": {
+                            "endian": "little"
+                        }
+                    },
+                    {
+                        "name": "zstd",
+                        "configuration": {
+                            "level": 0,
+                            "checksum": false
+                        }
+                    }
+                ],
+                "attributes": {
+                    "coordinates": "latitude longitude",
+                    "long_name": "total column water vapour content",
+                    "standard_name": "atmosphere_water_vapor_content",
+                    "units": "kg.m-2",
+                    "valid_min": 0.0,
+                    "valid_max": 100.0,
+                    "fill_value": -1.0,
+                    "short_name": "total_columnar_water_vapour",
+                    "dtype": "<f4",
+                    "_FillValue": "AAAAAAAA8L8="
+                },
+                "dimension_names": [
+                    "rows",
+                    "columns"
+                ],
+                "zarr_format": 3,
+                "node_type": "array",
+                "storage_transformers": []
+            },
+            "conditions/meteorology/total_ozone": {
+                "shape": [
+                    442,
+                    77
+                ],
+                "data_type": "float32",
+                "chunk_grid": {
+                    "name": "regular",
+                    "configuration": {
+                        "chunk_shape": [
+                            442,
+                            77
+                        ]
+                    }
+                },
+                "chunk_key_encoding": {
+                    "name": "default",
+                    "configuration": {
+                        "separator": "/"
+                    }
+                },
+                "fill_value": "NaN",
+                "codecs": [
+                    {
+                        "name": "bytes",
+                        "configuration": {
+                            "endian": "little"
+                        }
+                    },
+                    {
+                        "name": "zstd",
+                        "configuration": {
+                            "level": 0,
+                            "checksum": false
+                        }
+                    }
+                ],
+                "attributes": {
+                    "coordinates": "latitude longitude",
+                    "long_name": "total columnar ozone content",
+                    "standard_name": "atmosphere_mass_content_of_ozone",
+                    "units": "kg.m-2",
+                    "valid_min": 0.0,
+                    "valid_max": 100.0,
+                    "fill_value": -1.0,
+                    "short_name": "total_ozone",
+                    "dtype": "<f4",
+                    "_FillValue": "AAAAAAAA8L8="
+                },
+                "dimension_names": [
+                    "rows",
+                    "columns"
+                ],
+                "zarr_format": 3,
+                "node_type": "array",
+                "storage_transformers": []
+            },
+            "conditions/meteorology/wind_vector": {
+                "shape": [
+                    2
+                ],
+                "data_type": "uint8",
+                "chunk_grid": {
+                    "name": "regular",
+                    "configuration": {
+                        "chunk_shape": [
+                            2
+                        ]
+                    }
+                },
+                "chunk_key_encoding": {
+                    "name": "default",
+                    "configuration": {
+                        "separator": "/"
+                    }
+                },
+                "fill_value": 0,
+                "codecs": [
+                    {
+                        "name": "bytes"
+                    },
+                    {
+                        "name": "zstd",
+                        "configuration": {
+                            "level": 0,
+                            "checksum": false
+                        }
+                    }
+                ],
+                "attributes": {
+                    "long_name": "x and y dimensions of horizontal wind velocity vector",
+                    "dtype": "<u1"
+                },
+                "dimension_names": [
+                    "wind_vector"
+                ],
+                "zarr_format": 3,
+                "node_type": "array",
+                "storage_transformers": []
+            }
+        }
+    },
+    "node_type": "group"
+}

@@ -17,7 +17,6 @@ examples that describe many common tasks that you can accomplish when using a Da
    ProductConvention <product_convention>
    Processing History in EOProduct <processing_history>
    How to use a DataArray in CPM <variable>
-   Supported product formats <supported_formats>
    DataTree compatibility <datatree_compatibility>
    Converting products <convert>
    Scaling and masking <scale_mask>

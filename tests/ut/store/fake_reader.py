@@ -1,5 +1,7 @@
 from pathlib import Path
 from typing import TYPE_CHECKING, Any
+import pytest
+from unittest.mock import Mock
 
 from eopf.store.abstract import EOReader
 from eopf.store.reader_registry import EOReaderRegistry
@@ -8,8 +10,8 @@ if TYPE_CHECKING:  # pragma: no cover
     from xarray import DataTree
 
 
-@EOReaderRegistry.register("fakereader")
 class FakeReader(EOReader):
+    NAME = "fakereader"
     EXTENSIONS = ".fake"
 
     def open_datatree(
@@ -37,3 +39,16 @@ class FakeReader(EOReader):
 
     def __init__(self, *args, **kwargs):
         super().__init__(*args, **kwargs)
+
+
+@pytest.fixture
+def register_fake_reader(monkeypatch):
+    from unittest.mock import Mock
+
+    EOReaderRegistry._discover_entry_points()
+
+    monkeypatch.setitem(
+        EOReaderRegistry._entry_points,
+        "fakereader",
+        Mock(load=lambda: FakeReader),
+    )

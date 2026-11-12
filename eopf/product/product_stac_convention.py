@@ -296,7 +296,10 @@ class StacProductConvention(StacProductStructureConventionMixin):
     ) -> None:
         """Populate STAC assets from a short-name-to-path mapping."""
         stac = dtree.attrs.setdefault("stac_discovery", {})
+        # make sure assets is a dict not a list
         assets = stac.setdefault("assets", {})
+        if isinstance(assets, list) and not assets:
+            assets = stac["assets"] = {}
         for short, path in short_names.items():
             asset = assets.setdefault(short, {})
             asset["href"] = path

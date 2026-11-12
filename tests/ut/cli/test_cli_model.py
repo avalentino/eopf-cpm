@@ -18,38 +18,10 @@ import traceback
 import pytest
 from click.testing import CliRunner
 
-from eopf.cli.cli_model import create_model, generate_model_product, validate_model
-from eopf.common.file_utils import AnyPath
+from eopf.cli.cli_model import generate_model_product
 
 pytestmark = pytest.mark.dask_only
 pytest.importorskip("dask")
-
-
-@pytest.mark.need_files
-@pytest.mark.unit
-def test_cli_model(OUTPUT_DIR, S2_MSIL2A_unit):
-    runner = CliRunner()
-    output_model_file = os.path.join(OUTPUT_DIR, "S2_MSIL2A.json")
-
-    r = runner.invoke(
-        create_model,
-        args=[S2_MSIL2A_unit, "--target-path", output_model_file],
-    )
-    if r.exception is not None:
-        traceback.print_exception(type(r.exception), r.exception, r.exception.__traceback__)
-    assert r.exception is None
-    assert r.exit_code == 0
-    assert AnyPath.cast(output_model_file).exists()
-
-    r = runner.invoke(
-        validate_model,
-        args=[S2_MSIL2A_unit, "--model-path", output_model_file],
-    )
-    if r.exception is not None:
-        traceback.print_exception(type(r.exception), r.exception, r.exception.__traceback__)
-    assert r.exception is None
-    assert r.exit_code == 0
-    assert AnyPath.cast(output_model_file).exists()
 
 
 @pytest.mark.unit

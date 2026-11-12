@@ -1,0 +1,52 @@
+{
+    "shape": [
+        442,
+        4865
+    ],
+    "data_type": "int8",
+    "chunk_grid": {
+        "name": "regular",
+        "configuration": {
+            "chunk_shape": [
+                442,
+                1024
+            ]
+        }
+    },
+    "chunk_key_encoding": {
+        "name": "default",
+        "configuration": {
+            "separator": "/"
+        }
+    },
+    "fill_value": 0,
+    "codecs": [
+        {
+            "name": "bytes"
+        },
+        {
+            "name": "zstd",
+            "configuration": {
+                "level": 0,
+                "checksum": false
+            }
+        }
+    ],
+    "attributes": {
+        "long_name": "resampling along-track frame offset",
+        "valid_min": -15,
+        "valid_max": 15,
+        "fill_value": -128,
+        "short_name": "frame_offset",
+        "dtype": "<i1",
+        "coordinates": "altitude latitude longitude time_stamp",
+        "_FillValue": -128
+    },
+    "dimension_names": [
+        "rows",
+        "columns"
+    ],
+    "zarr_format": 3,
+    "node_type": "array",
+    "storage_transformers": []
+}

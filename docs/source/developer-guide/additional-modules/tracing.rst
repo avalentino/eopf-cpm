@@ -21,13 +21,11 @@ Let's import the necessary libraries:
 
 .. jupyter-execute::
 
-    from eopf.tracing import single_thread_profiler
-
     import os
     import os.path as osp
     from eopf.config import EOConfiguration
-    from eopf.store.convert import convert
-    from eopf.tracing import single_thread_profiler
+    from eopf import open_datatree, write_datatree
+    from eopf.dask_utils.profiler import single_thread_profiler
 
 single_thread_profiler
 ~~~~~~~~~~~~~~~~~~~~~~
@@ -40,26 +38,18 @@ These statistics can be written at a specific path through the
 .. jupyter-execute::
 
     @single_thread_profiler(report_name="report.dump")
-    def s3_safe_to_local_zarr():
-        path_to_safe  = os.path.join(os.getcwd(), 'docs', \
-        'source', '_data', 'S3B_OL_2_LFR____20230724T155519_20230724T155538_20230725T103722_0019_082_097_1080_PS2_O_NT_002.SEN3')
-        path_to_zarr = os.path.join(os.getcwd(), 'docs', 'build', 'S3B_OL_2_LFR____20230724T155519_20230724T155538_20230725T103722_0019_082_097_1080_PS2_O_NT_002.zarr')
+    def do_something_with_dask():
+        path_to_existing_zarr  = os.path.join(os.getcwd(), 'docs', \
+        'source', '_data', 'S3B_OL_2_LFR____20230724T155519_20230724T155538_20230725T103722_0019_082_097_1080_PS2_O_NT_002.zarr')
+        path_to_new_zarr = os.path.join(os.getcwd(), 'docs', 'build', 'S3_OL_1_EFR.zarr')
         # Add this parameter if you want to overwrite the output of the conversion if it already exists
         target_store_config = dict(mode="w")
-        EOConfiguration()["store__convert__use_dask_config"] = False
 
-        # Apply conversion
-        convert(path_to_safe, path_to_zarr, target_store_kwargs=target_store_config)
+        # Apply reading and writing
+        eopz = open_datatree(path_to_existing_zarr)
+        write_datatree(eopz, path_to_new_zarr)
 
-    stats = s3_safe_to_local_zarr()
-
-One can further manipulate the stats. For example, the code
-can strip the directory path from python functions, such that one can observe the functions more easily. Also, the statistics are ordered according to the total time spent in a function.
-
-.. code-block:: python
-
-    stats.strip_dirs().sort_stats('tottime').print_stats()
-
+    do_something_with_dask()
 
 Continuous Tracing
 -------------------

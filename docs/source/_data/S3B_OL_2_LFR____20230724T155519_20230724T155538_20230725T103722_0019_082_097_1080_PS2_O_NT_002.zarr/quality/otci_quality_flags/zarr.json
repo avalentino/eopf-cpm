@@ -1,0 +1,58 @@
+{
+    "shape": [
+        442,
+        4865
+    ],
+    "data_type": "uint8",
+    "chunk_grid": {
+        "name": "regular",
+        "configuration": {
+            "chunk_shape": [
+                442,
+                1024
+            ]
+        }
+    },
+    "chunk_key_encoding": {
+        "name": "default",
+        "configuration": {
+            "separator": "/"
+        }
+    },
+    "fill_value": 0,
+    "codecs": [
+        {
+            "name": "bytes"
+        },
+        {
+            "name": "zstd",
+            "configuration": {
+                "level": 0,
+                "checksum": false
+            }
+        }
+    ],
+    "attributes": {
+        "coordinates": "latitude longitude",
+        "flag_masks": [
+            1,
+            2,
+            16,
+            32,
+            64,
+            128
+        ],
+        "flag_meanings": "soil_flag_1 soil_flag_2 angle_flag_1 angle_flag_2 radiometry_flag tci_flag",
+        "long_name": "optical terrestrial chlorophyll index quality flags",
+        "flag_descriptions": "poor soil; good soil; fair geometry; good geometry; good radiometry; good tci",
+        "short_name": "otci_quality_flags",
+        "dtype": "<u1"
+    },
+    "dimension_names": [
+        "rows",
+        "columns"
+    ],
+    "zarr_format": 3,
+    "node_type": "array",
+    "storage_transformers": []
+}

@@ -1,0 +1,59 @@
+{
+    "shape": [
+        2,
+        442,
+        77
+    ],
+    "data_type": "float32",
+    "chunk_grid": {
+        "name": "regular",
+        "configuration": {
+            "chunk_shape": [
+                2,
+                442,
+                77
+            ]
+        }
+    },
+    "chunk_key_encoding": {
+        "name": "default",
+        "configuration": {
+            "separator": "/"
+        }
+    },
+    "fill_value": "NaN",
+    "codecs": [
+        {
+            "name": "bytes",
+            "configuration": {
+                "endian": "little"
+            }
+        },
+        {
+            "name": "zstd",
+            "configuration": {
+                "level": 0,
+                "checksum": false
+            }
+        }
+    ],
+    "attributes": {
+        "coordinates": "wind_vector latitude longitude",
+        "long_name": "horizontal wind velocity vector at 10m altitude",
+        "units": "m.s-1",
+        "valid_min": -100.0,
+        "valid_max": 100.0,
+        "fill_value": 9.969209968386869e+36,
+        "short_name": "horizontal_wind",
+        "dtype": "<f4",
+        "_FillValue": "AAAAAAAAnkc="
+    },
+    "dimension_names": [
+        "wind_vector",
+        "rows",
+        "columns"
+    ],
+    "zarr_format": 3,
+    "node_type": "array",
+    "storage_transformers": []
+}

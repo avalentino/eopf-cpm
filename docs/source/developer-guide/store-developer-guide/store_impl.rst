@@ -5,37 +5,57 @@ to be more in line with the DataTree spirit : load a standalone product then wri
 
 
 EOReader
-=========
+========
 
-EOReader are the base class to implement a DataTree reader.
-They request to implement:
+EOReader is the base class for implementing a DataTree reader.
 
-  - open_datatree : the reading function
-  - guess_can_open : semantic guessing of the capability to open the path : Absolutely no file exist check in this !!!!
+A reader implementation must provide:
 
-Then by adding the EOReaderRegistry.register annotation you can enlist your reader to be available when using eopf.open_datatree function
+* ``open_datatree``: the function responsible for opening a product and
+  returning a ``DataTree``.
+* ``guess_can_open``: a lightweight heuristic used during automatic reader
+  discovery. This method must not perform filesystem existence checks or
+  expensive I/O operations.
 
-Use ``EOReaderRegistry.registered()`` to list all registered readers and
-``EOReaderRegistry.available()`` to list enabled readers. A registered reader
-can be disabled or enabled at runtime with ``EOReaderRegistry.disable(name)``
-and ``EOReaderRegistry.enable(name)``. Disabled readers are ignored during
-automatic target discovery and rejected when selected by engine name.
+Readers are discovered through Python entry points. To make a reader available
+to ``eopf.open_datatree()``, implement a subclass of ``EOReader`` and expose it
+through the ``eopf_readers`` entry-point group in your package configuration.
 
-Reader registration accepts an optional ``priority`` (default ``0``). Automatic
-discovery returns matching readers in descending priority order. Equal reader
-priorities are allowed and retain registration order.
+Example entry-point declaration:
 
-Use ``discoverable_by_target=False`` when a reader must only be selected by an
-explicit ``engine=...`` argument. Such readers remain registered and available,
-but are excluded from automatic target discovery.
+.. code-block:: toml
 
-Automatic reader discovery may return multiple matches. This is intentional:
-``guess_can_open`` is only a heuristic, so readers are tried in registry order
-until one opens the product successfully. Writer discovery follows a stricter
-rule: multiple matching writers raise an ambiguity error instead of trying
-multiple writes, because writing has side effects and must select one output
-format deterministically. Select a writer explicitly with ``engine=...`` when
-needed.
+    [project.entry-points.eopf_readers]
+    custom = "my_package.reader:EOCustomReader"
+
+The referenced object must be an ``EOReader`` subclass.
+
+Use ``EOReaderRegistry.registered()`` to list all discovered readers and
+``EOReaderRegistry.available()`` to list enabled readers.
+
+A discovered reader can be disabled or enabled at runtime with
+``EOReaderRegistry.disable(name)`` and
+``EOReaderRegistry.enable(name)``.
+
+Disabled readers are ignored during automatic discovery and cannot be selected
+explicitly via the ``engine`` argument.
+
+Reader discovery accepts an optional priority. Matching readers are tried in
+descending priority order. Readers with equal priority preserve discovery
+order.
+
+Use ``discoverable_by_target=False`` when a reader must only be selected
+explicitly through ``engine=...``. Such readers remain available but are
+excluded from automatic target discovery.
+
+Automatic reader discovery may return multiple matching readers. This is
+intentional because ``guess_can_open()`` is only a heuristic. Matching readers
+are tried sequentially until one successfully opens the product.
+
+Writer discovery follows a stricter rule: multiple matching writers raise an
+ambiguity error rather than attempting multiple writes, because writing has side
+effects and must select a single output format deterministically. Select a
+writer explicitly with ``engine=...`` when needed.
 
 The CPM Zarr reader uses ``get_xarray_zarr_read_kwargs`` to build its read
 options. With Dask available, ``chunks={}`` is the default and preserves the
@@ -48,30 +68,36 @@ defaults. Pass ``chunks="auto"`` to use xarray's automatic chunking mode
 
     from eopf import open_datatree
 
-    product = open_datatree("/path/to/product.zarr", engine="cpm_zarr", chunks="auto")
+    product = open_datatree(
+        "/path/to/product.zarr",
+        engine="cpm_zarr",
+        chunks="auto",
+    )
 
 
 .. jupyter-execute::
 
     from pathlib import Path
     from typing import Any
+
     from eopf.store.abstract import EOReader
     from eopf.store.reader_registry import EOReaderRegistry
     from xarray import DataTree
-    # List available readers:
+
+
+    # List available readers discovered through entry points.
     print(f"Available readers: {EOReaderRegistry.available()}")
 
 
-    @EOReaderRegistry.register("custom")
     class EOCustomReader(EOReader):
 
         def open_datatree(
             self,
             filename_or_obj: str | Path | Any,
             **kwargs: Any,
-        ) -> "DataTree":
+        ) -> DataTree:
             """
-            Open a DataTree .
+            Open a DataTree.
 
             Parameters
             ----------
@@ -79,26 +105,29 @@ defaults. Pass ``chunks="auto"`` to use xarray's automatic chunking mode
                 Path, URL, store, or file-like object to open.
 
             **kwargs
-                Additional keyword arguments forwarded unchanged to the selected backend.
+                Additional keyword arguments forwarded unchanged to the
+                selected backend.
 
                 Notes
                 -----
                 Accepted keyword arguments depend on the selected reader/backend.
-                Reader-specific defaults, validation, and interpretation are handled
-                by the underlying reader implementation, not by this interface.
+                Reader-specific defaults, validation, and interpretation are
+                handled by the underlying reader implementation, not by this
+                interface.
             """
             return DataTree()
 
         @classmethod
-        def guess_can_open(cls, filename_or_obj: str | Path | Any) -> bool:
+        def guess_can_open(
+            cls,
+            filename_or_obj: str | Path | Any,
+        ) -> bool:
             """
-            Test if this reader can likely open the given path.
-            No existence check is performed.
-            """
-            # We don't want this engine to be selected
-            return False
+            Test whether this reader can likely open the given target.
 
-    print(f"Available readers after register: {EOReaderRegistry.available()}")
+            No filesystem
+            """
+            return False
 
 EOWriter
 =========

@@ -1,0 +1,57 @@
+{
+    "shape": [
+        442,
+        77
+    ],
+    "data_type": "float32",
+    "chunk_grid": {
+        "name": "regular",
+        "configuration": {
+            "chunk_shape": [
+                442,
+                77
+            ]
+        }
+    },
+    "chunk_key_encoding": {
+        "name": "default",
+        "configuration": {
+            "separator": "/"
+        }
+    },
+    "fill_value": "NaN",
+    "codecs": [
+        {
+            "name": "bytes",
+            "configuration": {
+                "endian": "little"
+            }
+        },
+        {
+            "name": "zstd",
+            "configuration": {
+                "level": 0,
+                "checksum": false
+            }
+        }
+    ],
+    "attributes": {
+        "coordinates": "latitude longitude",
+        "long_name": "mean sea level pressure",
+        "standard_name": "air_pressure_at_sea_level",
+        "units": "hPa",
+        "valid_min": 0.0,
+        "valid_max": 1500.0,
+        "fill_value": -1.0,
+        "short_name": "sea_level_pressure",
+        "dtype": "<f4",
+        "_FillValue": "AAAAAAAA8L8="
+    },
+    "dimension_names": [
+        "rows",
+        "columns"
+    ],
+    "zarr_format": 3,
+    "node_type": "array",
+    "storage_transformers": []
+}

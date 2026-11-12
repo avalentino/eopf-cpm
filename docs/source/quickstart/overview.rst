@@ -150,12 +150,10 @@ function that will be handled by a EOWriter :py:class:`~eopf.store.abstract.EOWr
 
 
 
-Readers/Writers (:py:mod:`eopf.store`) and accessors (:py:mod:`eopf.accessor`)
-"""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""
+Readers/Writers (:py:mod:`eopf.store`)
+"""""""""""""""""""""""""""""""""""""""
 
-These are internal classes for reading and writing xarray pieces of data from external format. For example, an
-`eopf.accessor` object can be used to read a variable from a specific file (on a legacy product), and it is then used by an EOReader that
-collects all necessary attributes/variables to write a DataTree.
+These are internal classes for reading and writing xarray pieces of data from external format.
 One can see below a diagram showing the CPM V3 relationship between
 external representations, readers, canonical DataTrees and writers:
 
@@ -168,7 +166,6 @@ external representations, readers, canonical DataTrees and writers:
 
 Currently these readers are implemented within the CPM:
 
-* EODataTreeSafeReader: generic reader used for external legacy products through mappings
 * EODataTreeZarrReader: CPM wrapper around xarray Zarr reading
 
 Writer:

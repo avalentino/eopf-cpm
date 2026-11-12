@@ -16,14 +16,17 @@
 
 from __future__ import annotations
 
+__version__ = "3.1.0rc3"
+
 # PEP 328 explicit relative imports are intentional here for package re-exports.
 from .config import EOConfiguration
 from .product import dataarray_cpm_accessor as _dataarray_cpm_accessor  # noqa: F401
 from .product import datatree_cpm_accessor as _datatree_cpm_accessor  # noqa: F401
 from .store.reader_dispatcher import open_datatree
+from .store.reader_registry import EOReaderRegistry
 from .store.writer_dispatcher import write_datatree
 
-__version__ = "3.1.0rc2"
+__version__ = "3.1.0rc1"
 
 
 # More features to be imported and listed here
@@ -32,4 +35,5 @@ __all__ = [
     "__version__",
     "open_datatree",
     "write_datatree",
+    "EOReaderRegistry",
 ]

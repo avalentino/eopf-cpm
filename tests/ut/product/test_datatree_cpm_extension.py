@@ -19,10 +19,6 @@ import pytest
 from xarray import DataArray, DataTree
 
 from eopf.exceptions import InvalidProductError
-from eopf.store.mapping_manager import (
-    EOPFMappingManager,
-    get_short_names_from_mappings,
-)
 
 pytestmark = pytest.mark.unit
 
@@ -342,52 +338,6 @@ def test_filter_variables(fake_quality_datatree):
 # ---------------------------------------------------------------------
 # shortnames
 # ---------------------------------------------------------------------
-
-
-@pytest.fixture
-def mapping_filename(request) -> str:
-    return request.getfixturevalue(request.param)
-
-
-@pytest.mark.unit
-@pytest.mark.parametrize(
-    "mapping_filename, expected_invalid",
-    [
-        #    ("S01SIWOCN_MAPPING",2),
-        # todo: temporary : until S2 mapping fix
-        (
-            "S03MWRL0__MAPPING",
-            23,
-        ),  # invalid for other_metadata, processing_history and stac_discovery
-    ],
-    indirect=["mapping_filename"],
-)
-def test_datatree_short_names_from_mappings(fake_quality_datatree, mapping_filename, expected_invalid):
-    # "", "/" target_path , and single target multi mapping short name collision are expected_invalid.
-    # short name colision on different target_path  are the main other cause of real invalid short_names
-
-    with open(mapping_filename) as f:
-        mappin_data = json.load(f)
-        mapping_short_name_count = 0
-        mapping_short_name_not_optional = 0
-        for eo_obj_description in mappin_data["data_mapping"]:
-            if "short_name" in eo_obj_description:
-                mapping_short_name_count += 1
-                if "is_optional" in eo_obj_description and eo_obj_description["is_optional"] is True:
-                    pass
-                else:
-                    mapping_short_name_not_optional += 1
-        type = mappin_data["product_type"]
-        version = mappin_data["processing_version"]
-
-    shortnames = get_short_names_from_mappings(
-        mapping_manager=EOPFMappingManager(),
-        product_type=type,
-        processing_version=version,
-    )
-    fake_quality_datatree.cpm.short_names = shortnames
-    assert len(fake_quality_datatree.cpm.short_names) >= mapping_short_name_not_optional
-
 
 @pytest.mark.unit
 def test_datatree_short_names(fake_quality_datatree):

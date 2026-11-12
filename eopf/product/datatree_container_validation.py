@@ -29,12 +29,6 @@ from eopf.common.file_utils import load_json_file
 from eopf.product.datatree_container_model import (
     EOContainerModel,
 )
-from eopf.product.datatree_product_validation import (
-    check_coherent_dimension_product,
-    check_eoproduct_validity,
-    validate_product_against_installed_model,
-    validate_product_against_model,
-)
 from eopf.product.datatree_validation import (
     AnomalyDescriptor,
     ModelValidationMode,
@@ -43,7 +37,6 @@ from eopf.product.datatree_validation import (
     validate_attrs_against_jsonschema,
     validate_attrs_against_model,
 )
-from eopf.product.model_factory import EOPFModelFactory
 
 # ------------------------------------ EOCONTAINER validation rules ------------------------------------
 
@@ -81,6 +74,8 @@ def check_eocontainer_validity(container: DataTree, out_anomalies: list[AnomalyD
         container (EOContainer): input EOContainer
         validation_mode (str): selected validation mode: possible values
     """
+    from eopf.product.datatree_product_validation import check_eoproduct_validity
+
     # ----------------- Generic checks
     # Check mandatory attribute categories exist in the EOProduct
     check_attributes_top_category(container, out_anomalies, logger)
@@ -110,6 +105,8 @@ def check_coherent_dimension_container(
     -------
 
     """
+    from eopf.product.datatree_product_validation import check_coherent_dimension_product
+
     for p in eo_container.children.values():
         if p.cpm.product_kind == EOPRODUCT_CATEGORY:
             check_coherent_dimension_product(p, out_anomalies, logger)
@@ -155,6 +152,8 @@ def validate_container_against_installed_model(
     None
         Detected issues are appended to ``out_anomalies``.
     """
+    from eopf.product.datatree_product_validation import validate_product_against_installed_model
+    from eopf.product.model_factory import EOPFModelFactory
 
     if container.cpm.product_type is None:
         append_to_anomalies(
@@ -548,6 +547,8 @@ def _validate_sub_product(
     -------
 
     """
+    from eopf.product.datatree_product_validation import validate_product_against_model
+
     logger.info(f"Validating sub product {product.name}")
     found = False
     if model.sub_products is not None:

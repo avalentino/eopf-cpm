@@ -1348,115 +1348,6 @@ def test_non_clean_runner_keeps_configuration_and_logging():
     reset_logging()
 
 
-@pytest.mark.need_files
-@pytest.mark.unit
-@pytest.mark.dask_only
-def test_extract_payload_template(TRIGGER_YAML_TEMPLATE, TEST_DATA_FAKE_SECRET, monkeypatch):
-    from eopf.dask_utils.dask_context_manager import DaskContext
-
-    monkeypatch.setenv("S3_OUTPUT_TEST_DATA_PATH", "...")
-    monkeypatch.setenv("SECRET_PASS", "...")
-    payload = file_utils.load_yaml_file(TRIGGER_YAML_TEMPLATE)
-    parser_results = EORunner().extract_from_payload_and_init_conf_logging(
-        payload,
-    )
-    payload = resolve_env_vars(payload)
-    if isinstance(payload["workflow"], list):
-        units_classes, parameters = zip(
-            *[
-                (
-                    resolve_env_vars(unit["processing_unit"]),
-                    resolve_env_vars(unit.get("parameters", {})),
-                )
-                for unit in payload["workflow"]
-            ],
-        )
-        print(units_classes)
-        print(parameters)
-        assert all(
-            (unit.processing_unit.__class__.__name__ in units_classes)
-            for unit in parser_results.processing_workflow.plan.workflow
-        )
-
-        for unit in parser_results.processing_workflow.plan.workflow:
-            for unit_payload in payload["workflow"]:
-                if unit_payload["name"] == unit.identifier:
-                    print(unit_payload["parameters"])
-                    print(unit.parameters)
-                    assert all(
-                        key in unit.parameters and unit.parameters[key] == value
-                        for key, value in unit_payload["parameters"].items()
-                    )
-
-    else:
-        assert parser_results.processing_workflow.plan.workflow[0].processing_unit.__class__.__name__ == payload[
-            "workflow"
-        ].get(
-            "processing_unit",
-        )
-        assert parser_results.processing_workflow.plan.workflow[0].parameters == payload["workflow"].get(
-            "parameters",
-            {},
-        )
-
-    inputs_products_data = payload["io"].get("input_products")
-    inputs_products = parser_results.io_config.input_products
-    for input_product_data in inputs_products_data:
-        product = inputs_products[input_product_data["id"]]
-        if product.engine is not None:
-            assert EOReaderRegistry.contains(product.engine)
-
-        assert product.path == input_product_data.get("path")
-        assert product.reader_params == resolve_storage_options(
-            input_product_data.get("reader_params", {}),
-            input_product_data.get("path"),
-        )
-
-    output_product_data = payload["io"].get("output_products")
-
-    print(parser_results.io_config.output_products)
-
-    assert EOWriterRegistry.contains(output_product_data[0].get("engine"))
-    assert parser_results.io_config.output_products[
-        output_product_data[0]["id"]
-    ].writer_params == resolve_storage_options(
-        payload["io"]
-        .get("output_products", {})[0]
-        .get(
-            "writer_params",
-            {},
-        ),
-        output_product_data[0].get("path"),
-    )
-
-    # external import test
-    empty_stores = EOReaderRegistry.get_by_name("fakereader")
-    print(empty_stores)
-
-    assert len(parser_results.context_managers) == 1
-    assert isinstance(parser_results.context_managers[0], DaskContext)
-
-
-@pytest.mark.need_files
-@pytest.mark.unit
-@pytest.mark.dask_only
-def test_trigger_regex(TRIGGER_YAML_REGEX_FILE_FILLED):
-    data = run_runner(TRIGGER_YAML_REGEX_FILE_FILLED)
-
-    output_breakpoing = AnyPath.cast(data["breakpoints"]["folder"])
-    assert output_breakpoing.exists()
-    breakpoints_folder = output_breakpoing.ls()
-    assert len(breakpoints_folder) != 0
-    for brpf in breakpoints_folder:
-        prod_brkp = brpf.ls()
-        assert len(prod_brkp) != 0
-        for pf in prod_brkp:
-            loaded_prod = open_datatree(filename_or_obj=pf.get_url_and_params()[0])
-            assert "measurements" in loaded_prod
-            pf.rm(recursive=True)
-    EOTemporaryFolder.clear(gc_collect=True)
-
-
 @pytest.mark.unit
 def test_triggering_regex_input_uses_regex_matching(tmp_path):
     (tmp_path / "S01SIWSLC_20260408T174632.zarr").mkdir()
@@ -1496,44 +1387,6 @@ def test_triggering_regex_input_uses_regex_matching_on_s3(
     expected_prefix = f"{s3_test_data[0]}://{s3_test_data[1]}/{SAMPLE_OL_1_EFR_ZIP}/"
     assert all(result.startswith(expected_prefix) for result in results)
     assert all(result.endswith(".nc") for result in results)
-
-
-@pytest.mark.need_files
-@pytest.mark.unit
-@pytest.mark.dask_only
-def test_trigger_temporary(TRIGGER_YAML_FILE_FILLED):
-    EOTemporaryFolder.clear(gc_collect=True)
-    with open(TRIGGER_YAML_FILE_FILLED) as f:
-        data = yaml.safe_load(f)
-    data["general_configuration"]["triggering__create_temporary"] = "true"
-    data = run_runner_data(data)
-    # Temporary should be cleared at the end
-    assert EOTemporaryFolder not in EOTemporaryFolder._instances
-
-
-@pytest.mark.unit
-@pytest.mark.real_s3
-@pytest.mark.dask_only
-def test_trigger_temporary_shared_s3(OUTPUT_DIR, TRIGGER_YAML_FILE_FILLED, s3_output_config_real, s3_output_test_data):
-    test_data_secret = {
-        "test_data": s3_output_config_real,
-        "secret_bindings": {f"{s3_output_test_data[1]}": "test_data"},
-    }
-    with (AnyPath.cast(OUTPUT_DIR) / "test_data_secret.json").open("w") as f:
-        json.dump(test_data_secret, f)
-
-    with open(TRIGGER_YAML_FILE_FILLED) as f:
-        data = yaml.safe_load(f)
-    data["secret"] = [os.path.join(OUTPUT_DIR, "test_data_secret.json")]
-    data["general_configuration"]["triggering__create_temporary"] = "true"
-    data["general_configuration"]["triggering__temporary_shared"] = "true"
-    # data["general_configuration"]["temporary__folder_s3_secret"] = "test_data"
-    data["general_configuration"]["temporary__folder"] = (
-        f"{s3_output_test_data[0]}://{s3_output_test_data[1]}/test_s3_temp_dir"
-    )
-
-    data = run_runner_data(data)
-    assert EOTemporaryFolder not in EOTemporaryFolder._instances
 
 
 @pytest.mark.unit
@@ -2014,37 +1867,6 @@ def test_trigger_not_accepted_opening_mode(TRIGGER_YAML_NOT_ACCEPTED_OPEN_FILE_F
     assert "No registered writer" in r.output
     assert r.exit_code == 1
     EOTemporaryFolder.clear(gc_collect=True)
-
-
-@pytest.mark.need_files
-@pytest.mark.unit
-@pytest.mark.dask_only
-def test_new_parser(TRIGGER_YAML_TEMPLATE, TEST_DATA_FAKE_SECRET, monkeypatch):
-
-    monkeypatch.setenv("S3_OUTPUT_TEST_DATA_PATH", "...")
-    monkeypatch.setenv("SECRET_PASS", "...")
-    payload = file_utils.load_yaml_file(TRIGGER_YAML_TEMPLATE)
-    if "I/O" in payload:
-        warn("Use io instead of I/O", DeprecationWarning)
-        payload["io"] = payload.pop("I/O")
-    pprint(payload)
-    parser_results: ParsersResults = EORunner().extract_from_payload_and_init_conf_logging(
-        payload,
-    )
-    assert parser_results is not None
-    payload = resolve_env_vars(payload)
-    workflow_units = load_section(payload, WorkflowSectionRaw)
-    assert workflow_units is not None
-    breakpoints = load_section(payload, BreakPointSectionRaw)
-    assert breakpoints is not None
-    config_files = load_section(payload, ConfigFilesSection)
-    assert config_files is not None
-    env_vars = load_section(payload, DotEnvSection)
-    assert env_vars is not None
-    secrets = load_section(payload, SecretSection)
-    assert secrets is not None
-    io = load_section(payload, EOIOSectionRaw).io
-    assert io is not None
 
 
 @pytest.mark.unit

@@ -1,0 +1,55 @@
+{
+    "shape": [
+        21,
+        3700
+    ],
+    "data_type": "float32",
+    "chunk_grid": {
+        "name": "regular",
+        "configuration": {
+            "chunk_shape": [
+                21,
+                3700
+            ]
+        }
+    },
+    "chunk_key_encoding": {
+        "name": "default",
+        "configuration": {
+            "separator": "/"
+        }
+    },
+    "fill_value": "NaN",
+    "codecs": [
+        {
+            "name": "bytes",
+            "configuration": {
+                "endian": "little"
+            }
+        },
+        {
+            "name": "zstd",
+            "configuration": {
+                "level": 0,
+                "checksum": false
+            }
+        }
+    ],
+    "attributes": {
+        "long_name": "in-band solar irradiance, seasonally corrected",
+        "units": "mW.m-2.nm-1",
+        "valid_min": 500.0,
+        "valid_max": 2500.0,
+        "fill_value": -1.0,
+        "short_name": "solar_flux",
+        "dtype": "<f4",
+        "_FillValue": "AAAAAAAA8L8="
+    },
+    "dimension_names": [
+        "bands",
+        "detectors"
+    ],
+    "zarr_format": 3,
+    "node_type": "array",
+    "storage_transformers": []
+}

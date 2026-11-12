@@ -200,7 +200,7 @@ def _get_properties_for_product_id(
             timeliness_category=timeliness_category,
         )
     except KeyError as exc:
-        raise InvalidProductError("Missing properties in product to generate default filename") from exc
+        raise InvalidProductError(f"Missing mandatory attributes in stac_discovery/properties: {exc}") from exc
 
 
 # -----------------------------------------------

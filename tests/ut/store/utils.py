@@ -26,19 +26,26 @@ from eopf.store.writer_registry import EOWriterRegistry
 
 @pytest.fixture
 def isolated_reader_registry():
-    previous = EOReaderRegistry.available()
-    previous_discoverability = {
-        name: EOReaderRegistry.is_discoverable_by_target(name)
-        for name in previous
-    }
+    previous_readers = dict(EOReaderRegistry._readers)
+    previous_entry_points = dict(EOReaderRegistry._entry_points)
+    previous_discoverable = dict(EOReaderRegistry._discoverable_by_target)
+    previous_enabled = dict(EOReaderRegistry._enabled)
+    previous_priorities = dict(EOReaderRegistry._priorities)
+
     EOReaderRegistry.clear()
+
     try:
         yield
     finally:
         EOReaderRegistry.clear()
-        for name, reader_cls in previous.items():
-            EOReaderRegistry.register(name, discoverable_by_target=previous_discoverability[name])(reader_cls)
 
+        EOReaderRegistry._readers.update(previous_readers)
+        EOReaderRegistry._entry_points.update(previous_entry_points)
+        EOReaderRegistry._discoverable_by_target.update(
+            previous_discoverable,
+        )
+        EOReaderRegistry._enabled.update(previous_enabled)
+        EOReaderRegistry._priorities.update(previous_priorities)
 
 @pytest.fixture
 def isolated_writer_registry():

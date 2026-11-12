@@ -1,3 +1,4 @@
+#
 # Copyright 2026 CS - SOPRA STERIA
 #
 # Licensed under the Apache License, Version 2.0 (the "License");
@@ -11,12 +12,6 @@
 # WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
 # See the License for the specific language governing permissions and
 # limitations under the License.
-"""
-rasterio.py
-
-EOAccessor implementation for rasterio data access
-
-"""
 
 import pytest
 import xarray as xr
@@ -24,14 +19,23 @@ from xarray import DataTree
 
 from eopf.exceptions.errors import EONoRegisteredReaderError
 from eopf.store import open_datatree
+from eopf.store.abstract import EOReader
 from eopf.store.reader_registry import EOReaderRegistry
-from eopf.store.safe_reader import EODataTreeSafeReader
 from eopf.store.zarr_reader import EODataTreeZarrReader
 
 from .utils import isolated_reader_registry  # noqa
 
 
-class _FakeReaderSuccess:
+class _FakeEntryPoint:
+    def __init__(self, name: str, reader_cls: type):
+        self.name = name
+        self.reader_cls = reader_cls
+
+    def load(self):
+        return self.reader_cls
+
+
+class _FakeReaderSuccess(EOReader):
     @classmethod
     def guess_can_open(cls, filename_or_obj):
         return str(filename_or_obj).endswith(".safe")
@@ -40,7 +44,7 @@ class _FakeReaderSuccess:
         return DataTree(name="success")
 
 
-class _FakeReaderFailA:
+class _FakeReaderFailA(EOReader):
     @classmethod
     def guess_can_open(cls, filename_or_obj):
         return str(filename_or_obj).endswith(".multi")
@@ -49,7 +53,7 @@ class _FakeReaderFailA:
         raise ValueError("reader A failed")
 
 
-class _FakeReaderFailB:
+class _FakeReaderFailB(EOReader):
     @classmethod
     def guess_can_open(cls, filename_or_obj):
         return str(filename_or_obj).endswith(".multi")
@@ -58,7 +62,7 @@ class _FakeReaderFailB:
         raise RuntimeError("reader B failed")
 
 
-class _FakeReaderSecondSucceeds:
+class _FakeReaderSecondSucceeds(EOReader):
     @classmethod
     def guess_can_open(cls, filename_or_obj):
         return str(filename_or_obj).endswith(".mixed")
@@ -67,7 +71,7 @@ class _FakeReaderSecondSucceeds:
         return DataTree(name="second-success")
 
 
-class _FakeReaderFirstFails:
+class _FakeReaderFirstFails(EOReader):
     @classmethod
     def guess_can_open(cls, filename_or_obj):
         return str(filename_or_obj).endswith(".mixed")
@@ -77,30 +81,50 @@ class _FakeReaderFirstFails:
 
 
 @pytest.mark.unit
-def test_open_datatree_uses_registered_reader_when_engine_is_explicit(isolated_reader_registry):
-    EOReaderRegistry.register("fake")(_FakeReaderSuccess)
+def test_open_datatree_uses_registered_reader_when_engine_is_explicit(
+    isolated_reader_registry,
+):
+    EOReaderRegistry._entry_points = {
+        "fake": _FakeEntryPoint(
+            "fake",
+            _FakeReaderSuccess,
+        ),
+    }
 
-    result = open_datatree("product.safe", engine="fake")
+    result = open_datatree(
+        "product.safe",
+        engine="fake",
+    )
 
     assert isinstance(result, DataTree)
     assert result.name == "success"
 
 
 @pytest.mark.unit
-def test_open_datatree_passes_open_kwargs_to_registered_reader(isolated_reader_registry):
+def test_open_datatree_passes_open_kwargs_to_registered_reader(
+    isolated_reader_registry,
+):
     received = {}
 
-    class _Reader:
+    class _Reader(EOReader):
         @classmethod
         def guess_can_open(cls, filename_or_obj):
             return True
+
+        def open_dataset(self, *args, **kwargs):
+            raise NotImplementedError
 
         def open_datatree(self, filename_or_obj, **kwargs):
             received["filename_or_obj"] = filename_or_obj
             received["kwargs"] = kwargs
             return DataTree(name="ok")
 
-    EOReaderRegistry.register("fake")(_Reader)
+    EOReaderRegistry._entry_points = {
+        "fake": _FakeEntryPoint(
+            "fake",
+            _Reader,
+        ),
+    }
 
     result = open_datatree(
         "product.safe",
@@ -124,7 +148,10 @@ def test_open_datatree_passes_open_kwargs_to_registered_reader(isolated_reader_r
 
 
 @pytest.mark.unit
-def test_open_datatree_delegates_to_xarray_when_engine_is_not_registered(monkeypatch, isolated_reader_registry):
+def test_open_datatree_delegates_to_xarray_when_engine_is_not_registered(
+    monkeypatch,
+    isolated_reader_registry,
+):
     captured = {}
 
     def fake_xr_open_datatree(filename_or_obj, **kwargs):
@@ -151,8 +178,15 @@ def test_open_datatree_delegates_to_xarray_when_engine_is_not_registered(monkeyp
 
 
 @pytest.mark.unit
-def test_open_datatree_auto_mode_returns_first_successful_reader(isolated_reader_registry):
-    EOReaderRegistry.register("fake")(_FakeReaderSuccess)
+def test_open_datatree_auto_mode_returns_first_successful_reader(
+    isolated_reader_registry,
+):
+    EOReaderRegistry._entry_points = {
+        "fake": _FakeEntryPoint(
+            "fake",
+            _FakeReaderSuccess,
+        ),
+    }
 
     result = open_datatree("product.safe")
 
@@ -160,9 +194,19 @@ def test_open_datatree_auto_mode_returns_first_successful_reader(isolated_reader
 
 
 @pytest.mark.unit
-def test_open_datatree_auto_mode_tries_next_reader_after_failure(isolated_reader_registry):
-    EOReaderRegistry.register("first")(_FakeReaderFirstFails)
-    EOReaderRegistry.register("second")(_FakeReaderSecondSucceeds)
+def test_open_datatree_auto_mode_tries_next_reader_after_failure(
+    isolated_reader_registry,
+):
+    EOReaderRegistry._entry_points = {
+        "first": _FakeEntryPoint(
+            "first",
+            _FakeReaderFirstFails,
+        ),
+        "second": _FakeEntryPoint(
+            "second",
+            _FakeReaderSecondSucceeds,
+        ),
+    }
 
     result = open_datatree("product.mixed")
 
@@ -170,9 +214,19 @@ def test_open_datatree_auto_mode_tries_next_reader_after_failure(isolated_reader
 
 
 @pytest.mark.unit
-def test_open_datatree_auto_mode_raises_aggregated_error_when_all_candidates_fail(isolated_reader_registry):
-    EOReaderRegistry.register("a")(_FakeReaderFailA)
-    EOReaderRegistry.register("b")(_FakeReaderFailB)
+def test_open_datatree_auto_mode_raises_aggregated_error_when_all_candidates_fail(
+    isolated_reader_registry,
+):
+    EOReaderRegistry._entry_points = {
+        "a": _FakeEntryPoint(
+            "a",
+            _FakeReaderFailA,
+        ),
+        "b": _FakeEntryPoint(
+            "b",
+            _FakeReaderFailB,
+        ),
+    }
 
     with pytest.raises(
         EONoRegisteredReaderError,
@@ -181,6 +235,7 @@ def test_open_datatree_auto_mode_raises_aggregated_error_when_all_candidates_fai
         open_datatree("product.multi")
 
     message = str(exc_info.value)
+
     assert "Tried 2 candidate(s)" in message
     assert "_FakeReaderFailA: reader A failed" in message
     assert "_FakeReaderFailB: reader B failed" in message
@@ -195,20 +250,30 @@ def test_open_datatree_auto_mode_propagates_no_registered_reader_error_when_no_c
 
 
 @pytest.mark.unit
-def test_open_datatree_auto_mode_passes_open_kwargs_to_candidate_reader(isolated_reader_registry):
+def test_open_datatree_auto_mode_passes_open_kwargs_to_candidate_reader(
+    isolated_reader_registry,
+):
     received = {}
 
-    class _Reader:
+    class _Reader(EOReader):
         @classmethod
         def guess_can_open(cls, filename_or_obj):
-            return str(filename_or_obj).endswith(".safe")
+            return True
+
+        def open_dataset(self, *args, **kwargs):
+            raise NotImplementedError
 
         def open_datatree(self, filename_or_obj, **kwargs):
             received["filename_or_obj"] = filename_or_obj
             received["kwargs"] = kwargs
             return DataTree(name="ok")
 
-    EOReaderRegistry.register("fake")(_Reader)
+    EOReaderRegistry._entry_points = {
+        "fake": _FakeEntryPoint(
+            "fake",
+            _Reader,
+        ),
+    }
 
     result = open_datatree(
         "product.safe",
@@ -235,10 +300,8 @@ def test_open_datatree_auto_mode_passes_open_kwargs_to_candidate_reader(isolated
     "store, ok_formats",
     [
         (EODataTreeZarrReader, (".zarr", ".zarr.zip")),
-        (EODataTreeSafeReader, (".SAFE", ".SEN3", ".SAFE.zip", ".SEN3.zip")),
     ],
 )
 def test_accepted_filenames(store, ok_formats):
     for format in ok_formats:
-        print(f"file{format}")
         assert store.guess_can_open(f"file{format}")

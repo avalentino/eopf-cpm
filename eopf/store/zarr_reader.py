@@ -32,15 +32,14 @@ from eopf.common.xarray_utils import get_xarray_zarr_read_kwargs
 from eopf.logging import obfuscate_passwords
 from eopf.store.abstract import EOReader
 from eopf.store.constants import ZARR_EXTENSIONS
-from eopf.store.reader_registry import EOReaderRegistry
 
 
-@EOReaderRegistry.register("cpm_zarr")
 class EODataTreeZarrReader(EOReader):
     """
     Custom zarr reader
     """
 
+    NAME = "cpm_zarr"
     EXTENSIONS = ZARR_EXTENSIONS
 
     def open_datatree(

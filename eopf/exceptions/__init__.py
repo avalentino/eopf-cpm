@@ -16,8 +16,6 @@
 
 # PEP 328 explicit relative imports are intentional here for package re-exports.
 from .errors import (
-    AccessorNotDefinedError,
-    AccessorNotOpenError,
     DaskProfilerError,
     EOContainerSetitemError,
     EOGroupExistError,
@@ -26,8 +24,6 @@ from .errors import (
     EOQCConfigMissing,
     EOQCInspectionMalformed,
     EOQCInspectionMissing,
-    FormattingDecoratorMissingUri,
-    FormattingError,
     InvalidProductError,
     JSONParsingError,
     LoggingConfigurationDirDoesNotExist,
@@ -35,6 +31,7 @@ from .errors import (
     LoggingConfigurationFileTypeNotSupported,
     LoggingConfigurationNotRegistered,
     LoggingDictConfigurationInvalid,
+    MissingArgumentError,
     MissingConfigurationParameterError,
     ProductNotLoaded,
     ProgressConfigurationError,
@@ -49,8 +46,6 @@ from .errors import (
 )
 
 __all__ = [
-    "AccessorNotDefinedError",
-    "AccessorNotOpenError",
     "DaskProfilerError",
     "EOContainerSetitemError",
     "EOGroupExistError",
@@ -59,7 +54,6 @@ __all__ = [
     "EOQCConfigMissing",
     "EOQCInspectionMalformed",
     "EOQCInspectionMissing",
-    "FormattingDecoratorMissingUri",
     "FormattingError",
     "InvalidProductError",
     "JSONParsingError",
@@ -79,4 +73,5 @@ __all__ = [
     "TriggeringConfigurationError",
     "XmlManifestNetCDFError",
     "XmlParsingError",
+    "MissingArgumentError",
 ]

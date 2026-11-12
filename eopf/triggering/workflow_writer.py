@@ -311,6 +311,16 @@ class ProductWriter:
                 operation_name="Staged S3 output",
                 logger=logger,
             )
+
+            if staged_write.engine is None:
+                raise TriggerInvalidWorkflow("Can't have an empty engine for staged S3 output. ")
+            writer_cls = EOWriterRegistry.get_by_name(staged_write.engine)
+            writer = writer_cls()
+            writer.validate_write_options(
+                local_product_path,
+                **staged_write.writer_kwargs,
+            )
+
             writer_result = self._write_product(
                 eo_data=staged_write.eo_data,
                 engine=staged_write.engine,

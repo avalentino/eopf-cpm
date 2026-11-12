@@ -123,7 +123,7 @@ def EMBEDED_TEST_DATA_FOLDER_UNIT():
     return out
 
 
-# Product searcch fixtures
+# Product search fixtures
 
 
 @glob_fixture("S2*_MSIL2A*.SAFE", with_protocol=False)

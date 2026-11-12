@@ -172,5 +172,3 @@ This means that once the secret file is loaded (via ``secrets__file``,
    export EOPF_SECRETS__FILE=/etc/eopf/secrets.yaml
    eopf convert s3://input-bucket/product.SEN3 s3://output-bucket/products/ \
        --target-engine cpm_zarr
-
-See :ref:`convert` for the full convert CLI reference and S3 staging options.

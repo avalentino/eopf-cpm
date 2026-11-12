@@ -39,7 +39,6 @@ Options:
 
 Commands:
   analyse         Analyse a datatree.
-  convert         Convert a product to another format.
   kafka-consumer  Consume Kafka messages and execute EOTrigger.
   merge           Merge multiple S2 L1C or S2 L2A products into a single one.
   model           CLI commands for pydantic model handling

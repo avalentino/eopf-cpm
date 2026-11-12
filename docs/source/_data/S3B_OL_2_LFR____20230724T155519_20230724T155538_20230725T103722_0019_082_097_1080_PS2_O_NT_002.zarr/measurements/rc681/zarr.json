@@ -1,0 +1,56 @@
+{
+    "shape": [
+        442,
+        4865
+    ],
+    "data_type": "uint16",
+    "chunk_grid": {
+        "name": "regular",
+        "configuration": {
+            "chunk_shape": [
+                442,
+                1024
+            ]
+        }
+    },
+    "chunk_key_encoding": {
+        "name": "default",
+        "configuration": {
+            "separator": "/"
+        }
+    },
+    "fill_value": 0,
+    "codecs": [
+        {
+            "name": "bytes",
+            "configuration": {
+                "endian": "little"
+            }
+        },
+        {
+            "name": "zstd",
+            "configuration": {
+                "level": 0,
+                "checksum": false
+            }
+        }
+    ],
+    "attributes": {
+        "coordinates": "latitude longitude",
+        "long_name": "rectified reflectance for the band 10 on land pixels",
+        "units": "mW.m-2.sr-1.nm-1",
+        "fill_value": 65535,
+        "scale_factor": 1.5259254723787308e-05,
+        "add_offset": 0.0,
+        "short_name": "rc681",
+        "dtype": "<u2",
+        "_FillValue": 65535
+    },
+    "dimension_names": [
+        "rows",
+        "columns"
+    ],
+    "zarr_format": 3,
+    "node_type": "array",
+    "storage_transformers": []
+}

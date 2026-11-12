@@ -37,9 +37,7 @@ from eopf.computing.validation_model import (
 )
 from eopf.exceptions.errors import EOComputingModelError
 from eopf.product.datatree_container_model import EOContainerModel
-from eopf.product.datatree_container_validation import validate_container_against_model
 from eopf.product.datatree_product_model import EOProductModel
-from eopf.product.datatree_product_validation import validate_product_against_model
 from eopf.product.datatree_validation import AnomalyDescriptor
 
 
@@ -682,6 +680,8 @@ def _validate_data_type(
     """
     out_anom: list[AnomalyDescriptor] = []
     if product.cpm.product_kind == EOPRODUCT_CATEGORY:
+        from eopf.product.datatree_product_validation import validate_product_against_model
+
         if not isinstance(model, EOProductModel):
             _append_to_computing_anomalies(
                 computing_anomalies,
@@ -698,6 +698,8 @@ def _validate_data_type(
             out_anomalies=out_anom,
         )
     elif product.cpm.product_kind == EOCONTAINER_CATEGORY:
+        from eopf.product.datatree_container_validation import validate_container_against_model
+
         if not isinstance(model, EOContainerModel):
             _append_to_computing_anomalies(
                 computing_anomalies,

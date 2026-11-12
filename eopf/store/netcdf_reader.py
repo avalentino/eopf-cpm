@@ -28,10 +28,8 @@ from xarray import DataTree
 from eopf.common.xarray_utils import restore_datatree_attrs_from_netcdf
 from eopf.store.abstract import EOReader
 from eopf.store.constants import NETCDF_EXTENSIONS
-from eopf.store.reader_registry import EOReaderRegistry
 
 
-@EOReaderRegistry.register("cpm_netcdf")
 class EODataTreeNetCdfReader(EOReader):
     """
     Netcdf Datatree reader
@@ -40,6 +38,7 @@ class EODataTreeNetCdfReader(EOReader):
 
     """
 
+    NAME = "cpm_netcdf"
     EXTENSIONS = NETCDF_EXTENSIONS
 
     def open_datatree(

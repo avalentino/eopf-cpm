@@ -19,8 +19,12 @@ All stores are based on the main abstract EOProductStore class.
 
 from __future__ import annotations
 
+from .netcdf_reader import EODataTreeNetCdfReader
+
 # PEP 328 explicit relative imports are intentional here for package re-exports.
 from .reader_dispatcher import open_datatree
+from .reader_registry import EOReaderRegistry
 from .writer_dispatcher import write_datatree
+from .zarr_reader import EODataTreeZarrReader
 
-__all__ = ["open_datatree", "write_datatree"]
+__all__ = ["open_datatree", "write_datatree", "EOReaderRegistry", "EODataTreeNetCdfReader", "EODataTreeZarrReader"]

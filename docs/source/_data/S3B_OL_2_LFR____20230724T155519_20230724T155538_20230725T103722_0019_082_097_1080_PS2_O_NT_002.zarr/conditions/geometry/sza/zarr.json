@@ -1,0 +1,57 @@
+{
+    "shape": [
+        442,
+        77
+    ],
+    "data_type": "uint32",
+    "chunk_grid": {
+        "name": "regular",
+        "configuration": {
+            "chunk_shape": [
+                442,
+                77
+            ]
+        }
+    },
+    "chunk_key_encoding": {
+        "name": "default",
+        "configuration": {
+            "separator": "/"
+        }
+    },
+    "fill_value": 0,
+    "codecs": [
+        {
+            "name": "bytes",
+            "configuration": {
+                "endian": "little"
+            }
+        },
+        {
+            "name": "zstd",
+            "configuration": {
+                "level": 0,
+                "checksum": false
+            }
+        }
+    ],
+    "attributes": {
+        "coordinates": "latitude longitude",
+        "long_name": "sun zenith angle",
+        "units": "deg",
+        "valid_min": 0,
+        "valid_max": 180000000,
+        "fill_value": 4294967295,
+        "scale_factor": 1e-06,
+        "short_name": "sza",
+        "dtype": "<u4",
+        "_FillValue": 4294967295
+    },
+    "dimension_names": [
+        "rows",
+        "columns"
+    ],
+    "zarr_format": 3,
+    "node_type": "array",
+    "storage_transformers": []
+}

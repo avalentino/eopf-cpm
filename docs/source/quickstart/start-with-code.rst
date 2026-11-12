@@ -268,7 +268,7 @@ Open a legacy product
      # input is a product in zarr format on local disk
      input_product_id = "new_product" # select a name for your product
      path_to_safe  = os.path.join(os.getcwd(), 'docs', \
-     'source', '_data', 'S3B_OL_2_LFR____20230724T155519_20230724T155538_20230725T103722_0019_082_097_1080_PS2_O_NT_002.SEN3')
+     'source', '_data', 'S3B_OL_2_LFR____20230724T155519_20230724T155538_20230725T103722_0019_082_097_1080_PS2_O_NT_002.zarr')
 
      safe_eoproduct = open_datatree(path_to_safe)
      # You can now read and use you product

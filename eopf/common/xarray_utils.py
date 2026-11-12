@@ -326,8 +326,7 @@ def get_xarray_zarr_write_kwargs(
         "mode": "w",
         "zarr_format": zarr_format,
     }
-    if zarr_format != 3:
-        used_write_kwargs["consolidated"] = True
+    used_write_kwargs["consolidated"] = zarr_format != 3
     used_write_kwargs.update(kwargs)
 
     resolved_opts = _get_resolved_storage_options(filename, used_write_kwargs)

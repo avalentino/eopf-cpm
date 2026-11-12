@@ -18,10 +18,12 @@
 from dataclasses import dataclass
 from logging import Logger
 from pathlib import Path
-from typing import Any
+from typing import TYPE_CHECKING, Any
 
 import psutil
-from distributed import Client
+
+if TYPE_CHECKING:
+    from distributed import Client
 
 from eopf.common.type_utils import module_available
 from eopf.config import EOConfiguration
@@ -282,7 +284,7 @@ def max_ram_distributed_client() -> int:
     return int(int(stats) / 1024**3)
 
 
-def get_distributed_client() -> Client | None:
+def get_distributed_client() -> "Client | None":
     """
     Get the client, None if not available or no longer connected.
     """

@@ -1733,36 +1733,23 @@ def test_anypath_copy_to_parallel_s3_can_use_obstore(tmp_path: Path, monkeypatch
 
 @pytest.mark.unit
 @pytest.mark.parametrize("use_obstore", [False, True])
-def test_anypath_parallel_copy_wraps_failure(tmp_path, monkeypatch, caplog, use_obstore):
+@pytest.mark.parametrize("exception_type", [PermissionError, FileNotFoundError, RuntimeError])
+def test_anypath_parallel_copy_preserves_failure(tmp_path, monkeypatch, use_obstore, exception_type):
     source_path = tmp_path / "source.zarr"
     source_path.mkdir()
     (source_path / "data").write_bytes(b"chunk")
     target = AnyPath("s3://bucket/output.zarr", anon=True)
-    failure = RuntimeError("intentional upload failure")
+    failure = exception_type("intentional upload failure")
     if use_obstore:
         monkeypatch.setattr("obstore.store.S3Store", mock.Mock())
         monkeypatch.setattr("obstore.put", mock.Mock(side_effect=failure))
     else:
         monkeypatch.setattr(AnyPath, "_copy_file_to", mock.Mock(side_effect=failure))
 
-    with pytest.raises(RuntimeError) as raised:
+    with pytest.raises(exception_type) as raised:
         AnyPath.cast(source_path).copy_to(target, max_workers=2, use_obstore=use_obstore)
 
-    assert "Parallel directory copy failed" in str(raised.value)
-    assert str(source_path) in str(raised.value)
-    assert "bucket/output.zarr" in str(raised.value)
-    assert "max_workers=2" in str(raised.value)
-    cause = raised.value.__cause__
-    if use_obstore:
-        assert isinstance(cause, RuntimeError)
-        assert "Parallel obstore S3 upload failed" in str(cause)
-        assert "files=1" in str(cause)
-        assert cause.__cause__ is failure
-    else:
-        assert cause is failure
-    records = [record for record in caplog.records if record.name == "eopf.common.file_utils"]
-    errors = [record for record in records if record.levelno == logging.ERROR]
-    assert errors == []
+    assert raised.value is failure
 
 
 @pytest.mark.unit
@@ -1772,12 +1759,8 @@ def test_anypath_copy_to_parallel_s3_obstore_rejects_unsupported_options(tmp_pat
     (source_path / "data").write_bytes(b"chunk")
     target = AnyPath.cast("s3://bucket/output.zarr", anon=True)
 
-    with pytest.raises(RuntimeError, match="Parallel directory copy failed") as raised:
+    with pytest.raises(TypeError, match="Unsupported obstore S3 upload option"):
         AnyPath.cast(source_path).copy_to(target, max_workers=2, use_obstore=True, ExtraArgs={})
-    obstore_error = raised.value.__cause__
-    assert isinstance(obstore_error, RuntimeError)
-    assert isinstance(obstore_error.__cause__, TypeError)
-    assert "Unsupported obstore S3 upload option" in str(obstore_error.__cause__)
 
 
 @pytest.mark.unit

@@ -746,6 +746,7 @@ class AnyPath:
 
         ``storage_options`` supplies the S3 connection options for obstore
         uploads. When omitted, the target path's options are used.
+        Copy errors propagate unchanged, including errors from parallel transfers.
         """
         if self.isdir():
             if self._can_use_server_side_copy(target):
@@ -889,29 +890,23 @@ class AnyPath:
         Local → S3 copies use obstore uploads when ``use_obstore`` is true,
         otherwise files are streamed through fsspec.
         """
-        try:
-            source_files = self.find(include_dirs=False)
-            if use_obstore and self.islocal() and target.protocol == "s3":
-                self._copy_local_dir_to_s3_parallel_obstore(
-                    target=target,
-                    source_files=source_files,
-                    max_workers=max_workers,
-                    storage_options=storage_options,
-                    **copy_kwargs,
-                )
-                return
+        source_files = self.find(include_dirs=False)
+        if use_obstore and self.islocal() and target.protocol == "s3":
+            self._copy_local_dir_to_s3_parallel_obstore(
+                target=target,
+                source_files=source_files,
+                max_workers=max_workers,
+                storage_options=storage_options,
+                **copy_kwargs,
+            )
+            return
 
-            def copy_one(source_file: AnyPath) -> None:
-                relative_path = source_file.relpath(self)
-                source_file._copy_file_to(target / relative_path, **copy_kwargs)
+        def copy_one(source_file: AnyPath) -> None:
+            relative_path = source_file.relpath(self)
+            source_file._copy_file_to(target / relative_path, **copy_kwargs)
 
-            with ThreadPoolExecutor(max_workers=max_workers) as executor:
-                list(executor.map(copy_one, source_files))
-        except Exception as exc:
-            raise RuntimeError(
-                f"Parallel directory copy failed (source={self.fs_path}, "
-                f"target={target.fs_path}, max_workers={max_workers})",
-            ) from exc
+        with ThreadPoolExecutor(max_workers=max_workers) as executor:
+            list(executor.map(copy_one, source_files))
 
     def _copy_local_dir_to_s3_parallel_obstore(
         self,
@@ -923,36 +918,30 @@ class AnyPath:
         **copy_kwargs: Any,
     ) -> None:
         """Upload a local directory to S3 with concurrent obstore uploads."""
-        try:
-            import obstore
-            from obstore.store import S3Store
+        import obstore
+        from obstore.store import S3Store
 
-            # obstore manages multipart chunking and per-object concurrency itself.
-            copy_kwargs.pop("block_size", None)
-            if copy_kwargs:
-                unexpected = ", ".join(sorted(copy_kwargs))
-                raise TypeError(f"Unsupported obstore S3 upload option(s): {unexpected}")
-            bucket, prefix = self._split_s3_target(target)
+        # obstore manages multipart chunking and per-object concurrency itself.
+        copy_kwargs.pop("block_size", None)
+        if copy_kwargs:
+            unexpected = ", ".join(sorted(copy_kwargs))
+            raise TypeError(f"Unsupported obstore S3 upload option(s): {unexpected}")
+        bucket, prefix = self._split_s3_target(target)
 
-            store = S3Store(bucket, **_storage_options_to_obstore_kwargs(dict(storage_options)))
-            logger.info(
-                "Copying directory with parallel obstore S3 uploads (files=%d, max_workers=%d)",
-                len(source_files),
-                max_workers,
-            )
+        store = S3Store(bucket, **_storage_options_to_obstore_kwargs(dict(storage_options)))
+        logger.info(
+            "Copying directory with parallel obstore S3 uploads (files=%d, max_workers=%d)",
+            len(source_files),
+            max_workers,
+        )
 
-            def upload_one(source_file: AnyPath) -> None:
-                relative_path = source_file.relpath(self)
-                key = posixpath.join(prefix.rstrip("/"), str(relative_path).replace(os.sep, "/"))
-                obstore.put(store, key, Path(source_file.fs_path))
+        def upload_one(source_file: AnyPath) -> None:
+            relative_path = source_file.relpath(self)
+            key = posixpath.join(prefix.rstrip("/"), str(relative_path).replace(os.sep, "/"))
+            obstore.put(store, key, Path(source_file.fs_path))
 
-            with ThreadPoolExecutor(max_workers=max_workers) as executor:
-                list(executor.map(upload_one, source_files))
-        except Exception as exc:
-            raise RuntimeError(
-                f"Parallel obstore S3 upload failed (source={self.fs_path}, "
-                f"target={target.fs_path}, files={len(source_files)}, max_workers={max_workers})",
-            ) from exc
+        with ThreadPoolExecutor(max_workers=max_workers) as executor:
+            list(executor.map(upload_one, source_files))
 
     @staticmethod
     def _split_s3_target(target: "AnyPath") -> tuple[str, str]:

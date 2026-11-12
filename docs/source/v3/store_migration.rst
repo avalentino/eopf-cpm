@@ -283,6 +283,22 @@ Available CPM engines:
     With triggering S3 output staging, ``use_obstore`` selects the client used
     to upload the local staged product to S3.
 
+    The Obstore conversion supports ``key``, ``secret``, ``token``, ``anon``,
+    ``profile``, ``endpoint_url``, ``use_ssl`` and ``requester_pays``.
+    In ``client_kwargs``, it supports ``aws_access_key_id``,
+    ``aws_secret_access_key``, ``aws_session_token``, ``endpoint_url``,
+    ``region_name``, ``use_ssl`` and ``verify``. Top-level credentials and
+    ``endpoint_url`` take precedence over their ``client_kwargs`` equivalents.
+    ``verify=False`` explicitly disables certificate verification; a certificate
+    file path loads a custom PEM CA bundle without disabling verification.
+    HTTP endpoints enable HTTP connections.
+
+    In ``config_kwargs``, ``region_name``, ``connect_timeout``, ``read_timeout``
+    and ``s3.addressing_style`` (``auto``, ``path`` or ``virtual``) are supported.
+    Named AWS profiles are resolved through botocore, including profile region
+    and refreshable credentials. Other fsspec/s3fs options are not necessarily
+    supported by Obstore; use ``use_obstore=False`` when they are required.
+
 
 What changed in writing
 -----------------------

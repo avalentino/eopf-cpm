@@ -33,8 +33,10 @@ from pathlib import Path, PurePath, PurePosixPath
 from typing import (
     TYPE_CHECKING,
     Any,
+    NotRequired,
     Optional,
     Self,
+    TypedDict,
     cast,
 )
 from urllib.parse import unquote, urlparse, urlunparse
@@ -53,7 +55,7 @@ from eopf.common.types import ZarrFormat, ensure_zarr_format
 from eopf.exceptions import JSONParsingError
 
 if TYPE_CHECKING:
-    from obstore.store import S3Config
+    from obstore.store import ClientConfig, S3Config, S3Credential, S3CredentialProvider
 
     from eopf.common.types import ZarrStoreLike
 
@@ -932,7 +934,7 @@ class AnyPath:
                 raise TypeError(f"Unsupported obstore S3 upload option(s): {unexpected}")
             bucket, prefix = self._split_s3_target(target)
 
-            store = S3Store(bucket, config=storage_options_to_obstore_config(dict(storage_options)))
+            store = S3Store(bucket, **_storage_options_to_obstore_kwargs(dict(storage_options)))
             logger.info(
                 "Copying directory with parallel obstore S3 uploads (files=%d, max_workers=%d)",
                 len(source_files),
@@ -1325,7 +1327,7 @@ class AnyPath:
             return ObjectStore(
                 S3Store.from_url(
                     self.url,
-                    config=storage_options_to_obstore_config(fs_kwargs),
+                    **_storage_options_to_obstore_kwargs(fs_kwargs),
                 ),
             )
 
@@ -1730,31 +1732,139 @@ def storage_options_to_obstore_config(
     Parameters
     ----------
     storage_options : dict[str, Any]
-        fsspec-style S3 options.
+        fsspec-style S3 options. Explicit credentials take precedence over
+        credentials in ``client_kwargs``, as in s3fs.
 
     Returns
     -------
     S3Config
         obstore-compatible S3 configuration.
     """
-    client_kwargs = storage_options.get("client_kwargs", {})
+    client_kwargs = storage_options.get("client_kwargs") or {}
+    config_kwargs = storage_options.get("config_kwargs") or {}
 
-    config: S3Config = {}
-
-    if "key" in storage_options:
-        config["access_key_id"] = storage_options["key"]
-    if "secret" in storage_options:
-        config["secret_access_key"] = storage_options["secret"]
-    if "token" in storage_options:
-        config["session_token"] = storage_options["token"]
-    if "endpoint_url" in client_kwargs:
-        config["endpoint"] = client_kwargs["endpoint_url"]
-    if "region_name" in client_kwargs:
-        config["region"] = client_kwargs["region_name"]
+    config = _obstore_credentials_config(storage_options, client_kwargs)
+    endpoint = storage_options.get("endpoint_url") or client_kwargs.get("endpoint_url")
+    region = client_kwargs.get("region_name") or config_kwargs.get("region_name")
+    if endpoint is not None:
+        config["endpoint"] = endpoint
+    if region is not None:
+        config["region"] = region
     if storage_options.get("anon"):
         config["skip_signature"] = True
-
+    if "requester_pays" in storage_options:
+        config["request_payer"] = storage_options["requester_pays"]
+    _apply_obstore_addressing_style(config, config_kwargs)
     return config
+
+
+def _apply_obstore_addressing_style(config: "S3Config", config_kwargs: dict[str, Any]) -> None:
+    """Translate the S3 bucket addressing mode without overriding automatic selection."""
+    addressing_style = (config_kwargs.get("s3") or {}).get("addressing_style", "auto")
+    if addressing_style in {"path", "virtual"}:
+        config["virtual_hosted_style_request"] = addressing_style == "virtual"
+    elif addressing_style != "auto":
+        raise ValueError(f"Unsupported S3 addressing_style: {addressing_style}")
+
+
+def _obstore_credentials_config(
+    storage_options: dict[str, Any],
+    client_kwargs: dict[str, Any],
+) -> "S3Config":
+    """Resolve explicit S3 credentials with s3fs-compatible precedence."""
+    config: S3Config = {}
+    key = storage_options.get("key") or client_kwargs.get("aws_access_key_id")
+    secret = storage_options.get("secret") or client_kwargs.get("aws_secret_access_key")
+    token = storage_options.get("token") or client_kwargs.get("aws_session_token")
+    if key is not None:
+        config["access_key_id"] = key
+    if secret is not None:
+        config["secret_access_key"] = secret
+    if token is not None:
+        config["session_token"] = token
+    return config
+
+
+class _ObstoreS3Options(TypedDict):
+    config: "S3Config"
+    client_options: NotRequired["ClientConfig"]
+    credential_provider: NotRequired["S3CredentialProvider"]
+
+
+def _storage_options_to_obstore_kwargs(storage_options: dict[str, Any]) -> _ObstoreS3Options:
+    """Translate connection options shared by Zarr stores and staged uploads."""
+    config = storage_options_to_obstore_config(storage_options)
+    options: _ObstoreS3Options = {"config": config}
+    client_options = _obstore_client_options(storage_options, config)
+    if client_options:
+        options["client_options"] = client_options
+    profile = storage_options.get("profile")
+    if profile is not None:
+        _apply_obstore_profile(options, profile)
+
+    client_kwargs = storage_options.get("client_kwargs") or {}
+    use_ssl = client_kwargs.get("use_ssl", storage_options.get("use_ssl", True))
+    if not use_ssl and not config.get("endpoint"):
+        region = config.get("region", "us-east-1")
+        config["endpoint"] = f"http://s3.{region}.amazonaws.com"
+    return options
+
+
+def _obstore_client_options(
+    storage_options: dict[str, Any],
+    config: "S3Config",
+) -> "ClientConfig":
+    """Translate HTTP, TLS and timeout options for the Obstore client."""
+    client_kwargs = storage_options.get("client_kwargs") or {}
+    config_kwargs = storage_options.get("config_kwargs") or {}
+    client_options: ClientConfig = {}
+
+    endpoint = config.get("endpoint", "")
+    use_ssl = client_kwargs.get("use_ssl", storage_options.get("use_ssl", True))
+    if endpoint.startswith("http://") or not use_ssl:
+        client_options["allow_http"] = True
+    verify = client_kwargs.get("verify")
+    if verify is not None:
+        client_options["allow_invalid_certificates"] = verify is False
+        if isinstance(verify, (str, Path)):
+            client_options["root_certificate"] = Path(verify).read_text(encoding="ascii")
+    if "connect_timeout" in config_kwargs:
+        client_options["connect_timeout"] = f"{config_kwargs['connect_timeout']}s"
+    if "read_timeout" in config_kwargs:
+        client_options["read_timeout"] = f"{config_kwargs['read_timeout']}s"
+    return client_options
+
+
+def _apply_obstore_profile(options: _ObstoreS3Options, profile: str) -> None:
+    """Apply profile defaults without overriding explicit region or credentials."""
+    from botocore.session import Session
+
+    config = options["config"]
+    session = Session(profile=profile)
+    if "region" not in config:
+        profile_region = session.get_config_variable("region")
+        if profile_region is not None:
+            config["region"] = profile_region
+    if not config.get("skip_signature") and "access_key_id" not in config:
+
+        def credential_provider() -> "S3Credential":
+            from botocore.credentials import RefreshableCredentials
+            from botocore.session import Session
+
+            # Resolve lazily so the provider can also be serialized to Dask workers.
+            credentials = Session(profile=profile).get_credentials()
+            if credentials is None:
+                raise ValueError("No AWS credentials found for the configured S3 profile")
+            frozen = credentials.get_frozen_credentials()
+            return {
+                "access_key_id": frozen.access_key,
+                "secret_access_key": frozen.secret_key,
+                "token": frozen.token,
+                # Botocore exposes refresh expiry only through this attribute.
+                "expires_at": credentials._expiry_time if isinstance(credentials, RefreshableCredentials) else None,
+            }
+
+        options["credential_provider"] = credential_provider
 
 
 def s3_zarr_to_obstore(
@@ -1786,9 +1896,10 @@ def s3_zarr_to_obstore(
     from obstore.store import S3Store
     from zarr.storage import ObjectStore
 
-    obstore_config = storage_options_to_obstore_config(storage_options) if storage_options is not None else None
-
-    store = S3Store.from_url(path_str, config=obstore_config)
+    if storage_options is None:
+        store = S3Store.from_url(path_str, config=None)
+    else:
+        store = S3Store.from_url(path_str, **_storage_options_to_obstore_kwargs(storage_options))
     return ObjectStore(store, read_only=read_only)
 
 

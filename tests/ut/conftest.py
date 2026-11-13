@@ -530,12 +530,12 @@ def TRIGGER_YAML_DATATREE_FILE_FILLED(
         used_output_dir,
         data["io"]["output_products"][0]["path"],
     )
-    data["io"]["output_products"][0]["opening_mode"] = "w-"
+    data["io"]["output_products"][0]["writer_params"]["mode"] = "w-"
     data["io"]["output_products"][1]["path"] = os.path.join(
         used_output_dir,
         data["io"]["output_products"][1]["path"],
     )
-    data["io"]["output_products"][1]["opening_mode"] = "w-"
+    data["io"]["output_products"][1]["writer_params"]["mode"] = "w-"
     data["breakpoints"]["folder"] = os.path.join(
         used_output_dir,
         data["breakpoints"]["folder"] + "_datatree",
@@ -622,7 +622,7 @@ def TRIGGER_YAML_S3_FILE_FILLED(
     data["io"]["output_products"][0]["writer_params"] = {
         "storage_options": s3_output_config_real,
     }
-    data["io"]["output_products"][0]["opening_mode"] = "w"
+    data["io"]["output_products"][0]["writer_params"]["mode"] = "w"
     output_name = os.path.join(used_output_dir, "triggers3.yaml")
     with open(output_name, mode="w") as f:
         yaml.safe_dump(data, f)

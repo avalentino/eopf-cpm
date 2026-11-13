@@ -102,7 +102,8 @@ or (depending on implementation):
 Opening mode in configuration files
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
-In CPM V3, the ``opening_mode`` field must be set to one of the **supported string values** understood by the store layer.
+In CPM V3, the opening mode is directly configured inside the ``writer_params`` field (resp ``reader_params``) through
+the ``mode`` params that it must be set to one of the **supported string values** understood by the store layer.
 
 Example configuration:
 
@@ -117,7 +118,8 @@ Example configuration:
        type: file
        # Opening mode must be a standard Python mode string.
        # Supported values depend on the underlying store.
-       opening_mode: "w"
+       writer_params:
+         mode: "w"
 
 ---
 

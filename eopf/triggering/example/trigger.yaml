@@ -57,6 +57,10 @@ general_configuration: # Optional
   temporary__folder: s3::${S3_OUTPUT_TEST_DATA_PATH}/temporary
   # S3 secret name to get in secrets files, optional, only if using S3
   temporary__folder_s3_secret: common
+  # By default, `temporary_folder_local` is created under `/tmp`.
+  # In S3 staging write mode, outputs are first retrieved to this local directory
+  # before being uploaded to the final destination.
+  temporary__folder_local : /mnt/test-data
   # Export the dask graph for variables at writing time
   dask__export_graphs: ./graphs/
 # external modules allows to import needed modules in the global scope
@@ -166,8 +170,8 @@ io:
       path: zip::${TEST_DATA_FOLDER}.SAFE
       engine: safe
       type: regex
-      # glob regex to apply
-      regex: "S3A_OL*"
+      # Regular expression to apply
+      regex: "S3A_OL.*"
       # multiplicity: to apply on the regex match : "exactly_one", "at_least_one", "more_than_one" or a digit
       multiplicity: 1
       reader_params:

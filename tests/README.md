@@ -47,4 +47,4 @@ And the default copyright holder is:
 ## Notes
 
 For s3 test configuration data, please refer to the documentation:
-https://cpm.pages.eopf.copernicus.eu/eopf-cpm/main/contributing.html#s3-test-cases
+https://cpm.pages.eopf.copernicus.eu/eopf-cpm/main/contribution-developer-guide.html#s3-test-cases

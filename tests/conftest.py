@@ -209,7 +209,7 @@ def INPUT_DIR():
     raise FileNotFoundError(
         f"{folder=} does not exist or is not accessible, "
         "please refer to the online documentation to setup test data: "
-        "https://cpm.pages.csc-eopf.csgroup.space/eopf-cpm/main/contributing.html#testing",
+        "https://cpm.pages.eopf.copernicus.eu/eopf-cpm/main/contribution-developer-guide.html#testing",
     )
 
 

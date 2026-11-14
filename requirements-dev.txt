@@ -948,11 +948,12 @@ toolz==1.2.0
     #   dask
     #   distributed
     #   partd
-tornado==6.6
+tornado==6.6.1
     # via
     #   bokeh
     #   dask-gateway
     #   distributed
+    #   eopf
     #   ipykernel
     #   jupyter-client
     #   jupyter-server

@@ -74,6 +74,7 @@ telemetry = [
 ]
 cluster-plugin = [
     "aiohttp >=3.14.1", # deps-sec CVE-2026-54273
+    "tornado >=6.6.1", # deps-sec CVE-2026-126347
     "dask-gateway >=2024",
     "eopf[visualize]", # needed to have performance report and dashboard on gateway run
     "eopf[parallel]",

@@ -20,13 +20,13 @@ Introduction
 ------------
 
 This section constitutes the Software release note (SRN) for the eopf-cpm, release
-`3.1.0rc2 <https://gitlab.eopf.copernicus.eu/cpm/eopf-cpm/-/tags/3.1.0rc2>`_,
+`3.1.0rc3 <https://gitlab.eopf.copernicus.eu/cpm/eopf-cpm/-/tags/3.1.0rc3>`_,
 
 
 Software release overview
 -------------------------
 
-EOPF-CPM latest release: `3.1.0rc2 <https://gitlab.eopf.copernicus.eu/cpm/eopf-cpm/-/tags/3.1.0rc2>`_,
+EOPF-CPM latest release: `3.1.0rc3 <https://gitlab.eopf.copernicus.eu/cpm/eopf-cpm/-/tags/3.1.0rc3>`_,
 
 If you want to access information on previous releases, please visit the
 `release page <https://gitlab.eopf.copernicus.eu/cpm/eopf-cpm/-/releases>`_
@@ -35,10 +35,11 @@ If you want to access information on previous releases, please visit the
 Status of the software
 ----------------------
 
-This version continue to fix issues reported from version 3.0.0. The jump to  version 3.0.0 for users already using
-versions 3.0.0rcX or 3.0.0 should be smooth, no major changes, mainly corrections.
+This version focuses on implementing functionalities for the future minor release 3.1.0. Two features stand out:
+- removal of SAFE/Legacy Sentinel-1/2/3 functionalities, which are now under `EOPF-SAFE <https://gitlab.eopf.copernicus.eu/cpm/eopf-safe/>`_
+- adding Zip-Zarr capabilities, i.e., automatically zip and upload a Zarr product
 
-Nevertheless, for first time users or users of version 3.X.Y a (re)-visiting the documentation is necessary.
+Nevertheless, for first time users or users of version 3.X.Y a (re)-visiting the documentation is mandatory.
 
 Some issues still exists, and will be addressed in the future releases:
 - Sentinel-1 and Sentinel-2 L0 can be converted, nevertheless some corrections and updates are expected.
@@ -50,25 +51,22 @@ Evolution since previous version
 
 **Content of the release:**
 
-Evolutions of 3.0.0rc1:
-
-- Payload validator tool introduced: see issue `1202 <https://gitlab.eopf.copernicus.eu/cpm/eopf-cpm/-/issues/1202>`_
-- Enhance working with GIT: see issues `1176 <https://gitlab.eopf.copernicus.eu/cpm/eopf-cpm/-/issues/1176>`_ and `1175 <https://gitlab.eopf.copernicus.eu/cpm/eopf-cpm/-/issues/1175>`_
-- Added  models for S01*NRB products: see `1039 <https://gitlab.eopf.copernicus.eu/cpm/eopf-cpm/-/issues/1039>`_
+Evolutions of 3.1.0rc3:
+- Lazy discovery of writers and readers via Python Entrypoints: see issues `1248 <https://gitlab.eopf.copernicus.eu/cpm/eopf-cpm/-/issues/1248>`_ and `1206 <https://gitlab.eopf.copernicus.eu/cpm/eopf-cpm/-/issues/1206>`_
+- SAFE/Legacy support was removed and placed under EOPF-SAFE: see issue `1206 <https://gitlab.eopf.copernicus.eu/cpm/eopf-cpm/-/issues/1206>`_
+- Zip-Zarr output implementation: see issues `1235 <https://gitlab.eopf.copernicus.eu/cpm/eopf-cpm/-/issues/1235>`_ and `1236 <https://gitlab.eopf.copernicus.eu/cpm/eopf-cpm/-/issues/1236>`_
 
 Corrections:
-- Time related: see issues `1199 <https://gitlab.eopf.copernicus.eu/cpm/eopf-cpm/-/issues/1199>`_ and `1192 <https://gitlab.eopf.copernicus.eu/cpm/eopf-cpm/-/issues/1192>`_
-- Model related: see issues `1211 <https://gitlab.eopf.copernicus.eu/cpm/eopf-cpm/-/issues/1211>`_ , `1183 <https://gitlab.eopf.copernicus.eu/cpm/eopf-cpm/-/issues/1183>`_ and `1211 <https://gitlab.eopf.copernicus.eu/cpm/eopf-cpm/-/issues/1211>`_
-- Dependency related: see issues `1171 <https://gitlab.eopf.copernicus.eu/cpm/eopf-cpm/-/issues/1171>`_ and `1177 <https://gitlab.eopf.copernicus.eu/cpm/eopf-cpm/-/issues/1177>`_
-- Documentation related: see issues `1157 <https://gitlab.eopf.copernicus.eu/cpm/eopf-cpm/-/issues/1157>`_ , `1163 <https://gitlab.eopf.copernicus.eu/cpm/eopf-cpm/-/issues/1163>`_ and `1173 <https://gitlab.eopf.copernicus.eu/cpm/eopf-cpm/-/issues/1173>`_
-- Product related:
+- Reduce memory usage when uploading staged products: see issue `1251 <https://gitlab.eopf.copernicus.eu/cpm/eopf-cpm/-/issues/1251>`_
+- Inconsistent consolidated-metadata handling for zarr_format=3: see issue `1250 <https://gitlab.eopf.copernicus.eu/cpm/eopf-cpm/-/issues/1250>`_
+- Mission specific attributes are now present: see issue `1246 <https://gitlab.eopf.copernicus.eu/cpm/eopf-cpm/-/issues/1246>`_
 
-    - Mapping SR_1_LAN_RD doesn't work in case acquisition.nc missing: see issue `1149 <https://gitlab.eopf.copernicus.eu/cpm/eopf-cpm/-/issues/1179>`_
-    - Chunking related: see issues `1146 <https://gitlab.eopf.copernicus.eu/cpm/eopf-cpm/-/issues/1146>`_ and `1195 <https://gitlab.eopf.copernicus.eu/cpm/eopf-cpm/-/issues/1195>`_
-    - Can not read Sentinel-1 WV SAFE products: see issue `1110 <https://gitlab.eopf.copernicus.eu/cpm/eopf-cpm/-/issues/1110>`_
-    - Removed/reduced warning when reading products: see issues `1073 <https://gitlab.eopf.copernicus.eu/cpm/eopf-cpm/-/issues/1073>`_ and `1095 <https://gitlab.eopf.copernicus.eu/cpm/eopf-cpm/-/issues/1095>`_
-- Dask related: see issue `1135 <https://gitlab.eopf.copernicus.eu/cpm/eopf-cpm/-/issues/1135>`_
 
+Documentation:
+- on how to contribute as an external user: see issue `1185 <https://gitlab.eopf.copernicus.eu/cpm/eopf-cpm/-/issues/1185>`_
+- on the compression algorithms used with Zarr: see issue `1142 <https://gitlab.eopf.copernicus.eu/cpm/eopf-cpm/-/issues/1142>`_
+- on the triggering payload: see issue `1243 <https://gitlab.eopf.copernicus.eu/cpm/eopf-cpm/-/issues/1243>`_
+- on the alignment with other CPM 3.0.0 feature: see issue `1245 <https://gitlab.eopf.copernicus.eu/cpm/eopf-cpm/-/issues/1245>`_
 
 Please find the technical changes since the previous version in the :ref:`changelog` file.
 
@@ -78,7 +76,7 @@ Known problems or limitations
 
 **Remaining issues:**
 
-- Conversions of Sentinel-1 and Sentinel-2 Level-0 products is working but some improvements are expected.
+- Conversions of Sentinel-1 and Sentinel-2 Level-0 products is not yet supported.
 
 **General limitations:**
 
@@ -86,7 +84,6 @@ In its current state, eopf-cpm has a few limitations:
 
 - EOPF-CPM is successfully executed on Debian based system (Ubuntu,Debian...). We are doing our best to keep Windows compatibility, however issues might arise due to dependencies.
 - Due to rasterio library limitations direct streaming (from s3 storage) of Sentinel 2 products is not possible. Products are downloaded in temporary folder for Sentinel 2.
-- Legacy (SAFE) product conversion for Sentinel-1 and Sentinel-2 Level-0 require installing the L0 Processor.
 
 Advice for use of the software configuration item
 -------------------------------------------------

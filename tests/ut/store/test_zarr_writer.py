@@ -20,6 +20,7 @@ import pytest
 import xarray as xr
 from xarray import DataTree
 
+from eopf import EOConfiguration
 from eopf.common.file_utils import AnyPath
 from eopf.store.zarr_reader import EODataTreeZarrReader
 from eopf.store.zarr_writer import EODataTreeSubDataTreeZarrWriter, EODataTreeZarrWriter
@@ -93,6 +94,70 @@ def test_zarr_write_by_subdatatree_matches_normal_write(tmp_path):
         reader.open_datatree(normal_path, consolidated=True),
         reader.open_datatree(subdatatree_path, consolidated=True),
     )
+
+
+@pytest.mark.unit
+@pytest.mark.parametrize("lazy", [False, True])
+@pytest.mark.parametrize(
+    ("shared", "folder_kind", "expect_compute"),
+    [
+        (False, "same", True),
+        (True, "same", False),
+        (True, "normalized", False),
+        (True, "symlink", False),
+        (True, "file_uri", False),
+        (True, "different", True),
+        (True, "s3", True),
+        (True, "missing", True),
+        (False, "missing", True),
+    ],
+)
+def test_zarr_subdatatree_materializes_unless_temporary_folder_is_shared(
+    tmp_path, monkeypatch, shared, folder_kind, expect_compute, lazy,
+):
+    local_folder = tmp_path / "temporary"
+    local_folder.mkdir()
+    folder = str(local_folder)
+    if folder_kind == "normalized":
+        folder = str(local_folder / ".." / local_folder.name)
+    elif folder_kind == "symlink":
+        link = tmp_path / "temporary-link"
+        link.symlink_to(local_folder, target_is_directory=True)
+        folder = str(link)
+    elif folder_kind == "file_uri":
+        folder = local_folder.as_uri()
+    elif folder_kind == "different":
+        folder = str(tmp_path / "other")
+    elif folder_kind == "s3":
+        folder = "s3://bucket/temporary"
+    temporary_config = {"folder": folder, "folder_local": str(local_folder)}
+    if folder_kind == "missing":
+        temporary_config = {}
+    monkeypatch.setattr(
+        EOConfiguration(),
+        "_config_internal",
+        {"triggering": {"temporary_shared": shared}, "temporary": temporary_config},
+    )
+    computed = []
+    original_compute = xr.Dataset.compute
+
+    def track_compute(dataset, **kwargs):
+        computed.append(dataset)
+        return original_compute(dataset, **kwargs)
+
+    monkeypatch.setattr(xr.Dataset, "compute", track_compute)
+    dataset = xr.Dataset({"value": ("x", [1, 2, 3])})
+    if lazy:
+        pytest.importorskip("dask.array")
+        dataset = dataset.chunk({"x": 2})
+    product = DataTree(dataset=dataset)
+    output_path = tmp_path / "result.zarr"
+
+    EODataTreeSubDataTreeZarrWriter().write(product, output_path, zarr_format=2)
+
+    assert len(computed) == int(expect_compute)
+    with xr.open_datatree(output_path, engine="zarr") as result:
+        xr.testing.assert_identical(result.to_dataset(), product.to_dataset())
 
 
 @pytest.mark.unit

@@ -28,6 +28,7 @@ from typing import Any, cast
 from xarray import DataTree
 from zarr.errors import ContainsGroupError
 
+from eopf import EOConfiguration
 from eopf.common.file_utils import AnyPath, resolve_zarr_format, s3_staging_enable, s3_zarr_to_obstore
 from eopf.common.type_utils import module_available
 from eopf.common.types import ZarrFormat
@@ -298,6 +299,24 @@ class EODataTreeSubDataTreeZarrWriter(EOWriter):
 
         return any(isinstance(result, Delayed) for result in results)
 
+    @staticmethod
+    def _uses_shared_temporary_folder() -> bool:
+        """Check that both temporary paths refer to the same shared local directory."""
+        config = EOConfiguration()
+        if not config.get("triggering__temporary_shared", False):
+            return False
+        folder = config.get("temporary__folder")
+        local_folder = config.get("temporary__folder_local")
+        if folder is None or local_folder is None:
+            return False
+        temporary_path = AnyPath.cast(folder)
+        local_path = AnyPath.cast(local_folder)
+        return (
+            temporary_path.islocal()
+            and local_path.islocal()
+            and Path(temporary_path.fs_path).resolve() == Path(local_path.fs_path).resolve()
+        )
+
     def _write_node_dataset(
         self,
         *,
@@ -309,7 +328,9 @@ class EODataTreeSubDataTreeZarrWriter(EOWriter):
         **kwargs: Any,
     ) -> Any:
         """Materialize one DataTree node and write its Dataset to the requested Zarr group."""
-        dataset = node.to_dataset().compute()
+        dataset = node.to_dataset()
+        if not self._uses_shared_temporary_folder():
+            dataset = dataset.compute()
         used_write_kwargs = self._get_node_dataset_write_kwargs(
             filename_or_obj=filename_or_obj,
             node=node,

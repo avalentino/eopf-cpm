@@ -329,6 +329,18 @@ io:
       product before upload. The default ratio is ``0.25``. Configure
       ``temporary__folder_local`` if the default local temporary directory is
       not appropriate.
+      In shared-directory mode, the sub-DataTree writer lets Dask workers write
+      the staged Zarr product directly into the shared directory instead of
+      transferring computed node data back to the runner for writing. This
+      avoids runner-side node materialization and the associated data transfers
+      within the worker/scheduler/runner workflow; Dask scheduling and control
+      communication still occur. This mode requires
+      ``triggering__temporary_shared`` to be ``true`` and
+      ``temporary__folder_local`` and ``temporary__folder`` to resolve to the
+      same local directory (including symbolic links). The directory must be
+      accessible at the same path from the runner and all Dask workers.
+      CPM checks the configured paths but does not verify worker access to
+      the shared directory.
       Set ``triggering__stage_s3_temporary_prefix`` to ``true`` to upload the
       local staged product to a temporary S3 prefix first, then copy it to the
       final S3 prefix and clean the temporary prefix. This avoids exposing a

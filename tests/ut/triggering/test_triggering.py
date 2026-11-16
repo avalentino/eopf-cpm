@@ -411,6 +411,59 @@ def test_single_output_generator_is_still_consumed_fully():
 
 
 @pytest.mark.unit
+@pytest.mark.parametrize(
+    "trigger_filename",
+    ["trigger.yaml", "trigger_error.yaml", "trigger_bad_open.yaml", "trigger_not_accepted_open.yaml"],
+)
+@pytest.mark.parametrize("generated", [False, True])
+def test_fixture_output_regex_matches_multiple_outputs(trigger_filename, generated):
+    with (Path(__file__).parents[1] / "data" / "triggering" / trigger_filename).open() as stream:
+        payload = yaml.safe_load(stream)
+
+    for unit in payload["workflow"]:
+        if "outputs" not in unit["outputs"].values():
+            continue
+        product_writer = _RecordingProductWriter()
+        manager = _output_manager(product_writer)
+        manager.handle_unit_outputs(
+            _NoQCProcessor(),
+            {"outputs": _output_io("outputs")},
+            _workflow_unit(_mock_processing_unit("unit"), outputs=unit["outputs"]),
+            {
+                name: _named_products(name) if generated else DataTree(name=name)
+                for name in ("multi1", "multi2")
+            },
+        )
+
+        assert sorted(product_writer.calls) == [("outputs", "multi1"), ("outputs", "multi2")]
+        assert len(manager.available_store_instances["outputs.outputs"]) == 2
+
+
+@pytest.mark.unit
+def test_output_regex_matches_full_name_to_avoid_prefix_collisions():
+    product_writer = _RecordingProductWriter()
+    manager = _output_manager(product_writer)
+
+    manager.handle_unit_outputs(
+        _NoQCProcessor(),
+        {"str": _output_io("str"), "str_alt": _output_io("str_alt")},
+        _workflow_unit(
+            _mock_processing_unit("unit"),
+            outputs={"STR": "str", "STR_ALT": "str_alt"},
+        ),
+        {
+            "STR": DataTree(name="str_product"),
+            "STR_ALT": DataTree(name="str_alt_product"),
+        },
+    )
+
+    assert product_writer.calls == [
+        ("str", "str_product"),
+        ("str_alt", "str_alt_product"),
+    ]
+
+
+@pytest.mark.unit
 def test_output_generator_error_includes_output_name():
     product_writer = _RecordingProductWriter()
     manager = _output_manager(product_writer)
@@ -440,6 +493,7 @@ def test_cache_output_uses_configured_write_and_read_params(monkeypatch: pytest.
             return "memory://cache-product", {"storage_options": {"token": "cache"}}
 
     monkeypatch.setattr("eopf.triggering.workflow_output.EOTemporaryFolder", FakeTempFolder)
+    previous_create_temporary = EOConfiguration().get("triggering__create_temporary", True)
     EOConfiguration()["triggering__create_temporary"] = True
     EOConfiguration()["triggering__cache_writer_params"] = {"mode": "w", "compute": False}
     EOConfiguration()["triggering__cache_reader_params"] = {"consolidated": False}
@@ -450,6 +504,7 @@ def test_cache_output_uses_configured_write_and_read_params(monkeypatch: pytest.
             _workflow_unit(_mock_processing_unit("prepare")),
         )
     finally:
+        EOConfiguration()["triggering__create_temporary"] = previous_create_temporary
         EOConfiguration()["triggering__cache_writer_params"] = {}
         EOConfiguration()["triggering__cache_reader_params"] = {}
 
@@ -464,6 +519,54 @@ def test_cache_output_uses_configured_write_and_read_params(monkeypatch: pytest.
         "consolidated": False,
         "storage_options": {"token": "cache"},
     }
+
+
+@pytest.mark.unit
+def test_cache_regex_can_match_multiple_outputs(monkeypatch: pytest.MonkeyPatch):
+    class FakeTempFolder:
+        next_path = 0
+
+        def get_uuid_subfolder(self):
+            return self
+
+        def get_url_and_params(self):
+            type(self).next_path += 1
+            return f"memory://cache-{self.next_path}", {}
+
+    monkeypatch.setattr("eopf.triggering.workflow_output.EOTemporaryFolder", FakeTempFolder)
+    previous_create_temporary = EOConfiguration().get("triggering__create_temporary", True)
+    EOConfiguration()["triggering__create_temporary"] = True
+    previous_writer_params = EOConfiguration().get("triggering__cache_writer_params", {})
+    previous_reader_params = EOConfiguration().get("triggering__cache_reader_params", {})
+    EOConfiguration()["triggering__cache_writer_params"] = {}
+    EOConfiguration()["triggering__cache_reader_params"] = {}
+    product_writer = _RecordingProductWriter()
+    manager = _output_manager(product_writer)
+
+    try:
+        manager.handle_unit_outputs(
+            _NoQCProcessor(),
+            {},
+            _workflow_unit(
+                _mock_processing_unit("unit"),
+                outputs={"STR(?:_ALT)?": "cache"},
+            ),
+            {
+                "STR": DataTree(name="str_product"),
+                "STR_ALT": DataTree(name="str_alt_product"),
+            },
+        )
+    finally:
+        EOConfiguration()["triggering__create_temporary"] = previous_create_temporary
+        EOConfiguration()["triggering__cache_writer_params"] = previous_writer_params
+        EOConfiguration()["triggering__cache_reader_params"] = previous_reader_params
+
+    assert product_writer.calls == [
+        ("unit.STR", "str_product"),
+        ("unit.STR_ALT", "str_alt_product"),
+    ]
+    assert manager.available_store_instances["outputs.unit.STR"][0].product_path == "memory://cache-1"
+    assert manager.available_store_instances["outputs.unit.STR_ALT"][0].product_path == "memory://cache-2"
 
 
 @pytest.mark.unit

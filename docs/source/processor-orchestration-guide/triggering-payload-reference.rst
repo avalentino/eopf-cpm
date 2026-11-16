@@ -248,7 +248,9 @@ workflow:
           Can also use an output id from the ``io.output_products`` section if a previous processing unit had used it for output writing.
           In this case, this firstly writes it to disc then reload it for the next processing unit.
         * **"outputs"**: dict of output products with their io output to use,
-          output product name supports python regex matching 'l1b\_.*' for example.
+          Output product names are matched with Python ``re.fullmatch``.
+          Use ``multi.*`` to match ``multi1`` and ``multi2``; ``multi*`` does not
+          match these names. A plain name matches only that complete output name.
           Special "cache" output type to put the output in temporary cache disc
         * **"adfs"**: dict of adf identifiers to use
         * **"parameters"**: parameters given to the processing unit at execution time

@@ -134,22 +134,25 @@ class WorkflowOutputManager:
         for output_payload_regex, output_payload_id in unit_description.outputs.items():
             matched = False
             for output_name in unit_outputs:
-                if re.match(output_payload_regex, output_name):
+                if re.fullmatch(output_payload_regex, output_name):
                     matched = True
+                    matched_output_payload_id = output_payload_id
                     logger.debug(
                         f"Matched {output_payload_id} with {unit_description.identifier}.{output_name}",
                     )
                     if output_payload_id == WORKFLOW_CACHE_OUTPUT:
-                        output_io_param, output_payload_id = self._cache_output_io_param(
+                        output_io_param, matched_output_payload_id = self._cache_output_io_param(
                             output_name,
                             unit_description,
                         )
                     else:
                         output_io_param = output_io_products[output_payload_id]
 
-                    self.available_store_instances[f"outputs.{output_payload_id}"] = self.available_store_instances.get(
-                        f"outputs.{output_payload_id}",
-                        [],
+                    self.available_store_instances[f"outputs.{matched_output_payload_id}"] = (
+                        self.available_store_instances.get(
+                            f"outputs.{matched_output_payload_id}",
+                            [],
+                        )
                     )
 
                     current_output = unit_outputs[output_name]
@@ -157,7 +160,7 @@ class WorkflowOutputManager:
                         current_output,
                         output_name,
                         output_io_param,
-                        output_payload_id,
+                        matched_output_payload_id,
                         unit_description,
                         eoqc_processor,
                     )

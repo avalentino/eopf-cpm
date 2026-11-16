@@ -47,7 +47,7 @@ workflow:
       in1: output
       in2: test_abstract_processor.multi1
     outputs:
-      multi*: outputs
+      multi.*: outputs
     parameters:
       exit_code: 600
   - module: tests.ut.computing.test_abstract
@@ -57,7 +57,7 @@ workflow:
       in1: output
       in2: test_abstract_processor_bis.multi1
     outputs:
-      multi*: outputs
+      multi.*: outputs
     parameters:
       exit_code: 1796
 io:

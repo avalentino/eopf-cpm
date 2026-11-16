@@ -47,7 +47,7 @@ workflow:
       in1: output
       in2: test_abstract_processor.multi1
     outputs:
-      multi*: outputs
+      multi.*: outputs
     parameters:
       variables_paths:
         - "/measurements/image/oa01_radiance"

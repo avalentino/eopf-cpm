@@ -26,7 +26,7 @@ from .store.reader_dispatcher import open_datatree
 from .store.reader_registry import EOReaderRegistry
 from .store.writer_dispatcher import write_datatree
 
-__version__ = "3.1.0rc1"
+__version__ = "3.1.0"
 
 
 # More features to be imported and listed here

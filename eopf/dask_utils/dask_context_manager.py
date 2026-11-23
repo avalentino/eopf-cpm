@@ -297,8 +297,6 @@ class DaskContext:
         if self._client is not None:
             logger.debug(f"Stopping dask client : {id(self._client)}")
             logger.debug(f"processing : {self._client.processing()}")
-            if self._auto_gc:
-                self._client.unregister_worker_plugin(name="auto-gc")
             self._client.__exit__(*args, **kwargs)
 
         if self._cluster is not None:

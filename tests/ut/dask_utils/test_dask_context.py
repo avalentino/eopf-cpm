@@ -416,7 +416,7 @@ def test_auto_gc_plugin_is_registered_by_default():
 
     assert client.register_plugin_calls
     assert client.register_plugin_calls[0][1]["name"] == "auto-gc"
-    assert client.unregister_worker_plugin_calls == [("auto-gc", None)]
+    assert client.unregister_worker_plugin_calls == []
 
 
 @pytest.mark.unit

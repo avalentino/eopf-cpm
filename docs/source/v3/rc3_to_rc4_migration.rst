@@ -367,6 +367,10 @@ can now be disabled:
        parameters:
          auto_gc: false
 
+Setting ``auto_gc: false`` prevents this context from registering the plugin.
+It does not disable the plugin if another job has already enabled it on the
+same shared cluster.
+
 Failure monitoring is scoped more tightly to CPM work. CPM compute helpers
 annotate Dask tasks with a per-monitor token so failure reporting does not
 collect unrelated tasks submitted by other users or other CPM instances sharing

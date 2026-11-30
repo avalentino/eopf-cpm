@@ -16,7 +16,7 @@
 
 from __future__ import annotations
 
-__version__ = "3.1.0rc3"
+__version__ = "3.1.0rc4"
 
 # PEP 328 explicit relative imports are intentional here for package re-exports.
 from .config import EOConfiguration

@@ -235,12 +235,20 @@ def _fits_available_memory(
         free_ram_client = client_memory.free
         threshold = min(free_ram_scheduler, free_ram_client) * ratio
 
-    logger.info(f"Available ram scheduler: {free_ram_scheduler}")
-    logger.info(f"Available ram client: {free_ram_client}")
-    logger.info(f"dataset size Gb: {estimated_nbytes}")
-    logger.info(f"Threshold Gb: {threshold}")
+    logger.info("Available ram scheduler: %s", _bytes_to_gb_str(free_ram_scheduler))
+    logger.info("Available ram client: %s", _bytes_to_gb_str(free_ram_client))
+    logger.info("Dataset size: %s", _bytes_to_gb_str(estimated_nbytes))
+    logger.info("Threshold: %s", _bytes_to_gb_str(threshold))
 
     return estimated_nbytes <= threshold
+
+
+def _bytes_to_gb_str(value: Any) -> str:
+    """Format a byte count as GB, or return the raw value if it is not numeric."""
+    try:
+        return f"{float(value) / 1024**3:.2f} GB"
+    except (TypeError, ValueError):
+        return str(value)
 
 
 def free_ram_distributed_client(logger: Logger) -> int | None:
